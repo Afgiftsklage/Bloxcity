@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Face } from './face.js';
 import { rad, wobble, hash } from './util.js';
 
+const HEAT = new THREE.Color('#ff2a12');
 export const DIM = { LEG_H: 0.30, TORSO_H: 0.30, HEAD_R: 0.145, HEAD_H: 0.25 };   // keep in sync with blender/build_assets.py
 
 export class Character {
@@ -16,6 +17,8 @@ export class Character {
     this.rest = new Map(); gltf.scene.traverse(o => { this.rest.set(o, { p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }); if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     this.face = head ? new Face(skin, { type: 'box', w: head.w * 0.96, d: head.d, y0: 0.012, height: head.h * 0.64 }) : new Face(skin, DIM.HEAD_R, 0.022, 0.16);
     this.head.add(this.face.mesh);
+    // heat (EP06+): expr({ heat: 0..1 }) blushes the whole head toward chilli red; head materials are cloned so arms keep their colour
+    this.heatMats = []; this.head.traverse(o => { if (o.isMesh && o !== this.face.mesh && /skin/.test(o.material?.name || '')) { o.material = o.material.clone(); this.heatMats.push({ m: o.material, c: o.material.color.clone() }); } });
     this.held = {}; this.seed = hash(name.length * 7.3 + name.charCodeAt(0));
     this.reset();
   }
@@ -67,6 +70,9 @@ export class Character {
     const st = { ...this.faceState };
     if (a.blink && ph < 0.1 && !['closed', 'happy', 'wince', 'shock', 'wide'].includes(st.eyes)) st.blink = true;
     if (level > 0.05 && st.open == null) st.open = Math.pow(level, 0.65);
+    const heat = st.heat ?? 0; delete st.heat;
+    if (heat !== this.heat) { this.heat = heat; for (const { m, c } of this.heatMats) m.color.copy(c).lerp(HEAT, heat * 0.8); }
+    if (heat > 0) st.blush = Math.max(st.blush ?? 0, heat);
     this.face.set(st);
   }
 }

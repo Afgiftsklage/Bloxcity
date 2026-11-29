@@ -6,15 +6,21 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 ## Channel results (Tales of Bloxcity, public view counts)
 | Episode | Title as posted | Views | Checked |
 |---|---|---|---|
-| EP01 | He touched the cake at 3 AM… 😳🍰 | 9.9K (3.4K the day before: still growing) | 2026-11-28 |
-| — | There is a Ghost in Grandma's house! | 2.5K | 2026-11-28 |
-| — | The ghost came back!!! | 1.3K | 2026-11-28 |
-| EP03 | Breaking the window | 681 | 2026-11-28 |
-| — | She said "don't open the box"… so the whole city chased me | 291 | 2026-11-28 |
+| EP01 | He touched the cake at 3 AM… 😳🍰 | 13.3K (9.9K the day before: still growing) | 2026-11-29 (Windsor.ai) |
+| — | When your sister blames EVERYTHING on you 😭 | 5.6K in its first day, 1.8 % like rate (best on the channel) | 2026-11-29 (Windsor.ai) |
+| — | There is a Ghost in Grandma's house! | 2.8K | 2026-11-29 (Windsor.ai) |
+| — | The ghost came back!!! | 1.5K | 2026-11-29 (Windsor.ai) |
+| EP03 | Breaking the window | 1.1K | 2026-11-29 (Windsor.ai) |
+| — | She said "don't open the box"… so the whole city chased me | 606 | 2026-11-29 (Windsor.ai) |
 | EP04 | *(not posted yet; see episodes/ep04/publish.md)* | | |
+| EP06 | *(not posted yet; see episodes/ep06/publish.md)* | | |
 
 What the channel's own numbers say so far: the one-room night story with a clear forbidden thing + a fake-out (EP01) wins by a mile;
 long and fast multi-location stories (EP03) and vague titles ("Breaking the window") do worst.
+The first "When your sister…" title is the fastest starter so far (2026-11-29), which backs the title rules below with our own numbers.
+
+Pull the numbers with the Windsor.ai connector (`youtube`, fields `video_title`, `video_view_count`, `video_like_count`, `published_at`; the trial covers only the last 30 days).
+Per-video analytics (`views`, `average_view_percentage`, retention via `elapsed_video_time_ratio` + `audience_watch_ratio`) lag 2–3 days behind the lifetime counts.
 
 ## What the niche data says (Nov 2026)
 Data: 883 public Shorts from 39 searches in our niche (Roblox-style / blocky animated family stories, 3 AM stories, "in this town" stories),

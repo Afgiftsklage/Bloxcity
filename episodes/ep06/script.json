@@ -1,0 +1,32 @@
+{
+ "id": "ep06",
+ "title": "When your sister steals your cookies EVERY night",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "style_note": "EP01 format (toy characters, cozy room at night, pitched-up voices, normal speed, ~57 s) + the 'When your sister...' relatable title and a sibling-blame ending, chosen from the Windsor.ai YouTube data of 2026-11-29 (see episodes/ep06/publish.md).",
+ "characters": {
+  "bean":   { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam",    "pitch_semitones": 3.5 },
+  "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+  "mom":    { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah",   "pitch_semitones": 1.5 }
+ },
+ "music": {
+  "file": "audio/music_src.mp3",
+  "source": "ElevenLabs music (eleven_music_v2_5), generated for this episode",
+  "cues": { "sneak": 0, "comedy": 24, "panic": { "endAt": 59.8 }, "button": "continue" }
+ },
+ "lines": [
+  { "id": "L01", "speaker": "bean",   "tts": "[whispers] [high voice] My sister steals my cookies... EVERY. SINGLE. NIGHT.", "caption": "My sister steals my cookies EVERY SINGLE NIGHT" },
+  { "id": "L02", "speaker": "bean",   "tts": "[whispers] [mischievously] [high voice] So tonight... I made them EXTRA spicy.", "caption": "So tonight I made them EXTRA spicy" },
+  { "id": "L03", "speaker": "bean",   "tts": "[whispers] [high voice] Shh... she's coming.", "caption": "Shh she's coming" },
+  { "id": "L04", "speaker": "dottie", "tts": "[whispers] [sing-song] [high voice] Cookie, cookie... come to Dottie...", "caption": "Cookie cookie come to Dottie" },
+  { "id": "L05", "speaker": "dottie", "tts": "[happily] [high voice] Mmm... wait. Why is it... warm?", "caption": "Mmm wait Why is it warm?" },
+  { "id": "L06", "speaker": "dottie", "tts": "[screaming] [high voice] HOT! HOT! HOOOT!", "caption": "HOT! HOT! HOOOT!" },
+  { "id": "L07", "speaker": "bean",   "tts": "[laughing] [high voice] GOTCHA! That's for stealing my cookies!", "caption": "GOTCHA! That's for stealing my cookies!" },
+  { "id": "L08", "speaker": "dottie", "tts": "[out of breath] [high voice] I wasn't stealing! Mom asked me to bring her one!", "caption": "I wasn't stealing! Mom asked me to bring her one!" },
+  { "id": "L09", "speaker": "bean",   "tts": "[nervous] [high voice] Wait... Mom ALREADY ate one?", "caption": "Wait Mom ALREADY ate one?" },
+  { "id": "L10", "speaker": "mom",    "tts": "[hoarse] [strained] Who... made... the SPICY cookies?", "caption": "Who made the SPICY cookies?" },
+  { "id": "L11", "speaker": "bean",   "tts": "[panicked] [shouting] [high voice] SHE did!", "caption": "SHE did!" },
+  { "id": "L12", "speaker": "dottie", "tts": "[panicked] [shouting] [high voice] HE did!", "caption": "HE did!" },
+  { "id": "L13", "speaker": "mom",    "tts": "[calm] [chewing] ...Make more.", "caption": "Make more" }
+ ]
+}

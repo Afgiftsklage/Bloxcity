@@ -136,3 +136,12 @@ Every episode must match these settings. The machine-readable copies live in `we
   Synthesised **sound effects** are unchanged.
 - Small props can be built in code from an episode's `setup()` with `s.prim(kind, dims, opts)` and lights with `s.addLight('spot' | 'point', opts)`
   (EP04: tooth, flashlight with a real beam, fairy wand). They reset every frame like the GLB props.
+
+## EP06 — data-picked format (Windsor.ai YouTube numbers, 2026-11-29)
+- The format comes from the channel's own analytics (episodes/ep06/publish.md): the "When your sister…" relatable title (fastest starter, best like rate)
+  on top of the EP01 recipe (toy characters, cozy room at night, pitched-up voices at normal speed). About 52 s: the 80 s+ shorts are still the weakest.
+- The hook line starts on frame 1 with the prop already in shot: the one retention curve available drops about 30 % in the first fifth.
+- New in the engine: `expr({ heat: 0..1 })` turns a character's head (skin materials only, hair untouched) chilli red and adds blush.
+  EP06 also builds cookies, a hot-sauce bottle with drips, steam puffs and fire puffs in `setup()` (see `steam()` / `fire()` in `episodes/ep06/shots.js`).
+- Portrait framing: two characters more than ~1 m apart don't fit a side-on two-shot (the horizontal field of view is only ~28° at 48° vertical);
+  cut between singles instead (`cuts: 2` on a short beat).
