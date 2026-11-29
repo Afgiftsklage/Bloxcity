@@ -84,12 +84,13 @@ Every episode must match these settings. The machine-readable copies live in `we
 2. **Voices** → ElevenLabs, one take per line → `voices_raw/` → `npm run voices -- <ep>` → `npm run captions -- <ep>`.
 3. **Retime** → `npm run retime -- <ep>` fits every beat and cut to the real voice lengths (prints any shot outside 1–2 s).
 4. **Audio** → `npm run audio -- <ep>` then `npm run check -- <ep>` (must print `MIX CHECK PASSED`).
-5. **Contact sheet** → `npm run contact -- <ep>`: one still per shot + framing lint. Fix every flagged shot
+5. **Motion check** → `npm run motion -- <ep>` must print `0 findings` (or only motion a beat allows with `allowFast`): nothing that turns, moves or pans faster than it can be read.
+6. **Contact sheet** → `npm run contact -- <ep>`: one still per shot + framing lint. Fix every flagged shot
    (camera inside objects, arms covering faces, characters cut off) **before** the full render.
-6. **Frames** → `npm run frames -- <ep>`.
-7. **Video** → `npm run video -- <ep>` → `episodes/<ep>/out/<ep>.mp4`.
-8. **Final check** → still frames across the video (captions, framing) + the mix check, then deliver the MP4.
-9. **Publish** → `episodes/<ep>/publish.md` (titles, YouTube description + tags, Instagram caption + max 5 tags) per PUBLISHING.md; after posting, add the episode's views to the results table there.
+7. **Frames** → `npm run frames -- <ep>`.
+8. **Video** → `npm run video -- <ep>` → `episodes/<ep>/out/<ep>.mp4`.
+9. **Final check** → still frames across the video (captions, framing) + the mix check, then deliver the MP4.
+10. **Publish** → `episodes/<ep>/publish.md` (titles, YouTube description + tags, Instagram caption + max 5 tags) per PUBLISHING.md; after posting, add the episode's views to the results table there.
 
 ## Character styles
 - **v1 "toy"** (EP01): cylinder head, wrapped face decal, 3-segment soft bevels. Models `char_*.glb`, built by `blender/build_assets.py`.
@@ -145,3 +146,20 @@ Every episode must match these settings. The machine-readable copies live in `we
   EP06 also builds cookies, a hot-sauce bottle with drips, steam puffs and fire puffs in `setup()` (see `steam()` / `fire()` in `episodes/ep06/shots.js`).
 - Portrait framing: two characters more than ~1 m apart don't fit a side-on two-shot (the horizontal field of view is only ~28° at 48° vertical);
   cut between singles instead (`cuts: 2` on a short beat).
+
+## Motion speed (owner feedback on EP06: "some of the animation was made too quick")
+`tools/motion-check.mjs` poses every frame without rendering and measured the first EP06 cut: Dottie's lap of the table ran at 5.4 m/s,
+her tiptoe at 2.1 m/s, Bean spun 180° in 0.35 s and the outro arms jumped ~130° in one frame. Limits it now enforces, and how to stay inside them:
+| Check | Limit | What it catches |
+|---|---|---|
+| MOVE | 1.6 m/s | walking/running speed (sneak ≈ 0.6–0.7, walk ≈ 0.8, panicked jog ≈ 1.5) |
+| FAST | 360 °/s for 3+ frames | limbs or turns too quick to read (a 90° gesture needs ≥ ~0.35 s) |
+| POP | 14° in one frame | anything that snaps: switching poses with `cond ? a : b`, props popping between hands |
+| WHIP | 70 °/s camera | tracking shots that orbit or pan too fast |
+- Animate with the helpers in `episodes/ep06/shots.js`: `kf()` keyframes (smoothstep between poses, no one-frame switches), `travel()` (trapezoid speed profile over a path),
+  `gait()` (footsteps from the distance travelled, so feet never slide) and `orient()` (turn a held prop in world space: bottles pour cap-down, cookies show their top).
+- Give an action the time it needs and pad the line for it (`pad: [before, after]`): a reach-grab-lift-bite is ~1.3 s, a lap around the table ~4 s, a sneak across the room ~4 s.
+- Fast on purpose (flailing arms, run cycles, a sharp point) is allowed per beat with `allowFast: ['dottie.armL', …]`.
+- Blocky arms have no elbows: "to the mouth" means the hand in front of the face at mouth height (Dottie ≈ 100° forward, ~-30° inward), not higher.
+- Tracking shots: a camera `on:` a character orbits when they turn; for walks and runs use a fixed `pos` with `look: '<name>', track: true`.
+- The hall-light card (`DoorGlow`) sits in the doorway: nobody can walk through it on camera without looking ghostly, so cut on the entrance.

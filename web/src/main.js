@@ -65,7 +65,7 @@ function lint(f) {
 }
 const rad = d => d * Math.PI / 180;
 
-window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint,
+window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, pose: f => setFrame(f),   // pose = everything for frame f without drawing (tools/motion-check.mjs)
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };
 

@@ -12,7 +12,7 @@ blender/bt.py               shared Blender helpers
 web/                        Three.js renderer (Vite): rig, canvas faces, camera, lights, post stack
 episodes/ep01/              script.json, shots.js (blocking + cameras), voices, timeline, audio, frames, out/
 research/                   title research data (tools/research-titles.py) used by PUBLISHING.md
-tools/                      fetch-assets, process-voices, transcribe, retime, synth-audio, check-mix, render-frames, render-video
+tools/                      fetch-assets, process-voices, transcribe, retime, synth-audio, check-mix, motion-check, render-frames, render-video
 remotion/                   frames + voices + bed + word-by-word captions -> MP4
 ```
 
@@ -29,6 +29,7 @@ npm run voices -- ep01         # after the raw ElevenLabs takes are in episodes/
 npm run captions -- ep01
 npm run retime -- ep01
 npm run audio -- ep01 && npm run check -- ep01
+npm run motion -- ep01         # flags animation that is too fast to read (must print 0 findings)
 npm run contact -- ep01        # review episodes/ep01/contact_sheet.jpg, fix flagged shots
 npm run frames -- ep01
 npm run video -- ep01          # -> episodes/ep01/out/ep01.mp4

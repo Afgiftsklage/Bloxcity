@@ -12,7 +12,7 @@ Rules and data behind these choices: [PUBLISHING.md](../../PUBLISHING.md).
 | She said "don't open the box"… so the whole city chased me | 79 s | 606 | 12 | 2.0 % | 2.5 days |
 
 - The "When your sister…" title is the fastest starter (5.6K in its first day, twice EP01's like rate) and EP01's one-room night story has the most views:
-  this episode combines both. A relatable sibling situation, one room at night, ~52 s.
+  this episode combines both. A relatable sibling situation, one room at night, ~58 s (re-paced after review: no animation faster than it reads).
 - The 79–84 s multi-location stories are still last. Keep it under a minute.
 - Retention (the only curve the analytics API had ready, "Ghost in Grandma's house"): 1.39 → 1.00 of views in the first 20 % (re-watches inflate the start),
   0.40 at the end, 72 % average view percentage. People leave early, so the hook line starts on frame 1 with the cookie in shot.
