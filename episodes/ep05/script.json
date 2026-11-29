@@ -1,0 +1,114 @@
+{
+  "id": "ep05",
+  "title": "In This Town, a Monster Copies Your MOM'S Voice",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "First horror episode (format test). EP01/EP04 recipe (toy characters, the cozy room at night, pitched-up kid voices, normal speed) built around an 'In this town' rule. The monster is never shown: a voice through the door, a shadow under it, eyes under the bed.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5), generated for this episode",
+    "cues": {
+      "lullaby": 0,
+      "tension": 23.0,
+      "hit": 31.9,
+      "eerie": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[whispers] [high voice] In this town... there's a monster that copies your MOM'S voice.",
+      "caption": "In this town there's a monster that copies your MOM'S voice"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[whispers] [high voice] So NEVER... open the door... at night.",
+      "caption": "So NEVER open the door at night"
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "as": "door",
+      "tts": "[sweetly] [warm] Kids? It's Mom. Can you open the door?",
+      "caption": "Kids? It's Mom. Can you open the door?"
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[excited] [high voice] Mom's home!",
+      "caption": "Mom's home!"
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[urgent whisper] [high voice] Bean... Mom works the NIGHT shift.",
+      "caption": "Bean Mom works the NIGHT shift"
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "as": "phone",
+      "fx": "highpass=f=380,lowpass=f=3200,acompressor=threshold=0.1:ratio=4",
+      "tts": "[cheerful] Hi sweetie! I'm still at work. Is everything okay?",
+      "caption": "Hi sweetie! I'm still at work. Is everything okay?"
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "as": "door",
+      "pitch_semitones": -5,
+      "tts": "[slowly] [menacing] Open... the... DOOR.",
+      "caption": "Open the DOOR"
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "tts": "[screaming] [high voice] AAAAAH!",
+      "caption": "AAAAAH!"
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[screaming] [high voice] AAAAAH!",
+      "caption": "AAAH!"
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[trembling voice] [whispers] [high voice] Is it... gone?",
+      "caption": "Is it gone?"
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "as": "bed",
+      "tts": "[whispers] [high voice] Yeah... it's gone.",
+      "caption": "Yeah it's gone"
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[terrified whisper] [high voice] That... wasn't me.",
+      "caption": "That wasn't me"
+    }
+  ]
+}

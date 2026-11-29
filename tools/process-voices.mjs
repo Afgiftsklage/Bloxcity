@@ -12,8 +12,8 @@ for (const line of script.lines) {
   if (!fs.existsSync(raw)) { console.log('MISSING', raw); continue; }
   const st = line.pitch_semitones ?? script.characters[line.speaker].pitch_semitones ?? 0;
   const pitch = Math.pow(2, st / 12);
-  // high-pitched cartoon voice: pitch shift with formants shifted too (duration unchanged)
-  let x = decode(raw, `highpass=f=70,rubberband=tempo=${SPEED}:pitch=${pitch.toFixed(5)}:formant=shifted:pitchq=quality`);
+  // high-pitched cartoon voice: pitch shift with formants shifted too (duration unchanged); line.fx = optional extra ffmpeg filters (EP05: phone EQ)
+  let x = decode(raw, `highpass=f=70,${line.fx ? line.fx + ',' : ''}rubberband=tempo=${SPEED}:pitch=${pitch.toFixed(5)}:formant=shifted:pitchq=quality`);
   // trim leading/trailing silence (below -45 dBFS), keep 40 ms pre-roll and 120 ms tail
   const win = Math.round(SR * 0.01), thr = undb(-45); let a = 0, b = x.length;
   while (a + win < b && rms(x, a, a + win) < thr) a += win;

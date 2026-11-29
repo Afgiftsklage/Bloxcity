@@ -1,0 +1,311 @@
+{
+ "L01": [
+  {
+   "text": "In",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "text": "this",
+   "start": 0.2,
+   "end": 0.44
+  },
+  {
+   "text": "town",
+   "start": 0.44,
+   "end": 0.84
+  },
+  {
+   "text": "there's",
+   "start": 0.84,
+   "end": 1.6
+  },
+  {
+   "text": "a",
+   "start": 1.6,
+   "end": 1.74
+  },
+  {
+   "text": "monster",
+   "start": 1.74,
+   "end": 2.1
+  },
+  {
+   "text": "that",
+   "start": 2.1,
+   "end": 2.38
+  },
+  {
+   "text": "copies",
+   "start": 2.38,
+   "end": 2.74
+  },
+  {
+   "text": "your",
+   "start": 2.74,
+   "end": 2.96
+  },
+  {
+   "text": "MOM'S",
+   "start": 2.96,
+   "end": 3.36
+  },
+  {
+   "text": "voice",
+   "start": 3.36,
+   "end": 3.58
+  }
+ ],
+ "L02": [
+  {
+   "text": "So",
+   "start": 0,
+   "end": 0.34
+  },
+  {
+   "text": "NEVER",
+   "start": 0.34,
+   "end": 0.76
+  },
+  {
+   "text": "open",
+   "start": 0.76,
+   "end": 1.76
+  },
+  {
+   "text": "the",
+   "start": 1.76,
+   "end": 1.98
+  },
+  {
+   "text": "door",
+   "start": 1.98,
+   "end": 2.28
+  },
+  {
+   "text": "at",
+   "start": 2.28,
+   "end": 2.88
+  },
+  {
+   "text": "night",
+   "start": 2.88,
+   "end": 3.2
+  }
+ ],
+ "L03": [
+  {
+   "text": "Kids?",
+   "start": 0,
+   "end": 0.38
+  },
+  {
+   "text": "It's",
+   "start": 0.86,
+   "end": 1.06
+  },
+  {
+   "text": "Mom.",
+   "start": 1.06,
+   "end": 1.38
+  },
+  {
+   "text": "Can",
+   "start": 1.96,
+   "end": 2.08
+  },
+  {
+   "text": "you",
+   "start": 2.08,
+   "end": 2.22
+  },
+  {
+   "text": "open",
+   "start": 2.22,
+   "end": 2.42
+  },
+  {
+   "text": "the",
+   "start": 2.42,
+   "end": 2.6
+  },
+  {
+   "text": "door?",
+   "start": 2.6,
+   "end": 2.8
+  }
+ ],
+ "L04": [
+  {
+   "text": "Mom's",
+   "start": 0,
+   "end": 0.5
+  },
+  {
+   "text": "home!",
+   "start": 0.5,
+   "end": 0.72
+  }
+ ],
+ "L05": [
+  {
+   "text": "Bean",
+   "start": 0,
+   "end": 0.36
+  },
+  {
+   "text": "Mom",
+   "start": 0.36,
+   "end": 1.16
+  },
+  {
+   "text": "works",
+   "start": 1.16,
+   "end": 1.44
+  },
+  {
+   "text": "the",
+   "start": 1.44,
+   "end": 1.7
+  },
+  {
+   "text": "NIGHT",
+   "start": 1.7,
+   "end": 1.92
+  },
+  {
+   "text": "shift",
+   "start": 1.92,
+   "end": 2.22
+  }
+ ],
+ "L06": [
+  {
+   "text": "Hi",
+   "start": 0,
+   "end": 0.3
+  },
+  {
+   "text": "sweetie!",
+   "start": 0.3,
+   "end": 0.86
+  },
+  {
+   "text": "I'm",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "text": "still",
+   "start": 1.36,
+   "end": 1.56
+  },
+  {
+   "text": "at",
+   "start": 1.56,
+   "end": 1.72
+  },
+  {
+   "text": "work.",
+   "start": 1.72,
+   "end": 2.0
+  },
+  {
+   "text": "Is",
+   "start": 2.5,
+   "end": 2.7
+  },
+  {
+   "text": "everything",
+   "start": 2.7,
+   "end": 2.98
+  },
+  {
+   "text": "okay?",
+   "start": 2.98,
+   "end": 3.34
+  }
+ ],
+ "L07": [
+  {
+   "text": "Open",
+   "start": 0,
+   "end": 0.52
+  },
+  {
+   "text": "the",
+   "start": 0.52,
+   "end": 1.52
+  },
+  {
+   "text": "DOOR",
+   "start": 1.52,
+   "end": 2.48
+  }
+ ],
+ "L08": [
+  {
+   "text": "AAAAAH!",
+   "start": 0,
+   "end": 0.78
+  }
+ ],
+ "L09": [
+  {
+   "text": "AAAH!",
+   "start": 0,
+   "end": 0.88
+  }
+ ],
+ "L10": [
+  {
+   "text": "Is",
+   "start": 0,
+   "end": 0.22
+  },
+  {
+   "text": "it",
+   "start": 0.22,
+   "end": 0.44
+  },
+  {
+   "text": "gone?",
+   "start": 0.44,
+   "end": 1.1
+  }
+ ],
+ "L11": [
+  {
+   "text": "Yeah",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "text": "it's",
+   "start": 0.42,
+   "end": 1.3
+  },
+  {
+   "text": "gone",
+   "start": 1.3,
+   "end": 1.66
+  }
+ ],
+ "L12": [
+  {
+   "text": "That",
+   "start": 0,
+   "end": 0.34
+  },
+  {
+   "text": "wasn't",
+   "start": 0.34,
+   "end": 1.26
+  },
+  {
+   "text": "me",
+   "start": 1.26,
+   "end": 1.56
+  }
+ ]
+}

@@ -136,3 +136,17 @@ Every episode must match these settings. The machine-readable copies live in `we
   Synthesised **sound effects** are unchanged.
 - Small props can be built in code from an episode's `setup()` with `s.prim(kind, dims, opts)` and lights with `s.addLight('spot' | 'point', opts)`
   (EP04: tooth, flashlight with a real beam, fairy wand). They reset every frame like the GLB props.
+
+## EP05 — horror format test (Nov 2026)
+- Same recipe as EP01/EP04 (v1 toy characters, cozy room at night, pitched-up voices at normal speed), built around an "In this town" rule.
+  ~42 s, 31 shots: the ghost shorts (31 s) had the channel's best retention, so horror episodes run shorter than the comedy ones.
+- Horror night look, set per frame in the episode's `base()`: floor lamp and string lights nearly off, key spot 14 cd tinted `#9db2ff`,
+  hemisphere 0.55. Motivated light only: flashlight beam, a point light under the chin for the hook, phone glow, the gap under the door.
+- Show the monster as little as possible: its voice through the door, light + feet shadows under it, and only at the end a black head with
+  glowing eyes and a grin rising behind the foot of the bed (the bed frame is solid to the floor, so nothing can come out from under it).
+- Voice tricks: the monster is Mom's voice (Sarah) at Mom's pitch, then at −5 semitones for the reveal line; Dottie's voice for the last
+  fake line, with her mouth held shut (`speaker`/`as` = "bed", so no lip sync). `line.fx` in `script.json` adds extra ffmpeg filters before
+  the pitch shift (`process-voices.mjs`): Mom's real phone call is band-passed 380 Hz–3.2 kHz.
+- New synthesised effects: `buzz` (phone vibrate), `heartbeat`, `rattle` (door shaken against the latch).
+- Music: one ElevenLabs cue (music box lullaby → tension → hit), with hard stops to silence before the reveal and after the scream;
+  the lullaby comes back for the last beat so the end loops into the opening.

@@ -6,12 +6,18 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 ## Channel results (Tales of Bloxcity, public view counts)
 | Episode | Title as posted | Views | Checked |
 |---|---|---|---|
-| EP01 | He touched the cake at 3 AM… 😳🍰 | 9.9K (3.4K the day before: still growing) | 2026-11-28 |
-| — | There is a Ghost in Grandma's house! | 2.5K | 2026-11-28 |
-| — | The ghost came back!!! | 1.3K | 2026-11-28 |
-| EP03 | Breaking the window | 681 | 2026-11-28 |
-| — | She said "don't open the box"… so the whole city chased me | 291 | 2026-11-28 |
-| EP04 | *(not posted yet; see episodes/ep04/publish.md)* | | |
+| EP01 | He touched the cake at 3 AM… 😳🍰 | 13.5K | 2026-11-29 |
+| — | When your sister blames EVERYTHING on you 😭 | 11.8K (in ~1 day) | 2026-11-29 |
+| — | There is a Ghost in Grandma's house! (31 s) | 2.8K, **72 % avg viewed**, 1.0K engaged views | 2026-11-29 |
+| — | The ghost came back!!! (31 s) | 1.5K, 62 % avg viewed | 2026-11-29 |
+| EP03 | Breaking the window | 1.1K | 2026-11-29 |
+| — | She said "don't open the box"… so the whole city chased me | 722 | 2026-11-29 |
+| — | When your sister steals your cookies EVERY night 😭🍪 | 681 (posted that day) | 2026-11-29 |
+| EP04 | *(see episodes/ep04/publish.md)* | | |
+| EP05 | *(not posted yet; horror format test, see episodes/ep05/publish.md)* | | |
+
+Numbers from 2026-11-29 come from the Windsor.ai YouTube connector (lifetime `video_view_count`; retention from YouTube Analytics,
+which lags 2–3 days, so only the ghost shorts had it). The trial plan only reads the last 30 days.
 
 What the channel's own numbers say so far: the one-room night story with a clear forbidden thing + a fake-out (EP01) wins by a mile;
 long and fast multi-location stories (EP03) and vague titles ("Breaking the window") do worst.

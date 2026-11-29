@@ -62,6 +62,10 @@ const SFX = {
   doorslam: () => { const o = decay(tone(0.4, t => 55 + 90 * Math.exp(-t * 40)), 0.09); mixin(o, decay(lowpass(noise(0.25), 1400), 0.04), 0.9); mixin(o, decay(bandpass(noise(0.05), 2600, 4), 0.006), 0.5, 0.03); return norm(o, 0.8); },
   crash: () => { const o = buf(0.9); mixin(o, decay(highpass(noise(0.5), 2500), 0.12), 1); for (let i = 0; i < 14; i++) mixin(o, decay(tone(0.25, 2200 + 5200 * Math.abs(rnd())), 0.05), 0.35, 0.02 + Math.abs(rnd()) * 0.45); mixin(o, decay(tone(0.2, t => 60 + 100 * Math.exp(-t * 40)), 0.05), 0.9); return norm(o, 0.75); },
   cricket: () => { const o = buf(0.5); for (let k = 0; k < 3; k++) { const n = tone(0.07, 4300, 'sine', 0.004, 0.01); for (let i = 0; i < n.length; i++) n[i] *= 0.5 + 0.5 * Math.sign(Math.sin(i / SR * TAU * 55)); mixin(o, n, 1, k * 0.11); } return norm(o, 0.22); },
+  // EP05 (horror)
+  buzz: () => { const o = tone(0.42, 165, 'square', 0.01, 0.03); lowpass(o, 900); for (let i = 0; i < o.length; i++) o[i] *= 0.55 + 0.45 * Math.sign(Math.sin(i / SR * TAU * 9)); mixin(o, decay(bandpass(noise(0.42), 2400, 6), 0.3), 0.15); return norm(o, 0.45); },
+  heartbeat: () => { const o = buf(0.7); [[0, 1], [0.2, 0.7]].forEach(([at, g]) => mixin(o, decay(tone(0.3, t => 46 + 40 * Math.exp(-t * 25)), 0.08), g, at)); lowpass(o, 160); return norm(o, 0.8); },
+  rattle: () => { const o = buf(1.3); for (let k = 0; k < 11; k++) { const at = k * 0.105 + Math.abs(rnd()) * 0.02, g = 1 - k / 13; mixin(o, decay(tone(0.1, t => 120 + 90 * Math.exp(-t * 60)), 0.025), g, at); mixin(o, decay(bandpass(noise(0.05), 1700 + 400 * rnd(), 3), 0.01), 0.6 * g, at + 0.008); } return norm(o, 0.75); },
   chomp: () => { const o = buf(0.3); [0, 0.13].forEach(at => mixin(o, decay(lowpass(noise(0.1), 1800), 0.025), 1, at)); mixin(o, decay(tone(0.12, 110), 0.03), 0.6); return norm(o, 0.55); },
 };
 
