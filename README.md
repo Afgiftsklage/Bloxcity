@@ -8,6 +8,7 @@ Titles, descriptions and YouTube/Instagram tags (with the channel's results and 
 ```
 blender/build_assets.py     EP01: toy-style characters + cozy room        -> web/public/models/*.glb
 blender/build_ep02.py       block-style characters + street set (park, house, candy shop, candy fantasy)
+blender/build_ep06.py       EP06 kitchen set (fridge with opening door, tablecloth table, stove clock, baking props) -> kitchen.glb
 blender/bt.py               shared Blender helpers
 web/                        Three.js renderer (Vite): rig, canvas faces, camera, lights, post stack
 episodes/ep01/              script.json, shots.js (blocking + cameras), voices, timeline, audio, frames, out/

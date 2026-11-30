@@ -1,0 +1,553 @@
+{
+ "L01": [
+  {
+   "text": "I",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "text": "hid",
+   "start": 0.2,
+   "end": 0.4
+  },
+  {
+   "text": "the",
+   "start": 0.4,
+   "end": 0.62
+  },
+  {
+   "text": "LAST",
+   "start": 0.62,
+   "end": 0.82
+  },
+  {
+   "text": "slice",
+   "start": 0.82,
+   "end": 1.06
+  },
+  {
+   "text": "of",
+   "start": 1.06,
+   "end": 1.3
+  },
+  {
+   "text": "cake",
+   "start": 1.3,
+   "end": 1.5
+  },
+  {
+   "text": "in",
+   "start": 1.5,
+   "end": 1.68
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.8
+  },
+  {
+   "text": "fridge",
+   "start": 1.8,
+   "end": 2.1
+  },
+  {
+   "text": "and",
+   "start": 2.1,
+   "end": 2.78
+  },
+  {
+   "text": "at",
+   "start": 2.78,
+   "end": 2.94
+  },
+  {
+   "text": "3",
+   "start": 2.94,
+   "end": 3.2
+  },
+  {
+   "text": "AM",
+   "start": 3.2,
+   "end": 3.52
+  },
+  {
+   "text": "it's",
+   "start": 3.52,
+   "end": 4.24
+  },
+  {
+   "text": "MINE",
+   "start": 4.24,
+   "end": 4.56
+  }
+ ],
+ "L02": [
+  {
+   "text": "Tiptoe",
+   "start": 0,
+   "end": 0.68
+  },
+  {
+   "text": "tiptoe",
+   "start": 0.68,
+   "end": 1.78
+  },
+  {
+   "text": "don't",
+   "start": 1.78,
+   "end": 2.18
+  },
+  {
+   "text": "wake",
+   "start": 2.18,
+   "end": 2.32
+  },
+  {
+   "text": "up",
+   "start": 2.32,
+   "end": 2.54
+  },
+  {
+   "text": "Mom",
+   "start": 2.54,
+   "end": 2.8
+  }
+ ],
+ "L03": [
+  {
+   "text": "Hello",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "beautiful",
+   "start": 0.48,
+   "end": 1.04
+  }
+ ],
+ "L04": [
+  {
+   "text": "WHAT?!",
+   "start": 0,
+   "end": 1.04
+  },
+  {
+   "text": "My",
+   "start": 1.04,
+   "end": 1.26
+  },
+  {
+   "text": "cake",
+   "start": 1.26,
+   "end": 1.6
+  },
+  {
+   "text": "is",
+   "start": 1.6,
+   "end": 1.82
+  },
+  {
+   "text": "GONE!",
+   "start": 1.82,
+   "end": 2.16
+  }
+ ],
+ "L05": [
+  {
+   "text": "Mmm",
+   "start": 0,
+   "end": 0.7
+  },
+  {
+   "text": "delicious",
+   "start": 0.7,
+   "end": 1.8
+  },
+  {
+   "text": "cake",
+   "start": 1.8,
+   "end": 3.02
+  }
+ ],
+ "L06": [
+  {
+   "text": "Why",
+   "start": 0,
+   "end": 0.34
+  },
+  {
+   "text": "is",
+   "start": 0.34,
+   "end": 0.58
+  },
+  {
+   "text": "the",
+   "start": 0.58,
+   "end": 0.76
+  },
+  {
+   "text": "table",
+   "start": 0.76,
+   "end": 1.24
+  },
+  {
+   "text": "CHEWING?",
+   "start": 1.24,
+   "end": 2.44
+  }
+ ],
+ "L07": [
+  {
+   "text": "I",
+   "start": 0,
+   "end": 0.36
+  },
+  {
+   "text": "am",
+   "start": 0.36,
+   "end": 0.66
+  },
+  {
+   "text": "the",
+   "start": 0.66,
+   "end": 0.82
+  },
+  {
+   "text": "FRIDGE",
+   "start": 0.82,
+   "end": 1.5
+  },
+  {
+   "text": "MONSTER",
+   "start": 1.5,
+   "end": 2.06
+  },
+  {
+   "text": "bring",
+   "start": 2.06,
+   "end": 2.96
+  },
+  {
+   "text": "me",
+   "start": 2.96,
+   "end": 3.16
+  },
+  {
+   "text": "MORE",
+   "start": 3.16,
+   "end": 3.44
+  },
+  {
+   "text": "cake",
+   "start": 3.44,
+   "end": 3.8
+  }
+ ],
+ "L08": [
+  {
+   "text": "Wait",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "why",
+   "start": 0.4,
+   "end": 1.0
+  },
+  {
+   "text": "does",
+   "start": 1.0,
+   "end": 1.2
+  },
+  {
+   "text": "the",
+   "start": 1.2,
+   "end": 1.34
+  },
+  {
+   "text": "monster",
+   "start": 1.34,
+   "end": 1.7
+  },
+  {
+   "text": "wear",
+   "start": 1.7,
+   "end": 2.04
+  },
+  {
+   "text": "DOTTIE'S",
+   "start": 2.04,
+   "end": 2.52
+  },
+  {
+   "text": "bunny",
+   "start": 2.52,
+   "end": 2.72
+  },
+  {
+   "text": "slippers?",
+   "start": 2.72,
+   "end": 3.18
+  }
+ ],
+ "L09": [
+  {
+   "text": "Uh",
+   "start": 0,
+   "end": 0.44
+  },
+  {
+   "text": "hi!",
+   "start": 0.92,
+   "end": 1.28
+  },
+  {
+   "text": "I",
+   "start": 1.84,
+   "end": 1.98
+  },
+  {
+   "text": "was",
+   "start": 1.98,
+   "end": 2.14
+  },
+  {
+   "text": "just",
+   "start": 2.14,
+   "end": 2.42
+  },
+  {
+   "text": "checking",
+   "start": 2.42,
+   "end": 3.16
+  },
+  {
+   "text": "if",
+   "start": 3.16,
+   "end": 3.5
+  },
+  {
+   "text": "it",
+   "start": 3.5,
+   "end": 3.6
+  },
+  {
+   "text": "was",
+   "start": 3.6,
+   "end": 3.76
+  },
+  {
+   "text": "poisoned?",
+   "start": 3.76,
+   "end": 4.04
+  }
+ ],
+ "L10": [
+  {
+   "text": "DOTTIE!",
+   "start": 0,
+   "end": 0.6
+  },
+  {
+   "text": "That",
+   "start": 0.92,
+   "end": 1.06
+  },
+  {
+   "text": "was",
+   "start": 1.06,
+   "end": 1.2
+  },
+  {
+   "text": "MY",
+   "start": 1.2,
+   "end": 1.6
+  },
+  {
+   "text": "cake!",
+   "start": 1.6,
+   "end": 1.94
+  }
+ ],
+ "L11": [
+  {
+   "text": "Shh!",
+   "start": 0,
+   "end": 0.76
+  },
+  {
+   "text": "I'll",
+   "start": 0.84,
+   "end": 1.04
+  },
+  {
+   "text": "bake",
+   "start": 1.04,
+   "end": 1.26
+  },
+  {
+   "text": "you",
+   "start": 1.26,
+   "end": 1.48
+  },
+  {
+   "text": "a",
+   "start": 1.48,
+   "end": 1.6
+  },
+  {
+   "text": "NEW",
+   "start": 1.6,
+   "end": 1.86
+  },
+  {
+   "text": "one",
+   "start": 1.86,
+   "end": 2.2
+  },
+  {
+   "text": "if",
+   "start": 2.2,
+   "end": 2.84
+  },
+  {
+   "text": "you",
+   "start": 2.84,
+   "end": 3.0
+  },
+  {
+   "text": "don't",
+   "start": 3.0,
+   "end": 3.34
+  },
+  {
+   "text": "tell",
+   "start": 3.34,
+   "end": 3.58
+  },
+  {
+   "text": "Mom",
+   "start": 3.58,
+   "end": 3.86
+  }
+ ],
+ "L12": [
+  {
+   "text": "Deal!",
+   "start": 0,
+   "end": 0.36
+  }
+ ],
+ "L13": [
+  {
+   "text": "More",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "sprinkles",
+   "start": 0.32,
+   "end": 1.08
+  },
+  {
+   "text": "MORE",
+   "start": 1.08,
+   "end": 1.66
+  },
+  {
+   "text": "SPRINKLES!",
+   "start": 1.66,
+   "end": 2.56
+  }
+ ],
+ "L14": [
+  {
+   "text": "It's",
+   "start": 0,
+   "end": 0.36
+  },
+  {
+   "text": "PERFECT!",
+   "start": 0.36,
+   "end": 1.18
+  }
+ ],
+ "L15": [
+  {
+   "text": "Baking",
+   "start": 0,
+   "end": 0.64
+  },
+  {
+   "text": "at",
+   "start": 0.64,
+   "end": 1.32
+  },
+  {
+   "text": "3",
+   "start": 1.32,
+   "end": 1.78
+  },
+  {
+   "text": "AM?",
+   "start": 1.78,
+   "end": 2.18
+  }
+ ],
+ "L16": [
+  {
+   "text": "AAAAAH!",
+   "start": 0,
+   "end": 0.78
+  }
+ ],
+ "L17": [
+  {
+   "text": "AAAH!",
+   "start": 0,
+   "end": 0.66
+  },
+  {
+   "text": "RUN!",
+   "start": 0.94,
+   "end": 1.38
+  }
+ ],
+ "L18": [
+  {
+   "text": "Mmm",
+   "start": 0,
+   "end": 0.7
+  },
+  {
+   "text": "the",
+   "start": 0.7,
+   "end": 1.3
+  },
+  {
+   "text": "REAL",
+   "start": 1.3,
+   "end": 1.84
+  },
+  {
+   "text": "fridge",
+   "start": 1.84,
+   "end": 2.32
+  },
+  {
+   "text": "monster",
+   "start": 2.32,
+   "end": 2.94
+  },
+  {
+   "text": "thanks",
+   "start": 2.94,
+   "end": 3.76
+  },
+  {
+   "text": "you",
+   "start": 3.76,
+   "end": 4.16
+  }
+ ]
+}

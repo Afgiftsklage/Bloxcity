@@ -12,7 +12,8 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 | EP03 | Breaking the window | 681 | 2026-11-28 |
 | — | She said "don't open the box"… so the whole city chased me | 291 | 2026-11-28 |
 | EP04 | *(see episodes/ep04/publish.md; add the posted title and views)* | | |
-| EP05 | *(not posted yet; see episodes/ep05/publish.md)* | | |
+| EP05 | *(see episodes/ep05/publish.md; owner: "hasn't done great" in the first hours, 2026-11-30)* | | |
+| EP06 | *(not posted yet; see episodes/ep06/publish.md)* | | |
 
 Owner update 2026-11-30: the channel did ~50K views in the 48 hours before EP05 was made (per-episode split not recorded; fill in the table above).
 

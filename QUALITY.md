@@ -144,3 +144,15 @@ Every episode must match these settings. The machine-readable copies live in `we
   with a cool spot light from the screen as the kids' face light.
 - A character can hide under the blanket lump with only its legs showing: hide every mesh except the leg meshes each frame (`s.dotRest` in EP05).
 - New synthesised effects in `tools/synth-audio.mjs`: `blip` (8-bit coin) and `jingle` (loud 8-bit title fanfare).
+
+## EP06 — same characters, new set: the kitchen (Nov 2026)
+- Owner feedback on EP05 (early hours): it hadn't done great. EP06 keeps the characters and the EP01/EP04/EP05 recipe (toy characters, night, pitched-up voices,
+  ElevenLabs music, a fake-out monster that turns out to be Dottie, a sibling deal, Mom catches them) and changes the **environment**: 18 lines → 67.8 s, 48 shots.
+- Set: `blender/build_ep06.py` → `kitchen.glb` (`blender -b --python blender/build_ep06.py`). Same 4.8 m shell as the room (window on the back wall, door on the left wall at z = 1.05,
+  ceiling lamp), so the night preset, `setDoor()` and `setLights()` work unchanged. Textures: Poly Haven `checkered_pavement_tiles` (floor) and `interior_tiles` (backsplash), added to `tools/fetch-assets.mjs`.
+- Animatable objects: `FridgePivot` (door, `rotation.y = rad(100) * open`), `FridgeSlice` / `FridgeCrumbs`, `ClothFrontPivot` (tablecloth flap, `rotation.x < 0` lifts it toward the camera),
+  `ClockFace` on the stove backguard, `Chair0` / `Chair1` behind the table, baking props `Bowl`, `FlourBag`, `SprinkleJar`, `Eggs`, `NewCake` (with `Flame0-2`).
+- Lighting in the kitchen: the hood light is the warm practical (`s.practical` moved in `setup`); an open fridge adds a cold spot (3) + a weak interior fill (0.12). Stronger values blow the fridge interior out to white.
+- Kids standing on chairs **behind** the table, both facing the camera, is what makes a 9:16 two-shot work; side-by-side chairs at the table ends are too far apart for a vertical frame.
+- Engine gotcha: `s.prim()` records its rest scale, and `reset()` restores it every frame, so never shape a prim with `.scale.set()` after creating it; use `.geometry.scale()` instead.
+- Hand props must be code copies held with `hold()` (`s.jar`, `s.fork`); never `hold()` a GLB prop, it gets re-parented for good and frames rendered in a different order go wrong.
