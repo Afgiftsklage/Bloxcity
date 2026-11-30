@@ -1,0 +1,8 @@
+/home/user/Bloxcity/research/overnight/overnight.py:41: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ts = datetime.datetime.utcnow().isoformat(timespec='minutes')
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+21:18:12 snapshot 10
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+21:18:13 20 EgIY roblox christmas story
