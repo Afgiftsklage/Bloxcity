@@ -25,7 +25,7 @@ if (opt('still') !== undefined) {
   const out = opt('out', `${dir}/out/still_${opt('still')}.png`); await renderStill({ composition, serveUrl, inputProps, frame: +opt('still'), output: out, ...common }); console.log('wrote', out);
 } else {
   const out = `${dir}/out/${ep}${opt('from') !== undefined ? '_preview' : ''}.mp4`, t0 = Date.now(); let last = 0;
-  await renderMedia({ composition, serveUrl, inputProps, codec: 'h264', crf: 12, pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'png', audioCodec: 'aac', audioBitrate: '320k', outputLocation: out, concurrency: 4,
+  await renderMedia({ composition, serveUrl, inputProps, codec: 'h264', crf: 12, pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'png', audioCodec: 'aac', audioBitrate: '320k', outputLocation: out, concurrency: +opt('concurrency', 1),   // 1: parallel tabs left black fragments in ~1 frame in 400 (EP06)
     frameRange: opt('from') !== undefined ? [+opt('from'), +opt('to')] : null, ...common,
     onProgress: p => { if (p.progress - last > 0.1) { last = p.progress; console.log(`${Math.round(p.progress * 100)}%`); } } });
   console.log('wrote', out, `in ${((Date.now() - t0) / 60000).toFixed(1)} min`);

@@ -156,3 +156,5 @@ Every episode must match these settings. The machine-readable copies live in `we
 - Kids standing on chairs **behind** the table, both facing the camera, is what makes a 9:16 two-shot work; side-by-side chairs at the table ends are too far apart for a vertical frame.
 - Engine gotcha: `s.prim()` records its rest scale, and `reset()` restores it every frame, so never shape a prim with `.scale.set()` after creating it; use `.geometry.scale()` instead.
 - Hand props must be code copies held with `hold()` (`s.jar`, `s.fork`); never `hold()` a GLB prop, it gets re-parented for good and frames rendered in a different order go wrong.
+- Remotion now renders with `concurrency: 1` by default (`--concurrency N` to override): with 4 parallel tabs, 5 of EP06's 2034 frames came out with black rectangles.
+  Final check: compare every MP4 frame with its source PNG (ffmpeg `psnr` on the area above the captions); EP06 ships with every frame ≥ 32 dB.
