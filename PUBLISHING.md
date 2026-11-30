@@ -11,7 +11,10 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 | — | The ghost came back!!! | 1.3K | 2026-11-28 |
 | EP03 | Breaking the window | 681 | 2026-11-28 |
 | — | She said "don't open the box"… so the whole city chased me | 291 | 2026-11-28 |
-| EP04 | *(not posted yet; see episodes/ep04/publish.md)* | | |
+| EP04 | *(see episodes/ep04/publish.md; add the posted title and views)* | | |
+| EP05 | *(not posted yet; see episodes/ep05/publish.md)* | | |
+
+Owner update 2026-11-30: the channel did ~50K views in the 48 hours before EP05 was made (per-episode split not recorded; fill in the table above).
 
 What the channel's own numbers say so far: the one-room night story with a clear forbidden thing + a fake-out (EP01) wins by a mile;
 long and fast multi-location stories (EP03) and vague titles ("Breaking the window") do worst.

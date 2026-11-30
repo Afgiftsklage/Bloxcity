@@ -136,3 +136,11 @@ Every episode must match these settings. The machine-readable copies live in `we
   Synthesised **sound effects** are unchanged.
 - Small props can be built in code from an episode's `setup()` with `s.prim(kind, dims, opts)` and lights with `s.addLight('spot' | 'point', opts)`
   (EP04: tooth, flashlight with a real beam, fairy wand). They reset every frame like the GLB props.
+
+## EP05 — same recipe, new props (Nov 2026)
+- Format unchanged from EP04 (toy characters, cozy room at night, pitched-up voices, ElevenLabs music, Mom catches them); 18 lines → 68.4 s, 46 shots.
+- The cake is hidden (`s.obj('Cake').visible = false` in `base`) and the room becomes a game corner: a TV on a low stand facing the couch, a console and
+  controllers, all built with `s.prim`. The TV screen is an `s.label` canvas redrawn every frame from story time (an original 8-bit game, `drawGame` in `shots.js`),
+  with a cool spot light from the screen as the kids' face light.
+- A character can hide under the blanket lump with only its legs showing: hide every mesh except the leg meshes each frame (`s.dotRest` in EP05).
+- New synthesised effects in `tools/synth-audio.mjs`: `blip` (8-bit coin) and `jingle` (loud 8-bit title fanfare).

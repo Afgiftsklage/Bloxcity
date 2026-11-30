@@ -1,0 +1,578 @@
+{
+ "L01": [
+  {
+   "text": "Mom",
+   "start": 0,
+   "end": 0.22
+  },
+  {
+   "text": "said",
+   "start": 0.22,
+   "end": 0.54
+  },
+  {
+   "text": "NO",
+   "start": 0.54,
+   "end": 0.9
+  },
+  {
+   "text": "video",
+   "start": 0.9,
+   "end": 1.16
+  },
+  {
+   "text": "games",
+   "start": 1.16,
+   "end": 1.6
+  },
+  {
+   "text": "after",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "bedtime",
+   "start": 1.92,
+   "end": 2.54
+  },
+  {
+   "text": "so",
+   "start": 2.54,
+   "end": 3.3
+  },
+  {
+   "text": "I'm",
+   "start": 3.3,
+   "end": 3.78
+  },
+  {
+   "text": "playing",
+   "start": 3.78,
+   "end": 3.98
+  },
+  {
+   "text": "at",
+   "start": 3.98,
+   "end": 4.2
+  },
+  {
+   "text": "3",
+   "start": 4.2,
+   "end": 4.44
+  },
+  {
+   "text": "AM",
+   "start": 4.44,
+   "end": 4.66
+  }
+ ],
+ "L02": [
+  {
+   "text": "Controller",
+   "start": 0,
+   "end": 0.66
+  },
+  {
+   "text": "got",
+   "start": 0.66,
+   "end": 1.38
+  },
+  {
+   "text": "it",
+   "start": 1.38,
+   "end": 1.76
+  },
+  {
+   "text": "Volume",
+   "start": 1.76,
+   "end": 2.44
+  },
+  {
+   "text": "all",
+   "start": 2.44,
+   "end": 3.24
+  },
+  {
+   "text": "the",
+   "start": 3.24,
+   "end": 3.4
+  },
+  {
+   "text": "way",
+   "start": 3.4,
+   "end": 3.6
+  },
+  {
+   "text": "down",
+   "start": 3.6,
+   "end": 3.94
+  }
+ ],
+ "L03": [
+  {
+   "text": "Shh",
+   "start": 0,
+   "end": 0.5
+  },
+  {
+   "text": "shh",
+   "start": 0.5,
+   "end": 0.68
+  },
+  {
+   "text": "shh!",
+   "start": 0.68,
+   "end": 1.0
+  },
+  {
+   "text": "Too",
+   "start": 1.02,
+   "end": 1.12
+  },
+  {
+   "text": "loud",
+   "start": 1.12,
+   "end": 1.5
+  },
+  {
+   "text": "too",
+   "start": 1.5,
+   "end": 1.88
+  },
+  {
+   "text": "LOUD!",
+   "start": 1.88,
+   "end": 2.48
+  }
+ ],
+ "L04": [
+  {
+   "text": "Player",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "two?",
+   "start": 0.32,
+   "end": 0.8
+  },
+  {
+   "text": "But",
+   "start": 1.4,
+   "end": 1.58
+  },
+  {
+   "text": "I'm",
+   "start": 1.58,
+   "end": 2.2
+  },
+  {
+   "text": "the",
+   "start": 2.2,
+   "end": 2.3
+  },
+  {
+   "text": "only",
+   "start": 2.3,
+   "end": 2.44
+  },
+  {
+   "text": "one",
+   "start": 2.44,
+   "end": 2.64
+  },
+  {
+   "text": "here",
+   "start": 2.64,
+   "end": 2.92
+  }
+ ],
+ "L05": [
+  {
+   "text": "Nice",
+   "start": 0,
+   "end": 0.68
+  },
+  {
+   "text": "move",
+   "start": 0.68,
+   "end": 1.7
+  },
+  {
+   "text": "player",
+   "start": 1.7,
+   "end": 2.52
+  },
+  {
+   "text": "ONE",
+   "start": 2.52,
+   "end": 3.0
+  }
+ ],
+ "L06": [
+  {
+   "text": "Why",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "text": "is",
+   "start": 0.42,
+   "end": 0.66
+  },
+  {
+   "text": "the",
+   "start": 0.66,
+   "end": 0.82
+  },
+  {
+   "text": "blanket",
+   "start": 0.82,
+   "end": 1.28
+  },
+  {
+   "text": "holding",
+   "start": 1.28,
+   "end": 1.7
+  },
+  {
+   "text": "a",
+   "start": 1.7,
+   "end": 1.92
+  },
+  {
+   "text": "CONTROLLER?",
+   "start": 1.92,
+   "end": 2.66
+  }
+ ],
+ "L07": [
+  {
+   "text": "I",
+   "start": 0,
+   "end": 0.34
+  },
+  {
+   "text": "am",
+   "start": 0.34,
+   "end": 0.62
+  },
+  {
+   "text": "the",
+   "start": 0.62,
+   "end": 0.82
+  },
+  {
+   "text": "GAME",
+   "start": 0.82,
+   "end": 1.18
+  },
+  {
+   "text": "GHOST",
+   "start": 1.18,
+   "end": 1.82
+  },
+  {
+   "text": "give",
+   "start": 1.82,
+   "end": 2.52
+  },
+  {
+   "text": "me",
+   "start": 2.52,
+   "end": 2.74
+  },
+  {
+   "text": "all",
+   "start": 2.74,
+   "end": 3.04
+  },
+  {
+   "text": "your",
+   "start": 3.04,
+   "end": 3.26
+  },
+  {
+   "text": "snacks",
+   "start": 3.26,
+   "end": 3.64
+  }
+ ],
+ "L08": [
+  {
+   "text": "Wait",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "text": "why",
+   "start": 0.42,
+   "end": 1.14
+  },
+  {
+   "text": "does",
+   "start": 1.14,
+   "end": 1.32
+  },
+  {
+   "text": "the",
+   "start": 1.32,
+   "end": 1.46
+  },
+  {
+   "text": "ghost",
+   "start": 1.46,
+   "end": 1.7
+  },
+  {
+   "text": "wear",
+   "start": 1.7,
+   "end": 2.0
+  },
+  {
+   "text": "DOTTIE'S",
+   "start": 2.0,
+   "end": 2.56
+  },
+  {
+   "text": "fuzzy",
+   "start": 2.56,
+   "end": 2.74
+  },
+  {
+   "text": "socks?",
+   "start": 2.74,
+   "end": 3.18
+  }
+ ],
+ "L09": [
+  {
+   "text": "Uh",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "hi!",
+   "start": 0.78,
+   "end": 1.24
+  },
+  {
+   "text": "I",
+   "start": 1.68,
+   "end": 1.86
+  },
+  {
+   "text": "was",
+   "start": 1.86,
+   "end": 2.02
+  },
+  {
+   "text": "just",
+   "start": 2.02,
+   "end": 2.36
+  },
+  {
+   "text": "warming",
+   "start": 2.36,
+   "end": 3.0
+  },
+  {
+   "text": "up",
+   "start": 3.0,
+   "end": 3.28
+  },
+  {
+   "text": "the",
+   "start": 3.28,
+   "end": 3.46
+  },
+  {
+   "text": "controller?",
+   "start": 3.46,
+   "end": 3.78
+  }
+ ],
+ "L10": [
+  {
+   "text": "DOTTIE!",
+   "start": 0,
+   "end": 0.66
+  },
+  {
+   "text": "You've",
+   "start": 0.92,
+   "end": 1.16
+  },
+  {
+   "text": "been",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "text": "playing",
+   "start": 1.28,
+   "end": 1.62
+  },
+  {
+   "text": "ALL",
+   "start": 1.62,
+   "end": 2.02
+  },
+  {
+   "text": "NIGHT!",
+   "start": 2.02,
+   "end": 2.42
+  }
+ ],
+ "L11": [
+  {
+   "text": "Shh!",
+   "start": 0,
+   "end": 0.7
+  },
+  {
+   "text": "You",
+   "start": 0.9,
+   "end": 1.02
+  },
+  {
+   "text": "can",
+   "start": 1.02,
+   "end": 1.18
+  },
+  {
+   "text": "be",
+   "start": 1.18,
+   "end": 1.36
+  },
+  {
+   "text": "player",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "one",
+   "start": 1.6,
+   "end": 2.06
+  },
+  {
+   "text": "if",
+   "start": 2.06,
+   "end": 2.76
+  },
+  {
+   "text": "you",
+   "start": 2.76,
+   "end": 2.96
+  },
+  {
+   "text": "don't",
+   "start": 2.96,
+   "end": 3.3
+  },
+  {
+   "text": "tell",
+   "start": 3.3,
+   "end": 3.54
+  },
+  {
+   "text": "Mom",
+   "start": 3.54,
+   "end": 3.84
+  }
+ ],
+ "L12": [
+  {
+   "text": "Deal!",
+   "start": 0,
+   "end": 0.36
+  }
+ ],
+ "L13": [
+  {
+   "text": "Jump",
+   "start": 0,
+   "end": 0.52
+  },
+  {
+   "text": "jump",
+   "start": 0.52,
+   "end": 1.42
+  },
+  {
+   "text": "JUMP!",
+   "start": 1.42,
+   "end": 2.2
+  }
+ ],
+ "L14": [
+  {
+   "text": "WE",
+   "start": 0,
+   "end": 0.34
+  },
+  {
+   "text": "WON!",
+   "start": 0.34,
+   "end": 0.74
+  }
+ ],
+ "L15": [
+  {
+   "text": "Player",
+   "start": 0,
+   "end": 0.34
+  },
+  {
+   "text": "three",
+   "start": 0.34,
+   "end": 0.9
+  },
+  {
+   "text": "has",
+   "start": 0.9,
+   "end": 1.58
+  },
+  {
+   "text": "joined",
+   "start": 1.58,
+   "end": 1.98
+  }
+ ],
+ "L16": [
+  {
+   "text": "AAAAAH!",
+   "start": 0,
+   "end": 0.74
+  }
+ ],
+ "L17": [
+  {
+   "text": "AAAH!",
+   "start": 0,
+   "end": 0.64
+  },
+  {
+   "text": "RUN!",
+   "start": 0.82,
+   "end": 1.2
+  }
+ ],
+ "L18": [
+  {
+   "text": "Finally",
+   "start": 0,
+   "end": 0.72
+  },
+  {
+   "text": "my",
+   "start": 0.72,
+   "end": 1.76
+  },
+  {
+   "text": "turn",
+   "start": 1.76,
+   "end": 2.14
+  }
+ ]
+}
