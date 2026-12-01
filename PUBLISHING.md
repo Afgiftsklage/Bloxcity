@@ -6,18 +6,27 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 ## Channel results (Tales of Bloxcity, public view counts)
 | Episode | Title as posted | Views | Checked |
 |---|---|---|---|
-| EP01 | He touched the cake at 3 AM… 😳🍰 | 9.9K (3.4K the day before: still growing) | 2026-11-28 |
-| — | There is a Ghost in Grandma's house! | 2.5K | 2026-11-28 |
-| — | The ghost came back!!! | 1.3K | 2026-11-28 |
-| EP03 | Breaking the window | 681 | 2026-11-28 |
-| — | She said "don't open the box"… so the whole city chased me | 291 | 2026-11-28 |
-| EP04 | *(see episodes/ep04/publish.md; add the posted title and views)* | | |
-| EP05 | *(not posted yet; see episodes/ep05/publish.md)* | | |
+| — | When your sister steals your cookies EVERY night 😭🍪 | 29K | 2026-12-01 |
+| — | When your sister blames EVERYTHING on you 😭 | 22K | 2026-12-01 |
+| EP01 | He touched the cake at 3 AM… 😳🍰 | 14K | 2026-12-01 |
+| — | In This Town, a Monster Copies Your MOM'S Voice 😨🚪 | 13K (fastest grower overnight, +2K in 9.5 h) | 2026-12-01 |
+| — | There is a Ghost in Grandma's house! | 2.8K | 2026-12-01 |
+| EP05 | POV: You sneak video games at 3 AM 🎮😭 | 2.3K | 2026-12-01 |
+| — | The ghost came back!!! | 1.6K | 2026-12-01 |
+| — | When your sister eats your hidden cake 😭🍰 | 1.1K (newest) | 2026-12-01 |
+| EP03 | Breaking the window | 1.1K | 2026-12-01 |
+| — | She said "don't open the box"… so the whole city chased me | 763 | 2026-12-01 |
 
 Owner update 2026-11-30: the channel did ~50K views in the 48 hours before EP05 was made (per-episode split not recorded; fill in the table above).
 
 What the channel's own numbers say so far: the one-room night story with a clear forbidden thing + a fake-out (EP01) wins by a mile;
 long and fast multi-location stories (EP03) and vague titles ("Breaking the window") do worst.
+
+## December 2026 update (read first) — full data in [research/2026-12-overnight-findings.md](research/2026-12-overnight-findings.md)
+- Our top 4 are all **"When your sister…"** or **"In this town + monster"**. Default to "When your sister … 😭 + emoji".
+- In December search results **"POV" (5.2K median) and "3 AM" (1.9K) are now below the 8K baseline**: crowded. Avoid them as the main hook.
+- Holiday words lift views (12.7K median); **Grinch-style grump (54K), Elf on the Shelf gone wrong, fake Santa and Christmas-morning family chaos** are the hot topics.
+- Next ideas: *When your sister finds the hidden presents 😭🎁*, *When your sister tells Santa EVERYTHING you did 😭🎅*, *In This Town, a green grump steals ONE thing from every house 😨🎄*. Post holiday episodes before ~22 Dec.
 
 ## What the niche data says (Nov 2026)
 Data: 883 public Shorts from 39 searches in our niche (Roblox-style / blocky animated family stories, 3 AM stories, "in this town" stories),
