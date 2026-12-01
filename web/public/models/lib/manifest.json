@@ -1,0 +1,110 @@
+{
+  "about": "Bloxcity set & prop library. Built by blender/build_library.py (Blender 5.3). Stage space metres, y up, origins on the floor. Scale: v1 toy characters at scale 1 (Bean 0.86 m, Dottie 0.96 m at 1.12, Mom 1.42 m at 1.65). Thumbnails rendered through the episode pipeline by tools/render-lib.mjs.",
+  "assets": [
+    {
+      "id": "door_std", "file": "lib/door_std.glb", "kind": "prop", "needed_for": "gate test; every set reuses it",
+      "parts": { "DoorStd_Pivot": "rotation.y = -rad(105)*open", "DoorStd_Stub*": "open-fronted dark space behind the opening" },
+      "thumbs": ["lib/thumbs/gate.jpg"]
+    },
+    {
+      "id": "set_kitchen", "file": "lib/set_kitchen.glb", "kind": "set", "needed_for": "12-03 B candy too high (then any kitchen story)",
+      "room": { "x": [-2.3, 2.3], "z": [-2.2, 2.2], "height": 2.7 },
+      "hero": "tall cream fridge with CandyJar on top (out of reach; nothing climbable near it)",
+      "parts": {
+        "FridgeDoorPivot": "rotation.y = +rad(100)*open (hinge right, reveals lit interior)",
+        "FreezerDoorPivot": "rotation.y = +rad(100)*open",
+        "OvenDoorPivot": "rotation.x = +rad(80)*open (hinge at bottom)",
+        "KitchenDoor_Pivot": "rotation.y = -rad(105)*open, left wall, dark stub",
+        "ClockHourPivot / ClockMinutePivot": "rotation.z = -angle",
+        "CandyJar": "group on top of the fridge; CandyJarLabel empty for a canvas label"
+      },
+      "practicals": ["PendantLamp (over table, -0.55, 1.8, 0.45)", "FridgeLight", "OvenGlow", "KitchenWin_ moon"],
+      "lighting_note": "pale walls blow out under the room key at 50: use key ~16 + a warm point at the pendant (see kitchenLights in web/src/lib-views.js)",
+      "thumbs": ["lib/thumbs/kitchen.jpg", "lib/thumbs/kitchen_grabber.jpg", "lib/thumbs/kitchen_fridge.jpg"]
+    },
+    {
+      "id": "prop_grabber", "file": "lib/prop_grabber.glb", "kind": "prop", "needed_for": "12-03 B",
+      "parts": { "Grabber": "root at the grip, pole along -y; char.hold('grabber', obj) with obj.position (0,-0.27,0)", "GrabberJawL / GrabberJawR": "rotation.z = +/-rad(25)*open" },
+      "thumbs": ["lib/thumbs/kitchen_grabber.jpg"]
+    },
+    { "id": "prop_candyjar", "file": "lib/prop_candyjar.glb", "kind": "prop", "needed_for": "12-03 B close-ups / carried jar", "parts": { "CandyJarPropLid": "lift to open" }, "thumbs": ["lib/thumbs/kitchen_grabber.jpg"] },
+    {
+      "id": "char_bean_monster", "file": "lib/char_bean_monster.glb", "kind": "character", "needed_for": "12-05 B",
+      "use": "characters: { bean: { model: 'lib/char_bean_monster', scale: 1.0, skin: '#F7C59A' } }",
+      "parts": { "HoodEye*": "emissive costume eyes (material hoodeye)", "Tail": "pivot on the torso" },
+      "thumbs": ["lib/thumbs/wearables_bean.jpg", "lib/thumbs/wearables.jpg"]
+    },
+    {
+      "id": "char_mom_santa", "file": "lib/char_mom_santa.glb", "kind": "character", "needed_for": "12-05 B",
+      "use": "characters: { mom: { model: 'lib/char_mom_santa', scale: 1.65, skin: '#EDB48C' } }",
+      "parts": { "Beard": "group: hide for the reveal", "SantaHat": "group on the head" },
+      "thumbs": ["lib/thumbs/wearables.jpg"]
+    },
+    {
+      "id": "prop_presents", "file": "lib/prop_presents.glb", "kind": "prop", "needed_for": "12-06 A and any gift story",
+      "parts": { "Present_S|M|L|XL|Flat|M2|S2": "roots on the floor", "<name>LidPivot": "rotation.x = -rad(110)*open" },
+      "swap": "materials paper_red / paper_teal / paper_gold / paper_purple / paper_green",
+      "thumbs": ["lib/thumbs/presents.jpg"]
+    },
+    {
+      "id": "prop_tree", "file": "lib/prop_tree.glb", "kind": "prop", "needed_for": "12-06 A",
+      "parts": { "ChristmasTree": "1.9 m", "TreeLight0..43": "materials treelight_warm/_red/_green/_blue: animate emissiveIntensity for twinkle or a lights-only night", "TreeStar": "emissive" },
+      "note": "set ChristmasTreeTier* castShadow=false (tiers shadow each other); add a warm point light at the tree for the lights-only preset",
+      "thumbs": ["lib/thumbs/presents.jpg"]
+    },
+    {
+      "id": "set_frontyard", "file": "lib/set_frontyard.glb", "kind": "set", "needed_for": "12-06 B street blackout (any outside-the-house story)",
+      "camera_zone": { "x": [-9, 9], "z": [0.3, 12], "note": "the family house front wall is z=0, facing +z; street at z 11-16" },
+      "parts": {
+        "FrontDoor_Pivot": "rotation.y = -rad(105)*open (swings out to the yard), warm hall behind",
+        "win_lit": "material on lit windows: emissiveIntensity 0 = blackout", "streetlamp / porchlight": "practical materials",
+        "Xmas*": "Christmas layer (hide for non-Christmas stories)", "Snow*": "snow layer objects; ground material yard_ground",
+        "SkyDome": "set material.fog=false; scene.fog = Fog('#1b2547', 14, 38)"
+      },
+      "sweep": "passed 2026-12-01: house, street, left, right and low-angle sky renders show no world edge",
+      "thumbs": ["lib/thumbs/frontyard.jpg", "lib/thumbs/frontyard_sweep_house.jpg", "lib/thumbs/frontyard_sweep_street.jpg", "lib/thumbs/frontyard_sweep_left.jpg", "lib/thumbs/frontyard_sweep_right.jpg", "lib/thumbs/frontyard_sweep_up.jpg"]
+    },
+    {
+      "id": "set_bedroom", "file": "lib/set_bedroom.glb", "kind": "set", "needed_for": "12-08 B door test",
+      "room": { "x": [-2.1, 2.1], "z": [-2.3, 2.3], "height": 2.6 },
+      "hero": "tall closet on the right wall",
+      "parts": {
+        "ClosetDoorL_Pivot": "rotation.y = -rad(100)*open", "ClosetDoorR_Pivot": "rotation.y = +rad(100)*open", "ClosetDark": "dark inside",
+        "BedroomDoor_Pivot": "rotation.y = -rad(105)*open, right wall, dark stub", "ToyChestLidPivot": "rotation.x = -rad(100)*open",
+        "UnderBed": "0.22 m dark gap under the bed for peeking eyes", "NightLight": "material nightlight (practical)", "GlowStar*": "material glowstar"
+      },
+      "thumbs": ["lib/thumbs/bedroom.jpg", "lib/thumbs/bedroom_door.jpg", "lib/thumbs/shadow_monster.jpg"]
+    },
+    {
+      "id": "set_hallway", "file": "lib/set_hallway.glb", "kind": "set", "needed_for": "12-12 B (and 12-10 A / 12-14 A room-to-room moves)",
+      "room": { "x": [-1.15, 1.15], "z": [-3.5, 3.5], "height": 2.6 },
+      "hero": "GrandfatherClock (ClockPendulumPivot rotation.z swing; GClockHourPivot / GClockMinutePivot rotation.z = -angle)",
+      "parts": { "HallDoorL1_Pivot / HallDoorL2_Pivot / HallDoorR1_Pivot / FrontDoorIn_Pivot": "rotation.y = -rad(105)*open; R1 has a warm lit room behind, the front door a night-blue outside", "HallLamp": "material halllamp (practical)" },
+      "thumbs": ["lib/thumbs/hallway.jpg", "lib/thumbs/hallway_front.jpg"]
+    },
+    {
+      "id": "prop_pack", "file": "lib/prop_pack.glb", "kind": "prop", "needed_for": "12-13 A mug, 12-16 B walkie, 12-17 B remote, any phone story",
+      "parts": { "Phone": "PhoneScreen (material phonescreen) + PhoneScreenFace empty for a live canvas screen", "Walkie": "WalkieLED (walkieled) blinks", "PauseRemote": "PauseButton (pausebutton), RemoteLED", "Mug": "MugCocoa, MugMarshmallow*" },
+      "thumbs": ["lib/thumbs/props.jpg"]
+    },
+    { "id": "char_gingerbread", "file": "lib/char_gingerbread.glb", "kind": "character", "needed_for": "12-12 B", "use": "scale 0.5, skin '#B8743B' (v1 rig)", "thumbs": ["lib/thumbs/creatures.jpg"] },
+    { "id": "char_helper", "file": "lib/char_helper.glb", "kind": "character", "needed_for": "12-16 B", "use": "scale 0.5, skin '#F2C9A0'. Original design: mint onesie, striped beanie, round ears, no red suit, no shelf pose", "thumbs": ["lib/thumbs/creatures.jpg"] },
+    { "id": "char_toysoldier", "file": "lib/char_toysoldier.glb", "kind": "character", "needed_for": "12-19 B", "use": "scale 0.5, skin '#F5CBA7'; WindKey pivot spins (rotation.z)", "thumbs": ["lib/thumbs/creatures.jpg"] },
+    { "id": "char_cat", "file": "lib/char_cat.glb", "kind": "prop-rig", "needed_for": "any", "parts": { "CatRoot > CatBody > CatHead": "own quadruped rig", "CatLegFL/FR/BL/BR": "rotation.x swing", "CatTail": "sway", "CatEyeL/R": "scale.y to blink" }, "thumbs": ["lib/thumbs/creatures.jpg"] },
+    {
+      "id": "char_shadow", "file": "lib/char_shadow.glb", "kind": "prop-rig", "needed_for": "12-15 A (glimpses)",
+      "parts": { "ShadowBody": "squash/stretch + sway", "ShadowEyeL/R": "scale.y to blink, material shadoweyes", "ShadowArmL/R": "rotation.z wave", "ShadowMouth": "glowing grin, hide for calm" },
+      "thumbs": ["lib/thumbs/shadow_monster.jpg", "lib/thumbs/shadow_monster_lit.jpg"]
+    },
+    {
+      "id": "prop_inflatable_santa", "file": "lib/prop_inflatable_santa.glb", "kind": "prop-rig", "needed_for": "12-17 A",
+      "parts": { "SantaSway": "pivot at the base: rotation.x/z wobble, scale.y deflate", "SantaHeadPivot": "nod", "SantaArmL/R": "rotation.z wave", "HatTipPivot": "flop", "SantaRope*": "tethers: hide when it breaks free" },
+      "thumbs": ["lib/thumbs/inflatable_santa.jpg"]
+    }
+  ],
+  "timings_2026_12_01": {
+    "gate_door_wall_clock_minutes": 12,
+    "blender_build_seconds": { "door": 0.1, "kitchen": 2.2, "wearables": 0.8, "presents": 1.0, "frontyard": 6.7, "bedroom": 1.0, "hallway": 0.9, "props": 0.2, "creatures": 0.7, "shadow_monster": 0.2, "inflatable_santa": 0.4 },
+    "thumbnail_render_seconds_each": 10
+  }
+}
