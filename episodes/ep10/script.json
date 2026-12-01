@@ -3,22 +3,27 @@
   "title": "In This Town, Your NOSE Glows When You Lie",
   "fps": 30,
   "tts_model": "eleven_v4",
-  "style_note": "Dec 4 slot of the December calendar (research/dec-calendar/ideas.json on PR #4): evergreen format test 1, a second 'In This Town' rule. EP01 recipe (toy characters, cozy room at night, pitched-up voices, normal speed), no title card. See episodes/ep10/MAKING_OF.md.",
+  "style_note": "Town remake of the glowing nose Short (owner feedback 2026-12-01: 'In this town' needs a whole town, many silent townspeople, about 4 speakers). Set and cast from the Blender library (LIBRARY.md, 'The town'). No title card. See episodes/ep10/MAKING_OF.md. TTS text never has WHO in capitals (it was read letter by letter).",
   "characters": {
-    "bean": {
+    "kid": {
       "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
       "voice_name": "Liam",
       "pitch_semitones": 3.5
     },
-    "dottie": {
+    "girl": {
       "voice_id": "cgSgspJ2msm6clMCkdW9",
       "voice_name": "Jessica",
       "pitch_semitones": 3.0
     },
-    "mom": {
+    "mum": {
       "voice_id": "EXAVITQu4vr4xnSDxMaL",
       "voice_name": "Sarah",
       "pitch_semitones": 1.5
+    },
+    "pickle": {
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "voice_name": "Bill",
+      "pitch_semitones": 0.0
     }
   },
   "music": {
@@ -40,87 +45,81 @@
   "lines": [
     {
       "id": "L01",
-      "speaker": "bean",
+      "speaker": "kid",
       "tts": "[defensive] [high voice] I didn't do it!",
       "caption": "I didn't do it!"
     },
     {
       "id": "L02",
-      "speaker": "dottie",
+      "speaker": "girl",
       "tts": "[smug] [high voice] In this town, your nose GLOWS when you lie.",
       "caption": "In this town your nose GLOWS when you lie"
     },
     {
       "id": "L03",
-      "speaker": "bean",
+      "speaker": "pickle",
+      "tts": "[angry, shouting] Then who broke my window?!",
+      "caption": "Then who broke my WINDOW?"
+    },
+    {
+      "id": "L04",
+      "speaker": "kid",
       "tts": "[nervous] [high voice] It was the WIND!",
       "caption": "It was the WIND!"
     },
     {
-      "id": "L04",
-      "speaker": "dottie",
-      "tts": "[deadpan] [high voice] The window is CLOSED.",
-      "caption": "The window is CLOSED"
-    },
-    {
       "id": "L05",
-      "speaker": "bean",
-      "tts": "[panicked] [high voice] Then it was a GHOST!",
-      "caption": "Then it was a GHOST!"
+      "speaker": "kid",
+      "tts": "[panicked] [high voice] A bird! A really big bird!",
+      "caption": "A bird! A really BIG bird!"
     },
     {
       "id": "L06",
-      "speaker": "dottie",
+      "speaker": "girl",
       "tts": "[suspicious] [high voice] Then whose BALL is this?",
       "caption": "Then whose BALL is this?"
     },
     {
       "id": "L07",
-      "speaker": "bean",
+      "speaker": "kid",
       "tts": "[timid] [high voice] ...Yours?",
       "caption": "Yours?"
     },
     {
       "id": "L08",
-      "speaker": "mom",
-      "tts": "[stern] WHO broke my vase?",
-      "caption": "WHO broke my vase?"
+      "speaker": "mum",
+      "tts": "[stern] Did you break that window?",
+      "caption": "Did you break that window?"
     },
     {
       "id": "L09",
-      "speaker": "bean",
-      "tts": "[shouting] [high voice] DOTTIE did it!",
-      "caption": "DOTTIE did it!"
+      "speaker": "kid",
+      "tts": "[shouting] [high voice] She did it!",
+      "caption": "SHE did it!"
     },
     {
       "id": "L10",
-      "speaker": "mom",
-      "tts": "[unimpressed] Bean... your NOSE.",
-      "caption": "Bean your NOSE"
-    },
-    {
-      "id": "L11",
-      "speaker": "bean",
+      "speaker": "kid",
       "tts": "[crying] [high voice] Okay! It was ME! I'm sorry!",
       "caption": "Okay! It was ME! I'm sorry!"
     },
     {
+      "id": "L11",
+      "speaker": "pickle",
+      "tts": "[forced cheerful] It's okay. I'm not mad at all.",
+      "caption": "It's okay I'm not mad at all"
+    },
+    {
       "id": "L12",
-      "speaker": "mom",
-      "tts": "[sweetly] It's okay, sweetie. I'm not mad.",
-      "caption": "It's okay sweetie I'm not mad"
+      "speaker": "mum",
+      "tts": "[forced cheerful, through gritted teeth] And we are happy to pay for it.",
+      "caption": "And we are HAPPY to pay for it"
     },
     {
       "id": "L13",
-      "speaker": "dottie",
-      "tts": "[whispers] [high voice] Bean... RUN.",
-      "caption": "Bean RUN"
-    },
-    {
-      "id": "L14",
-      "speaker": "mom",
-      "tts": "[through gritted teeth] Okay. A LITTLE mad.",
-      "caption": "Okay a LITTLE mad"
+      "speaker": "girl",
+      "tts": "[exasperated] [high voice] Does anybody here tell the truth?",
+      "caption": "Does ANYBODY here tell the truth?"
     }
   ]
 }

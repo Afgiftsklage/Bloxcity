@@ -176,11 +176,14 @@ Every episode must match these settings. The machine-readable copies live in `we
 - **Network:** downloading generated voices needs the cloud environment "Bloxcity" (it allows the ElevenLabs audio host). The default environment can generate takes but not fetch them.
 
 ## EP10 — "In This Town, Your NOSE Glows When You Lie" (Dec 2026)
-- Calendar slot 4 Dec, evergreen format test. EP01 recipe, no title card, **14 lines → 41.6 s, 30 shots**. Reasoning and log: `episodes/ep10/MAKING_OF.md`.
-- **A rule episode needs a visible meter:** show the rule happening (0–1.5 s) before anyone says it, then one step brighter and one buzzer note higher per lie.
-- **Glowing things:** ACES turns strong emissive red into orange and the bloom ignores pure red. Use a deep red base colour (`#d00000`), emissive 0.3–0.7, a point light for the room (kept ~0.75 m in front of the head, or it bleaches the face), and draw the halo yourself.
-- **Halo on a face = the decal, not a plane.** `s.<char>.expr({ glow: 0..1 })` (new in `web/src/engine/face.js`) paints a red radial blush around the nose. Transparent helper planes in front of a face show up as a box in the depth-based passes.
-- Hide a nose (or any indicator) until it is on: an unlit one catches the other character's coloured light and reads as lit.
-- **Mom close-ups:** camera about 2 m away, look y ≈ 1.15, fov 44. Her head is 0.48 m wide; `on:'mom'` and nearer cameras cut it off.
-- `tools/retime.mjs`: sfx `at` accepts `'w:word+0.3'` / `'w:word-0.1'`. `tools/synth-audio.mjs`: new effects `buzz` (with `note`), `siren`, `powerdown`.
-- A take that starts with a breath or a pause: trim the raw file with ffmpeg, keep the original in `voices_raw_untrimmed/`, then re-run `voices` and the aligner for that line.
+- Calendar slot 4 Dec, evergreen format test. Two versions: the family-room one (`episodes/ep10_room/`, **rejected by the owner**) and the town one (`episodes/ep10/`, 13 lines → 43.1 s, 31 shots). Log: `episodes/ep10/MAKING_OF.md`.
+- **Owner rule: "In this town" episodes happen in an actual town**: several houses, many townspeople, about four speaking roles, a new universe rather than the family cast. Use `TOWN_SET`, `townDusk()` and `TOWN_CAST` (LIBRARY.md).
+- **A rule episode needs a visible meter:** show the rule happening (0–1.5 s) before anyone says it, show it on strangers too, then one step brighter and one buzzer note higher per lie; aim the twist at the whole town.
+- **Never write WHO in capitals in TTS text** (it was read "W-H-O"). New TTS lines: lower case plus direction tags; capitals only in `caption`.
+- **Natural crowds:** in `townsfolk()` every extra turns their head to the current speaker with their own delay, shifts weight and sways; `walk()` gives a step cycle (legs against arms, two bobs per stride, lean). Never slide a character.
+- **Glowing things:** ACES turns strong emissive red into orange and the bloom ignores pure red. Deep red base colour, emissive 0.3–0.7, a point light kept ~0.75 m in front of the head, and the halo painted on the face decal: `expr({ glow: 0..1 })` (`web/src/engine/face.js`). No transparent helper planes in front of faces (the depth passes show them as a box). Hide an indicator until it is on.
+- **Many characters, few lights:** only the characters the story is about carry a light; a crowd shares one or two, and the set's own lamps take the colour.
+- **Town at dusk:** add a soft fill light from the camera side (dark skin goes black otherwise). The day rig is not reset per frame: set exposure, lamp colours and fill in `base()` every frame.
+- **Cameras:** `on:` cameras resolve at the shot start, so use `anchor:` when the character walks in. Adults: 1.5 m for a close-up. To see a crowd's faces, shoot from what they are looking at. Read prop positions from the GLB nodes before blocking.
+- `web/src/main.js` awaits `setup(stage, THREE)`. `tools/retime.mjs`: sfx `at` accepts `'w:word+0.3'`. `tools/synth-audio.mjs`: effects `buzz` (with `note`), `siren`, `powerdown`.
+- The town lint reports "camera inside TownFarMesh/TownHousesMesh" on every shot (merged meshes): ignore.

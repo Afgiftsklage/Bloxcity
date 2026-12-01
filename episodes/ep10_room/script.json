@@ -1,0 +1,126 @@
+{
+  "id": "ep10_room",
+  "title": "In This Town, Your NOSE Glows When You Lie",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Dec 4 slot of the December calendar (research/dec-calendar/ideas.json on PR #4): evergreen format test 1, a second 'In This Town' rule. EP01 recipe (toy characters, cozy room at night, pitched-up voices, normal speed), no title card. See episodes/ep10_room/MAKING_OF.md.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue, reused (same cue points as EP08)",
+    "cues": {
+      "sneak": 0,
+      "spooky": 25,
+      "comedy": 44,
+      "panic": {
+        "endAt": 66.7
+      },
+      "button": "continue",
+      "finale": {
+        "endAt": 66.7
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[defensive] [high voice] I didn't do it!",
+      "caption": "I didn't do it!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] In this town, your nose GLOWS when you lie.",
+      "caption": "In this town your nose GLOWS when you lie"
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[nervous] [high voice] It was the WIND!",
+      "caption": "It was the WIND!"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[deadpan] [high voice] The window is CLOSED.",
+      "caption": "The window is CLOSED"
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[panicked] [high voice] Then it was a GHOST!",
+      "caption": "Then it was a GHOST!"
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[suspicious] [high voice] Then whose BALL is this?",
+      "caption": "Then whose BALL is this?"
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "tts": "[timid] [high voice] ...Yours?",
+      "caption": "Yours?"
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[stern] WHO broke my vase?",
+      "caption": "WHO broke my vase?"
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] DOTTIE did it!",
+      "caption": "DOTTIE did it!"
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[unimpressed] Bean... your NOSE.",
+      "caption": "Bean your NOSE"
+    },
+    {
+      "id": "L11",
+      "speaker": "bean",
+      "tts": "[crying] [high voice] Okay! It was ME! I'm sorry!",
+      "caption": "Okay! It was ME! I'm sorry!"
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[sweetly] It's okay, sweetie. I'm not mad.",
+      "caption": "It's okay sweetie I'm not mad"
+    },
+    {
+      "id": "L13",
+      "speaker": "dottie",
+      "tts": "[whispers] [high voice] Bean... RUN.",
+      "caption": "Bean RUN"
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[through gritted teeth] Okay. A LITTLE mad.",
+      "caption": "Okay a LITTLE mad"
+    }
+  ]
+}

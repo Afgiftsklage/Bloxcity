@@ -1,0 +1,330 @@
+{
+ "L01": [
+  {
+   "text": "I",
+   "start": 0,
+   "end": 0.19
+  },
+  {
+   "text": "didn't",
+   "start": 0.2,
+   "end": 0.49
+  },
+  {
+   "text": "do",
+   "start": 0.5,
+   "end": 0.82
+  },
+  {
+   "text": "it!",
+   "start": 0.83,
+   "end": 1.27
+  }
+ ],
+ "L02": [
+  {
+   "text": "In",
+   "start": 0.04,
+   "end": 0.21
+  },
+  {
+   "text": "this",
+   "start": 0.23,
+   "end": 0.54
+  },
+  {
+   "text": "town",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "your",
+   "start": 1.14,
+   "end": 1.36
+  },
+  {
+   "text": "nose",
+   "start": 1.38,
+   "end": 1.82
+  },
+  {
+   "text": "GLOWS",
+   "start": 1.84,
+   "end": 2.54
+  },
+  {
+   "text": "when",
+   "start": 2.56,
+   "end": 2.68
+  },
+  {
+   "text": "you",
+   "start": 2.7,
+   "end": 2.82
+  },
+  {
+   "text": "lie",
+   "start": 2.84,
+   "end": 3.42
+  }
+ ],
+ "L03": [
+  {
+   "text": "It",
+   "start": 0.02,
+   "end": 0.18
+  },
+  {
+   "text": "was",
+   "start": 0.19,
+   "end": 0.41
+  },
+  {
+   "text": "the",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "text": "WIND!",
+   "start": 0.5,
+   "end": 1.26
+  }
+ ],
+ "L04": [
+  {
+   "text": "The",
+   "start": 0,
+   "end": 0.11
+  },
+  {
+   "text": "window",
+   "start": 0.12,
+   "end": 0.67
+  },
+  {
+   "text": "is",
+   "start": 0.68,
+   "end": 0.91
+  },
+  {
+   "text": "CLOSED",
+   "start": 0.92,
+   "end": 1.81
+  }
+ ],
+ "L05": [
+  {
+   "text": "Then",
+   "start": 0,
+   "end": 0.23
+  },
+  {
+   "text": "it",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "text": "was",
+   "start": 0.31,
+   "end": 0.5
+  },
+  {
+   "text": "a",
+   "start": 0.51,
+   "end": 0.59
+  },
+  {
+   "text": "GHOST!",
+   "start": 0.58,
+   "end": 1.37
+  }
+ ],
+ "L06": [
+  {
+   "text": "Then",
+   "start": 0.04,
+   "end": 0.44
+  },
+  {
+   "text": "whose",
+   "start": 0.46,
+   "end": 1.14
+  },
+  {
+   "text": "BALL",
+   "start": 1.16,
+   "end": 1.48
+  },
+  {
+   "text": "is",
+   "start": 1.5,
+   "end": 1.72
+  },
+  {
+   "text": "this?",
+   "start": 1.74,
+   "end": 2.25
+  }
+ ],
+ "L07": [
+  {
+   "text": "Yours?",
+   "start": 0,
+   "end": 0.8
+  }
+ ],
+ "L08": [
+  {
+   "text": "WHO",
+   "start": 0.16,
+   "end": 0.6
+  },
+  {
+   "text": "broke",
+   "start": 0.62,
+   "end": 0.96
+  },
+  {
+   "text": "my",
+   "start": 0.98,
+   "end": 1.24
+  },
+  {
+   "text": "vase?",
+   "start": 1.26,
+   "end": 2.1
+  }
+ ],
+ "L09": [
+  {
+   "text": "DOTTIE",
+   "start": 0.01,
+   "end": 0.45
+  },
+  {
+   "text": "did",
+   "start": 0.46,
+   "end": 0.72
+  },
+  {
+   "text": "it!",
+   "start": 0.73,
+   "end": 1.37
+  }
+ ],
+ "L10": [
+  {
+   "text": "Bean",
+   "start": 0,
+   "end": 0.71
+  },
+  {
+   "text": "your",
+   "start": 1.19,
+   "end": 1.35
+  },
+  {
+   "text": "NOSE",
+   "start": 1.36,
+   "end": 2.12
+  }
+ ],
+ "L11": [
+  {
+   "text": "Okay!",
+   "start": 0.52,
+   "end": 1.44
+  },
+  {
+   "text": "It",
+   "start": 1.46,
+   "end": 1.58
+  },
+  {
+   "text": "was",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "ME!",
+   "start": 1.94,
+   "end": 2.6
+  },
+  {
+   "text": "I'm",
+   "start": 2.62,
+   "end": 2.76
+  },
+  {
+   "text": "sorry!",
+   "start": 2.78,
+   "end": 3.3
+  }
+ ],
+ "L12": [
+  {
+   "text": "It's",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "text": "okay",
+   "start": 0.29,
+   "end": 0.75
+  },
+  {
+   "text": "sweetie",
+   "start": 0.76,
+   "end": 1.49
+  },
+  {
+   "text": "I'm",
+   "start": 1.75,
+   "end": 1.84
+  },
+  {
+   "text": "not",
+   "start": 1.85,
+   "end": 2.15
+  },
+  {
+   "text": "mad",
+   "start": 2.16,
+   "end": 2.78
+  }
+ ],
+ "L13": [
+  {
+   "text": "Bean",
+   "start": 0.033,
+   "end": 1.08
+  },
+  {
+   "text": "RUN",
+   "start": 1.1,
+   "end": 1.68
+  }
+ ],
+ "L14": [
+  {
+   "text": "Okay",
+   "start": 0.28,
+   "end": 1.3
+  },
+  {
+   "text": "a",
+   "start": 1.32,
+   "end": 1.58
+  },
+  {
+   "text": "LITTLE",
+   "start": 1.6,
+   "end": 1.97
+  },
+  {
+   "text": "mad",
+   "start": 1.99,
+   "end": 2.61
+  }
+ ]
+}

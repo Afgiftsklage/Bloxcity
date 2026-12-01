@@ -1,83 +1,88 @@
-# EP10 — how this episode was made
+# EP10 — how this episode was made (town version)
 
 Written by Claude in the session that made the episode (1 December 2026). The brief came from the December calendar (`research/dec-calendar/`, 4 Dec):
-*"In this town every lie lights your nose red. Bean blames Dottie for the mess and glows like a lamp. Twist: Mom's nose at the end."*
-No title card, existing sets only, 40–50 s, captions that do not give the twist away. Ready-to-paste titles and tags are in [publish.md](publish.md).
+*"In this town every lie lights your nose red."* Ready-to-paste titles and tags are in [publish.md](publish.md).
 
-**The episode:** "In This Town, Your NOSE Glows When You Lie 🔴😳", **41.6 s, 30 shots, 14 lines**, the cozy room in the evening with the toy-style Bean, Dottie and Mom.
+**The episode:** "In This Town, Your NOSE Glows When You Lie 🔴😳", **43.1 s, 31 shots, 13 lines**, Main Street of the library town at dusk, 20 townspeople, four of them speak.
 
 ---
 
-## 1. Why it is built this way
+## 1. Why there are two versions
 
-- [PUBLISHING.md](../../PUBLISHING.md): "In this town" is a story format, not a title. The whole short has to be rule → a kid breaks it → consequence → twist.
-  So the rule is shown before it is said: Bean lies in the first second and his nose switches on with a buzzer, and only then does Dottie say the rule.
-- The rule is a **visible meter**. Each lie is one step brighter and one note higher on the buzzer, so the viewer can see the story escalate with the sound off.
-- Mom catching the kids is the ending of our best videos. Here she catches Bean, forgives him, and the rule catches *her*.
-- No title card (the council's call after EP07's first numbers), no new set, no Christmas: this is one of the calendar's evergreen format tests.
+The first version (kept in `episodes/ep10_room/`, not published) told the story in the family room with Bean, Dottie and Mom. The owner's verdict:
+*"In this town" means a whole actual town, with several houses and a lot of characters, almost none of them speaking (about four). Think of it as a new universe.*
+Two more notes from the same review: the shouted "WHO" was read letter by letter (W-H-O), and movement should look as natural as possible.
+
+What changed because of that:
+- **The rule belongs to the town.** Two people gossiping behind the kid already have lit noses in the first frame, before anyone explains anything.
+- **The crime is public.** A ball through Pickle's shop window on Main Street, with a ring of townspeople watching.
+- **The twist is town-sized.** The shopkeeper and the mum both lie politely and light up, the girl asks "Does ANYBODY here tell the truth?", everybody nods, and every nose on the street switches on.
+- **New cast.** No Bean, Dottie or Mom: a kid in a cap, a girl with pigtails, a mum and Mr Pickle from the town cast. The kid and the girl keep the Liam and Jessica voices, the mum keeps Sarah, Pickle is a new voice (Bill).
 
 ## 2. How the story was built to be watched to the end and again
 
-1. **Frame 1:** the broken vase is on the table and Bean says "I didn't do it!". At 1.2 s his nose lights up. No intro.
-2. **The rule in one line** (1.8 s), on an extreme close-up of the nose.
-3. **Three lies, three levels:** the wind (the window is closed), a ghost, and "…Yours?" when Dottie holds up his ball. By the third the room is red.
-4. **A prop gag at 11 s:** Dottie puts on sunglasses.
-5. **Bean hides the nose with both hands** (17 s). Mom opens the door.
-6. **"DOTTIE did it!"** (21 s): the biggest lie, a white flash and a siren.
-7. **The confession** (26 s) switches the nose off with a power-down sound. The music stops. It looks like the end.
-8. **The twist** (30 s): "It's okay, sweetie. I'm not mad." Her nose blinks on. Dottie puts the sunglasses back on, "Bean… RUN."
-9. **Button and loop:** "Okay. A LITTLE mad." burns the frame out to white, and the white cuts straight to the first frame's "I didn't do it!".
-10. **Something new every 8–10 s** (QUALITY.md): nose on (1 s), rule (2 s), window (6 s), ghost (9 s), sunglasses (11 s), ball (12 s), full power (15 s),
-    hands (17 s), Mom (18 s), flash (21 s), off (27 s), Mom's nose (31 s), run (36 s), burnout (39 s).
+1. **Frame 1:** the hole in the shop window is above the kid's head, he says "I didn't do it!", and at 1.2 s his nose lights up.
+2. **The rule in one line** (1.8 s), then the first view of the street (4.4 s): shop, bunting, lamps, a ring of people.
+3. **Pickle storms out of his shop** (5.6 s): "Then who broke my WINDOW?"
+4. **Three lies, three levels:** the wind, a really big bird, and "…Yours?" when the girl holds up his ball. By the third the street lamps have turned red.
+5. **The town puts on sunglasses** (12 s), nine pairs one after another, click click click.
+6. **He hides the nose in both hands** (18 s) and his mum steps out of the crowd.
+7. **"SHE did it!"** (22 s): a white flash and a siren, everybody ducks.
+8. **The confession** (24 s) switches it off. The music stops. It looks like the end.
+9. **Two polite lies** (28 s, 32 s): "I'm not mad at all." "We are HAPPY to pay for it." Two more noses.
+10. **"Does ANYBODY here tell the truth?"** (36 s). The whole street nods, and lights up nose by nose with a rising scale.
+11. **The crane shot** (41 s) lifts over the shop roof: a street full of red dots, then a burn-out to white that cuts back to "I didn't do it!".
 
 ## 3. Script
 
-| # | Speaker | Line | Picture |
+| # | Speaker | Line (caption) | Picture |
 |---|---|---|---|
-| L01 | Bean | I didn't do it! | broken vase, his nose buzzes on |
-| L02 | Dottie | In this town your nose GLOWS when you lie. | close-up of the nose |
-| L03 | Bean | It was the WIND! | level 2 |
-| L04 | Dottie | The window is CLOSED. | the window |
-| L05 | Bean | Then it was a GHOST! | level 3 |
-| — | | *(1.2 s)* | Dottie puts on sunglasses |
-| L06 | Dottie | Then whose BALL is this? | she holds up the ball |
-| L07 | Bean | …Yours? | level 4, the room turns red |
-| — | | *(1.4 s)* | Bean covers his nose; the door opens |
-| L08 | Mom | WHO broke my vase? | |
-| L09 | Bean | DOTTIE did it! | white flash, siren |
-| L10 | Mom | Bean. Your NOSE. | |
-| L11 | Bean | Okay! It was ME! I'm sorry! | the nose flickers and goes out |
-| L12 | Mom | It's okay, sweetie. I'm not mad. | her nose lights up |
-| — | | *(1.6 s)* | the kids look at it; sunglasses back on |
-| L13 | Dottie | Bean… RUN. | they run |
-| L14 | Mom | Okay. A LITTLE mad. | her nose burns out to white → loop |
+| L01 | Kid | I didn't do it! | the hole in the window, his nose buzzes on |
+| L02 | Girl | In this town your nose GLOWS when you lie | her, his nose, the street |
+| L03 | Pickle | Then who broke my WINDOW? | out of the shop door |
+| L04 | Kid | It was the WIND! | level 2 |
+| L05 | Kid | A bird! A really BIG bird! | level 3, the crowd is not buying it |
+| — | | *(1.3 s)* | sunglasses go on down the line |
+| L06 | Girl | Then whose BALL is this? | |
+| L07 | Kid | Yours? | level 4, the street turns red |
+| — | | *(1.35 s)* | hands over the nose; Mum walks up |
+| L08 | Mum | Did you break that window? | |
+| L09 | Kid | SHE did it! | flash |
+| L10 | Kid | Okay! It was ME! I'm sorry! | the nose goes out |
+| L11 | Pickle | It's okay I'm not mad at all | his nose |
+| L12 | Mum | And we are HAPPY to pay for it | hers |
+| L13 | Girl | Does ANYBODY here tell the truth? | she turns to the street |
+| — | | *(4.75 s)* | everybody nods, every nose lights up, crane up, white |
 
 ## 4. How it was made (in order)
 
 | Step | What happened |
 |---|---|
-| Voices | ElevenLabs `eleven_v4`, one take per line, the usual three voices and pitches. **576 credits** (about 8,050 of the month's 121,905 used afterwards). L11 began with a sniff and 0.9 s of silence: the first 0.62 s is cut from `voices_raw/L11.mp3`; the untouched take is in `voices_raw_untrimmed/`. |
-| Timings | `tools/align-words.py`, then L02, L06, L08, L11 and L14 corrected by hand against the loudness envelopes. Do not regenerate `words.json` without redoing that. |
-| The nose | A small sphere on each head, **hidden until it lights** (section 5), a point light that reddens the room, and a new face state `glow` in `web/src/engine/face.js` that paints a red blush around the nose on the face decal. |
-| Set | The cozy room as built; `setup()` adds only props: the broken vase (stub, neck, puddle, shards, flowers), the ball in Dottie's hand, the sunglasses. |
-| Sound | Three new effects in `tools/synth-audio.mjs`: `buzz` (the lie buzzer; `note` raises the pitch per lie), `siren`, `powerdown`. `tools/retime.mjs` now takes sfx times like `'w:mad+0.42'`. |
-| Music | **The EP05 cue again**, re-cut (sneak → comedy → stop → spooky → panic). A new cue is 1,500 credits and is now affordable; it is a one-file swap and an audio-only rebuild. |
-| Animation | 17 beats. First contact sheet: 11 flagged shots (Mom's head cut off, a camera inside Bean's head, Mom's body blocking Bean, backs to camera, an empty run shot). Fixed over several still passes. Two lint flags are left on purpose: the nose extreme close-up and the run. |
-| Mix | MIX CHECK PASSED, 60 words, worst margin 7.6 dB. |
-| Frames / assembly | 1,247 frames at 1080×1920, software GL, 4 workers; Remotion with `concurrency: 1`. |
+| Set and cast | The town from the Blender library (`LIBRARY.md`, "The town"; branch `claude/project-thread-3q30n2`, merged into this branch): `set_town.glb`, `townDusk()` and 20 `char_town_*` rigs. Nothing was modelled for this episode; props (ball, sunglasses, glass on the sidewalk, noses) are built in `setup()`. |
+| Voices | Six takes reused from the room version (L01, L02, L04, L06, L07, L10), seven new ones, `eleven_v4`, one take each: **322 credits** (898 for both versions; about 9,180 of the month's 121,905 used). TTS text for new lines is lower case with direction tags; capitals are only in the captions. |
+| The "who" check | Nobody can listen in the session, so the check is by timing: in L03 "who" lasts 0.27 s inside a 1.9 s line. Spelled out it would take about a second. |
+| Timings | `tools/align-words.py`, with the hand corrections of the room version carried over for L02, L06 and L10. |
+| Noses | As in the room version (hidden sphere, face-decal glow, point light), on all 20 characters, but only the three liars with lines carry a light; the crowd's glow is two shared lights, and the street lamps turn red with the brightest nose. In the crane shot the noses are scaled up 2.6–4× so they read from above. |
+| Natural movement | Every townsperson turns their head to whoever speaks, each with a different delay, shifts weight, sways and lets the arms swing a little. Pickle and Mum walk in with a real step cycle (legs against arms, two bobs per stride, lean, settle). The rig's own breathing, head drift and blinking run on top. |
+| Lighting | `townDusk()` plus one soft fill light from the street side: the girl's face was almost black without it. Exposure, lamps and fill are set every frame in `base()` because the day rig is not reset per frame. |
+| Engine change | `web/src/main.js` now awaits `setup(stage, THREE)`, so an episode can call the library's lighting helpers. |
+| Music | The EP05 cue again, re-cut (sneak → comedy → stop → spooky → panic). |
+| Mix | MIX CHECK PASSED, 69 words, worst margin 7.5 dB, 77 effect cues. |
+| Frames / assembly | 1,293 frames at 1080×1920, software GL, 4 workers, about 1.4 s per frame (the town costs about a third more than the room). |
 
-## 5. What went wrong on the way (worth knowing for the next glowing thing)
+## 5. What went wrong on the way
 
-- **Bright red turns orange.** The ACES tone curve desaturates strong emissive red. A deep red base colour with a low emissive (0.3–0.7) stays red; the bloom does not pick up pure red, so the "glow" has to be drawn.
-- **No helper planes in front of faces.** A translucent halo sphere read as a flat disc, and an additive plane left a visible box because the depth-based passes (ambient occlusion, depth of field) see it. The blush painted on the face decal has neither problem.
-- **Unlit noses must be invisible.** A skin-coloured nose on Dottie caught Bean's red light and looked like she was lying too.
-- **The room light must stay away from the head** (0.75 m in front): closer than that it bleached Bean white.
-- **Mom needs distance.** Her head is 0.48 m wide: put the camera about 2 m away. `on:'mom'` and close cameras cut her head off.
+- **Where the hole is.** The broken pane spans x −14.5 to −10.5 and the door is at x −9.3; the first blocking put the kid in front of the door, with no hole in frame. Read node positions from the GLB before blocking.
+- **`on:` cameras resolve at the start of the shot.** Pickle was still in his doorway then, so the camera looked at the door. `anchor: 0.8` on the shot fixes it.
+- **Adults need distance** (again): 1.5 m for a close-up, 1.1 m for an extreme one.
+- **A character who looks at someone standing beside the camera shows the back of their head.** The girl now stands next to the kid, body toward the street, head turned to him.
+- **The view from above the shop is the one that shows faces**, because the ring looks at the shop. The first crane shot started behind the roof and showed only roof.
+- Lint noise: every town shot reports "camera inside TownFarMesh / TownHousesMesh" because those are merged meshes whose bounding boxes cover the whole town. Ignore those; real hits name a character part.
 
-## 6. What I am unsure about, and what to check before and after posting
+## 6. What I am unsure about, and what to check before posting
 
-- **I could not listen to the voices.** They were checked by level, envelope and alignment, not by ear. Listen once before posting, L11 (the trimmed confession) and L14 first. A line costs 20–60 credits to redo.
-- **Caption timing rests on the fallback aligner** plus hand corrections. If a word lights up early or late, fix its time in `words.json` and run `retime`, `audio`, `frames`, `video` again.
-- **The December research says "In this town" titles are weaker this month** than "Every Mom only has…"-style rule titles. The calendar keeps this title as a test; publish.md has a "When your…" fallback.
-- The burnout to white at the end is strong. If it reads as a glitch rather than a joke, lower the last `flash` in `noseState()` and re-render the final beat only.
-- Same caveat as always: public view counts show direction, not cause.
+- **I could not listen to the voices.** Listen once, L03 first (the "who" line, and Pickle is a new voice), then L11–L13.
+- **Natural movement is judged from stills and the maths, not from watching it play.** If the crowd looks busy or floaty, the amounts are in `townsfolk()` (sway, turn delay) and `walk()`.
+- **No named characters.** The kid and the girl have no names in this version. If the town becomes a series they will need them.
+- The burn-out to white at the end is strong; lower the last `flash` in `noseState()` if it reads as a glitch.
+- The December research says "In this town" titles are weaker this month than last. This episode is the test of that.

@@ -65,10 +65,37 @@
   {
    "text": "lie",
    "start": 2.84,
-   "end": 3.42
+   "end": 3.54
   }
  ],
  "L03": [
+  {
+   "text": "Then",
+   "start": 0,
+   "end": 0.28
+  },
+  {
+   "text": "who",
+   "start": 0.29,
+   "end": 0.55
+  },
+  {
+   "text": "broke",
+   "start": 0.56,
+   "end": 0.86
+  },
+  {
+   "text": "my",
+   "start": 0.87,
+   "end": 1.03
+  },
+  {
+   "text": "WINDOW?",
+   "start": 1.04,
+   "end": 1.72
+  }
+ ],
+ "L04": [
   {
    "text": "It",
    "start": 0.02,
@@ -90,53 +117,36 @@
    "end": 1.26
   }
  ],
- "L04": [
+ "L05": [
   {
-   "text": "The",
-   "start": 0,
-   "end": 0.11
+   "text": "A",
+   "start": 0.03,
+   "end": 0.12
   },
   {
-   "text": "window",
-   "start": 0.12,
-   "end": 0.67
-  },
-  {
-   "text": "is",
-   "start": 0.68,
+   "text": "bird!",
+   "start": 0.13,
    "end": 0.91
   },
   {
-   "text": "CLOSED",
+   "text": "A",
    "start": 0.92,
-   "end": 1.81
-  }
- ],
- "L05": [
-  {
-   "text": "Then",
-   "start": 0,
-   "end": 0.23
+   "end": 1.11
   },
   {
-   "text": "it",
-   "start": 0.24,
-   "end": 0.32
+   "text": "really",
+   "start": 1.12,
+   "end": 1.46
   },
   {
-   "text": "was",
-   "start": 0.31,
-   "end": 0.5
+   "text": "BIG",
+   "start": 1.47,
+   "end": 1.79
   },
   {
-   "text": "a",
-   "start": 0.51,
-   "end": 0.59
-  },
-  {
-   "text": "GHOST!",
-   "start": 0.58,
-   "end": 1.37
+   "text": "bird!",
+   "start": 1.8,
+   "end": 2.27
   }
  ],
  "L06": [
@@ -163,7 +173,7 @@
   {
    "text": "this?",
    "start": 1.74,
-   "end": 2.25
+   "end": 2.37
   }
  ],
  "L07": [
@@ -175,61 +185,49 @@
  ],
  "L08": [
   {
-   "text": "WHO",
-   "start": 0.16,
-   "end": 0.6
+   "text": "Did",
+   "start": 0,
+   "end": 0.3
   },
   {
-   "text": "broke",
-   "start": 0.62,
-   "end": 0.96
+   "text": "you",
+   "start": 0.31,
+   "end": 0.59
   },
   {
-   "text": "my",
-   "start": 0.98,
-   "end": 1.24
+   "text": "break",
+   "start": 0.6,
+   "end": 0.93
   },
   {
-   "text": "vase?",
-   "start": 1.26,
-   "end": 2.1
+   "text": "that",
+   "start": 0.94,
+   "end": 1.16
+  },
+  {
+   "text": "window?",
+   "start": 1.17,
+   "end": 1.72
   }
  ],
  "L09": [
   {
-   "text": "DOTTIE",
-   "start": 0.01,
-   "end": 0.45
+   "text": "SHE",
+   "start": 0,
+   "end": 0.52
   },
   {
    "text": "did",
-   "start": 0.46,
-   "end": 0.72
+   "start": 0.53,
+   "end": 0.73
   },
   {
    "text": "it!",
-   "start": 0.73,
-   "end": 1.37
+   "start": 0.74,
+   "end": 1.24
   }
  ],
  "L10": [
-  {
-   "text": "Bean",
-   "start": 0,
-   "end": 0.71
-  },
-  {
-   "text": "your",
-   "start": 1.19,
-   "end": 1.35
-  },
-  {
-   "text": "NOSE",
-   "start": 1.36,
-   "end": 2.12
-  }
- ],
- "L11": [
   {
    "text": "Okay!",
    "start": 0.52,
@@ -258,73 +256,118 @@
   {
    "text": "sorry!",
    "start": 2.78,
-   "end": 3.3
+   "end": 3.6
+  }
+ ],
+ "L11": [
+  {
+   "text": "It's",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "okay",
+   "start": 0.41,
+   "end": 1.01
+  },
+  {
+   "text": "I'm",
+   "start": 1.43,
+   "end": 1.57
+  },
+  {
+   "text": "not",
+   "start": 1.58,
+   "end": 1.79
+  },
+  {
+   "text": "mad",
+   "start": 1.8,
+   "end": 2.0
+  },
+  {
+   "text": "at",
+   "start": 2.01,
+   "end": 2.21
+  },
+  {
+   "text": "all",
+   "start": 2.22,
+   "end": 2.7
   }
  ],
  "L12": [
   {
-   "text": "It's",
-   "start": 0.08,
-   "end": 0.28
+   "text": "And",
+   "start": 0.03,
+   "end": 0.31
   },
   {
-   "text": "okay",
-   "start": 0.29,
-   "end": 0.75
+   "text": "we",
+   "start": 0.32,
+   "end": 0.61
   },
   {
-   "text": "sweetie",
-   "start": 0.76,
-   "end": 1.49
+   "text": "are",
+   "start": 0.62,
+   "end": 0.8
   },
   {
-   "text": "I'm",
-   "start": 1.75,
-   "end": 1.84
+   "text": "HAPPY",
+   "start": 0.81,
+   "end": 1.51
   },
   {
-   "text": "not",
-   "start": 1.85,
-   "end": 2.15
+   "text": "to",
+   "start": 1.52,
+   "end": 1.68
   },
   {
-   "text": "mad",
-   "start": 2.16,
-   "end": 2.78
+   "text": "pay",
+   "start": 1.69,
+   "end": 2.06
+  },
+  {
+   "text": "for",
+   "start": 2.07,
+   "end": 2.4
+  },
+  {
+   "text": "it",
+   "start": 2.41,
+   "end": 2.9
   }
  ],
  "L13": [
   {
-   "text": "Bean",
-   "start": 0.033,
-   "end": 1.08
+   "text": "Does",
+   "start": 0,
+   "end": 0.18
   },
   {
-   "text": "RUN",
-   "start": 1.1,
-   "end": 1.68
-  }
- ],
- "L14": [
-  {
-   "text": "Okay",
-   "start": 0.28,
-   "end": 1.3
+   "text": "ANYBODY",
+   "start": 0.36,
+   "end": 0.89
   },
   {
-   "text": "a",
-   "start": 1.32,
-   "end": 1.58
+   "text": "here",
+   "start": 0.9,
+   "end": 1.14
   },
   {
-   "text": "LITTLE",
-   "start": 1.6,
-   "end": 1.97
+   "text": "tell",
+   "start": 1.15,
+   "end": 1.37
   },
   {
-   "text": "mad",
-   "start": 1.99,
-   "end": 2.61
+   "text": "the",
+   "start": 1.38,
+   "end": 1.48
+  },
+  {
+   "text": "truth?",
+   "start": 1.49,
+   "end": 2.24
   }
  ]
 }
