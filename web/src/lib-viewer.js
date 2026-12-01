@@ -23,11 +23,19 @@ for (const p of view.props ?? []) {
 for (const cut of view.cuts ?? []) { cutWall(stage.obj(cut.wall), cut); if (cut.skirting) splitX(stage.obj(cut.skirting), cut.x, cut.w); }
 view.setup?.(stage, THREE);
 for (const c of Object.values(stage.chars)) c.finish(view.t ?? 1.3, 0);
-const cam = stage.camera; cam.position.set(...view.cam.pos); cam.lookAt(new THREE.Vector3(...view.cam.look)); if (view.cam.fov) { cam.fov = view.cam.fov; cam.updateProjectionMatrix(); }
+const cam = stage.camera; if (typeof view.cam === 'function') view.cam = Object.assign(view.cam, view.cam(0)); cam.position.set(...view.cam.pos); cam.lookAt(new THREE.Vector3(...view.cam.look)); if (view.cam.fov) { cam.fov = view.cam.fov; cam.updateProjectionMatrix(); }
 const focus = view.cam.focus ? new THREE.Vector3(...view.cam.focus) : new THREE.Vector3(...view.cam.look);
 const render = () => { stage.render(focus.distanceTo(cam.position), focus); };
 render();
-window.BT = { ready: true, stage, render, jpg: (q = 0.9) => { render(); return canvas.toDataURL('image/jpeg', q); } };
+// animated views (view.frame(stage, t, THREE)): BT.frame(t) poses everything for time t and returns the frame
+const frame = (t, q = 0.85) => {
+  stage.reset(); view.frame(stage, t, THREE);
+  for (const c of Object.values(stage.chars)) c.finish(t, 0);
+  const cs = typeof view.cam === 'function' ? view.cam(t) : view.cam; cam.position.set(...cs.pos); cam.lookAt(new THREE.Vector3(...cs.look)); if (cs.fov) { cam.fov = cs.fov; cam.updateProjectionMatrix(); }
+  stage.render(new THREE.Vector3(...(cs.focus ?? cs.look)).distanceTo(cam.position), new THREE.Vector3(...(cs.focus ?? cs.look)));
+  return canvas.toDataURL('image/jpeg', q);
+};
+window.BT = { ready: true, stage, render, frame: view.frame ? frame : null, jpg: (q = 0.9) => { render(); return canvas.toDataURL('image/jpeg', q); } };
 
 function cutWall(mesh, { x = 0, w = 1.15, h = 2.12, axis = 'x' }) {
   // replaces a box wall mesh with an extruded copy that has a rectangular hole; same material and texture scale
