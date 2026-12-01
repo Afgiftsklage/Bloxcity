@@ -33,7 +33,7 @@ def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=Tr
 qs = [l.strip() for l in open(QF) if l.strip()]
 jobs = [(q, f) for q in qs for f in ('EgIYAQ%3D%3D', 'EgIIAw%3D%3D')]   # shorts filter, uploaded this week
 snapf = os.path.join(OUT, 'channel_snapshots.csv'); nichef = os.path.join(OUT, 'niche_dec.jsonl')
-last_snap = 0; backoff = 90
+last_snap = 0; backoff = int(os.environ.get("GAP", 90))
 while time.time() < STOP:
     if time.time() - last_snap > 3600:
         d = data(get('https://www.youtube.com/@tales_of_bloxcity/shorts')); out = []
@@ -48,10 +48,11 @@ while time.time() < STOP:
         if d is None:
             backoff = min(backoff * 2, 1800); log('blocked, backoff', backoff)
         else:
-            jobs.pop(0); backoff = 90; out = []; walk(d, out)
+            jobs.pop(0); backoff = int(os.environ.get("GAP", 90)); out = []; walk(d, out)
             with open(nichef, 'a') as fh:
                 for r in out:
                     if r['id'] and r['title']: fh.write(json.dumps({**r, 'q': q, 'filter': 'shorts' if f.startswith('EgIY') else 'week'}) + '\n')
             log(len(out), f[:4], q)
     time.sleep(backoff if jobs else 300)
+    if not jobs: break
 log('done')

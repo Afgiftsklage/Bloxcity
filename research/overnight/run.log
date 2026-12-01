@@ -29,3 +29,9 @@
 /home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
 01:01:20 blocked, backoff 180
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+01:04:21 20 EgIY caught santa at 3am
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+01:05:52 19 EgII caught santa at 3am
