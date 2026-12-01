@@ -63,7 +63,7 @@ What changed because of that:
 | The "who" check | Nobody can listen in the session, so the check is by timing: in L03 "who" lasts 0.27 s inside a 1.9 s line. Spelled out it would take about a second. |
 | Timings | `tools/align-words.py`, with the hand corrections of the room version carried over for L02, L06 and L10. |
 | Noses | As in the room version (hidden sphere, face-decal glow, point light), on all 20 characters, but only the three liars with lines carry a light; the crowd's glow is two shared lights, and the street lamps turn red with the brightest nose. In the crane shot the noses are scaled up 2.6–4× so they read from above. |
-| Natural movement | Every townsperson turns their head to whoever speaks, each with a different delay, shifts weight, sways and lets the arms swing a little. Pickle and Mum walk in with a real step cycle (legs against arms, two bobs per stride, lean, settle). The rig's own breathing, head drift and blinking run on top. |
+| Natural movement | Uses the town's shared movement kit, `web/src/town-life.js` (from the set library thread): `walk()` with planted feet for Pickle marching out and Mum stepping up, `idle()` for weight shifts and uneven arms on everybody, `chat()` for the two gossips, `react()` for sunglasses, nods and gasps. On top of that, every head turns to whoever speaks with its own delay and a little overshoot, the flash reaction ripples outward from the kid, and three people are not there at the start: the postie walks up the sidewalk, the artist crosses the street, the jogger runs in and stops. |
 | Lighting | `townDusk()` plus one soft fill light from the street side: the girl's face was almost black without it. Exposure, lamps and fill are set every frame in `base()` because the day rig is not reset per frame. |
 | Engine change | `web/src/main.js` now awaits `setup(stage, THREE)`, so an episode can call the library's lighting helpers. |
 | Music | The EP05 cue again, re-cut (sneak → comedy → stop → spooky → panic). |
@@ -82,7 +82,7 @@ What changed because of that:
 ## 6. What I am unsure about, and what to check before posting
 
 - **I could not listen to the voices.** Listen once, L03 first (the "who" line, and Pickle is a new voice), then L11–L13.
-- **Natural movement is judged from stills and the maths, not from watching it play.** If the crowd looks busy or floaty, the amounts are in `townsfolk()` (sway, turn delay) and `walk()`.
+- **Natural movement is judged from stills and the maths, not from watching it play.** If the crowd looks busy or floaty, the amounts are in `townsfolk()` (turn delay, reactions) and in `web/src/town-life.js` (`idle`, `walk`).
 - **No named characters.** The kid and the girl have no names in this version. If the town becomes a series they will need them.
 - The burn-out to white at the end is strong; lower the last `flash` in `noseState()` if it reads as a glitch.
 - The December research says "In this town" titles are weaker this month than last. This episode is the test of that.

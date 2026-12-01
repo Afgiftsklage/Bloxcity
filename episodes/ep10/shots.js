@@ -8,6 +8,7 @@
 import { seg, smooth, easeOut, backOut, lerp, sat, rad } from '../../web/src/engine/util.js';
 import { TOWN_SET, townDusk } from '../../web/src/lib-views.js';
 import { TOWN_CAST } from '../../web/src/town-cast.js';
+import * as life from '../../web/src/town-life.js';
 
 export const set = { ...TOWN_SET, bounds: { x: [-45, 45], y: [0.05, 40], z: [-30, 25] } };
 // the four who speak (keys = speakers in script.json) + sixteen who only react
@@ -120,7 +121,6 @@ const crowdOn = (n, j, t) => t >= NOD0 + j * NODSTEP;
 export function base(s, c) {
   const i = I[c.id], g = s.g = noseState(c);
   s.obj('ShopDoor_Pivot').rotation.y = i > I.who ? -1.6 : 0;
-  s.obj('TownFlagPivot').scale.x = 0.3;
   // noses
   const far = i === I.town ? 2.6 + 1.6 * c.u : i === I.nod ? 1.5 : 1;
   glow(s, 'kid', g.kid, c.T, far); glow(s, 'pickle', g.pickle, c.T, far); glow(s, 'mum', g.mum, c.T, far); glow(s, 'girl', 0, c.T);
@@ -147,45 +147,61 @@ export function base(s, c) {
   });
   // the ball: by the girl's feet until she picks it up, then in her hand, then on the ground again
   s.ball.visible = true; s.ball.position.set(G[0] + 0.36, 0.265, G[1] + 0.12);
+  for (const n of ['kid', 'girl', 'pickle', 'mum']) life.idle(s[n], c.T, {});      // weight shifts under the acted poses
   s.pickle.hide(); s.mum.hide();
   townsfolk(s, c);
 }
 // who everybody is looking at in each beat
 const LOOK = { hook: K, rule: G, who: P1, wind: K, bird: K, shades: K, ball: G, yours: K, cover: K, mum: M1, blame: K, sorry: K, notmad: P1, happy: M1, anybody: G, nod: G, town: G };
-// a walk cycle that reads as steps: legs and arms swing against each other, the body bobs twice per stride and leans into the walk; u = 0..1 of the way
-const walk = (t, u, rate = 9, stride = 30) => { const ph = t * rate, k = sin(sat(u) * PI) > 0 && u < 1 ? Math.min(1, 6 * u, 6 * (1 - u)) : 0;
-  return { legL: sin(ph) * stride * k, legR: -sin(ph) * stride * k, armL: [-sin(ph) * 22 * k + 4, 8, 0], armR: [sin(ph) * 22 * k + 4, 8, 0], lift: Math.abs(cos(ph)) * 0.025 * k, torso: [7 * k, sin(ph) * 4 * k, 0] }; };
 // ---- the sixteen: stand, watch, and react together
+// three of them are not standing there from the start: they walk (or jog) into the scene and stop to watch.  [path to the spot, speed m/s, start time s, gait]
+const ARRIVE = {
+  postie: [[[-2.6, -3.1], [-7.4, -3.0], SPOT.postie], 1.3, -0.6, 'walk'],
+  artist: [[[3.5, 3.6], [-11.6, 3.6], SPOT.artist], 1.15, -2.5, 'walk'],
+  jogger: [[[-36, 1.3], [-12.5, 1.1], SPOT.jogger], 3.0, 8.6, 'run'],
+};
 function townsfolk(s, c) {
-  const i = I[c.id];
+  const i = I[c.id], T = c.T;
+  life.townAmbient(s, T, { wind: 0, hour: 17.6 });
   CROWD.forEach((n, j) => {
-    const p = SPOT[n], f = faceTo(p, K), h = hash(j), tall = characters[n].height > 1.1;
-    // natural standing: everybody turns to whoever has the word (each a little later than the next), shifts weight, lets the arms hang and swing a little
-    const tg = LOOK[c.id] ?? K, tp = LOOK[ORDER[i - 1]] ?? K, d = 0.04 + 0.34 * h, turn = smooth(seg(c.t, d, d + 0.32 + 0.2 * hash(j + 5)));
+    const ch = s[n], p = SPOT[n], f = faceTo(p, K), h = hash(j), tall = characters[n].height > 1.1, wearing = s.shades[n]?.visible;
+    const arr = ARRIVE[n];
+    if (arr) {                                                       // still on the way: a real walk with planted feet, eyes already on the commotion
+      const tot = life.pathLength(arr[0]), d = life.travel(T, arr[2], arr[1], { accel: 0.5, stopAt: tot });
+      if (d < tot - 0.02) { life.walk(ch, arr[0], d, T, { gait: arr[3], look: d > tot - 6 ? [K[0], 1, K[1]] : null }); ch.expr({ eyes: 'open', brows: 'raised', mouth: 'flat' }); return; }
+    }
+    // standing, alive: weight shifts, uneven arms (town-life.js); the head turns to whoever has the word, everybody a little later than the next
+    ch.at(p[0], p[1], f); life.idle(ch, T, { mood: i >= I.yours && i <= I.blame ? 'nervous' : 'calm' });
+    const tg = LOOK[c.id] ?? K, tp = LOOK[ORDER[i - 1]] ?? K, d0 = 0.04 + 0.34 * h, turn = life.spring(c.t - d0, 7 + 3 * h, 6);
     const pitchTo = q => (q === K || q === G ? (tall ? -9 : 3) : (tall ? -1 : 12));
     const yaw = lerp(yawTo(p, f, tp, 58), yawTo(p, f, tg, 58), turn) * 0.9, pitch = lerp(pitchTo(tp), pitchTo(tg), turn);
-    const sway = sin(c.T * (0.5 + 0.3 * h) + j * 1.7), sw2 = sin(c.T * (0.8 + 0.25 * h) + j);
-    let pose = { armL: [3 * sw2, 6 + 4 * h, 0], armR: [-3 * sw2, 6 + 4 * hash(j + 3), 0], head: [pitch, yaw, 1.5 * sway], torso: [1.2 * sw2, yaw * 0.18, 2.2 * sway], legL: 1.5 * sway, legR: -1.5 * sway },
-      ex = { eyes: 'open', brows: 'raised', mouth: 'flat', look: [Math.max(-0.6, Math.min(0.6, -yaw / 90)), 0] };
-    const wearing = s.shades[n]?.visible;
-    if (i <= I.rule && (n === 'teen' || n === 'boss')) {            // the gossips talk to each other
-      const o = n === 'teen' ? SPOT.boss : SPOT.teen, ff = faceTo(p, o); s[n].at(p[0], p[1], ff).pose({ armL: [20 + 14 * sin(c.T * 5 + j), 20, 0], armR: [0, 8, 0], head: [n === 'teen' ? 8 : -6, 0, 4 * sin(c.T * 3)] }).expr({ eyes: 'happy', brows: 'raised', mouth: sin(c.T * 9 + j * 2) > 0 ? 'smile' : 'o' });
-      return;
+    let pose = { head: [pitch, yaw * 0.8, 0] }, ex = { eyes: 'open', brows: 'raised', mouth: 'flat', look: [Math.max(-0.6, Math.min(0.6, -yaw / 90)), 0] };
+    if (i <= I.rule && (n === 'teen' || n === 'boss')) {            // the gossips talk to each other, with their hands
+      if (n === 'teen') { s.teen.at(...SPOT.teen, 0); s.boss.at(...SPOT.boss, 0); life.idle(s.teen, T, {}); life.idle(s.boss, T, {}); life.chat(s.teen, s.boss, T); } return;
     }
-    if (i >= I.who && i < I.shades) ex = { eyes: j % 2 ? 'half' : 'open', brows: j % 3 ? 'skeptic' : 'raised', mouth: 'flat' };
-    if (i === I.shades && !wearing && SHADED.includes(n)) { const jj = SHADED.indexOf(n), up = sin(seg(c.t, SH0 + jj * SHSTEP - 0.22, SH0 + jj * SHSTEP + 0.2) * PI); pose.armR = [lerp(0, 112, up), lerp(6, -26, up), 0]; ex = { eyes: 'squint', brows: 'angry', mouth: 'flat' }; }
-    if (i >= I.shades && i <= I.mum) ex = wearing ? { eyes: 'half', brows: 'raised', mouth: j % 2 ? 'smirk' : 'flat' } : { eyes: 'squint', brows: 'worried', mouth: 'teeth' }, pose.armL = wearing ? pose.armL : [118, -26, 0];
-    if (i === I.blame) { const b = c.t >= c.w('it') + 0.3; if (b) { pose = { arms: [116, -26, 0], head: [tall ? 4 : 10, 0, 0], torso: [-12, 0, 0] }; ex = { eyes: 'wince', brows: 'worried', mouth: 'teeth' }; } else ex = { eyes: 'wide', brows: 'raised', mouth: 'o' }; }
-    if (i === I.sorry) ex = { eyes: 'open', brows: 'raised', mouth: c.t > c.w('sorry') + 0.3 ? 'smile' : 'flat' };
-    if (i === I.notmad || i === I.happy) ex = { eyes: 'open', brows: 'raised', mouth: 'smile' };
-    if (i === I.anybody) ex = { eyes: 'wide', brows: 'raised', mouth: 'flat' };
+    if (i === I.who && (n === 'teen' || n === 'boss')) life.react(ch, c.t, 0.05 + 0.2 * h, 'turn', { to: K, stay: true });
+    if (i >= I.who && i < I.shades) ex = { ...ex, eyes: j % 2 ? 'half' : 'open', brows: j % 3 ? 'skeptic' : 'raised' };
+    ch.pose(pose);
+    if (i === I.shades && SHADED.includes(n)) life.react(ch, c.t, SH0 + SHADED.indexOf(n) * SHSTEP - 0.3, 'sunglasses');
+    if (i >= I.shades && i <= I.mum) {
+      if (wearing) ex = { ...ex, eyes: 'half', mouth: j % 2 ? 'smirk' : 'flat' };
+      else { ex = { ...ex, eyes: 'squint', brows: 'worried', mouth: 'teeth' }; if (!(i === I.shades && SHADED.includes(n))) { const k = i === I.shades ? life.spring(c.t - 0.1 - 0.4 * h, 8, 5) : 1; ch.pose({ armL: [118 * k, -26 * k + 8, 0] }); } }   // no sunglasses: a hand in front of the eyes
+    }
+    if (i === I.blame) {                                             // the flash: everybody leans back and throws their arms up, nearest first
+      const u = c.t - (c.w('it') + 0.3) - 0.05 * Math.hypot(p[0] - K[0], p[1] - K[1]) - 0.12 * h;
+      if (u > 0) { const k = life.spring(u, 10, 5); ch.pose({ armL: [116 * k, -26 * k + 6, 0], armR: [116 * k, -26 * k + 6, 0], torso: [-13 * k, 0, 0], head: [pitch + 8 * k, yaw * 0.8, 0], legL: 7 * k, legR: 7 * k }); ex = { eyes: 'wince', brows: 'worried', mouth: 'teeth' }; }
+      else ex = { ...ex, eyes: 'wide', mouth: 'o' };
+    }
+    if (i === I.sorry) ex = { ...ex, mouth: c.t > c.w('sorry') + 0.3 + 0.3 * h ? 'smile' : 'flat' };
+    if (i === I.notmad || i === I.happy) ex = { ...ex, mouth: 'smile' };
+    if (i === I.anybody) ex = { ...ex, eyes: 'wide' };
     if (i === I.nod || i === I.town) {
-      const on = i === I.town || crowdOn(n, j, c.t), nod = i === I.nod && !on ? sin(Math.max(0, c.t - 0.12 - h * 0.15) * 13) * 12 * (1 - seg(c.t, NOD0 - 0.1, NOD0 + j * NODSTEP)) : 0;
-      pose.head = [(tall ? -4 : 8) + nod + (on ? 8 : 0), pose.head[1] * 0.5, 0];
+      const on = i === I.town || crowdOn(n, j, c.t), t0 = NOD0 + j * NODSTEP;
+      if (i === I.nod) { life.react(ch, c.t, 0.1 + 0.25 * h, 'nod'); life.react(ch, c.t, t0, 'gasp', { stay: true, amount: 0.7 }); }
+      else life.react(ch, c.t + 9, 0, 'gasp', { stay: true, amount: 0.7 });
       ex = on ? { eyes: 'wide', brows: 'raised', mouth: 'teeth', look: [0, 0.7] } : { eyes: 'happy', brows: 'raised', mouth: 'smile' };
-      if (on) pose.torso = [0, 0, tremble(c, 0.25)];
     }
-    s[n].at(p[0], p[1], f).pose(pose).expr(ex);
+    ch.expr(ex);
   });
 }
 const HIPS = { armL: [-8, 30, 0], armR: [-8, 30, 0] };
@@ -231,8 +247,9 @@ export const beats = [
     act(s, c) {
       const wi = c.w('window'), pt = backOut(seg(c.t, wi - 0.2, wi));
       s.obj('ShopDoor_Pivot').rotation.y = -1.6 * easeOut(seg(c.t, 0, 0.25));
-      const u = seg(c.t, 0, 0.55), wk = walk(c.t, u, 15, 32), arrive = backOut(seg(c.t, 0.45, 0.75));
-      show(s, 'pickle', mix2(P0, P1, smooth(u)), lerp(faceTo(P0, P1), FP, smooth(seg(c.t, 0.3, 0.6)))).pose({ ...wk, armL: u < 1 ? wk.armL : [lerp(4, -8, arrive), lerp(8, 30, arrive), 0], armR: pt > 0 ? [lerp(4, 96, pt), lerp(8, -40, pt), 0] : wk.armR, head: [-12, yawTo(P1, FP, K) * 0.8 * arrive, 0], torso: [lerp(wk.torso[0], 8, arrive), wk.torso[1], 0] })
+      const PP = [P0, P1], tot = life.pathLength(PP), d = life.travel(c.t, 0.05, 2.3, { accel: 0.25, stopAt: tot }), arrive = life.spring(c.t - 0.75, 9, 6);
+      s.pickle.group.visible = true; life.walk(s.pickle, PP, d, c.T, { gait: 'brisk', turn: (FP - faceTo(P0, P1)) * smooth(seg(d, tot - 0.5, tot)) });      // he marches out: planted feet, then settles
+      s.pickle.pose({ armL: d < tot ? undefined : [lerp(4, -8, arrive), lerp(8, 30, arrive), 0], armR: pt > 0 ? [lerp(4, 96, pt), lerp(8, -40, pt), 0] : undefined, head: [-12, yawTo(P1, FP, K) * 0.8 * sat(arrive), 0] })
         .expr({ eyes: 'half', brows: 'angry', mouth: 'flat', look: [0, 0.4] });
       kidCaught(s, c, P1, { armL: [-34, 8, 0], armR: [-34, 8, 0] }, { mouth: 'wobble' });
       girlWatch(s, c, { head: [10, yawTo(G, FG, P1), 0] }, { mouth: 'flat', brows: 'raised' }); mumWait(s, c);
@@ -300,8 +317,9 @@ export const beats = [
         .expr({ eyes: seen ? 'shock' : 'wide', brows: 'worried', mouth: 'flat', sweat: true, look: [seen ? -0.8 : 0.5 * sin(c.t * 9), seen ? 0.3 : -0.2] });
       ballIn(s.girl.at(G[0], G[1], FG), s).pose({ armL: [30, 8, 0], armR: [-8, 30, 0], head: [4, seen ? -30 : yawTo(G, FG, K) * 0.5, 0] }).expr({ eyes: 'half', brows: 'neutral', mouth: 'flat' });
       pickleStand(s, c);
-      const u = seg(c.t, 0.6, 1.3), w2 = walk(c.t, u, 13, 30), arr = smooth(seg(c.t, 1.15, 1.35));
-      show(s, 'mum', mix2(M0, M1, smooth(u)), lerp(faceTo(M0, M1), FM, smooth(seg(c.t, 1.0, 1.3)))).pose({ ...w2, armL: [lerp(w2.armL[0], -8, arr), lerp(8, 30, arr), 0], armR: [lerp(w2.armR[0], -8, arr), lerp(8, 30, arr), 0], head: [-12, yawTo(M1, FM, K) * 0.8, 0] }).expr({ eyes: 'half', brows: 'angry', mouth: 'flat', look: [0, 0.4] });
+      const MP = [M0, M1], tot = life.pathLength(MP), d = life.travel(c.t, 0.45, 1.6, { accel: 0.3, stopAt: tot }), arr = life.spring(c.t - 1.15, 9, 6);
+      s.mum.group.visible = true; life.walk(s.mum, MP, d, c.T, { gait: 'brisk', turn: (FM - faceTo(M0, M1)) * smooth(seg(d, tot - 0.5, tot)) });
+      s.mum.pose({ armL: d < tot ? undefined : [lerp(4, -8, sat(arr)), lerp(8, 30, sat(arr)), 0], armR: d < tot ? undefined : [lerp(4, -8, sat(arr)), lerp(8, 30, sat(arr)), 0], head: [-12, yawTo(M1, FM, K) * 0.8, 0] }).expr({ eyes: 'half', brows: 'angry', mouth: 'flat', look: [0, 0.4] });
     } },
   // 10 ─ Mum: "Did you break that window?"
   { id: 'mum', line: 'L08', pad: [0.2, 0.2], cuts: 2,
