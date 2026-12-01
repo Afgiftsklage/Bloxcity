@@ -159,7 +159,7 @@ def build(k):
             o.name = f'{pid}_{o.name}'
             if o.data: o.data.name = f'{pid}_{o.data.name}'
         LEG, T, _ = BUILD[build_]
-        cast[pid] = dict(model=f'lib/char_town_{pid}', scale=scale, skin=SK[skin], height=round((LEG[2] + T[2] + k.HEAD_H) * scale, 2))
-    js = '// Written by blender/library/townspeople.py: the town cast, ready for `export const characters = { ... }`.\n// height = standing height in metres at this scale.  Every entry is the full v1 rig: any of them can speak.\nexport const TOWN_CAST = ' + json.dumps(cast, indent=2) + ';\n'
+        cast[pid] = dict(model=f'lib/char_town_{pid}', scale=scale, skin=SK[skin], height=round((LEG[2] + T[2] + k.HEAD_H) * scale, 2), leg=round(LEG[2] * scale, 3), build=build_)
+    js = '// Written by blender/library/townspeople.py: the town cast, ready for `export const characters = { ... }`.\n// height = standing height in metres at this scale; leg = hip height (town-life.js uses it so feet do not slide).  Every entry is the full v1 rig: any of them can speak.\nexport const TOWN_CAST = ' + json.dumps(cast, indent=2) + ';\n'
     open(os.path.join(k.ROOT, 'web', 'src', 'town-cast.js'), 'w').write(js)
     return []

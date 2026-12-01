@@ -1,4 +1,5 @@
 import { TOWN_CAST } from './town-cast.js';
+import * as life from './town-life.js';
 // Camera setups for the library viewer (web/lib.html?view=<id>). One entry per asset thumbnail / smoke test.
 // Positions are stage metres; v1 Bean (scale 1) is 0.86 m tall.
 const night = (stage, THREE, extra = []) => {
@@ -76,6 +77,42 @@ export const VIEWS = {
   town_props: { set: TOWN_SET, chars: pick(['kid_pigtails', 'grandma']), props: [{ file: 'lib/prop_town_pack.glb', pos: [-4.2, 0, -6.6] }],
     setup(s, T) { townDay(s, T); s.kid_pigtails.at(-3.3, -7.6, 10); s.grandma.at(1.9, -7.7, -15); const g = s.lib.Sunglasses; s.grandma.head.add(g); g.position.set(0, 0.112, 0.152); g.rotation.set(0, 0, 0); },
     cam: { pos: [0.2, 1.5, -2.2], look: [0.2, 0.6, -6.9], fov: 62 } },
+  // TOWN LIFE (animated, node tools/render-lib-clip.mjs town_life): everyday street, then a ball goes through the shop window at 5.0 s
+  town_life: { set: TOWN_SET, chars: pick(CAST_IDS), props: [{ file: 'lib/prop_town_vehicles.glb', pos: [0, -50, 0] }, { file: 'lib/prop_town_pack.glb', pos: [0, -50, 0] }], duration: 9,
+    setup(s, T) { townDay(s, T, { wide: true }); s.fx.dof = false; for (const n of ['Car', 'Van', 'Bus', 'Bicycle', 'PigeonRoot', 'DogRoot', 'Ball', 'BalloonsRoot']) s.scene.attach(s.lib[n]); for (const n of ['Van', 'Bicycle']) s.lib[n].position.set(0, -50, 0); s.kid_backpack.hold('balloons', s.lib.BalloonsRoot, true, 'L'); s.lib.BalloonsRoot.position.set(0, -0.3, 0); s.lib.BalloonsRoot.scale.setScalar(0.8); },
+    frame(s, t, T) {
+      const B = 5.0, hit = t >= B, shop = [-11.2, 1.6, -5.2];
+      s.obj('ShopWindowBroken').visible = hit; s.obj('ShopWindowGlass').visible = !hit; life.townAmbient(s, t, { wind: 0.7 });
+      // traffic
+      life.drive(s.lib, 'Car', [[-40, 1.25], [30, 1.25]], life.travel(t, -3.2, 7.5, { accel: 1.5 }), t);
+      life.drive(s.lib, 'Bus', [[32, -1.25], [-40, -1.25]], life.travel(t, -1.0, 6.0, { accel: 1.5, stopAt: hit ? Math.min(72, life.travel(B, -1.0, 6.0, { accel: 1.5 }) + 7) : null }), t);
+      // walkers (they stop and turn when the window breaks)
+      const stopD = (v, t0) => life.travel(Math.min(t, B + 0.25), t0, v), walkOrStare = (ch, path, v, t0, gait, extra = {}) => { life.walk(ch, path, stopD(v, t0), t, { gait, moving: 1 - life.spring(t - B - 0.2, 0, 7) * 0 - (hit ? T.MathUtils.smoothstep(t, B, B + 0.4) : 0), ...extra });
+        if (hit) { life.react(ch, t, B + 0.15 + ch.seed * 0.3, 'turn', { to: [shop[0], shop[2]] }); } };
+      walkOrStare(s.postie, [[-19, -3.2], [-2, -3.2]], 1.3, -4.2, 'walk');
+      walkOrStare(s.grandma, [[-4.5, -3.9], [-16, -3.9]], 0.55, -6, 'shuffle');
+      walkOrStare(s.kid_pigtails, [[-3.2, -3.0], [-9.0, -2.9], [-9.4, -1.0]], 1.5, 0.0, 'skip');
+      walkOrStare(s.boss, [[-16, 3.4], [2, 3.4]], 1.6, -4.5, 'brisk');
+      walkOrStare(s.kid_backpack, [[-13.8, -2.9], [-6, -2.9]], 0.9, -1.5, 'walk', { carry: 'L' });
+      life.dog(s.lib, t, { at: [s.kid_backpack.group.position.x + 0.55, 0, s.kid_backpack.group.position.z + 0.35], heading: hit ? 60 : 90, dist: hit && t > B + 0.4 ? null : stopD(0.9, -1.5), excited: hit ? 1 : 0.4, sit: T.MathUtils.smoothstep(t, B + 0.6, B + 1.1) });
+      life.stroll(s.jogger, t, [[-30, 3.9], [12, 3.9]], { speed: 3.0, offset: 0.18 });
+      // people standing around
+      s.mum.at(-6.6, -3.7, 0); s.dad.at(-5.7, -3.5, 0); if (!hit) life.chat(s.mum, s.dad, t); else for (const c of [s.mum, s.dad]) { life.idle(c, t, { look: shop, attention: 1 }); life.react(c, t, B + 0.1 + c.seed * 0.3, 'turn', { to: [shop[0], shop[2]] }); }
+      s.officer.at(-13.2, -3.1, 100); life.idle(s.officer, t, { look: hit ? shop : null, attention: 1 }); if (hit) life.react(s.officer, t, B + 0.2, 'turn', { to: [shop[0], shop[2]] });
+      s.mayor.at(-8.2, -1.2 - 2.0, 200); life.idle(s.mayor, t, { mood: 'happy', look: hit ? shop : [-3, 1.5, 3], attention: hit ? 1 : 0.5 });
+      s.pickle.at(-9.3, -4.75, 0); life.idle(s.pickle, t, {}); if (hit) life.react(s.pickle, t, B + 0.5, 'facepalm', { hold: 2.5 });
+      s.florist.at(-14.6, -4.0, 130); life.idle(s.florist, t, { mood: 'calm' }); s.teen.at(-15.3, -3.2, 60); life.idle(s.teen, t, { mood: 'bored' });
+      s.kid_cap.at(-11.0, -1.7, 185); life.idle(s.kid_cap, t, { mood: hit ? 'nervous' : 'happy' }); if (!hit) s.kid_cap.pose({ armR: [T.MathUtils.lerp(-60, 110, T.MathUtils.smoothstep(t, 4.4, 4.9)), 10, 0], torso: [T.MathUtils.lerp(-8, 14, T.MathUtils.smoothstep(t, 4.5, 4.9)), 0, 0] }); else life.react(s.kid_cap, t, B + 0.9, 'hideFace', { hold: 3 });
+      for (const [id, x, z, f] of [['baker', -17.5, -3.8, 80], ['grandpa', -7.4, 3.3, 200], ['builder', -4.2, 3.5, 215], ['fishmonger', -12.6, 3.4, 170], ['artist', -1.8, -3.6, -80], ['kid_afro', -8.6, 3.9, 190]]) { s[id].at(x, z, f); life.idle(s[id], t, { look: hit ? shop : null, attention: 1 }); }
+      // the ball: thrown at 4.9, through the window at 5.0
+      const u = T.MathUtils.clamp((t - 4.88) / 0.14, 0, 1), bp = t < 4.88 ? [-10.75, 1.25, -1.95] : [T.MathUtils.lerp(-10.75, -11.9, u), 1.25 + 0.5 * Math.sin(u * 2.2), T.MathUtils.lerp(-1.95, -5.6, u)];
+      s.lib.Ball.position.set(...bp); s.lib.Ball.rotation.x = -t * 14; s.lib.Ball.visible = t > 4.3 && u < 1;
+      // reactions ripple out from the window
+      const crowd = CAST_IDS.filter(i => !['kid_cap', 'pickle', 'jogger'].includes(i));
+      if (hit) { life.crowdReact(s, crowd, t, B + 0.05, 'gasp', [shop[0], shop[2]], { hold: 0.9 }); life.crowdLook(s, crowd, t, B + 0.3, shop); }
+      life.pigeon(s.lib, t, { at: [-9.6, 0, -2.1], heading: 140, peck: !hit, fly: (t - B - 0.05) / 1.6 });
+    },
+    cam: t => ({ pos: [-6.3 - t * 0.05, 1.55, 1.9 - t * 0.06], look: [-10.3, 1.15, -4.0], fov: 56 }) },
   town_park: { set: TOWN_SET, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [35.8, 1.7, 5.5], look: [36.5, 1.6, 16], fov: 60 } },
   town_sweep_east: { set: TOWN_SET, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [0, 1.5, 0], look: [40, 2.5, 0], fov: 55 } },
   town_sweep_west: { set: TOWN_SET, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [0, 1.5, 0], look: [-40, 2.5, 0], fov: 55 } },

@@ -44,6 +44,17 @@ export const characters = { pickle: TOWN_CAST.pickle, kid: TOWN_CAST.kid_cap, mu
 
 Every townsperson is the full v1 rig with the standard head, so `pose()`, `expr()`, the face decal and lip sync work on all of them: any of them can speak. Adults have real adult proportions instead of being scaled-up kids. The map, named parts and materials are in the manifest and at the top of `blender/library/town.py`. Pickle's shop is the hero: real interior, hinged door, and a window pane that swaps to a broken one. `stage.js` takes `set.far` for the long views.
 
+### Natural movement (`web/src/town-life.js`)
+
+Movement helpers for the v1 rig and the town props. All are pure functions of time, called every frame after `stage.reset()`.
+
+- `walk(ch, path, dist, t, { gait })`: the step phase comes from the distance walked and the hips drop with the leg angle, so feet do not slide. Gaits: `shuffle`, `walk`, `brisk`, `skip`, `run`, `sneak`. `travel(t, t0, speed)` gives the distance with a soft start and stop. `stroll()` loops background people.
+- `idle(ch, t, { look, mood })`: weight shifts, uneven arms, eased glances (moods `calm`, `bored`, `nervous`, `happy`). `chat(a, b, t)` and `talkGesture()` for talking with hands.
+- `react(ch, t, t0, kind)`: gasp, leanBack, nod, shake, wave, cheer, shrug, point, laugh, facepalm, hideFace, jump, turn (head first, body after), sunglasses. `crowdReact()` and `crowdLook()` ripple a reaction through a crowd with human delays.
+- `drive()`, `bicycle()`, `pigeon()` (head-bob walk, peck, fly off), `dog()` (trot, wag, sit, sniff), `balloons()`, `townAmbient()` (flag, fountain, clock, bunting).
+
+Every character moves a little differently (stride, bounce, timing come from its name). Example: the `town_life` view in `web/src/lib-views.js`; render it with `node tools/render-lib-clip.mjs town_life`.
+
 ## Using an asset in an episode
 
 ```js

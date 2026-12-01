@@ -6,8 +6,9 @@ import { rad, wobble, hash } from './util.js';
 export const DIM = { LEG_H: 0.30, TORSO_H: 0.30, HEAD_R: 0.145, HEAD_H: 0.25 };   // keep in sync with blender/build_assets.py
 
 export class Character {
-  constructor(name, gltf, { scale = 1, skin = '#F7C59A', head = null } = {}) {
+  constructor(name, gltf, { scale = 1, skin = '#F7C59A', head = null, leg = null, height = null } = {}) {
     this.name = name; this.scale = scale;
+    this.leg = leg ?? DIM.LEG_H * scale; this.height = height ?? (DIM.LEG_H + DIM.TORSO_H + DIM.HEAD_H) * scale;      // hip height and standing height in metres (town-life.js)
     this.headH = head ? head.h : DIM.HEAD_H; this.headR = head ? Math.max(head.w, head.h) * 0.62 : 0.16;      // head = { type:'box', w, h, d } for block-style characters
     this.group = new THREE.Group(); this.group.name = 'char_' + name; this.group.add(gltf.scene); this.group.scale.setScalar(scale);
     const g = n => gltf.scene.getObjectByName(n);
