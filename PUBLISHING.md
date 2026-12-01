@@ -13,8 +13,23 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 | — | She said "don't open the box"… so the whole city chased me | 291 | 2026-11-28 |
 | EP04 | *(see episodes/ep04/publish.md; add the posted title and views)* | | |
 | EP05 | *(not posted yet; see episodes/ep05/publish.md)* | | |
+| EP06 | *(not posted yet; see episodes/ep06/publish.md)* | | |
 
 Owner update 2026-11-30: the channel did ~50K views in the 48 hours before EP05 was made (per-episode split not recorded; fill in the table above).
+
+### YouTube Studio snapshot, last 10 Shorts (owner's "Ask Studio" summary, 2026-12-01)
+| Short | Views | Stayed to watch | Avg % viewed |
+|---|---|---|---|
+| When your sister steals your cookies EVERY night 😭🍪 | ~30K | 81.8 % | 99 % |
+| When your sister blames EVERYTHING on you 😭 | 22K+ | 82.5 % | |
+| He touched the cake at 3 AM… 😳🍰 (EP01) | 14.1K+ | 80.5 % | 93 % |
+| In This Town, a Monster Copies Your MOM'S Voice 😨🚪 | ~13.9K | | 95.7 % |
+| POV: You sneak video games at 3 AM 🎮😭 (EP05) | | 75.2 % | |
+| The ghost came back!!! | | 31.3 % | |
+
+Two patterns win: **sister rivalry** (stealing snacks, shifting blame) and **3 AM / eerie tension** in one room; 55–60 s is watched almost to the end.
+EP06 combines them (sister + cookie + 3 AM). Ideas from the same summary not made yet: "POV your sister tries to frame you using a fake security camera",
+"In this town a monster copies your SISTER'S voice outside your bedroom door" (~45 s).
 
 What the channel's own numbers say so far: the one-room night story with a clear forbidden thing + a fake-out (EP01) wins by a mile;
 long and fast multi-location stories (EP03) and vague titles ("Breaking the window") do worst.
