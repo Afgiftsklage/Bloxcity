@@ -83,6 +83,7 @@ def pbr(name, tex, tint=None):
     return m
 
 # ---------------------------------------------------------------- mesh helpers
+BEVEL_SEGS = 3     # big sets (the town) drop this to 1 to keep the vertex count down
 col = None
 def new_collection(name):
     global col
@@ -107,7 +108,7 @@ def finish(name, bm, mat, loc, parent, bevel, tile=1.0, rot=None, uv=True, bevel
     for m in (mat if isinstance(mat, (list, tuple)) else [mat]): me.materials.append(m)
     for p in me.polygons: p.use_smooth = smooth
     if bevel > 0:
-        md = ob.modifiers.new('bevel', 'BEVEL'); md.width = bevel; md.segments = 3
+        md = ob.modifiers.new('bevel', 'BEVEL'); md.width = bevel; md.segments = BEVEL_SEGS
         md.limit_method = 'ANGLE'; md.angle_limit = math.radians(bevel_angle)
     wn = ob.modifiers.new('wn', 'WEIGHTED_NORMAL'); wn.keep_sharp = False; wn.weight = 100
     if parent: ob.parent = parent
@@ -442,4 +443,54 @@ def forest(name, items, mat, parent=None, segs=7):
         for k_, (rr, hh, yy) in enumerate([(r, h * 0.55, h * 0.18), (r * 0.75, h * 0.5, h * 0.42), (r * 0.48, h * 0.42, h * 0.66)]):
             m = Matrix.Translation(P(x, yy + hh / 2, z))
             bmesh.ops.create_cone(bm, cap_ends=True, segments=segs, radius1=rr, radius2=0, depth=hh, matrix=m)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return finish(name, bm, mat, (0, 0, 0), parent, 0, uv=False, smooth=False)
+
+# ---------------------------------------------------------------- big-set helpers (town)
+def merge(name, objs, sharp=35):
+    """Bake modifiers + transforms of many objects into ONE mesh (one draw call per material).  The originals are removed."""
+    import numpy as np
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    bm = bmesh.new(); mats = []
+    for o in objs:
+        if o.type != 'MESH': continue
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world)
+        idx = []
+        for m in me.materials:
+            if m not in mats: mats.append(m)
+            idx.append(mats.index(m))
+        if idx and len(me.polygons):
+            a = np.empty(len(me.polygons), dtype=np.int32); me.polygons.foreach_get('material_index', a)
+            a = np.array(idx, dtype=np.int32)[np.clip(a, 0, len(idx) - 1)]; me.polygons.foreach_set('material_index', a)
+        bm.from_mesh(me); bpy.data.meshes.remove(me)
+    out = bpy.data.meshes.new(name + 'Mesh'); bm.to_mesh(out); bm.free()
+    for m in mats: out.materials.append(m)
+    cn = out.attributes.get('custom_normal')
+    if cn: out.attributes.remove(cn)        # weighted-normal data goes bad on cone tips; angle-based sharp edges instead
+    for p in out.polygons: p.use_smooth = True
+    out.set_sharp_from_angle(angle=math.radians(sharp))
+    ob = bpy.data.objects.new(name, out); col.objects.link(ob)
+    for o in objs: bpy.data.objects.remove(o, do_unlink=True)
+    return ob
+
+def prism(name, w, d, rise, loc, mat, parent=None):
+    """Solid triangular prism (attic under a gable roof): length w along stage x, base d along stage z, apex `rise` up.  loc = base centre (stage)."""
+    bm = bmesh.new()
+    a = [bm.verts.new(p) for p in [(-w / 2, -d / 2, 0), (-w / 2, d / 2, 0), (-w / 2, 0, rise)]]
+    b = [bm.verts.new(p) for p in [(w / 2, -d / 2, 0), (w / 2, d / 2, 0), (w / 2, 0, rise)]]
+    bm.faces.new(a); bm.faces.new(list(reversed(b)))
+    for i in range(3): j = (i + 1) % 3; bm.faces.new((a[i], b[i], b[j], a[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return finish(name, bm, mat, P(*loc), parent, 0, smooth=False)
+
+def text(name, body, size, loc, mat, parent=None, extrude=0.02, rot=(math.pi / 2, 0, 0)):
+    """3D lettering (Blender's built-in font), centred on loc (BLENDER space).  Default rot faces stage +z."""
+    cu = bpy.data.curves.new(name + 'Cu', 'FONT'); cu.body = body; cu.size = size; cu.extrude = extrude
+    cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.resolution_u = 3
+    tmp = bpy.data.objects.new(name + 'Tmp', cu); col.objects.link(tmp); bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp, do_unlink=True); bpy.data.curves.remove(cu)
+    ob = bpy.data.objects.new(name, me); col.objects.link(ob); me.materials.append(mat)
+    ob.location = loc; ob.rotation_euler = rot
+    if parent: ob.parent = parent
+    return ob

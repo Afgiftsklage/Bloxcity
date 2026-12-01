@@ -41,7 +41,7 @@ export class Stage {
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = this.exposure = day ? D.exposure : Q.exposure; r.outputColorSpace = THREE.SRGBColorSpace;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = this.scene = new THREE.Scene(); scene.background = new THREE.Color('#05060c');
-    this.camera = new THREE.PerspectiveCamera(Q.camera.fov, W / H, Q.camera.near, Q.camera.far);
+    this.camera = new THREE.PerspectiveCamera(Q.camera.fov, W / H, Q.camera.near, set.far ?? Q.camera.far);      // set.far: big outdoor sets (the town) see further than the room
 
     const gl = new GLTFLoader(), load = f => gl.loadAsync('/models/' + f);
     const [room, hdr, ...chars] = await Promise.all([load(set.model ?? 'room.glb'), new RGBELoader().loadAsync('/' + (day ? D.hdri.file : Q.hdri.file)), ...Object.entries(charDefs).map(([n, d]) => load(`${d.model ?? 'char_' + n}.glb`))]);

@@ -12,8 +12,9 @@ const browser = await chromium.launch({ executablePath: exe, args: ['--use-gl=an
 fs.mkdirSync('web/public/models/lib/thumbs', { recursive: true });
 for (const id of ids) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  page.on('pageerror', e => console.error('PAGE ERROR', id, e.message)); page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
-  const t0 = Date.now(); await page.goto(`${base}?view=${id}`); await page.waitForFunction(() => window.BT?.ready, null, { timeout: 120000 });
+  let failed = null; page.on('pageerror', e => { console.error('PAGE ERROR', id, e.message); failed = e; }); page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
+  const t0 = Date.now(); await page.goto(`${base}?view=${id}`); for (let i = 0; i < 480 && !failed && !(await page.evaluate(() => !!window.BT?.ready)); i++) await page.waitForTimeout(500);
+  if (failed) { await page.close(); continue; }
   const d = await page.evaluate(() => BT.jpg(0.9)); fs.writeFileSync(`web/public/models/lib/thumbs/${id}.jpg`, Buffer.from(d.split(',')[1], 'base64'));
   console.log(id, 'rendered in', Date.now() - t0, 'ms'); await page.close();
 }
