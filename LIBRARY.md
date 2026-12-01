@@ -23,6 +23,27 @@ Reusable sets, props and character variants for December and beyond, built in Bl
 
 `room.glb` and `street.glb` are untouched.
 
+## The town ("In This Town" universe, built 2026-12-01)
+
+A whole toy town in one set, in a new flat-colour look: Main Street, two cross streets, a square with a fountain, a town hall with a clock tower, five shops, about 45 houses, a park, and houses, forest and hills all the way round so no camera angle shows a world edge (also from 30 m up).
+
+| Asset | File | Thumbnail |
+|---|---|---|
+| Town set | `lib/set_town.glb` | `thumbs/town_*.jpg` |
+| 20 townspeople (shopkeeper, baker, postie, officer, mayor, grandma, grandpa, builder, florist, teen, jogger, boss, dad, mum, fishmonger, artist, 4 kids) | `lib/char_town_<id>.glb` | `thumbs/town_cast_a.jpg`, `town_cast_b.jpg` |
+| Car, van, bus, bicycle, scooter, ice cream cart | `lib/prop_town_vehicles.glb` | `thumbs/town_vehicles.jpg` |
+| Pigeon, dog, ball, sunglasses, balloons, shopping bag, newspaper, cone, ice cream, crate, trolley, suitcase, skateboard, kite, stall | `lib/prop_town_pack.glb` | `thumbs/town_props.jpg` |
+
+```js
+import { TOWN_SET, townDay, townDusk } from '../../web/src/lib-views.js';
+import { TOWN_CAST } from '../../web/src/town-cast.js';
+export const set = TOWN_SET;                                   // day lighting, camera far 260
+export const characters = { pickle: TOWN_CAST.pickle, kid: TOWN_CAST.kid_cap, mum: TOWN_CAST.mum, officer: TOWN_CAST.officer };
+// once after init: townDay(stage, THREE, { broken: true })    or townDusk(stage, THREE, { lampColor: '#ff5a4a' })
+```
+
+Every townsperson is the full v1 rig with the standard head, so `pose()`, `expr()`, the face decal and lip sync work on all of them: any of them can speak. Adults have real adult proportions instead of being scaled-up kids. The map, named parts and materials are in the manifest and at the top of `blender/library/town.py`. Pickle's shop is the hero: real interior, hinged door, and a window pane that swaps to a broken one. `stage.js` takes `set.far` for the long views.
+
 ## Using an asset in an episode
 
 ```js
