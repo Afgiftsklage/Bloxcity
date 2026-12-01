@@ -1,4 +1,4 @@
-# EP09 — how this episode was made
+# EP10 — how this episode was made
 
 Written by Claude in the session that made the episode (1 December 2026). The brief came from the December calendar (`research/dec-calendar/`, 4 Dec):
 *"In this town every lie lights your nose red. Bean blames Dottie for the mess and glows like a lamp. Twist: Mom's nose at the end."*

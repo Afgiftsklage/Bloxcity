@@ -42,7 +42,7 @@ for (const b of beats) {
     const setup = i % b.shots.length, rep = Math.floor(i / b.shots.length);
     tl.shots.push({ i: shotIndex++, beat: b.id, setup, rep, start: q(start + cuts[i]), end: q(start + cuts[i + 1]) });
   }
-  const at = a => { if (typeof a !== 'string') return a < 0 ? dur + a : a;          // 'w:word' = when that word starts; 'w:word+0.3' / 'w:word-0.1' = offset from it (EP09)
+  const at = a => { if (typeof a !== 'string') return a < 0 ? dur + a : a;          // 'w:word' = when that word starts; 'w:word+0.3' / 'w:word-0.1' = offset from it (EP10)
     const [, word, off] = a.match(/^w:([a-z0-9]+)([+-][\d.]+)?$/) || [null, a.slice(2), null];
     return (bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === word)?.start ?? 0) + (off ? +off : 0); };
   for (const s of b.sfx || []) tl.cues.push({ ...s, t: +(start + at(s.at)).toFixed(3), beat: b.id });

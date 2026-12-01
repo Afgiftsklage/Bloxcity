@@ -1,9 +1,9 @@
 {
-  "id": "ep09",
+  "id": "ep10",
   "title": "In This Town, Your NOSE Glows When You Lie",
   "fps": 30,
   "tts_model": "eleven_v4",
-  "style_note": "Dec 4 slot of the December calendar (research/dec-calendar/ideas.json on PR #4): evergreen format test 1, a second 'In This Town' rule. EP01 recipe (toy characters, cozy room at night, pitched-up voices, normal speed), no title card. See episodes/ep09/MAKING_OF.md.",
+  "style_note": "Dec 4 slot of the December calendar (research/dec-calendar/ideas.json on PR #4): evergreen format test 1, a second 'In This Town' rule. EP01 recipe (toy characters, cozy room at night, pitched-up voices, normal speed), no title card. See episodes/ep10/MAKING_OF.md.",
   "characters": {
     "bean": {
       "voice_id": "TX3LPaxmHKxFdv7VOQHJ",

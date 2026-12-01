@@ -62,7 +62,7 @@ export class Face {
       g.addColorStop(0, `rgba(255,95,110,${0.55 * s.blush})`); g.addColorStop(1, 'rgba(255,95,110,0)');
       c.fillStyle = g; c.fillRect(cx + sx * 215 - 70, 248, 140, 140);
     }
-    if (s.glow > 0) {                                    // red light around a glowing nose (EP09): painted on the decal so it follows the curve of the face
+    if (s.glow > 0) {                                    // red light around a glowing nose (EP10): painted on the decal so it follows the curve of the face
       const y = 285, r = 70 + 190 * s.glow, g = c.createRadialGradient(cx, y, 8, cx, y, r);
       g.addColorStop(0, 'rgba(255,0,0,0.85)'); g.addColorStop(0.3, 'rgba(255,0,0,0.42)'); g.addColorStop(0.65, 'rgba(255,0,0,0.12)'); g.addColorStop(1, 'rgba(255,0,0,0)');
       c.fillStyle = g; c.fillRect(cx - r, y - r, r * 2, r * 2);

@@ -1,4 +1,4 @@
-# EP09 — In This Town, Your NOSE Glows When You Lie
+# EP10 — In This Town, Your NOSE Glows When You Lie
 Rules and data behind these choices: [PUBLISHING.md](../../PUBLISHING.md) and [research/2026-12-overnight-findings.md](../../research/2026-12-overnight-findings.md).
 How and why this episode was made: [MAKING_OF.md](MAKING_OF.md).
 

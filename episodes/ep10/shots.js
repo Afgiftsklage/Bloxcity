@@ -1,4 +1,4 @@
-// EP09 — "In This Town, Your NOSE Glows When You Lie"  (EP01 recipe: toy characters, the cozy room at night, ~41 s, no title card)
+// EP10 — "In This Town, Your NOSE Glows When You Lie"  (EP01 recipe: toy characters, the cozy room at night, ~41 s, no title card)
 // Pure data + pose functions (no three.js imports) so the same file drives the renderer and tools/retime.mjs.
 // Each beat: { id, line | dur, shots:[camera setups], act(stage, ctx), sfx:[{at,name,gain}], music }
 //   ctx: t (s since beat start), u (0..1), dur, T (absolute s), w('word', nth) -> beat-local time of that word, level(name) -> voice loudness 0..1
