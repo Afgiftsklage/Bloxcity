@@ -12,3 +12,20 @@
 /home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
 21:21:15 20 EgIY roblox santa story shorts
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+21:22:46 20 EgII roblox santa story shorts
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+21:24:17 20 EgIY christmas animation story shorts
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+21:25:48 20 EgII christmas animation story shorts
+/home/user/Bloxcity/research/overnight/overnight.py:41: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ts = datetime.datetime.utcnow().isoformat(timespec='minutes')
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+01:01:19 snapshot 10
+/home/user/Bloxcity/research/overnight/overnight.py:32: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  def log(*a): print(datetime.datetime.utcnow().strftime('%H:%M:%S'), *a, flush=True)
+01:01:20 blocked, backoff 180
