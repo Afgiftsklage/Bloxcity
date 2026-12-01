@@ -1,0 +1,36 @@
+{
+  "id": "dec02",
+  "title": "When your sister finds the advent calendar FIRST",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "2 Dec main story from research/dec-calendar (PR #4). EP01 recipe (toy characters, cozy room at night, pitched-up voices, normal speed, Mom catches them), ~45 s, no title card. See episodes/dec02/MAKING_OF.md.",
+  "characters": {
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5), a new 60 s playful Christmas cue made for the December videos (900 credits); a copy is in the project files as music/xmas_cue_01_playful_60s.mp3. Sleigh bells and hits are synthesised effects.",
+    "cues": {
+      "xmas": 0,
+      "finale": { "endAt": 58.2 }
+    }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "bean", "tts": "[shocked] [high voice] Dottie! It's only December SECOND!", "caption": "Dottie! It's only December SECOND!" },
+    { "id": "L02", "speaker": "dottie", "tts": "[mouth full, mumbling] [high voice] I got hungry.", "caption": "I got hungry" },
+    { "id": "L03", "speaker": "bean", "tts": "[outraged] [high voice] You ate ALL of them?!", "caption": "You ate ALL of them?!" },
+    { "id": "L04", "speaker": "dottie", "tts": "[proud] [high voice] No! I saved you ONE.", "caption": "No! I saved you ONE" },
+    { "id": "L05", "speaker": "bean", "tts": "[amazed] [high voice] Twenty-FOUR! The BIG one!", "caption": "Twenty-FOUR! The BIG one!" },
+    { "id": "L06", "speaker": "bean", "tts": "[straining, frustrated] [high voice] Why won't it OPEN?!", "caption": "Why won't it OPEN?!" },
+    { "id": "L07", "speaker": "dottie", "tts": "[matter-of-fact] [high voice] I tried. I even BIT it.", "caption": "I tried. I even BIT it" },
+    { "id": "L08", "speaker": "bean", "tts": "[suspicious, hushed] [high voice] Wait... is that a LOCK?", "caption": "Wait is that a LOCK?" },
+    { "id": "L09", "speaker": "mom", "tts": "[sweetly, teasing] Looking for THIS?", "caption": "Looking for THIS?" },
+    { "id": "L10", "speaker": "dottie", "tts": "[awestruck] [high voice] Whoa...", "caption": "Whoa" },
+    { "id": "L11", "speaker": "mom", "tts": "[smug] Moms ALWAYS find it first.", "caption": "Moms ALWAYS find it first" },
+    { "id": "L12", "speaker": "bean", "tts": "[screaming] [high voice] NOOOO!", "caption": "NOOOO!" },
+    { "id": "L13", "speaker": "dottie", "tts": "[screaming] [high voice] NOOOO!", "caption": "NOOOO!" },
+    { "id": "L14", "speaker": "mom", "tts": "[stern, mouth full] Now... who ate the other twenty-three?", "caption": "Now who ate the other twenty-three?" }
+  ]
+}
