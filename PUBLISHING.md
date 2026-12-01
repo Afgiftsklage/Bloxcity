@@ -3,35 +3,42 @@
 Read this before naming and posting an episode, and **update it after every episode** (channel results table + anything learned).
 Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube and Instagram text (template at the bottom).
 
-## Channel results (Tales of Bloxcity, YouTube Studio via Windsor.ai)
-Pulled 2026-12-01 with the per-episode check below. **Views / Likes** are lifetime counts at pull time (YouTube Data API, near real time).
-**Avg watched, Engaged, Shares, Subs** are YouTube Analytics totals, which lag 2–3 days: on 2026-12-01 they only covered days up to 2026-11-28,
-so videos posted after that show "pending" until the next check.
+## Channel results (Tales of Bloxcity, YouTube Studio)
+Pulled **2026-12-01 17:20 CET from YouTube Studio** (exported by hand while Windsor.ai catches up). **Views, Likes, Stayed to watch, Subs** are live.
+**Avg viewed, Engaged views, Shares** only run through 2026-11-30 in Studio, so the two 12-01 uploads show "pending".
+Raw export with premise notes and links: `research/2026-12-01-studio-shorts.csv`.
+The earlier Windsor pull covered days only up to 11-28 and undercounted the 11-28 video (85 % watched, 2,343 engaged); once complete, the two sources agree.
 
-| Ep | Title as posted | Posted | Length | Views | Likes | Avg watched | Engaged views | Shares | Subs gained | Score |
-|---|---|---|---|---|---|---|---|---|---|---|
-| — | When your sister steals your cookies EVERY night 😭🍪 | 11-29 | 0:58 | 29.7K | 474 | pending | pending | pending | pending | pending |
-| — | When your sister blames EVERYTHING on you 😭 | 11-28 | 1:01 | 22.2K | 174 | 57.1 s · **85 %** | 2,343 | 0 | 16 | strong |
-| — | In This Town, a Monster Copies Your MOM'S Voice 😨🚪 | 11-29 | 0:43 | 15.4K | 158 | pending | pending | pending | pending | pending |
-| EP01 | He touched the cake at 3 AM… 😳🍰 | 11-27 | 0:58 | 14.1K | 111 | 61.7 s · **92 %** | 6,936 | 1 | 13 | strong |
-| EP05 | POV: You sneak video games at 3 AM 🎮😭 | 11-30 | 1:09 | 3.2K | 40 | pending | pending | pending | pending | pending |
-| — | There is a Ghost in Grandma's house! | 11-26 | 0:31 | 2.9K | 21 | 24.8 s · **72 %** | 1,542 | 0 | 4 | ok |
-| — | The ghost came back!!! | 11-26 | 0:31 | 1.6K | 20 | 25.0 s · **65 %** | 508 | 4 | 6 | ok |
-| EP03 | Breaking the window | 11-27 | 1:24 | 1.2K | 15 | 47.8 s · **50 %** | 472 | 0 | 1 | weak |
-| — | When your sister eats your hidden cake 😭🍰 | 11-30 | 1:08 | 1.1K | 11 | pending | pending | pending | pending | pending |
-| EP07 | When your sister finds the HIDDEN presents 😭🎁 | 12-01 | 0:48 | 923 | 18 | pending | pending | pending | pending | pending |
-| — | She said "don't open the box"… so the whole city chased me | 11-27 | 1:19 | 766 | 14 | 39.6 s · **45 %** | 288 | 0 | 1 | weak |
-| EP06 | POV: You ate your sister's SECRET cookie 🍪😭 | 12-01 | 0:54 | 664 | 25 | pending | pending | pending | pending | pending |
+| Ep | Title as posted | Posted | Length | Views | Likes (rate) | Stayed to watch | Avg viewed | Engaged views | Shares | Subs gained | Score |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | When your sister steals your cookies EVERY night 😭🍪 | 11-29 | 0:58 | 29.8K | 474 (1.6 %) | **81.8 %** | 57 s · **99 %** | 15,640 | 5 | 106 | strong |
+| — | When your sister blames EVERYTHING on you 😭 | 11-28 | 1:01 | 22.3K | 174 (0.8 %) | **82.4 %** | 59 s · **97 %** | 11,621 | 1 | 39 | strong |
+| — | In This Town, a Monster Copies Your MOM'S Voice 😨🚪 | 11-29 | 0:43 | 16.0K | 159 (1.0 %) | **73.8 %** | 41 s · **96 %** | 6,941 | 3 | 33 | strong |
+| EP01 | He touched the cake at 3 AM… 😳🍰 | 11-27 | 0:58 | 14.1K | 111 (0.8 %) | **80.5 %** | 53 s · **93 %** | 7,473 | 1 | 14 | strong |
+| EP05 | POV: You sneak video games at 3 AM 🎮😭 | 11-30 | 1:09 | 3.7K | 40 (1.1 %) | **78.8 %** | 52 s · 77 % | 1,506 | 0 | 6 | ok |
+| — | There is a Ghost in Grandma's house! | 11-26 | 0:31 | 2.9K | 21 (0.7 %) | 63.7 % | 22 s · 73 % | 1,608 | 0 | 4 | weak |
+| — | The ghost came back!!! | 11-26 | 0:31 | 1.6K | 20 (1.2 %) | 31.3 % | 20 s · 66 % | 556 | 4 | 6 | weak |
+| EP06 | POV: You ate your sister's SECRET cookie 🍪😭 | 12-01 | 0:54 | 1.3K | 29 (2.2 %) | 66.2 % | pending | pending | pending | 6 | early: fails swipe gate |
+| EP03 | Breaking the window | 11-27 | 1:24 | 1.2K | 15 (1.3 %) | 45.2 % | 43 s · 52 % | 532 | 0 | 1 | weak |
+| EP07 | When your sister finds the HIDDEN presents 😭🎁 | 12-01 | 0:48 | 1.2K | 18 (1.5 %) | 51.9 % | pending | pending | pending | 4 | early: fails swipe gate |
+| — | When your sister eats your hidden cake 😭🍰 | 11-30 | 1:08 | 1.1K | 11 (1.0 %) | 58.3 % | 40 s · 59 % | 574 | 1 | 1 | weak |
+| — | She said "don't open the box"… so the whole city chased me | 11-27 | 1:19 | 771 | 14 (1.8 %) | 56.8 % | 34 s · 44 % | 418 | 0 | 1 | weak |
 
-EP04 (Tooth Fairy) is not on the channel yet. Comments are near zero on every video (max 5), so they are left out of the table.
+EP04 (Tooth Fairy) and EP08 (Santa) are not on the channel yet. Comments are near zero on every video (max 5), so they are left out.
+"Stayed to watch" is Studio's Shorts *viewed vs. swiped away* figure; Windsor cannot fetch it, so it has to come from Studio.
+EP06 and EP07 had been live only 2.5 and 4.8 hours at the pull, so their rows are an early read.
 
-What the analytics add: **average % watched is the clearest split.** The two videos above 85 % are the two that took off;
-the two below 50 % (the long, multi-location EP03 and "don't open the box", both over 1:15) stalled under 1.3K.
-About half of all views count as engaged on every video, so that ratio doesn't separate winners from losers. Shares are almost zero everywhere.
-Subscribers per engaged view were highest on the short ghost sequel and the sister video, lowest on the 3 AM cake video.
-
-What the channel's own numbers say so far: the one-room night story with a clear forbidden thing + a fake-out (EP01) wins by a mile;
-long and fast multi-location stories (EP03) and vague titles ("Breaking the window") do worst.
+**What the numbers say**
+- **Two gates decide a video, and every hit passed both.** The four videos above 14K all have *stayed to watch* ≥ 73 % **and** *avg viewed* ≥ 93 %.
+  Every video under 3K has stayed to watch ≤ 66 %. EP05 is the one in between: people stayed (79 %) but only watched 77 % of a 69 s video, and it stalled at 3.7K.
+- **Stayed to watch is the early warning.** It shows within hours, while avg viewed takes a day or more. EP06 (66 %) and EP07 (52 %) both start below every hit,
+  even though EP06 has the channel's best like rate (2.2 %) and subs per view: the people who watch it like it, but the feed swipes past the opening.
+- **Length:** the hits run 43–61 s. Every video over 65 s ended under 80 % viewed. The 43 s monster video kept 96 %, so shorter does not cost retention.
+- **Title alone is not enough.** "When your sister…" is on 2 of the 4 hits and on 2 of the flops (hidden cake 58 % stayed, EP07 52 %). What the hits share is the first seconds holding people.
+- **EP07 is the first video with the premise card** (the 2.7 s title card from QUALITY.md) and has the lowest stayed-to-watch of any recent upload (52 % vs 74–82 % for the hits).
+  One video a few hours old is not proof, and EP06 without a card also fell short (66 %), but it is the first test of the card and it did not pass. EP08 uses the same card.
+- Likes run 0.7–2.2 % per view. The benchmark channels below get 3–5 %, which points at endings people react to (a rescue, a "serves her right").
+- Shares are near zero everywhere; subscribers follow views (the cookies video alone brought 106).
 
 ## What the niche data says (Nov 2026)
 Data: 883 public Shorts from 39 searches in our niche (Roblox-style / blocky animated family stories, 3 AM stories, "in this town" stories),
@@ -66,6 +73,36 @@ sneaking games/snacks), told so the viewer sees *themselves* in it. Family words
   - "In This World, Candy Is ILLEGAL… 😭🍬" (Bean and Dottie smuggle a lollipop past Mr. Pickle; twist: Mr. Pickle runs the secret candy shop)
   - "In This Town, You Can't Laugh After 9 PM 🤐" (a sibling tickle war in the dark room; Mom bursts out laughing at the end)
 
+## Benchmark channels (Dec 2026)
+14 big Shorts in our lane, read from public YouTube pages on 2026-12-01 (titles, captions, lengths, numbers; the videos were not watched).
+All 14 rows with links and notes: `research/2026-12-01-benchmark-shorts.csv`.
+
+- **AuraRoblox** is the closest twin: blocky, kid-safe scary stories with titles like ours. First upload 17 Oct 2026, 248K subscribers from 108 Shorts, typical Short ~100K.
+  Biggest: "His Sister SAVED Him From The TICKLE MONSTER" 5.1M in 12 days (42 s).
+- **Mashles** is the ceiling: 3.1M subscribers from 71 Shorts, all sibling and home-life comedy with a recurring "Lil Bro". Top Shorts 85–161M, and they keep collecting views for months.
+
+| Title | Channel | Views | Length | Like rate |
+|---|---|---|---|---|
+| When it's Cold at night but FREEZING in the morning | Mashles | 162M | 44 s | 0.7 % |
+| Bro's love letter became his worst nightmare | Mashles | 160M | 25 s | 0.5 % |
+| Sneaking at 12am to play games with your siblings | Mashles | 85M | 43 s | 1.2 % |
+| When brother and sister fighting | Hawks RBX | 20M | 20 s | 1.1 % |
+| His Sister SAVED Him From The TICKLE MONSTER | AuraRoblox | 5.1M | 42 s | 3.0 % |
+| His Baby Sister Cried At 3 AM Every NIGHT | AuraRoblox | 2.1M | 33 s | 4.3 % |
+| He Went Down The Slide... And Never Came OUT | AuraRoblox | 1.9M | 40 s | 4.3 % |
+| Every Morning, Something RACED Our School Bus... And It Was WINNING | AuraRoblox | 1.6M in 3 days | 81 s | 5.0 % |
+
+What their hits share:
+1. **Short.** The top three of each channel run 25–44 s. One 81 s AuraRoblox Short works because the tension rises every day, so length is not a hard cap, but the default is ~40 s.
+2. **A sibling is the hero or the victim**, the scare is kid-safe and the ending is wholesome ("His Sister SAVED Him…", "My Little Brother Got TRAPPED…").
+3. **One strange rule, or one thing that escalates every night.** One idea per Short.
+4. **Everyday situations.** Mashles' "big brother always stealing your food" (115M) is our cookie premise; "Sneaking at 12am to play games with your siblings" (85M) is our EP05 idea done *together* and 26 s shorter.
+5. **Captions that tease.** AuraRoblox restates the hook in one or two sentences, stops before the payoff, then 5–7 hashtags.
+6. **Likes 3–5 % per view** at AuraRoblox vs our 1–2 %: endings people react to (a rescue, a "serves her right" moment).
+
+Story ideas that fit these patterns: "My sister SAVED me from the thing under the bunk bed", "When Mom is home in 5 minutes and the vase is broken",
+"Every night my sister's door opened a little WIDER". Alternate two shapes: sister as rival (cookies, blame) and sister as rescuer.
+
 ## Title rules
 1. **Lead with a relatable situation**, in this order of preference: `POV: you …` → `When your sister/brother/mom …` → `In this world/town, <one rule>` → `He/She …` story line.
 2. Keep it short: ≤ 8 words before the emoji is the sweet spot (≤ 6 words: median 25K vs 15K for longer titles).
@@ -79,7 +116,8 @@ sneaking games/snacks), told so the viewer sees *themselves* in it. Family words
 Most Shorts views come from the feed, so the first 2 seconds and the title matter far more than the description. Keep the description small and accurate.
 
 **YouTube Shorts**
-- Description: 1–2 sentences that say what happens, with the searchable words (tooth fairy, sister, sneaking snacks, mom…) in the first line.
+- Description: 1–2 sentences that **restate the hook and stop before the payoff**, with the searchable words (tooth fairy, sister, sneaking snacks, mom…) in the first line.
+  Never give the twist away: the cookies caption teased it ("someone ELSE already ate one") and took off; the EP05 caption named the reveal (the blanket holding a controller).
 - Hashtags: `#shorts` + 3–4 specific ones, **in the description** (the first three show above the title). Title: 0–1 hashtag, at the end, if any.
 - Keep it under ~5 hashtags total; no tag walls.
 - Shared pool (pick the ones that fit): `#shorts #animation #3danimation #funny #siblings #sister #brother #mom #story #storytime #comedy #cartoon`
@@ -94,14 +132,18 @@ Most Shorts views come from the feed, so the first 2 seconds and the title matte
 ## Per-episode checklist
 1. Before writing the script: pick the title format first (relatable POV/When-your, or an "In this world" rule) and make sure the story delivers it.
 2. Write `episodes/<ep>/publish.md` from the template below: 2–3 title options (best first), YouTube description + tags, Instagram caption + 5 tags.
-3. After posting: add the episode to the results table above with the title as posted; 3 days later run the per-episode analytics check below.
+3. After posting: add the episode to the results table above with the title as posted. After ~24 hours read its *stayed to watch* in Studio (early swipe check);
+   3 days later run the full per-episode analytics check below.
 4. Every few episodes: re-run the research (`python3 -I tools/research-titles.py research/queries.txt research/out.json`) and refresh the tables.
 
 ## Per-episode analytics check (run 3 days after posting)
-YouTube Analytics data arrives 2–3 days late, so a check earlier than that only gets lifetime views and likes. Run it for every new episode,
+Studio shows *stayed to watch* within hours and *avg viewed* up to yesterday; Windsor's analytics run 2–3 days late. Run the check for every new episode,
 and re-run it for any row still marked "pending" in the results table. Ask Claude: *"Run the per-episode analytics check"*.
 
-**How (Windsor.ai connector, `youtube`):**
+**From YouTube Studio (by hand, the only source for stayed to watch):** Content → Shorts, or each Short's Analytics → *Viewed vs. swiped away*.
+Export or paste stayed to watch, avg view duration, avg % viewed, engaged views, shares and subs gained, and give the sheet to Claude.
+
+**How (Windsor.ai connector, `youtube`; fills everything except stayed to watch):**
 1. Lifetime counts, near real time: fields `video, video_title, published_at, video_length, video_view_count, video_like_count, video_comment_count`,
    date preset `last_29dT`. Keep only rows with `account_name` = Tales of Bloxcity and `published_at` from 2026-11-26 on
    (the channel also holds old unrelated uploads; leave them out). The second YouTube account in Windsor is a different channel.
@@ -109,12 +151,18 @@ and re-run it for any row still marked "pending" in the results table. Ask Claud
    date preset `last_29dT`. A video with no row here is still inside the lag: mark it "pending".
 3. Update the results table (sort by views), set the "Pulled" date, and write one line under the table on what changed.
 
-**Score** (from average % watched, the metric that best matched which videos took off):
-| Avg % watched | Score | What to do |
+**Score: two gates** (set 2026-12-01 from Studio data; all four hits passed both, nothing under 3K did):
+- **Swipe gate:** *stayed to watch* ≥ 70 % (hits 74–82 %, every video under 3K ≤ 66 %). Readable the same day.
+- **Retention gate:** *avg % viewed* ≥ 90 % (hits 93–99 %; 70–89 % is borderline, under 70 % fails).
+
+| Result | Score | What to do |
 |---|---|---|
-| ≥ 80 % | strong | Reuse the format, length and title pattern for the next episode |
-| 65–79 % | ok | Look for the slow beat (QUALITY.md: something new every 8–10 s) and trim it next time |
-| < 65 % | weak | Too long or too many locations; go back to the one-room ~60 s format |
+| Both gates pass | strong | Reuse the format, length and title pattern for the next episode |
+| Only the swipe gate passes | ok | People start it but drift: cut length toward 40–50 s and find the slow beat (QUALITY.md: something new every 8–10 s) |
+| Only the retention gate passes | ok | The story works but the opening loses the feed: change the first 2 seconds, the title or the cover text |
+| Neither passes | weak | Rethink the premise and opening; go back to one room, one sibling situation, 40–50 s |
+
+Before avg viewed arrives, score from the swipe gate alone and mark the row "early".
 
 **Windsor trial limits** (as of 2026-12-01): only the last 30 days of history, and no forced refresh. Pulls can time out after 60 s;
 repeating the same call picks up the same pull. To keep data older than 30 days, it has to be written into this table before it ages out.
