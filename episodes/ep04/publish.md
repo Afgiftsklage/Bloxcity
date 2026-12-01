@@ -1,21 +1,22 @@
-# EP04 — NEVER catch the Tooth Fairy at 3 AM
+# EP04 — When your sister pretends to be the Tooth Fairy
 Rules and data behind these choices: [PUBLISHING.md](../../PUBLISHING.md).
+Posts 2 Dec 2026. No title card. The lead title changed on 2026-12-01: "When your sister…" titles are the channel's best, and POV / 3 AM titles now rate as weak.
 
 ## Titles (best first)
-1. POV: You try to catch the Tooth Fairy 🦷😳
-2. When your sister pretends to be the Tooth Fairy 😭🦷
-3. He tried to catch the Tooth Fairy at 3 AM… 😳🦷   (EP01-style title, for an A/B comparison)
+1. When your sister pretends to be the Tooth Fairy 😭🦷
+2. When your sister steals your tooth for a dollar 😭🦷
+3. POV: You try to catch the Tooth Fairy 🦷😳   (old lead title, kept only for reference)
 
 ## YouTube
-Title: POV: You try to catch the Tooth Fairy 🦷😳
+Title: When your sister pretends to be the Tooth Fairy 😭🦷
 
 Description:
-Bean stays up to catch the Tooth Fairy… but the fairy looks a lot like his big sister. 🦷✨
+Bean stays up all night to catch the Tooth Fairy… but this fairy is wearing his big sister's pajamas. 🦷✨
 #shorts #animation #toothfairy #siblings #funny
 
 ## Instagram
 Caption:
-He stayed up to catch the Tooth Fairy… but the fairy looks a lot like his big sister 🦷✨
+When your sister pretends to be the Tooth Fairy 😭🦷 He stayed up to catch her… and the fairy is wearing his big sister's pajamas.
 #animation #funny #toothfairy #siblings #storytime
 
-Cover text: Catching the Tooth Fairy 🦷
+Cover text: When your sister is the Tooth Fairy 🦷
