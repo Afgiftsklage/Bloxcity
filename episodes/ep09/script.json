@@ -1,0 +1,37 @@
+{
+  "id": "ep09",
+  "title": "When your sister blames the broken ornament on you",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Dec 5 slot of the December calendar (research/dec-calendar/ideas.json): 'When your sister…' blame format + a Christmas object. EP01 recipe (toy characters, cozy room at night with the EP07/EP08 tree, pitched-up voices, normal speed, Mom walks in), ~45 s. No title card. See episodes/ep09/MAKING_OF.md.",
+  "characters": {
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music: the playful Christmas cue from the project files (music/xmas_cue_01_playful_60s.mp3). Not synthesised; bells, hits and the smash are effects.",
+    "cues": { "play": 0, "blame": 12, "sad": 24, "twist": 36, "finale": { "endAt": 60.0 } }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "bean", "tts": "[panicked] [high voice] Dottie, NO! Not near Mom's ornament!", "caption": "Dottie NO! Not near Mom's ornament!" },
+    { "id": "L02", "speaker": "dottie", "tts": "[shouting] [high voice] Take THIS!", "caption": "Take THIS!" },
+    { "id": "L03", "speaker": "bean", "tts": "[horrified] [high voice] That was Mom's FAVORITE!", "caption": "That was Mom's FAVORITE!" },
+    { "id": "L04", "speaker": "dottie", "tts": "[smug] [high voice] Wow, Bean. You broke it.", "caption": "Wow Bean. You broke it" },
+    { "id": "L05", "speaker": "bean", "tts": "[outraged] [high voice] ME?! YOU threw it!", "caption": "ME?! YOU threw it!" },
+    { "id": "L06", "speaker": "dottie", "tts": "[smug] [high voice] And YOU ducked.", "caption": "And YOU ducked" },
+    { "id": "L07", "speaker": "mom", "tts": "[stern] WHAT was that noise?", "caption": "WHAT was that noise?" },
+    { "id": "L08", "speaker": "dottie", "tts": "[tattling] [high voice] Bean broke your ornament!", "caption": "Bean broke your ornament!" },
+    { "id": "L09", "speaker": "bean", "tts": "[shouting] [high voice] She's LYING! She threw the pillow!", "caption": "She's LYING! She threw the pillow!" },
+    { "id": "L10", "speaker": "dottie", "tts": "[fake crying] [high voice] I told him to stop!", "caption": "I told him to stop!" },
+    { "id": "L11", "speaker": "mom", "tts": "[angry] Bean! Go to your room!", "caption": "Bean! Go to your room!" },
+    { "id": "L12", "speaker": "dottie", "tts": "[whispers] [high voice] Night night, Bean.", "caption": "Night night Bean" },
+    { "id": "L13", "speaker": "mom", "tts": "[suspicious] Wait... who can throw THAT far?", "caption": "Wait who can throw THAT far?" },
+    { "id": "L14", "speaker": "dottie", "tts": "[proud] [high voice] ME! I'm the best thrower EVER!", "caption": "ME! I'm the best thrower EVER!" },
+    { "id": "L15", "speaker": "dottie", "tts": "[quietly] [high voice] ...Oops.", "caption": "Oops" },
+    { "id": "L16", "speaker": "bean", "tts": "[laughing] [high voice] BUSTED!", "caption": "BUSTED!" },
+    { "id": "L17", "speaker": "mom", "tts": "[playful] Dottie... MY turn.", "caption": "Dottie MY turn" },
+    { "id": "L18", "speaker": "bean", "tts": "[panicked] [high voice] Mom, NO! Not near the tree!", "caption": "Mom NO! Not near the tree!" }
+  ]
+}
