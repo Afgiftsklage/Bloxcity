@@ -2,38 +2,17 @@
  {
   "date": "12-02",
   "slot": "A",
-  "title": "When your sister finds the advent calendar FIRST 😭🎄",
-  "hook": "Bean wakes up on Dec 2 to find all 24 doors open and Dottie with chocolate on her face. Twist: one door is still shut, and it's Mom's.",
-  "format": "When your sister…",
-  "voice": "Light",
-  "set": "Cozy room",
-  "why": "Advent calendar is the first-week search topic (the 3 advent titles in the Dec scrape had a 1.09M median), and sister + 😭 is our strongest combo.",
-  "starter": false
- },
- {
-  "date": "12-02",
-  "slot": "B",
-  "title": "When it's warm in bed but FREEZING on the floor 🥶",
-  "hook": "Bean has to leave his warm blanket for school. The floor is an ice rink, he skates to the door, and Dottie is already wearing his blanket as a cape.",
-  "format": "Everyday situation",
-  "voice": "None",
-  "set": "Cozy room",
-  "why": "Our version of Mashles' 'When it's cold at night but FREEZING in the morning' (162M, 44 s). Works with no dialogue.",
-  "starter": true
- },
- {
-  "date": "12-03",
-  "slot": "A",
   "title": "EP04 Tooth Fairy (already made)",
   "hook": "Ready to post: Bean tries to catch the Tooth Fairy. Swap in a bench idea if you've decided not to post it.",
   "format": "EP01 recipe",
   "voice": "Ready",
   "set": "Cozy room",
-  "why": "Finished and unposted. Same recipe as EP01 (14K). Fills a slot at zero cost while the Christmas ideas are being made.",
-  "starter": true
+  "why": "Finished and unposted, so it costs no production. Posting it tomorrow gives the advent calendar episode an extra day.",
+  "cat": "Evergreen",
+  "test": false
  },
  {
-  "date": "12-03",
+  "date": "12-02",
   "slot": "B",
   "title": "When Mom says \"Christmas shopping, 5 minutes\" 😭🛒",
   "hook": "Mom: 'Five minutes.' Bean and Dottie wait by the door while their beards grow, snow piles up and a clock spins.",
@@ -41,21 +20,23 @@
   "voice": "None",
   "set": "Street",
   "why": "'Christmas Shopping With Mom Be Like' has 14M. Pure visual gag, text card only.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
-  "date": "12-04",
+  "date": "12-03",
   "slot": "A",
-  "title": "When your sister steals Santa's cookies EVERY night 😭🍪",
-  "hook": "Bean leaves cookies for Santa, and every morning the plate is empty. He bakes a super-spicy batch. Twist: the bite marks are far too big to be Dottie's.",
-  "format": "When your sister… (sequel)",
+  "title": "When your sister finds the advent calendar FIRST 😭🎄",
+  "hook": "Bean wakes up on Dec 2 to find all 24 doors open and Dottie with chocolate on her face. Twist: one door is still shut, and it's Mom's.",
+  "format": "When your sister…",
   "voice": "Light",
-  "set": "Kitchen",
-  "why": "Christmas sequel to our best video ever (29.8K, 82 % stayed, 99 % viewed). National Cookie Day is Dec 4.",
-  "starter": true
+  "set": "Cozy room",
+  "why": "The council's first step: a sister fighting over a Christmas object, with no title card. Read both gates at 48 hours. Advent titles had a 1.09M median in the Dec scrape.",
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
-  "date": "12-04",
+  "date": "12-03",
   "slot": "B",
   "title": "When Mom hides the Christmas candy TOO high 😭🍬",
   "hook": "Bean and Dottie build a wobbly tower of couch cushions and pillows to reach the candy jar on top of the fridge. Inside: socks.",
@@ -63,21 +44,23 @@
   "voice": "Bank",
   "set": "Kitchen",
   "why": "Sneaking snacks is the niche's most reliable everyday situation. Reuses the 'Why is EVERYTHING socks?!' take from EP07.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
-  "date": "12-05",
+  "date": "12-04",
   "slot": "A",
-  "title": "In This Town, a Monster Copies SANTA'S Voice 😨🎅",
-  "hook": "A knock at night: 'Ho ho ho, let me in!' Dottie stops Bean at the door: Santa never uses the door, he uses the chimney. Twist: who is standing behind them.",
-  "format": "In this town + monster (sequel)",
+  "cat": "Evergreen",
+  "test": true,
+  "title": "In This Town, Your NOSE Glows When You Lie 🔴😳",
+  "hook": "In this town every lie lights your nose red. Bean blames Dottie for the mess and glows like a lamp. Twist: Mom's nose at the end.",
+  "format": "In this town + one rule",
   "voice": "Light",
-  "set": "Cozy room",
-  "why": "Sequel to our 16K monster video, the fastest grower overnight. Sister as hero, kid-safe scare, wholesome payoff.",
-  "starter": true
+  "set": "Kitchen",
+  "why": "Test 1: the council's first test is a second \"In This Town\" rule. Mirrors \"In This Town, If You Lie, You Grow\" (1.4M). Evergreen, so it keeps working after the 25th."
  },
  {
-  "date": "12-05",
+  "date": "12-04",
   "slot": "B",
   "title": "You vs your sister decorating the tree 😭🎄",
   "hook": "Split screen: Dottie's tree is perfect. Bean's is one giant ball of tinsel with the star on the cat-height branch.",
@@ -85,18 +68,44 @@
   "voice": "None",
   "set": "Living room + tree",
   "why": "'X vs Y' contrast reads in one second with no words. Reuses the EP07 tree.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
-  "date": "12-06",
+  "date": "12-05",
   "slot": "A",
   "title": "When your sister blames the broken ornament on you 😭",
   "hook": "A secret pillow fight knocks Mom's favorite ornament off the tree. Dottie points at Bean. Twist: Mom asks one question only the guilty one can answer.",
   "format": "When your sister… (sequel)",
   "voice": "Light",
   "set": "Living room + tree",
-  "why": "Christmas version of our 22K blame video (82 % stayed, 97 % viewed), the blame format Mashles and Hawks RBX ride too.",
-  "starter": true
+  "why": "Second Christmas-object sibling Short with no title card. If this and Dec 3 both pass 70 % stayed, Christmas gets more of Dec 15-24. Built on our 22K blame video.",
+  "cat": "Sibling × Christmas",
+  "test": false
+ },
+ {
+  "date": "12-05",
+  "slot": "B",
+  "title": "When lil bro tries to scare his sister 😭",
+  "hook": "Bean jumps out in a monster costume. Dottie doesn't blink. Then a Santa with glowing eyes scares both of them (it's Mom).",
+  "format": "Prank backfires",
+  "voice": "Bank",
+  "set": "Cozy room",
+  "why": "'Lil Bro Tries to Scare Big Bro!' did 2.9M in one day at 13 s. Reuses 'AAAAAH!' and 'RUN!'.",
+  "cat": "Evergreen",
+  "test": false
+ },
+ {
+  "date": "12-06",
+  "slot": "A",
+  "title": "When your sister wraps YOU as a present 😭🎁",
+  "hook": "Bean wakes up gift-wrapped under the tree. Dottie wrote the tag. Twist: who it says the present is for.",
+  "format": "When your sister…",
+  "voice": "Light",
+  "set": "Living room + tree",
+  "why": "Sibling gift pranks are rising: 'Perfect Gift To Prank Siblings on Christmas 😭' did 11.6M in 7 days.",
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-06",
@@ -107,18 +116,20 @@
   "voice": "None",
   "set": "Street",
   "why": "'Christmas Lights' (GreenBroRants) did 1.8M in 5 days this week. Big visual payoff.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-07",
   "slot": "A",
-  "title": "When your ELF moves while Mom is watching 😳🧝",
-  "hook": "Dottie swears the shelf elf moves. Bean laughs, then it turns its head. Twist: it's reporting to someone on a tiny walkie-talkie.",
-  "format": "Kid-safe scare",
+  "cat": "Evergreen",
+  "test": true,
+  "title": "Every Mom Only Has 10 NOs a Day 😳",
+  "hook": "A counter floats over Mom's head. Bean and Dottie make her spend all ten before lunch, then ask for everything. Twist: what Dottie asks for last.",
+  "format": "One strange rule (\"Every…\")",
   "voice": "Light",
-  "set": "Living room + tree",
-  "why": "Creepy-elf is a December trend ('Something is wrong with my elf' 32M; elf-on-shelf titles 13K median). Use an original elf and keep the brand name out of the title.",
-  "starter": false
+  "set": "Living room",
+  "why": "Test 2: the \"Every…\" rule wording (playit's \"Every Mom Only Has 1000 YESES\" did 6.8M in 6 days). Kept evergreen."
  },
  {
   "date": "12-07",
@@ -129,40 +140,44 @@
   "voice": "Bank",
   "set": "Living room + tree",
   "why": "A forbidden thing plus a chain reaction is the EP01 shape in 20 seconds. Reuses 'AAAAAH!' and 'RUN!'.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-08",
   "slot": "A",
-  "title": "Every Mom Only Has 10 NOs Before Christmas 😳",
-  "hook": "A counter floats over Mom's head. The kids make her spend all ten NOs, then ask for everything. Twist: Dottie's last question is about Bean's presents.",
-  "format": "One strange rule",
+  "title": "When your sister finds the present you got HER 😳🎁",
+  "hook": "Bean hides his gift for Dottie. She keeps almost finding it, and he keeps moving it. Wholesome ending when she sees what it is.",
+  "format": "When your sister…",
   "voice": "Light",
   "set": "Living room",
-  "why": "playit's 'Every Mom Only Has 1000 YESES' did 6.8M in 6 days. The 'Every…' phrasing beats 'In this town' in December.",
-  "starter": false
+  "why": "Present-hunting is trending ('CHILD VS TEEN trying to find your Christmas presents' 1M in 4 days) and the twist is warm.",
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-08",
   "slot": "B",
-  "title": "When your sister throws the FIRST snowball 😭❄️",
-  "hook": "One snowball becomes forts, then a catapult, then Mom walks out the door at the worst moment.",
-  "format": "Sibling fight",
-  "voice": "None",
-  "set": "Street (snow)",
-  "why": "Pure sibling conflict works short ('When brother and sister fighting' 20M in 20 s).",
-  "starter": true
+  "cat": "Evergreen",
+  "test": true,
+  "title": "Every Night, My Sister's Door Opens a Little WIDER 😨🚪",
+  "hook": "Each night Dottie's door is open a bit more. Bean finally peeks in. Twist: she's been sneaking out to leave him a note every night.",
+  "format": "Kid-safe scare",
+  "voice": "Light",
+  "set": "Cozy room",
+  "why": "Test 3: kid-safe scary is 1 hit in 3 tries on our channel. One more try in the bedroom set decides whether it gets more slots. Idea from the PR #3 benchmark notes."
  },
  {
   "date": "12-09",
   "slot": "A",
-  "title": "When your sister wraps YOU as a present 😭🎁",
-  "hook": "Bean wakes up gift-wrapped under the tree. Dottie wrote the tag. Twist: who it says the present is for.",
+  "cat": "Evergreen",
+  "test": false,
+  "title": "When your sister tells Mom the story WAY worse 😭",
+  "hook": "Bean spills one drop of juice. By the time Dottie has told Mom, there was a flood, a fire and a shark.",
   "format": "When your sister…",
   "voice": "Light",
-  "set": "Living room + tree",
-  "why": "Sibling gift pranks are rising: 'Perfect Gift To Prank Siblings on Christmas 😭' did 11.6M in 7 days.",
-  "starter": false
+  "set": "Kitchen",
+  "why": "Evergreen sibling story, not a cookie or cake repeat. Same idea as \"When your sibling makes the story sound way worse😭\" (59M)."
  },
  {
   "date": "12-09",
@@ -173,18 +188,20 @@
   "voice": "None",
   "set": "Living room",
   "why": "Every family has lived it. Escalates every few seconds, so it keeps the 8-10 s rule.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-10",
   "slot": "A",
-  "title": "In This Town, Your NOSE Glows When You Lie 🔴😳",
-  "hook": "Close to Christmas, every lie lights your nose red. Bean denies eating the cookies and glows like a lamp. Twist: Mom's nose at the end.",
-  "format": "One strange rule",
+  "cat": "Evergreen",
+  "test": true,
+  "title": "In This Town, Kids and Moms SWAP for One Day 😳",
+  "hook": "Bean wakes up as the parent and Mom has to go to school. Dottie takes advantage. Twist: Mom is better at being a kid.",
+  "format": "In this town + one rule",
   "voice": "Light",
-  "set": "Kitchen",
-  "why": "Mirrors 'In This Town, If You Lie, You Grow' (1.4M). One concrete rule, visible on screen.",
-  "starter": false
+  "set": "Kitchen + living room",
+  "why": "Test 4: a rule where Mom leads the story. Works any time of year."
  },
  {
   "date": "12-10",
@@ -195,7 +212,8 @@
   "voice": "None",
   "set": "Living room + tree",
   "why": "Hide and seek is hot this week (several 0.9-2.3M Shorts in the scrape). Simple and visual.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-11",
@@ -206,18 +224,20 @@
   "voice": "Light",
   "set": "Living room + tree",
   "why": "AuraRoblox's 'His Sister SAVED Him From The TICKLE MONSTER' (5.1M, 3 % likes). Rescue endings lift our 1-2 % like rate.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-11",
   "slot": "B",
-  "title": "When lil bro tries to scare his sister 😭",
-  "hook": "Bean jumps out in a monster costume. Dottie doesn't blink. Then a Santa with glowing eyes scares both of them (it's Mom).",
-  "format": "Prank backfires",
-  "voice": "Bank",
-  "set": "Cozy room",
-  "why": "'Lil Bro Tries to Scare Big Bro!' did 2.9M in one day at 13 s. Reuses 'AAAAAH!' and 'RUN!'.",
-  "starter": true
+  "title": "When your sister takes the LAST marshmallow ☕😭",
+  "hook": "Two hot chocolates, one marshmallow left. A slow-motion standoff across the kitchen table.",
+  "format": "Sibling fight",
+  "voice": "None",
+  "set": "Kitchen",
+  "why": "Food theft is the theme of our top two videos. Works as a 20 s gag.",
+  "cat": "Evergreen",
+  "test": false
  },
  {
   "date": "12-12",
@@ -228,7 +248,8 @@
   "voice": "Light",
   "set": "Kitchen",
   "why": "Gingerbread titles have a 14K median; 'The Gingerbread Competition' did 3.2M in 6 days. Dec 12 is Gingerbread House Day.",
-  "starter": false
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-12",
@@ -238,96 +259,105 @@
   "format": "One strange rule",
   "voice": "None",
   "set": "Kitchen",
-  "why": "Rule in one text card, then a chase. Gingerbread Man Shorts are rising this month (2M in 2 weeks).",
-  "starter": true
+  "why": "Test 5 (a Christmas-object rule with no dialogue). Gingerbread titles have a 14K median; Dec 12 is Gingerbread House Day.",
+  "cat": "Sibling × Christmas",
+  "test": true
  },
  {
   "date": "12-13",
   "slot": "A",
-  "title": "When your sister writes YOUR letter to Santa 😭✉️",
-  "hook": "Dottie 'helps' Bean with his wish list, and every wish is hers. Santa answers on a video call.",
-  "format": "When your sister…",
+  "cat": "Evergreen",
+  "test": true,
+  "title": "Every Kid Gets ONE Do-Over a Day 😳",
+  "hook": "Bean burns his do-over on a dropped sandwich before breakfast. Then he breaks Mom's favorite mug, and Dottie still has hers.",
+  "format": "One strange rule (\"Every…\")",
   "voice": "Light",
-  "set": "Living room + Santa call (EP08)",
-  "why": "Reuses EP08's Santa video-call set, so it's faster to make. Sibling rivalry plus Santa as the judge.",
-  "starter": false
- },
- {
-  "date": "12-13",
-  "slot": "B",
-  "title": "When your sister makes a snow angel… and it gets UP 😨❄️",
-  "hook": "Dottie makes a snow angel. When she walks away, the angel sits up and follows her home.",
-  "format": "Kid-safe scare",
-  "voice": "None",
-  "set": "Street (snow)",
-  "why": "A short creepy-cute visual with an open question; lands as a loop.",
-  "starter": true
- },
- {
-  "date": "12-14",
-  "slot": "A",
-  "title": "In This Town, Snowmen Move When You BLINK ⛄😨",
-  "hook": "Every morning Bean's snowman is closer to the house. Dottie stays up to watch it. Twist: what it wanted all along.",
-  "format": "In this town + monster",
-  "voice": "Light",
-  "set": "Street (snow)",
-  "why": "Our monster format plus a nightly escalation ('Every Morning, Something RACED Our School Bus' 1.6M in 3 days).",
-  "starter": false
- },
- {
-  "date": "12-14",
-  "slot": "B",
-  "title": "When your sister takes the LAST marshmallow ☕😭",
-  "hook": "Two hot chocolates, one marshmallow left. A slow-motion standoff across the kitchen table.",
-  "format": "Sibling fight",
-  "voice": "None",
   "set": "Kitchen",
-  "why": "Food theft is the theme of our top two videos. Works as a 20 s gag.",
-  "starter": true
+  "why": "Test 6: like \"everyone gets one superpower, but only once\" (4.9M). Ends with the sister choosing to help."
+ },
+ {
+  "date": "12-13",
+  "slot": "B",
+  "title": "When Mom finds the presents you ALREADY opened 😳🎁",
+  "hook": "Bean re-wraps a peeked present with a whole roll of tape. Mom picks it up and it rattles.",
+  "format": "Everyday situation",
+  "voice": "Bank",
+  "set": "Living room",
+  "why": "Peeking at presents is the December situation kids live. Reuses EP07 takes.",
+  "cat": "Sibling × Christmas",
+  "test": false
+ },
+ {
+  "date": "12-14",
+  "slot": "A",
+  "title": "When the house is TOO quiet in December 😨",
+  "hook": "Bean creeps through a silent house. Every door he opens is empty. Then he finds Dottie wrapping his present in secret.",
+  "format": "Kid-safe scare",
+  "voice": "Bank",
+  "set": "Cozy room",
+  "why": "Kid-safe scare with a wholesome payoff, in a set we already have.",
+  "cat": "Sibling × Christmas",
+  "test": false
+ },
+ {
+  "date": "12-14",
+  "slot": "B",
+  "cat": "Evergreen",
+  "test": false,
+  "title": "When your sister steals ALL the blankets 😭",
+  "hook": "Living-room sleepover. Dottie rolls up in every blanket like a burrito; Bean ends up wearing the rug.",
+  "format": "Sibling theft",
+  "voice": "None",
+  "set": "Living room",
+  "why": "Evergreen sibling theft that is not food. Pure visual gag."
  },
  {
   "date": "12-15",
   "slot": "A",
-  "title": "Every Kid Gets ONE Snow Day Wish 🌨️😳",
-  "hook": "Bean spends his wish on 'so much snow there's no school.' He's buried to the roof, and Dottie has to dig him out.",
+  "title": "In This Town, a Monster Copies SANTA'S Voice 😨🎅",
+  "hook": "A knock at night: 'Ho ho ho, let me in!' Dottie stops Bean at the door: Santa never uses the door, he uses the chimney. Twist: who is standing behind them.",
+  "format": "In this town + monster (sequel)",
+  "voice": "Light",
+  "set": "Cozy room",
+  "why": "Sequel to our 16K monster video, the fastest grower overnight. Sister as hero, kid-safe scare, wholesome payoff.",
+  "cat": "Pure Christmas",
+  "test": false
+ },
+ {
+  "date": "12-15",
+  "slot": "B",
+  "cat": "Evergreen",
+  "test": true,
+  "title": "Every Night, the Closet Is a Little More OPEN 😨",
+  "hook": "Only if the Dec 8 door test passes. Bean's closet door creeps open each night. Twist: Dottie is hiding his Christmas present in there.",
+  "format": "Kid-safe scare",
+  "voice": "Light",
+  "set": "Cozy room",
+  "why": "Test 7, conditional: a second scary try only if the first passes both gates. If it fails, swap in a pure Christmas idea from the bench."
+ },
+ {
+  "date": "12-16",
+  "slot": "A",
+  "title": "In This Town, Presents GROW If You Don't Peek 🎁😳",
+  "hook": "Every night the present under the tree gets bigger. Dottie keeps Bean from peeking until it fills the room. Twist: what's inside.",
   "format": "One strange rule",
   "voice": "Light",
-  "set": "Street (snow)",
-  "why": "Like 'everyone gets one superpower, but only once' (4.9M). Sister turns hero at the end.",
-  "starter": false
- },
- {
-  "date": "12-15",
-  "slot": "B",
-  "title": "When you build a snowman on Mom's CAR 😭⛄",
-  "hook": "Bean and Dottie build the best snowman ever. The snow melts a little and Mom's car appears underneath.",
-  "format": "Everyday situation",
-  "voice": "None",
-  "set": "Street (snow)",
-  "why": "Reveal gag with a 'Mom caught them' button, our most-used ending.",
-  "starter": true
+  "set": "Living room + tree",
+  "why": "Test 8: a rule that grows every night, with presents in the title (21K median, one of the strongest December topics).",
+  "cat": "Sibling × Christmas",
+  "test": true
  },
  {
   "date": "12-16",
-  "slot": "A",
-  "title": "When your sister finds the present you got HER 😳🎁",
-  "hook": "Bean hides his gift for Dottie. She keeps almost finding it, and he keeps moving it. Wholesome ending when she sees what it is.",
-  "format": "When your sister…",
+  "slot": "B",
+  "title": "When your ELF moves while Mom is watching 😳🧝",
+  "hook": "Dottie swears the shelf elf moves. Bean laughs, then it turns its head. Twist: it's reporting to someone on a tiny walkie-talkie.",
+  "format": "Kid-safe scare",
   "voice": "Light",
-  "set": "Living room",
-  "why": "Present-hunting is trending ('CHILD VS TEEN trying to find your Christmas presents' 1M in 4 days) and the twist is warm.",
-  "starter": false
- },
- {
-  "date": "12-16",
-  "slot": "B",
-  "title": "When your sister steals the blanket on a COLD night 🥶",
-  "hook": "Sleepover in the living room. Dottie rolls up in every blanket like a burrito; Bean ends up wearing the rug.",
-  "format": "Everyday situation",
-  "voice": "None",
-  "set": "Living room",
-  "why": "Cold-night relatable plus sibling theft. The Mashles 162M recipe.",
-  "starter": true
+  "set": "Living room + tree",
+  "why": "Creepy-elf is a December trend ('Something is wrong with my elf' 32M; elf-on-shelf titles 13K median). Use an original elf and keep the brand name out of the title.",
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-17",
@@ -338,29 +368,32 @@
   "voice": "Light",
   "set": "Street (night)",
   "why": "Copies AuraRoblox's title shape exactly ('His Sister SAVED Him From…'): an everyday object turned kid-safe danger, sister as hero.",
-  "starter": false
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-17",
   "slot": "B",
-  "title": "When Mom finds the presents you ALREADY opened 😳🎁",
-  "hook": "Bean re-wraps a peeked present with a whole roll of tape. Mom picks it up and it rattles.",
-  "format": "Everyday situation",
-  "voice": "Bank",
+  "cat": "Evergreen",
+  "test": true,
+  "title": "In This Town, Moms Can PAUSE Kids ⏸️😳",
+  "hook": "Mom freezes Bean and Dottie mid-fight with a remote. Bean steals the remote. Twist: Dottie has a second one.",
+  "format": "In this town + one rule",
+  "voice": "Light",
   "set": "Living room",
-  "why": "Peeking at presents is the December situation kids live. Reuses EP07 takes.",
-  "starter": true
+  "why": "Test 9: rule story with Mom at the center. If the Christmas rule (Dec 3 and 5) triggers, swap this for a pure Christmas idea."
  },
  {
   "date": "12-18",
   "slot": "A",
-  "title": "In This Town, Presents GROW If You Don't Peek 🎁😳",
-  "hook": "Every night the present under the tree gets bigger. Dottie keeps Bean from peeking until it fills the room. Twist: what's inside.",
-  "format": "One strange rule",
+  "title": "When your sister writes YOUR letter to Santa 😭✉️",
+  "hook": "Dottie 'helps' Bean with his wish list, and every wish is hers. Santa answers on a video call.",
+  "format": "When your sister…",
   "voice": "Light",
-  "set": "Living room + tree",
-  "why": "A rule that escalates every night, with presents in the title (present/gift titles: 21K median, one of the strongest December topics).",
-  "starter": false
+  "set": "Living room + Santa call (EP08)",
+  "why": "Reuses EP08's Santa video-call set, so it's faster to make. Sibling rivalry plus Santa as the judge.",
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-18",
@@ -371,40 +404,44 @@
   "voice": "None",
   "set": "Living room",
   "why": "Ugly Christmas Sweater Day is Friday Dec 18.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-19",
   "slot": "A",
+  "title": "When your sister gets the BIGGER present 😭",
+  "hook": "Mom puts the presents under the tree. Dottie's is huge, Bean's is tiny. Bean spends a week scheming to swap the tags. Twist: what the tiny box holds.",
+  "format": "When your sister…",
+  "voice": "Light",
+  "set": "Living room + tree",
+  "why": "Sibling jealousy over a Christmas object, ending warm. Moved up from the bench.",
+  "cat": "Sibling × Christmas",
+  "test": false
+ },
+ {
+  "date": "12-19",
+  "slot": "B",
   "title": "Every Christmas, ONE Toy Comes ALIVE 🧸😳",
   "hook": "A toy soldier wakes up and guards the presents from a sneaky shadow. Bean helps it. Twist: the shadow is Dottie.",
   "format": "One strange rule",
   "voice": "Light",
   "set": "Living room + tree",
-  "why": "Combines the 'Every…' rule phrasing with a protector twist (AuraRoblox's 'The BROKEN Animatronic SAVED Him' 2.9M, 3.7 % likes).",
-  "starter": false
- },
- {
-  "date": "12-19",
-  "slot": "B",
-  "title": "When it's the FIRST day of winter break 🎉",
-  "hook": "Bean and Dottie plan to sleep until noon. At 7 AM Mom starts the vacuum cleaner.",
-  "format": "Everyday situation",
-  "voice": "None",
-  "set": "Cozy room",
-  "why": "Lands the day US schools break up. A 15 s gag.",
-  "starter": true
+  "why": "Test 10: the \"Every…\" rule with a protector twist (AuraRoblox's \"The BROKEN Animatronic SAVED Him\" 2.9M, 3.7 % likes).",
+  "cat": "Pure Christmas",
+  "test": true
  },
  {
   "date": "12-20",
   "slot": "A",
   "title": "When your sister catches FAKE Santa 😭🎅",
-  "hook": "Dottie sets a flour trap and catches a 'Santa' with a fake beard. It's Mom. Twist: sleigh bells on the roof.",
+  "hook": "Dottie sets a flour trap by the tree and catches a \"Santa\" with a fake beard. It's Mom. Twist: sleigh bells on the roof.",
   "format": "When your sister…",
   "voice": "Light",
-  "set": "Living room + fireplace",
+  "set": "Living room + tree",
   "why": "Fake Santa is a proven hook ('Fake Santa' animation 25M). Ends on wonder instead of a scare.",
-  "starter": false
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-20",
@@ -415,7 +452,8 @@
   "voice": "None",
   "set": "Kitchen",
   "why": "Holiday-dinner relatable is huge right now ('The Kids Table' 7.3M in 5 days, 'Moms are a different animal on Thanksgiving' 8.2M).",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-21",
@@ -425,19 +463,21 @@
   "format": "One strange rule",
   "voice": "Light",
   "set": "Living room + tree",
-  "why": "'In this world' is the strongest rule wording (26K median in Nov). Repeating days give built-in escalation.",
-  "starter": false
+  "why": "Test 11: \"In this world\" is the strongest rule wording (26K median in Nov). Repeating days give built-in escalation.",
+  "cat": "Pure Christmas",
+  "test": true
  },
  {
   "date": "12-21",
   "slot": "B",
-  "title": "When the house is TOO quiet in December 😨",
-  "hook": "Bean creeps through a silent house. Every door he opens is empty. Then he finds Dottie wrapping his present in secret.",
-  "format": "Kid-safe scare",
-  "voice": "Bank",
-  "set": "Cozy room",
-  "why": "Silence is the scare, so it needs almost no voice. Wholesome payoff.",
-  "starter": true
+  "title": "When you hide in a present to catch Santa 📦🎅",
+  "hook": "Bean wraps himself in a box under the tree to see Santa. He hears boots, then the box gets picked up. Twist: who is carrying it.",
+  "format": "Everyday situation",
+  "voice": "Light",
+  "set": "Living room + tree",
+  "why": "Each beat is a bigger place than the last: room, roof, sky. The 8-10 s rule is built in.",
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-22",
@@ -448,29 +488,32 @@
   "voice": "Ready",
   "set": "Cozy room + Santa call",
   "why": "Fixed slot. Listen to the voices once before it goes out (nobody has checked them by ear yet).",
-  "starter": true
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-22",
   "slot": "B",
-  "title": "When you hide in a present to catch Santa 📦🎅",
-  "hook": "Bean wraps himself in a box under the tree to see Santa. He gets loaded onto the sleigh by mistake.",
-  "format": "Everyday situation",
+  "title": "When your sister hears sleigh bells on the ROOF 😨🔔",
+  "hook": "Footsteps and bells on the roof two nights early. Dottie grabs Bean's hand and they creep to the bedroom window. Twist: what's on the windowsill.",
+  "format": "Kid-safe scare",
   "voice": "Light",
-  "set": "Living room + sky",
-  "why": "Each beat is a bigger place than the last: room, roof, sky. The 8-10 s rule is built in.",
-  "starter": false
+  "set": "Cozy room",
+  "why": "Scary frame, wholesome ending, peak Christmas interest week.",
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-23",
   "slot": "A",
-  "title": "When your sister hears sleigh bells on the ROOF 😨🔔",
-  "hook": "Footsteps and bells on the roof two nights early. Dottie grabs Bean's hand and they creep up to the attic. Twist: what's waiting there.",
-  "format": "Kid-safe scare",
+  "title": "In This Town, Santa Only Comes If NOBODY Is Awake 😨🎅",
+  "hook": "Bean can't sleep, and if he stays up the whole town loses Christmas. Dottie has one hour to get him to sleep.",
+  "format": "One strange rule",
   "voice": "Light",
-  "set": "Cozy room + attic",
-  "why": "Scary frame, wholesome ending, peak Christmas interest week.",
-  "starter": false
+  "set": "Cozy room",
+  "why": "Rule plus sister as hero, posted the night it's about.",
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-23",
@@ -481,18 +524,20 @@
   "voice": "None",
   "set": "Cozy room",
   "why": "The night before the night before Christmas; every kid knows it.",
-  "starter": true
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-24",
   "slot": "A",
-  "title": "In This Town, Santa Only Comes If NOBODY Is Awake 😨🎅",
-  "hook": "Bean can't sleep, and if he stays up the whole town loses Christmas. Dottie has one hour to get him to sleep.",
-  "format": "One strange rule",
-  "voice": "Light",
-  "set": "Cozy room",
-  "why": "Rule plus sister as hero, posted the night it's about.",
-  "starter": false
+  "title": "When you try to stay awake for Santa 😴🎅",
+  "hook": "Bean and Dottie take turns watching the tree. Both fall asleep. In the morning there's a photo on the fridge.",
+  "format": "Everyday situation",
+  "voice": "Bank",
+  "set": "Living room + tree",
+  "why": "Swap in for any Dec 23-24 slot.",
+  "cat": "Pure Christmas",
+  "test": false
  },
  {
   "date": "12-24",
@@ -503,7 +548,8 @@
   "voice": "Light",
   "set": "Living room + tree",
   "why": "Post in the evening so it's in the feed on Christmas morning.",
-  "starter": false
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-25",
@@ -514,7 +560,8 @@
   "voice": "Light",
   "set": "Living room + tree",
   "why": "Christmas Day ending that people react to. Wholesome payoffs drive AuraRoblox's 3-5 % likes.",
-  "starter": false
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "12-25",
@@ -525,29 +572,8 @@
   "voice": "Bank",
   "set": "Living room + tree",
   "why": "'What I got for Christmas' content surges Dec 25-28. Reuses the EP07 socks lines.",
-  "starter": true
- },
- {
-  "date": "bench",
-  "slot": "—",
-  "title": "When you try to stay awake for Santa 😴🎅",
-  "hook": "Bean and Dottie take shifts watching the fireplace. Both fall asleep. In the morning there's a photo on the fridge.",
-  "format": "Everyday situation",
-  "voice": "Bank",
-  "set": "Living room + fireplace",
-  "why": "Swap in for any Dec 23-24 slot.",
-  "starter": false
- },
- {
-  "date": "bench",
-  "slot": "—",
-  "title": "When your sister gets the BIGGER present 😭",
-  "hook": "Bean's present is tiny, Dottie's is huge. Inside the tiny box: a leash, and a puppy comes round the corner.",
-  "format": "When your sister…",
-  "voice": "Light",
-  "set": "Living room + tree",
-  "why": "Swap for a Dec 24-25 slot. Sibling jealousy flipped into a wholesome ending.",
-  "starter": false
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "bench",
@@ -557,18 +583,44 @@
   "format": "Everyday situation",
   "voice": "None",
   "set": "Cozy room",
-  "why": "Good Dec 25-27 filler while 'what I got' content is still being watched.",
-  "starter": false
+  "why": "For 25-27 Dec, while \"what I got for Christmas\" content is still being watched.",
+  "cat": "Sibling × Christmas",
+  "test": false
  },
  {
   "date": "bench",
   "slot": "—",
-  "title": "When your sister's snowman is BETTER than yours ⛄😤",
-  "hook": "Bean's snowman is a lump. Dottie's has a top hat and a carrot. Bean borrows 'just one' thing at a time.",
-  "format": "Sibling rivalry",
-  "voice": "None",
-  "set": "Street (snow)",
-  "why": "Swap for any B slot if the snow set is built.",
-  "starter": false
+  "cat": "Pure Christmas",
+  "test": false,
+  "title": "When Santa goes to the WRONG house 😭🎅",
+  "hook": "Bean watches Santa land on the neighbors' roof instead. He and Dottie have to get his attention before he leaves.",
+  "format": "Pure Christmas",
+  "voice": "Light",
+  "set": "Street (night)",
+  "why": "Swap-in for Dec 15-24 if the Christmas rule triggers."
+ },
+ {
+  "date": "bench",
+  "slot": "—",
+  "cat": "Evergreen",
+  "test": false,
+  "title": "When your sister copies EVERYTHING you do 😭",
+  "hook": "Bean says it, Dottie says it. Bean jumps, Dottie jumps. Bean finally says \"I'm going to clean my room.\"",
+  "format": "Sibling situation",
+  "voice": "Light",
+  "set": "Living room",
+  "why": "Evergreen sibling classic; swap in for any slot."
+ },
+ {
+  "date": "bench",
+  "slot": "—",
+  "cat": "Evergreen",
+  "test": true,
+  "title": "Every Kid Has ONE Secret Hiding Spot… 😳",
+  "hook": "Everyone in town gets one spot nobody can find. Bean's is perfect until Dottie finds it. Twist: it's Mom's spot too.",
+  "format": "One strange rule (\"Every…\")",
+  "voice": "Light",
+  "set": "Living room",
+  "why": "Spare test if one of the planned tests is dropped early."
  }
 ]
