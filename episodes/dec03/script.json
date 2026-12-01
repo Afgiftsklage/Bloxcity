@@ -1,9 +1,9 @@
 {
-  "id": "dec02",
+  "id": "dec03",
   "title": "When your sister finds the advent calendar FIRST",
   "fps": 30,
   "tts_model": "eleven_v4",
-  "style_note": "2 Dec main story from research/dec-calendar (PR #4). EP01 recipe (toy characters, cozy room at night, pitched-up voices, normal speed, Mom catches them), ~45 s, no title card. See episodes/dec02/MAKING_OF.md.",
+  "style_note": "3 Dec main story from research/dec-calendar (PR #4). EP01 recipe (toy characters, cozy room at night, pitched-up voices, normal speed, Mom catches them), ~45 s, no title card. See episodes/dec03/MAKING_OF.md.",
   "characters": {
     "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
     "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
@@ -18,7 +18,7 @@
     }
   },
   "lines": [
-    { "id": "L01", "speaker": "bean", "tts": "[shocked] [high voice] Dottie! It's only December SECOND!", "caption": "Dottie! It's only December SECOND!" },
+    { "id": "L01", "speaker": "bean", "tts": "[shocked] [high voice] Dottie! It's only December THIRD!", "caption": "Dottie! It's only December THIRD!" },
     { "id": "L02", "speaker": "dottie", "tts": "[mouth full, mumbling] [high voice] I got hungry.", "caption": "I got hungry" },
     { "id": "L03", "speaker": "bean", "tts": "[outraged] [high voice] You ate ALL of them?!", "caption": "You ate ALL of them?!" },
     { "id": "L04", "speaker": "dottie", "tts": "[proud] [high voice] No! I saved you ONE.", "caption": "No! I saved you ONE" },

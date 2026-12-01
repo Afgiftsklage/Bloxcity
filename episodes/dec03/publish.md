@@ -1,4 +1,4 @@
-# DEC02 — When your sister finds the advent calendar FIRST
+# DEC03 — When your sister finds the advent calendar FIRST
 December calendar main story (idea from `research/dec-calendar/`). Posting date after the calendar was re-cut: **3 December**.
 How and why this episode was made: [MAKING_OF.md](MAKING_OF.md). Rules behind the titles: [PUBLISHING.md](../../PUBLISHING.md).
 
@@ -7,18 +7,18 @@ How and why this episode was made: [MAKING_OF.md](MAKING_OF.md). Rules behind th
 ## Titles (best first)
 1. When your sister finds the advent calendar FIRST 😭🎄
 2. When your sister eats the WHOLE advent calendar 😭🍫
-3. It's only December 2nd… and the calendar is EMPTY 😳🎄   (third-person fallback)
+3. It's only December 3rd… and the calendar is EMPTY 😳🎄   (third-person fallback)
 
 ## YouTube
 Title: When your sister finds the advent calendar FIRST 😭🎄
 
 Description:
-It's only December 2nd and my sister already opened EVERY door… except one 😳🍫
+It's only December 3rd and my sister already opened EVERY door… except one 😳🍫
 #shorts #animation #christmas #adventcalendar #siblings
 
 ## Instagram
 Caption:
-It's only December 2nd and my sister already opened every door… except one 😳🍫
+It's only December 3rd and my sister already opened every door… except one 😳🍫
 #animation #funny #christmas #adventcalendar #siblings
 
 Cover text: She opened EVERY door 🍫

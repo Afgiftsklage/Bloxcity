@@ -254,9 +254,9 @@ const kids = (s, c, { d = {}, b = {}, dE, bE } = {}) => {
 
 export const beats = [
   // 1 ─ HOOK: every door hangs open, wrappers are still falling
-  { id: 'hook', line: 'L01', music: 'xmas', pad: [0.03, 0.15], cutAt: [1.3],
+  { id: 'hook', line: 'L01', music: 'xmas', pad: [0.03, 0.01], cutAt: [1.3],
     shots: [calCU, kidsCam],
-    sfx: [{ at: 0.02, name: 'sleigh', gain: 0.6 }, { at: 0.2, name: 'rattle', gain: 0.3 }, { at: 0.7, name: 'plink', gain: 0.4 }, { at: 'w:second', name: 'wah', gain: 0.5 }],
+    sfx: [{ at: 0.02, name: 'sleigh', gain: 0.6 }, { at: 0.2, name: 'rattle', gain: 0.3 }, { at: 0.7, name: 'plink', gain: 0.4 }, { at: 'w:third', name: 'wah', gain: 0.5 }],
     act(s, c) {
       const fl = sin(c.t * 17) * 9;
       s.bean.at(B0[0], B0[1], FB, Math.abs(sin(c.t * 9)) * 0.03).pose({ armL: [150 + fl, 36, 0], armR: [150 - fl, 36, 0], head: [12, 0, 0], auto: { blink: false } })
@@ -441,7 +441,7 @@ export const beats = [
       santaIn(momAt(s, M2, FM).pose({ armR: [112, -6, 0], armL: [-8, 30, 0], head: [-4, 0, 4 * sin(c.t * 6)] }), s, true, 112)
         .expr({ eyes: 'happy', brows: 'raised', mouth: chew(c), blush: 0.4, choc: 0.4 });
     } },
-  // 16 ─ button: "Now… who ate the other twenty-three?"  → loops into "Dottie! It's only December SECOND!"
+  // 16 ─ button: "Now… who ate the other twenty-three?"  → loops into "Dottie! It's only December THIRD!"
   { id: 'who', line: 'L14', pad: [0.1, 0.5], cutAt: [1.05, 2.28], focus: 'mom',
     shots: [momCam, { on: 'mom', dist: 0.95, yaw: -16, pitch: -8, fov: 44 }, { ...kidsCam, focus: 'bean', dolly: [0, 0, 0.05] }],
     sfx: [{ at: 'w:now', name: 'gurgle', gain: 0.5 }, { at: 'w:who', name: 'sting', gain: 0.35 }, { at: 2.34, name: 'pop', gain: 0.7 }, { at: 2.44, name: 'pop', gain: 0.7 }, { at: 2.5, name: 'wah', gain: 0.5 }, { at: -0.3, name: 'sleigh', gain: 0.6 }],

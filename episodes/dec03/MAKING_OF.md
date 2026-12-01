@@ -1,4 +1,4 @@
-# DEC02 — how this episode was made
+# DEC03 — how this episode was made
 
 Written by Claude in the session that made the episode (1 December 2026). The brief: the December calendar's main story
 "When your sister finds the advent calendar FIRST 😭🎄" (`research/dec-calendar/ideas.json`), 40–50 s, vertical, light voice, an existing set,
@@ -12,7 +12,7 @@ no title card, captions that do not spoil the twist. Ready-to-paste titles and t
 
 The idea line was: "Bean wakes up on Dec 2 to find all 24 doors open and Dottie with chocolate on her face. Twist: one door is still shut, and it's Mom's."
 
-1. **Frame 1 is the premise** (no card): the calendar with every door hanging open, wrappers still falling, and "Dottie! It's only December SECOND!" from the first frame.
+1. **Frame 1 is the premise** (no card): the calendar with every door hanging open, wrappers still falling, and "Dottie! It's only December THIRD!" from the first frame.
 2. **0–9 s, the crime:** chocolate all over Dottie's face ("I got hungry"), then "I saved you ONE" and the golden door 24.
 3. **9–14 s, a physical gag:** Bean runs at the door, pulls, and flies backwards.
 4. **14–22 s, the mystery builds:** the bite mark and the chipped tooth ("I even BIT it"), the spoon that bends, the bow that drops off and shows a padlock.
@@ -38,7 +38,7 @@ It differs from EP07 and EP08 in that Mom is not the judge here: she is the one 
 
 ## 3. Voices
 
-ElevenLabs `eleven_v4`: Bean = Liam (+3.5 st), Dottie = Jessica (+3 st), Mom = Sarah (+1.5 st), one take per line, about 626 credits.
+ElevenLabs `eleven_v4`: Bean = Liam (+3.5 st), Dottie = Jessica (+3 st), Mom = Sarah (+1.5 st), one take per line, about 626 credits. The idea was written for 2 December; when the calendar was re-cut to post it on the 3rd, the first line was recorded again as "December THIRD" (56 credits, `voices_raw/L01_second.mp3` is the old take) and only the opening shot was re-rendered.
 
 - L02 ("I got hungry") came with 2 s of mumbling in front; the raw take was cut at 2.25 s (`voices_raw/L02_full.mp3` is the original).
 - **Word timings are hand-set** in `words.json` against each take's loudness curve. The offline aligner failed on 5 lines, and Scribe's
@@ -52,19 +52,19 @@ A new 60 s playful Christmas instrumental (ElevenLabs music, 900 credits), made 
 `/mnt/project-files/music/xmas_cue_01_playful_60s.mp3`. It plays from frame 1, stops when the door opens, and its ending is laid under the last 13 s.
 Scribe found no words in it. Note: transcribing a music node costs 330 credits; transcribing a speech node is free.
 
-Credits used in this session: about 1,860 of 121,905.
+Credits used in this session: about 1,920 of 121,905.
 
 ## 5. Known limits
 
 - Two shots in the door beat are outside the 1–2 s range (0.73 s for the kids' turn, 2.13 s for Mom's line). Kept: the first is a reaction, the second holds the key.
-- The final MP4 and the frames are not in the repo; the MP4 is in `/mnt/project-files/dec02/`.
+- The final MP4 and the frames are not in the repo; the MP4 is in `/mnt/project-files/dec03/`.
 
 ## 6. Rebuild
 
 ```
-node tools/process-voices.mjs dec02
-node tools/retime.mjs dec02
-node tools/synth-audio.mjs dec02 && node tools/check-mix.mjs dec02
-node tools/render-frames.mjs dec02 --workers 4
-node tools/render-video.mjs dec02
+node tools/process-voices.mjs dec03
+node tools/retime.mjs dec03
+node tools/synth-audio.mjs dec03 && node tools/check-mix.mjs dec03
+node tools/render-frames.mjs dec03 --workers 4
+node tools/render-video.mjs dec03
 ```
