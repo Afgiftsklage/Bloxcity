@@ -30,3 +30,8 @@ What would YOUR sibling tell Santa about you? 👀🎅
 ## After posting
 Add the posted title, date and views to the results table in PUBLISHING.md. This is the second episode with the on-screen premise card:
 note its swipe-away / average-viewed numbers next to EP07's.
+
+## Title card: two versions were rendered
+EP07 was the first upload with the on-screen title card, and after a few hours its "stayed to watch" figure was 51.9 % against 74–82 % for the four hits (EP06, no card: 66 %).
+One young video proves nothing, but the card's first test did not pass, so EP08 exists both with and without it. Recommended upload: **the version without the card**.
+To rebuild without it, remove `"hook"` from `script.json`, then `npm run retime -- ep08` and `npm run video -- ep08` (no frame re-render needed).
