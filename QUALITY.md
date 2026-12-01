@@ -197,6 +197,6 @@ Built for the December quick gags (15–30 s, no dialogue). Proven with `episode
 - **Level:** with no voice to duck under, music sits at **−16 dBFS RMS** (−24 with voices). `npm run check` then tests the bed (−20 … −12 dB RMS) and the peak instead of word margins.
 - **Cut on the beat:** make beat lengths multiples of the track's beat (0.5 s for the 120 bpm comedy cue) and every cut lands on a beat. `node tools/music-info.mjs music/<file>.mp3 [--beats]` prints tempo, the beat grid, loudness per second and where the sound ends.
 - **New cues:** ElevenLabs `eleven_music_v2_5`, one take, came to about 900 credits for a 2-minute cue. Checking a cue for vocals with a transcription pass cost another 660 credits per cue, so only do that when the prompt risks lyrics.
-  Nobody has listened to the two cues yet; sections were picked from loudness and spectrum per bar.
+  Sections were picked from loudness and spectrum per bar; the owner approved the sound of the test clip on 2026-12-01, so both cues are cleared for reuse.
 - New synthesised effects: `alarm`, `freeze`, `clink`, `shiver`, `glide`, `slip`, `slurp`.
 - A character can lie on a bed: `ch.at(x, zFeet, yaw, y)` then `ch.group.rotation.x = -Math.PI / 2` (head toward −z). Scale the `Duvet` / `DuvetFold` props in y to cover the body.

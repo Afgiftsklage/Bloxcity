@@ -1,5 +1,5 @@
 {
-  "about": "Shared music cues for voice-free gags and episodes. Generated with ElevenLabs music (eleven_music_v2_5, 900 credits per 2-minute cue), instrumental (a transcription pass found no words). Use them from script.json: \"music\": { \"cues\": { \"name\": { \"track\": \"christmas-comedy\", \"from\": \"jolly\" } } }. Section times are bar starts measured with tools/music-info.mjs (loudness and spectrum per bar); they were picked from the numbers, not by ear.",
+  "about": "Shared music cues for voice-free gags and episodes. Generated with ElevenLabs music (eleven_music_v2_5, 900 credits per 2-minute cue), instrumental (a transcription pass found no words). Use them from script.json: \"music\": { \"cues\": { \"name\": { \"track\": \"christmas-comedy\", \"from\": \"jolly\" } } }. Section times are bar starts measured with tools/music-info.mjs (loudness and spectrum per bar). The owner listened to the test clip (episodes/cardtest) on 2026-12-01 and approved the sound, so both cues are cleared for reuse.",
   "tracks": {
     "christmas-comedy": {
       "file": "christmas-comedy.mp3",
