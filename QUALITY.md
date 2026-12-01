@@ -175,3 +175,28 @@ Every episode must match these settings. The machine-readable copies live in `we
 - **Word timings without whisper:** `tools/align-words.py <ep>` (pocketsphinx, offline) writes `words.json`; unknown words fall back to the loudness envelope. Still check first words and long screams by hand.
 - **Network:** downloading generated voices needs the cloud environment "Bloxcity" (it allows the ElevenLabs audio host). The default environment can generate takes but not fetch them.
 
+
+## Voice-free videos: text cards and the music library (Dec 2026)
+Built for the December quick gags (15–30 s, no dialogue). Proven with `episodes/cardtest` (8.2 s render test, not an episode).
+- **No voices needed.** With no `lines` in `script.json` there is no `voices.json` / `words.json`; `npm run retime` times every beat by its `dur`. Skip `npm run voices` and `npm run captions`.
+- **Premise card for the whole video:** `"hook": { "text": "When … 🥶", "seconds": "all" }`. It does not fade at the end, so the loop point stays clean. Keep faces out of the top 20 % in every shot.
+- **Text cards** come from the shot file: a beat's `cards: [{ at, dur, text, style, x, y, size, rot, tail }]`. `at` is seconds into the beat (negative = before its end), `dur` defaults to the rest of the beat, `x` / `y` are per cent of the frame.
+
+  | style | Look | Use | Default place |
+  |---|---|---|---|
+  | `pop` | the spoken-caption look: white Fredoka Bold 136 px, black outline, spring pop-in; long text shrinks (min 70 px), `\n` breaks the line | a reaction word ("NOPE", "MY BLANKET?!") | centred at 68 % |
+  | `label` | white 54 px on a dark pill with a white border | a fact on screen ("FLOOR: -40°") | centred at 30 % |
+  | `bubble` | black 60 px in a white speech bubble; `tail: 'left' \| 'right' \| 'up' \| 'down'` points at the speaker | someone we cannot hear ("SCHOOL! NOW!") | centred at 30 % |
+
+  Reading time: 0.45 s + 0.22 s per word (a single pop word: 0.5 s). `npm run retime` lists every card and flags the ones that are up too briefly.
+  Cards must not give away the twist, the same rule as the captions. Emoji work (Noto Color Emoji).
+- **Music library:** `music/*.mp3` with `music/library.json` (prompt, tempo, bar length, section starts, where the ending is). In `script.json`:
+  `"music": { "level_db": -16, "cues": { "sneak": { "track": "christmas-comedy", "from": "sneak" }, "button": { "track": "christmas-comedy", "endAt": "end" } } }`.
+  `from` is seconds or a section name; `endAt: "end"` lands the track's own ending on the last frame; `fadeIn` / `fadeOut` (s) soften a switch; one video can mix tracks.
+  The older form (`"file": "audio/music_src.mp3"` with numeric cues) still works and gives the same result as before (EP08's bed rebuilds bit-identical).
+- **Level:** with no voice to duck under, music sits at **−16 dBFS RMS** (−24 with voices). `npm run check` then tests the bed (−20 … −12 dB RMS) and the peak instead of word margins.
+- **Cut on the beat:** make beat lengths multiples of the track's beat (0.5 s for the 120 bpm comedy cue) and every cut lands on a beat. `node tools/music-info.mjs music/<file>.mp3 [--beats]` prints tempo, the beat grid, loudness per second and where the sound ends.
+- **New cues:** ElevenLabs `eleven_music_v2_5`, one take, came to about 900 credits for a 2-minute cue. Checking a cue for vocals with a transcription pass cost another 660 credits per cue, so only do that when the prompt risks lyrics.
+  Nobody has listened to the two cues yet; sections were picked from loudness and spectrum per bar.
+- New synthesised effects: `alarm`, `freeze`, `clink`, `shiver`, `glide`, `slip`, `slurp`.
+- A character can lie on a bed: `ch.at(x, zFeet, yaw, y)` then `ch.group.rotation.x = -Math.PI / 2` (head toward −z). Scale the `Duvet` / `DuvetFold` props in y to cover the body.

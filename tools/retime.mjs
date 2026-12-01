@@ -1,14 +1,17 @@
 // Retime the shots to the real voice timings -> episodes/<ep>/timeline.json
 // Every beat that has a line lasts exactly as long as its (processed) voice clip + padding; cuts land every 1–2 s, snapped to word starts.
+// Voice-free episodes (no lines in script.json, no voices.json / words.json) are timed by each beat's `dur` alone.
+// Text cards: a beat's `cards: [{ text, at, dur, style, … }]` become timeline.cards (see QUALITY.md "Text cards").
 // usage: node tools/retime.mjs ep01
 import fs from 'node:fs';
 const ep = process.argv[2] || 'ep01', dir = `episodes/${ep}`;
 const { beats } = await import(`../${dir}/shots.js`);
-const script = JSON.parse(fs.readFileSync(`${dir}/script.json`)), voices = JSON.parse(fs.readFileSync(`${dir}/voices.json`)), words = JSON.parse(fs.readFileSync(`${dir}/words.json`));
+const json = (f, d) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : d;
+const script = json(`${dir}/script.json`), voices = json(`${dir}/voices.json`, {}), words = json(`${dir}/words.json`, {});
 const FPS = script.fps, K = 1 / (script.speed ?? 1);      // a 1.5x episode keeps the 1–2 s cut rhythm of the un-sped story: 0.67–1.33 s on screen
 const PAD = [0.1 * K, 0.2 * K], MIN_SHOT = 1.0 * K, MAX_SHOT = 2.0 * K, TARGET = 1.5 * K;
 const q = t => Math.round(t * FPS) / FPS;
-const tl = { ep, title: script.title, hook: script.hook ?? null, fps: FPS, beats: [], shots: [], voices: [], cues: [], music: [], captions: [], mouth: {} };
+const tl = { ep, title: script.title, hook: script.hook ?? null, fps: FPS, beats: [], shots: [], voices: [], cues: [], music: [], captions: [], cards: [], mouth: {} };
 let t = 0, shotIndex = 0;
 for (const b of beats) {
   const start = t; let dur, vo = 0, vdur = 0, bw = [], speaker = b.speaker;
@@ -45,9 +48,15 @@ for (const b of beats) {
   const at = a => typeof a === 'string' ? (bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === a.slice(2))?.start ?? 0) : a < 0 ? dur + a : a;
   for (const s of b.sfx || []) tl.cues.push({ ...s, t: +(start + at(s.at)).toFixed(3), beat: b.id });
   if (b.music) tl.music.push({ t: start, name: b.music });
+  for (const c of b.cards || []) {                  // on-screen text: at = seconds into the beat | negative = before its end | 'w:word'; dur defaults to the rest of the beat
+    const a = at(c.at ?? 0), { at: _a, dur: _d, ...rest } = c;
+    tl.cards.push({ style: 'pop', ...rest, start: q(start + a), end: q(start + a + (c.dur ?? dur - a)), beat: b.id });
+  }
   t = end;
 }
 tl.duration = t; tl.frames = Math.round(t * FPS);
+if (tl.hook && (tl.hook.seconds === 'all' || tl.hook.seconds > t)) tl.hook.seconds = t;      // "seconds": "all" keeps the premise card up for the whole video
+tl.cards.sort((a, b) => a.start - b.start);
 for (const k in tl.mouth) tl.mouth[k] = Array.from({ length: tl.frames }, (_, i) => tl.mouth[k][i] || 0);
 tl.captions.sort((a, b) => a.startMs - b.startMs);
 tl.cues.sort((a, b) => a.t - b.t);
@@ -55,4 +64,7 @@ fs.writeFileSync(`${dir}/timeline.json`, JSON.stringify(tl));
 console.log(`duration ${t.toFixed(2)}s  frames ${tl.frames}  beats ${tl.beats.length}  shots ${tl.shots.length}`);
 const lens = tl.shots.map(s => s.end - s.start);
 for (const s of tl.shots) { const d = s.end - s.start; console.log(String(s.i).padStart(2), s.beat.padEnd(10), `setup ${s.setup}${s.rep ? ' (punch-in x' + s.rep + ')' : ''}`.padEnd(22), `${s.start.toFixed(2)} → ${s.end.toFixed(2)}`, `${d.toFixed(2)}s`, d < MIN_SHOT - 0.01 || d > MAX_SHOT + 0.01 ? '  <-- outside the cut range' : ''); }
+// text cards must stay up long enough to read: 0.45 s + 0.22 s per word (a pop word alone: 0.5 s)
+for (const c of tl.cards) { const n = c.text.trim().split(/\s+/).length, need = c.style === 'pop' && n === 1 ? 0.5 : 0.45 + 0.22 * n, d = c.end - c.start;
+  console.log('card', c.style.padEnd(7), `${c.start.toFixed(2)} → ${c.end.toFixed(2)}`, JSON.stringify(c.text), d < need - 0.01 ? `  <-- only ${d.toFixed(2)} s on screen, needs ${need.toFixed(2)} s to read` : ''); }
 console.log(`shot length: min ${Math.min(...lens).toFixed(2)}  max ${Math.max(...lens).toFixed(2)}  avg ${(lens.reduce((a, b) => a + b) / lens.length).toFixed(2)}`);
