@@ -16,6 +16,7 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 | — | When your sister eats your hidden cake 😭🍰 | 1.1K (newest) | 2026-12-01 |
 | EP03 | Breaking the window | 1.1K | 2026-12-01 |
 | — | She said "don't open the box"… so the whole city chased me | 763 | 2026-12-01 |
+| EP07 | *(not posted yet: "When your sister finds the HIDDEN presents 😭🎁", see episodes/ep07/publish.md; post before ~22 Dec)* | | |
 
 Owner update 2026-11-30: the channel did ~50K views in the 48 hours before EP05 was made (per-episode split not recorded; fill in the table above).
 
@@ -26,6 +27,7 @@ long and fast multi-location stories (EP03) and vague titles ("Breaking the wind
 - Our top 4 are all **"When your sister…"** or **"In this town + monster"**. Default to "When your sister … 😭 + emoji".
 - In December search results **"POV" (5.2K median) and "3 AM" (1.9K) are now below the 8K baseline**: crowded. Avoid them as the main hook.
 - Holiday words lift views (12.7K median); **Grinch-style grump (54K), Elf on the Shelf gone wrong, fake Santa and Christmas-morning family chaos** are the hot topics.
+- EP07 is the first of these ideas (hidden presents). It also tests an on-screen premise card for the first 2.7 s: compare its swipe-away / average-viewed numbers with the cookies and blame videos.
 - Next ideas: *When your sister finds the hidden presents 😭🎁*, *When your sister tells Santa EVERYTHING you did 😭🎅*, *In This Town, a green grump steals ONE thing from every house 😨🎄*. Post holiday episodes before ~22 Dec.
 
 ## What the niche data says (Nov 2026)

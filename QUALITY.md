@@ -144,3 +144,22 @@ Every episode must match these settings. The machine-readable copies live in `we
   with a cool spot light from the screen as the kids' face light.
 - A character can hide under the blanket lump with only its legs showing: hide every mesh except the leg meshes each frame (`s.dotRest` in EP05).
 - New synthesised effects in `tools/synth-audio.mjs`: `blip` (8-bit coin) and `jingle` (loud 8-bit title fanfare).
+
+## EP07 — "When your sister…" Christmas episode (Dec 2026)
+- Format picked from `research/2026-12-overnight-findings.md` (idea 1). EP01 recipe (toy characters, cozy room at night, pitched-up voices, Mom catches them), **16 lines → 47.9 s, 36 shots**.
+  The reasoning and the production log are in `episodes/ep07/MAKING_OF.md`.
+- **Premise card (opt-in):** `script.json` → `"hook": { "text": "When your sister … 😭🎁", "seconds": 2.7 }`. `retime.mjs` copies it to `timeline.hook` and `remotion/src/Episode.tsx`
+  shows it from frame 0: white rounded card, Fredoka Bold 62 px, black text, top at 8.5 % of the height, 86 % wide, fades out over the last 6 frames. No `hook` field = no card.
+  Keep the first shot's top 20 % free of faces.
+- No Blender: the whole Christmas set is code-built in `setup()` (tree, bulbs that twinkle from `base()`, presents, a walled giant present with a hinged lid, a Santa hat parented to `s.mom.head`, the HOMEWORK box).
+  A cone is `s.prim('cyl', [0, r, h])`.
+- Emissive values that survive the bloom in the night room: small bulbs 3, glowing eyes 0.9 with a 0.12 point light, a "treasure" glow 0.9 with a 0.5 point light. Anything near 3 at close range turns the frame white.
+- `on:` camera distances do not scale with the character: for Mom (scale 1.65) use about 1.1–1.3 where a kid shot uses 0.7–0.9, and `pitch: -10…-14` so her hat stays in frame.
+- A 9:16 frame is only ~1 m wide at 2 m: two kids fit side by side if they stand 0.3–0.5 m apart, one slightly behind the other; three subjects have to be stacked in depth or split into separate shots.
+- The toy arms are too short to lift a prop above the head: slide the held prop out past the fists (`inBoth(…, reach)` in `shots.js`) or it covers the face.
+- **Word timings:** `tools/transcribe.py` passes the caption as a prompt and whisper then returns evenly spread times on slow lines with pauses (EP07: "socks" 0.5 s early, the second "Ho" 1 s early).
+  Check `words.json` against the envelopes in `voices.json` (print both side by side) and correct by hand until the tool is fixed. EP07's `words.json` is hand-corrected.
+- New synthesised effects: `sleigh` (sleigh bells), `rattle` (loose pieces in a shaken box), `squish` (a soft parcel).
+- Music: the EP05 ElevenLabs cue reused (a music generation is a flat 1,500 credits). Decide per episode whether a new cue is worth it.
+- `tools/stills.mjs <ep> <out dir> <frames>` renders full-resolution review stills. Remotion renders with `concurrency: 1` by default (`--concurrency N` to override): parallel tabs left black fragments on the kitchen episode.
+

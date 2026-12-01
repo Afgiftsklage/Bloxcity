@@ -8,7 +8,7 @@ const script = JSON.parse(fs.readFileSync(`${dir}/script.json`)), voices = JSON.
 const FPS = script.fps, K = 1 / (script.speed ?? 1);      // a 1.5x episode keeps the 1–2 s cut rhythm of the un-sped story: 0.67–1.33 s on screen
 const PAD = [0.1 * K, 0.2 * K], MIN_SHOT = 1.0 * K, MAX_SHOT = 2.0 * K, TARGET = 1.5 * K;
 const q = t => Math.round(t * FPS) / FPS;
-const tl = { ep, title: script.title, fps: FPS, beats: [], shots: [], voices: [], cues: [], music: [], captions: [], mouth: {} };
+const tl = { ep, title: script.title, hook: script.hook ?? null, fps: FPS, beats: [], shots: [], voices: [], cues: [], music: [], captions: [], mouth: {} };
 let t = 0, shotIndex = 0;
 for (const b of beats) {
   const start = t; let dur, vo = 0, vdur = 0, bw = [], speaker = b.speaker;

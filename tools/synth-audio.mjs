@@ -66,6 +66,10 @@ const SFX = {
   jingle: () => { const o = buf(1.3); [72, 76, 79, 84, 88, 91].forEach((m, i) => mixin(o, tone(0.12, mtof(m), 'square', 0.002, 0.02), 0.6, i * 0.07));                                          // loud 8-bit title fanfare (EP05)
     [72, 76, 79, 84].forEach(m => mixin(o, decay(tone(0.85, mtof(m), 'square', 0.003, 0.2), 0.4), 0.35, 0.45)); mixin(o, decay(tone(0.85, mtof(48), 'tri', 0.003, 0.2), 0.45), 0.9, 0.45); return norm(lowpass(o, 6500), 0.8); },
   chomp: () => { const o = buf(0.3); [0, 0.13].forEach(at => mixin(o, decay(lowpass(noise(0.1), 1800), 0.025), 1, at)); mixin(o, decay(tone(0.12, 110), 0.03), 0.6); return norm(o, 0.55); },
+  rattle: () => { const o = buf(0.5); for (let i = 0; i < 9; i++) { const at = i * 0.045 + Math.abs(rnd()) * 0.025; mixin(o, decay(bandpass(noise(0.04), 1700 + 1500 * Math.abs(rnd()), 3), 0.008), 0.9, at); mixin(o, decay(tone(0.05, 330 + 260 * Math.abs(rnd()), 'tri'), 0.012), 0.5, at); } return norm(o, 0.5); },   // loose pieces in a shaken box (EP07)
+  squish: () => { const o = lowpass(noise(0.22, 0.03, 0.12), 520); mixin(o, tone(0.2, t => 150 - 260 * t, 'sine', 0.02, 0.1), 0.5); return norm(o, 0.42); },                                              // soft parcel: it's socks (EP07)
+  sleigh: () => { const o = buf(0.75); for (let k = 0; k < 6; k++) { const at = k * 0.085; [2350, 3120, 4170, 5230, 6410].forEach((f, i) => mixin(o, decay(tone(0.16, f * (1 + 0.012 * rnd())), 0.03 + 0.012 * i), 0.5 / (1 + i * 0.35), at));
+      mixin(o, decay(highpass(noise(0.05), 5000), 0.012), 0.35, at); } for (let i = 0; i < o.length; i++) o[i] *= 1 - 0.55 * i / o.length; return norm(o, 0.34); },                                         // sleigh bells (EP07)
 };
 
 // ------------------------------------------------------------------ music (sections switch at the timeline's music cues)

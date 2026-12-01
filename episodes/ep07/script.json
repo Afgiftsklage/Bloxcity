@@ -1,0 +1,36 @@
+{
+ "id": "ep07",
+ "title": "When your sister finds the HIDDEN presents",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "style_note": "December episode picked from research/2026-12-overnight-findings.md (idea 1): 'When your sister…' + 😭 + hidden presents, one room at night, the fake-out is a present that shakes back. EP01 recipe (toy characters, cozy room, pitched-up voices, normal speed, Mom catches them), ~50 s. See episodes/ep07/MAKING_OF.md.",
+ "hook": { "text": "When your sister finds the HIDDEN presents 😭🎁", "seconds": 2.7 },
+ "characters": {
+  "bean":   { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam",    "pitch_semitones": 3.5 },
+  "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+  "mom":    { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah",   "pitch_semitones": 1.5 }
+ },
+ "music": {
+  "file": "audio/music_src.mp3",
+  "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue, reused to save 1,500 credits (see MAKING_OF.md); sleigh bells are synthesised effects",
+  "cues": { "sneak": 0, "spooky": 25, "comedy": 44, "panic": { "endAt": 66.7 }, "button": "continue" }
+ },
+ "lines": [
+  { "id": "L01", "speaker": "dottie", "tts": "[whispers] [excited] [high voice] Bean! I found the hidden PRESENTS!", "caption": "Bean! I found the hidden PRESENTS!" },
+  { "id": "L02", "speaker": "bean",   "tts": "[whispers] [nervous] [high voice] But Mom said NO peeking!", "caption": "But Mom said NO peeking!" },
+  { "id": "L03", "speaker": "dottie", "tts": "[mischievously] [high voice] We're not peeking... we're SHAKING.", "caption": "We're not peeking we're SHAKING" },
+  { "id": "L04", "speaker": "dottie", "tts": "[disappointed] [high voice] Hmm... socks.", "caption": "Hmm socks" },
+  { "id": "L05", "speaker": "bean",   "tts": "[excited] [high voice] Mine's a ROBOT! [disappointed] ...No. Socks.", "caption": "Mine's a ROBOT! No Socks" },
+  { "id": "L06", "speaker": "dottie", "tts": "[frustrated] [shouting] [high voice] Why is EVERYTHING socks?!", "caption": "Why is EVERYTHING socks?!" },
+  { "id": "L07", "speaker": "bean",   "tts": "[amazed] [whispers] [high voice] Not... THAT one.", "caption": "Not THAT one" },
+  { "id": "L08", "speaker": "dottie", "tts": "[gasps] [excited] [high voice] The BIGGEST one is MINE!", "caption": "The BIGGEST one is MINE!" },
+  { "id": "L09", "speaker": "bean",   "tts": "[trembling voice] [scared] [high voice] Dottie... presents don't shake BACK.", "caption": "Dottie presents don't shake BACK" },
+  { "id": "L10", "speaker": "mom", "as": "box", "pitch_semitones": -4, "tts": "[deep voice] [slowly] [menacing] Who... is... PEEKING?", "caption": "Who is PEEKING?" },
+  { "id": "L11", "speaker": "dottie", "tts": "[panicked] [shouting] [high voice] It was BEAN! He MADE me!", "caption": "It was BEAN! He MADE me!" },
+  { "id": "L12", "speaker": "bean",   "tts": "[outraged] [shouting] [high voice] WHAT?! You woke ME up!", "caption": "WHAT?! You woke ME up!" },
+  { "id": "L13", "speaker": "mom",    "tts": "[deadpan] [slowly] Ho. Ho. Ho.", "caption": "Ho Ho Ho" },
+  { "id": "L14", "speaker": "bean",   "tts": "[screaming] [high voice] AAAAAH!", "caption": "AAAAAH!" },
+  { "id": "L15", "speaker": "dottie", "tts": "[screaming] [high voice] RUN!", "caption": "RUN!" },
+  { "id": "L16", "speaker": "mom",    "tts": "[whispers] [smug] Shh... they NEVER find the real presents.", "caption": "Shh they NEVER find the real presents" }
+ ]
+}
