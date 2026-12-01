@@ -57,7 +57,7 @@ function cookie(c, x, y, r, bite = true) {
   c.save(); c.translate(x, y);
   c.beginPath(); c.arc(0, 0, r, 0, 2 * PI); fillStroke(c, '#d9a05b', 6);
   c.fillStyle = '#5a3320'; for (const [a, d] of [[0.5, 0.5], [2.2, 0.55], [3.6, 0.4], [5.1, 0.6], [1.3, 0.1]]) { c.beginPath(); c.arc(cos(a) * r * d, sin(a) * r * d, r * 0.13, 0, 2 * PI); c.fill(); }
-  if (bite) { c.globalCompositeOperation = 'destination-out'; for (const a of [-0.9, -0.55, -0.2]) { c.beginPath(); c.arc(cos(a) * r * 1.02, sin(a) * r * 1.02, r * 0.3, 0, 2 * PI); c.fill(); } c.globalCompositeOperation = 'source-over'; }
+  if (bite) { c.fillStyle = '#f6e7bf'; for (const a of [-0.9, -0.55, -0.2]) { c.beginPath(); c.arc(cos(a) * r * 1.06, sin(a) * r * 1.06, r * 0.32, 0, 2 * PI); c.fill(); } }
   c.restore();
 }
 function stamp(c, x, y, text, k, rot = -0.2, size = 58) {       // k 0..1: slams in from big to its size
@@ -180,8 +180,8 @@ export function drawSanta(c, W, H, g) {
     c.textAlign = 'left'; c.fillStyle = INK;
     if (!mom) {
       [['bean', 'BEAN'], ['dottie', 'DOTTIE']].forEach(([who, name], i) => { const y = 240 + i * 190;
-        kidIcon(c, -320, y - 14, 1.15, who); c.fillStyle = INK; c.font = 'bold 86px "DejaVu Sans", sans-serif'; c.fillText(name, -230, y + 6);
-        stamp(c, 190, y + 8, 'NAUGHTY', card.stamps?.[i] ?? 0, i ? 0.16 : -0.2, 60); });
+        kidIcon(c, -320, y - 14, 1.15, who); c.fillStyle = INK; c.font = 'bold 70px "DejaVu Sans", sans-serif'; c.fillText(name, -236, y + 6);
+        stamp(c, 248, y + 8, 'NAUGHTY', card.stamps?.[i] ?? 0, i ? 0.12 : -0.14, 50); });
     } else {
       kidIcon(c, -310, 300, 1.5, 'mom'); c.font = 'bold 110px "DejaVu Sans", sans-serif'; c.fillText('MOM', -200, 262);
       c.font = 'bold 50px "DejaVu Sans", sans-serif'; c.fillStyle = '#6a5a3a'; c.fillText('ate my cookies', -200, 362);
