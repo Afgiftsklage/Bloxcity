@@ -70,6 +70,9 @@ const SFX = {
   squish: () => { const o = lowpass(noise(0.22, 0.03, 0.12), 520); mixin(o, tone(0.2, t => 150 - 260 * t, 'sine', 0.02, 0.1), 0.5); return norm(o, 0.42); },                                              // soft parcel: it's socks (EP07)
   sleigh: () => { const o = buf(0.75); for (let k = 0; k < 6; k++) { const at = k * 0.085; [2350, 3120, 4170, 5230, 6410].forEach((f, i) => mixin(o, decay(tone(0.16, f * (1 + 0.012 * rnd())), 0.03 + 0.012 * i), 0.5 / (1 + i * 0.35), at));
       mixin(o, decay(highpass(noise(0.05), 5000), 0.012), 0.35, at); } for (let i = 0; i < o.length; i++) o[i] *= 1 - 0.55 * i / o.length; return norm(o, 0.34); },                                         // sleigh bells (EP07)
+  buzz: c => { const f = 148 * Math.pow(1.122, c.note ?? 0), o = lowpass(tone(0.34, f, 'square', 0.004, 0.05), 2400); mixin(o, tone(0.34, f * 0.5, 'saw', 0.004, 0.05), 0.5); mixin(o, decay(tone(0.5, 1480 * Math.pow(1.122, c.note ?? 0)), 0.14), 0.35, 0.02); return norm(o, 0.5); },   // "lie detected" buzzer + a small bell, higher with every lie (EP09)
+  powerdown: () => norm(lowpass(tone(0.75, t => 560 * Math.pow(0.1, t / 0.75), 'saw', 0.01, 0.25), 1700), 0.42),                                             // the nose switches off (EP09)
+  siren: () => { const o = lowpass(tone(1.3, t => 620 + 260 * Math.sin(TAU * 2.6 * t), 'saw', 0.03, 0.25), 2200); return norm(o, 0.4); },                 // nose at full power (EP09)
 };
 
 // ------------------------------------------------------------------ music (sections switch at the timeline's music cues)

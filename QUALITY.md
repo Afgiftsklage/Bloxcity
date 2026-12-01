@@ -175,3 +175,12 @@ Every episode must match these settings. The machine-readable copies live in `we
 - **Word timings without whisper:** `tools/align-words.py <ep>` (pocketsphinx, offline) writes `words.json`; unknown words fall back to the loudness envelope. Still check first words and long screams by hand.
 - **Network:** downloading generated voices needs the cloud environment "Bloxcity" (it allows the ElevenLabs audio host). The default environment can generate takes but not fetch them.
 
+## EP09 — "In This Town, Your NOSE Glows When You Lie" (Dec 2026)
+- Calendar slot 4 Dec, evergreen format test. EP01 recipe, no title card, **14 lines → 41.6 s, 30 shots**. Reasoning and log: `episodes/ep09/MAKING_OF.md`.
+- **A rule episode needs a visible meter:** show the rule happening (0–1.5 s) before anyone says it, then one step brighter and one buzzer note higher per lie.
+- **Glowing things:** ACES turns strong emissive red into orange and the bloom ignores pure red. Use a deep red base colour (`#d00000`), emissive 0.3–0.7, a point light for the room (kept ~0.75 m in front of the head, or it bleaches the face), and draw the halo yourself.
+- **Halo on a face = the decal, not a plane.** `s.<char>.expr({ glow: 0..1 })` (new in `web/src/engine/face.js`) paints a red radial blush around the nose. Transparent helper planes in front of a face show up as a box in the depth-based passes.
+- Hide a nose (or any indicator) until it is on: an unlit one catches the other character's coloured light and reads as lit.
+- **Mom close-ups:** camera about 2 m away, look y ≈ 1.15, fov 44. Her head is 0.48 m wide; `on:'mom'` and nearer cameras cut it off.
+- `tools/retime.mjs`: sfx `at` accepts `'w:word+0.3'` / `'w:word-0.1'`. `tools/synth-audio.mjs`: new effects `buzz` (with `note`), `siren`, `powerdown`.
+- A take that starts with a breath or a pause: trim the raw file with ffmpeg, keep the original in `voices_raw_untrimmed/`, then re-run `voices` and the aligner for that line.

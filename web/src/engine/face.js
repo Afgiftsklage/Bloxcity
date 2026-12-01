@@ -41,9 +41,10 @@ export class Face {
     this.mesh = new THREE.Mesh(geo, this.mat); this.mesh.position.y = y0 + height / 2; this.mesh.renderOrder = 2; this.mesh.name = 'FaceDecal';
     this.key = ''; this.state = {};
   }
-  // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, blink }
+  // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, blink, glow (0..1 red light around the nose) }
   set(st) {
-    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, blink: false, ...st };
+    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, blink: false, glow: 0, ...st };
+    s.glow = Math.round(clamp(s.glow, 0, 1) * 16) / 16;
     s.open = Math.round(clamp(s.open, 0, 1) * 6) / 6;
     s.look = [Math.round(s.look[0] * 8) / 8, Math.round(s.look[1] * 8) / 8];
     const key = JSON.stringify(s);
@@ -60,6 +61,11 @@ export class Face {
       const g = c.createRadialGradient(cx + sx * 215, 318, 4, cx + sx * 215, 318, 62);
       g.addColorStop(0, `rgba(255,95,110,${0.55 * s.blush})`); g.addColorStop(1, 'rgba(255,95,110,0)');
       c.fillStyle = g; c.fillRect(cx + sx * 215 - 70, 248, 140, 140);
+    }
+    if (s.glow > 0) {                                    // red light around a glowing nose (EP09): painted on the decal so it follows the curve of the face
+      const y = 285, r = 70 + 190 * s.glow, g = c.createRadialGradient(cx, y, 8, cx, y, r);
+      g.addColorStop(0, 'rgba(255,0,0,0.85)'); g.addColorStop(0.3, 'rgba(255,0,0,0.42)'); g.addColorStop(0.65, 'rgba(255,0,0,0.12)'); g.addColorStop(1, 'rgba(255,0,0,0)');
+      c.fillStyle = g; c.fillRect(cx - r, y - r, r * 2, r * 2);
     }
     const e = s.blink ? EYES.closed : (EYES[s.eyes] || EYES.open);
     for (const sx of [-1, 1]) {

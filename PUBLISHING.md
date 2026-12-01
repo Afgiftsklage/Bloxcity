@@ -18,6 +18,7 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 | — | She said "don't open the box"… so the whole city chased me | 763 | 2026-12-01 |
 | EP07 | *(not posted yet: "When your sister finds the HIDDEN presents 😭🎁", see episodes/ep07/publish.md; post before ~22 Dec)* | | |
 | EP08 | *(not posted yet: "When your sister tells Santa EVERYTHING 😭🎅", see episodes/ep08/publish.md; post before ~22 Dec, after EP07)* | | |
+| EP09 | *(not posted yet: "In This Town, Your NOSE Glows When You Lie 🔴😳", see episodes/ep09/publish.md; calendar slot 4 Dec, format test: read at 48 h and 1K views)* | | |
 
 Owner update 2026-11-30: the channel did ~50K views in the 48 hours before EP05 was made (per-episode split not recorded; fill in the table above).
 
