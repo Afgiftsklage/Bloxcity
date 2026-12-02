@@ -3,18 +3,32 @@
 Read this before naming and posting an episode, and **update it after every episode** (channel results table + anything learned).
 Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube and Instagram text (template at the bottom).
 
-## Channel results (Tales of Bloxcity, public view counts)
-| Episode | Title as posted | Views | Checked |
-|---|---|---|---|
-| EP01 | He touched the cake at 3 AM… 😳🍰 | 9.9K (3.4K the day before: still growing) | 2026-11-28 |
-| — | There is a Ghost in Grandma's house! | 2.5K | 2026-11-28 |
-| — | The ghost came back!!! | 1.3K | 2026-11-28 |
-| EP03 | Breaking the window | 681 | 2026-11-28 |
-| — | She said "don't open the box"… so the whole city chased me | 291 | 2026-11-28 |
-| EP04 | *(see episodes/ep04/publish.md; add the posted title and views)* | | |
-| EP05 | *(not posted yet; see episodes/ep05/publish.md)* | | |
+## Channel results (Tales of Bloxcity, YouTube Studio via Windsor.ai)
+Pulled 2026-12-01 with the per-episode check below. **Views / Likes** are lifetime counts at pull time (YouTube Data API, near real time).
+**Avg watched, Engaged, Shares, Subs** are YouTube Analytics totals, which lag 2–3 days: on 2026-12-01 they only covered days up to 2026-11-28,
+so videos posted after that show "pending" until the next check.
 
-Owner update 2026-11-30: the channel did ~50K views in the 48 hours before EP05 was made (per-episode split not recorded; fill in the table above).
+| Ep | Title as posted | Posted | Length | Views | Likes | Avg watched | Engaged views | Shares | Subs gained | Score |
+|---|---|---|---|---|---|---|---|---|---|---|
+| — | When your sister steals your cookies EVERY night 😭🍪 | 11-29 | 0:58 | 29.7K | 474 | pending | pending | pending | pending | pending |
+| — | When your sister blames EVERYTHING on you 😭 | 11-28 | 1:01 | 22.2K | 174 | 57.1 s · **85 %** | 2,343 | 0 | 16 | strong |
+| — | In This Town, a Monster Copies Your MOM'S Voice 😨🚪 | 11-29 | 0:43 | 15.4K | 158 | pending | pending | pending | pending | pending |
+| EP01 | He touched the cake at 3 AM… 😳🍰 | 11-27 | 0:58 | 14.1K | 111 | 61.7 s · **92 %** | 6,936 | 1 | 13 | strong |
+| EP05 | POV: You sneak video games at 3 AM 🎮😭 | 11-30 | 1:09 | 3.2K | 40 | pending | pending | pending | pending | pending |
+| — | There is a Ghost in Grandma's house! | 11-26 | 0:31 | 2.9K | 21 | 24.8 s · **72 %** | 1,542 | 0 | 4 | ok |
+| — | The ghost came back!!! | 11-26 | 0:31 | 1.6K | 20 | 25.0 s · **65 %** | 508 | 4 | 6 | ok |
+| EP03 | Breaking the window | 11-27 | 1:24 | 1.2K | 15 | 47.8 s · **50 %** | 472 | 0 | 1 | weak |
+| — | When your sister eats your hidden cake 😭🍰 | 11-30 | 1:08 | 1.1K | 11 | pending | pending | pending | pending | pending |
+| EP07 | When your sister finds the HIDDEN presents 😭🎁 | 12-01 | 0:48 | 923 | 18 | pending | pending | pending | pending | pending |
+| — | She said "don't open the box"… so the whole city chased me | 11-27 | 1:19 | 766 | 14 | 39.6 s · **45 %** | 288 | 0 | 1 | weak |
+| EP06 | POV: You ate your sister's SECRET cookie 🍪😭 | 12-01 | 0:54 | 664 | 25 | pending | pending | pending | pending | pending |
+
+EP04 (Tooth Fairy) is not on the channel yet. Comments are near zero on every video (max 5), so they are left out of the table.
+
+What the analytics add: **average % watched is the clearest split.** The two videos above 85 % are the two that took off;
+the two below 50 % (the long, multi-location EP03 and "don't open the box", both over 1:15) stalled under 1.3K.
+About half of all views count as engaged on every video, so that ratio doesn't separate winners from losers. Shares are almost zero everywhere.
+Subscribers per engaged view were highest on the short ghost sequel and the sister video, lowest on the 3 AM cake video.
 
 What the channel's own numbers say so far: the one-room night story with a clear forbidden thing + a fake-out (EP01) wins by a mile;
 long and fast multi-location stories (EP03) and vague titles ("Breaking the window") do worst.
@@ -80,8 +94,30 @@ Most Shorts views come from the feed, so the first 2 seconds and the title matte
 ## Per-episode checklist
 1. Before writing the script: pick the title format first (relatable POV/When-your, or an "In this world" rule) and make sure the story delivers it.
 2. Write `episodes/<ep>/publish.md` from the template below: 2–3 title options (best first), YouTube description + tags, Instagram caption + 5 tags.
-3. After posting: add the episode to the results table above; after ~3 days update the views and note which title was used.
+3. After posting: add the episode to the results table above with the title as posted; 3 days later run the per-episode analytics check below.
 4. Every few episodes: re-run the research (`python3 -I tools/research-titles.py research/queries.txt research/out.json`) and refresh the tables.
+
+## Per-episode analytics check (run 3 days after posting)
+YouTube Analytics data arrives 2–3 days late, so a check earlier than that only gets lifetime views and likes. Run it for every new episode,
+and re-run it for any row still marked "pending" in the results table. Ask Claude: *"Run the per-episode analytics check"*.
+
+**How (Windsor.ai connector, `youtube`):**
+1. Lifetime counts, near real time: fields `video, video_title, published_at, video_length, video_view_count, video_like_count, video_comment_count`,
+   date preset `last_29dT`. Keep only rows with `account_name` = Tales of Bloxcity and `published_at` from 2026-11-26 on
+   (the channel also holds old unrelated uploads; leave them out). The second YouTube account in Windsor is a different channel.
+2. Analytics totals: fields `video, views, engaged_views, average_view_duration, average_view_percentage, likes, shares, subscribers_gained, subscribers_lost`,
+   date preset `last_29dT`. A video with no row here is still inside the lag: mark it "pending".
+3. Update the results table (sort by views), set the "Pulled" date, and write one line under the table on what changed.
+
+**Score** (from average % watched, the metric that best matched which videos took off):
+| Avg % watched | Score | What to do |
+|---|---|---|
+| ≥ 80 % | strong | Reuse the format, length and title pattern for the next episode |
+| 65–79 % | ok | Look for the slow beat (QUALITY.md: something new every 8–10 s) and trim it next time |
+| < 65 % | weak | Too long or too many locations; go back to the one-room ~60 s format |
+
+**Windsor trial limits** (as of 2026-12-01): only the last 30 days of history, and no forced refresh. Pulls can time out after 60 s;
+repeating the same call picks up the same pull. To keep data older than 30 days, it has to be written into this table before it ages out.
 
 ## publish.md template
 ```
