@@ -41,7 +41,7 @@ for (const b of beats) {
     cuts.push(q(snap ?? c));
   }
   cuts.push(dur);
-  if (b.cutAt) { cuts.length = 0; cuts.push(0, ...b.cutAt.map(q), dur); n = cuts.length - 1; }   // explicit beat-local cut times (dec02)
+  if (b.cutAt) { const ca = x => { if (typeof x !== 'string') return q(x); const m = x.match(/^w:([a-z0-9]+)([+-][\d.]+)?$/i); const w = bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === m[1].toLowerCase()); return q((w ? w.start : 0) + (m[2] ? +m[2] : 0)); }; cuts.length = 0; cuts.push(0, ...b.cutAt.map(ca), dur); n = cuts.length - 1; }   // explicit beat-local cut times: seconds or 'w:word+0.1'   // explicit beat-local cut times (dec02)
   for (let i = 0; i < n; i++) {
     const setup = i % b.shots.length, rep = Math.floor(i / b.shots.length);
     tl.shots.push({ i: shotIndex++, beat: b.id, setup, rep, start: q(start + cuts[i]), end: q(start + cuts[i + 1]) });
