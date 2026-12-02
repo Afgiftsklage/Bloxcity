@@ -76,8 +76,10 @@ export async function setup(s, THREE) {
     g.scene.traverse(o => { s.rest.set(o, { p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), v: true }); if (o.isMesh) { o.castShadow = !/Eye|Pupil/.test(o.name); o.receiveShadow = true; } }); return n => g.scene.getObjectByName(n); };
   const b = add(bellG, BELL[0], BELL[1], PI); s.bell = { pivot: b('BellPivot'), rope: b('BellRopePivot'), clapper: b('BellClapperPivot') };
   const i = add(itG, 0, 0, 0, 0.85);
-  s.it = { root: itG.scene, body: i('ItBody'), head: i('ItHead'), eyeL: i('ItEyeL'), eyeR: i('ItEyeR'), armL: i('ItArmL'), armR: i('ItArmR'), foreL: i('ItForeL'), foreR: i('ItForeR'), handL: i('ItHandL'), handR: i('ItHandR'), mats: [] };
-  const seen = new Set(); itG.scene.traverse(o => { if (o.isMesh && !seen.has(o.material)) { seen.add(o.material); s.it.mats.push({ m: o.material, c: o.material.color.clone(), r: o.material.roughness, eye: o.material.name === 'iteyes' }); } });
+  s.it = { root: itG.scene, body: i('ItBody'), head: i('ItHead'), eyeL: i('ItEyeL'), eyeR: i('ItEyeR'), armL: i('ItArmL'), armR: i('ItArmR'), foreL: i('ItForeL'), foreR: i('ItForeR'), handL: i('ItHandL'), handR: i('ItHandR'), jaw: i('ItJaw'), pupL: i('ItPupilL'), pupR: i('ItPupilR'), mats: [],
+    tatters: Array.from({ length: 10 }, (_, j) => i('ItTatter' + j)), cape: Array.from({ length: 5 }, (_, j) => i('ItCape' + j)),
+    fingers: ['L', 'R'].flatMap(sd => Array.from({ length: 5 }, (_, j) => ({ sd, j, a: i('ItFinger' + sd + j), b: i('ItFingerTip' + sd + j) }))) };
+  const seen = new Set(); itG.scene.traverse(o => { if (o.isMesh && !seen.has(o.material)) { seen.add(o.material); s.it.mats.push({ m: o.material, c: o.material.color.clone(), r: o.material.roughness, eye: o.material.name === 'iteyes', mouth: o.material.name === 'itmouth' }); } });
   s.it.glow = s.addLight('point', { color: '#bfe9ff', distance: 5, parent: s.it.head, pos: [0, 0.33, 0.55] });
   // every townsperson can turn to stone: remember their colours
   s.stoneM = {};
@@ -101,42 +103,57 @@ function paint(list, k) { for (const o of list) { o.m.color.setRGB(lerp(o.c.r, G
 // ---- It
 function itState(e, c) {
   const T = c.T, alive = T < e.stoneIt + 0.45, Tm = Math.min(T, e.stoneIt + 0.45);      // once the stone has it, nothing moves any more
-  let p, face, hy = 0, hp = 0.08, lean = 0.04, aL = [0.05, -0.08], aR = [0.05, -0.08], flare = 1;
+  let p, face, hy = 0, hp = 0.08, lean = 0.14, flare = 1;
+  const br = 0.07 * sin(Tm * 1.9);                                                      // mantis arms: elbows bent, claws hanging in front, never quite still
+  let aL = [-0.38 + br, -1.1 - br], aR = [-0.38 - br, -1.1 + br];
+  const tn = Math.floor(Tm / 0.75), tf = Tm / 0.75 - tn, hsh = n => { const x = sin(n * 91.7 + 3.1) * 43758.5; return x - Math.floor(x) - 0.5; };
+  let roll = lerp(hsh(tn - 1), hsh(tn), easeOut(tf / 0.14)) * 0.55;                    // the head twitches from one tilt to the next, like a bird's
+  let jaw = 0.1 + 0.06 * Math.max(0, sin(Tm * 17)) * (sin(Tm * 2.3) > 0.3 ? 1 : 0), eyeN = 0.78, spread = 0.06, curl = 0.4, wig = 0.12, grow = 1, stretch = 1;
   const scan = sin(Tm * 1.6) * 0.7;
   if (T < e.takesEnd) {                                                                 // gliding through the frozen square, looking for somebody who moves
     const tot = life.pathLength(IT_PATH), d0 = life.pathLength(IT_PATH.slice(0, 5)), d = T < e.hookEnd ? d0 * (T / e.hookEnd) : lerp(d0, tot, smooth(seg(T, e.hookEnd, e.takesEnd)));
-    const a = life.along(IT_PATH, d, 0.9); p = [a.x, a.z]; face = a.heading; hy = scan; lean = 0.1;
-  } else if (T < e.lunge) { p = IT_PATH[5]; face = -90; const k = life.spring(T - e.sneeze - 0.12, 14, 7); hy = lerp(scan * 0.5, rad(yawTo(p, face, PICKLE)), sat(k)); flare = 1 + 0.6 * sat(k); }
+    const a = life.along(IT_PATH, d, 0.9); p = [a.x, a.z]; face = a.heading; hy = scan; lean = 0.2; eyeN = 0.66;
+  } else if (T < e.lunge) { p = IT_PATH[5]; face = -90; const k = life.spring(T - e.sneeze - 0.12, 14, 7); hy = lerp(scan * 0.5, rad(yawTo(p, face, PICKLE)), sat(k)); flare = 1 + 0.6 * sat(k); const q = sat(k); eyeN = lerp(0.78, 1.3, q); jaw = lerp(jaw, 0.6, q); spread = 0.5 * q; roll = lerp(roll, 0.38, q); curl = lerp(0.4, 0.05, q); grow = 1 + 0.05 * q; }
   else if (T < e.drift0) {                                                              // the take: one lunge, one finger
     const k = easeOut(seg(T, e.lunge, e.lunge + 0.5)); p = mix2(IT_PATH[5], IT_TAKE, k); face = lerp(-90, faceTo(IT_TAKE, PICKLE), k);
-    const r = smooth(seg(T, e.lunge + 0.2, e.touch)) * (1 - 0.6 * smooth(seg(T, e.touch + 0.5, e.touch + 1.0))); aR = [-1.25 * r, -0.25 * r]; lean = 0.04 + 0.22 * r; hp = 0.08 + 0.25 * r; flare = 1.5;
+    const r = smooth(seg(T, e.lunge + 0.2, e.touch)) * (1 - 0.6 * smooth(seg(T, e.touch + 0.5, e.touch + 1.0))); aR = [lerp(aR[0], -1.25, r), lerp(aR[1], -0.25, r)]; lean = 0.14 + 0.2 * r; hp = 0.08 + 0.25 * r; flare = 1.5; stretch = 1 + 0.14 * sin(k * PI); const got = smooth(seg(T, e.touch, e.touch + 0.3)); jaw = lerp(0.85, 0.28, got); eyeN = lerp(1.2, 0.6, got); spread = 0.35 * (1 - got); curl = lerp(0.05, 0.5, got); roll = 0.3 * got; wig = 0.04;
   } else if (T < e.snap) {                                                              // drifting away, its back to us
     const k = smooth(seg(T, e.drift0, e.drift1)); p = mix2(IT_TAKE, IT_FAR, k); face = lerp(faceTo(IT_TAKE, PICKLE), faceTo(IT_TAKE, IT_FAR), smooth(seg(T, e.drift0, e.drift0 + 1.2))); hy = scan;
-  } else if (T < e.hw[0] + 0.08) { p = IT_FAR; const k = life.spring(T - e.snap, 12, 6); face = lerp(faceTo(IT_TAKE, IT_FAR), faceTo(IT_FAR, POPPY) - 360, smooth(seg(T, e.snap, e.snap + 0.32))); hy = (1 - sat(k)) * 1.2; flare = 1 + 0.8 * sat(k); lean = 0.04 + 0.1 * sat(k); hp = 0.2; }
+  } else if (T < e.hw[0] + 0.08) { p = IT_FAR; const k = life.spring(T - e.snap, 12, 6); face = lerp(faceTo(IT_TAKE, IT_FAR), faceTo(IT_FAR, POPPY) - 360, smooth(seg(T, e.snap, e.snap + 0.32))); hy = (1 - sat(k)) * 1.2; flare = 1 + 0.8 * sat(k); lean = 0.14 + 0.1 * sat(k); hp = 0.2; const q = sat(k), o = 1 - 0.5 * smooth(seg(T, e.snap + 0.5, e.snap + 0.9)); eyeN = lerp(0.78, 1.35, q); jaw = lerp(jaw, 0.8 * o, q); spread = 0.75 * q * o; roll = lerp(roll, -0.42, q); curl = lerp(0.4, 0.02, q); grow = 1 + 0.07 * q; }
   else if (T < e.inch0) {                                                               // one hop closer per hiccup
     let j = 0; while (j < 3 && T >= e.hw[j + 1] + 0.08) j++;
     const k = easeOut(seg(T, e.hw[j] + 0.08, e.hw[j] + 0.58)); p = mix2(IT_HOPS[j], IT_HOPS[j + 1], k); face = faceTo(p, POPPY); hp = 0.22; lean = 0.08 + 0.12 * sin(k * PI);
-    const still = seg(T, e.hw[j] + 0.7, e.hw[j] + 1.1); hy = sin(Tm * 2.3) * 0.25 * still; aR = [-0.12 * (j + k), -0.1]; aL = [-0.06 * (j + k), -0.1]; flare = 1.3;
+    const still = seg(T, e.hw[j] + 0.7, e.hw[j] + 1.1); hy = sin(Tm * 2.3) * 0.25 * still; flare = 1.3; lean = 0.16 + 0.16 * sin(k * PI); stretch = 1 + 0.15 * sin(k * PI);
+    const near = (j + k) / 4; aR = [-0.45 - 0.3 * near + br, -1.0 + 0.35 * near]; aL = [-0.45 - 0.2 * near - br, -1.05 + 0.2 * near]; eyeN = 0.6; jaw = 0.18 + 0.3 * still + 0.5 * sin(k * PI) * (k < 1 ? 1 : 0); roll = (j % 2 ? 0.4 : -0.4) * smooth(seg(T, e.hw[j] + 0.45, e.hw[j] + 0.6)); wig = 0.3; curl = 0.3; spread = 0.12 + 0.3 * sin(k * PI);
   } else {                                                                              // an inch from her … and then the second ring
     const k = smooth(seg(T, e.inch0, e.inch0 + 0.9)), fl = alive ? life.spring(Tm - e.bong2 - 0.05, 13, 5) : 1, f = Math.max(0, fl);
     p = mix2(IT_HOPS[4], IT_END, k); face = faceTo(p, POPPY) + 10 * f; lean = lerp(0.1 + 0.2 * k, -0.12, f); hp = lerp(0.22 + 0.16 * k, -0.05, f); hy = f * 0.2;
     const tr = sin(Tm * 31) * 0.012 * k * (1 - f);
-    aR = [lerp(-0.48 - 0.4 * k + tr, 0.35, f), lerp(-0.1 - 0.32 * k, -0.5, f)]; aL = [lerp(-0.3, -1.9, f), lerp(-0.1, -1.35, f)]; flare = 1.2 + 0.3 * f;
+    aR = [lerp(-0.75 - 0.13 * k + tr, -2.35, f), lerp(-0.65 + 0.23 * k, -0.9, f)]; aL = [lerp(-0.65, -1.9, f), lerp(-0.85, -1.35, f)]; flare = 1.2 + 0.3 * f;
+    grow = 1 + 0.1 * k; jaw = lerp(0.2 + 0.75 * k, 1, f); eyeN = lerp(0.6, 1.4, f); roll = lerp(0.3 * sin(Tm * 1.7), -0.35, f); wig = 0.35 * (1 - f); curl = lerp(0.22, 0.6, f); spread = 0.18 + 0.4 * f;
   }
   const stone = smooth(seg(T, e.stoneIt, e.stoneIt + 1.1));
   let eyes = 6 * flare * (1 - smooth(seg(T, e.stoneIt + 0.3, e.stoneIt + 1.25)));
   if (T > e.stoneIt + 0.3 && T < e.stoneIt + 1.25) eyes *= 0.55 + 0.45 * sin(T * 47);
   if (T >= e.eyesOn) { const u = T - e.eyesOn; eyes = 1.4 * (u < 0.08 ? 1 : u < 0.16 ? 0.1 : u < 0.26 ? 1 : u < 0.32 ? 0.2 : 1.15); }
-  return { p, face, hy, hp, lean, aL, aR, stone, eyes, bob: alive ? 0.035 * sin(Tm * 2.1) : 0.035 * sin((e.stoneIt + 0.45) * 2.1), sway: alive ? 0.03 * sin(Tm * 1.3) : 0, blink: alive && (Tm % 3.7) < 0.09 };
+  return { p, face, hy, hp, lean, aL, aR, stone, eyes, roll, jaw, eyeN, spread, curl, wig, grow, stretch, Tm, bob: alive ? 0.035 * sin(Tm * 2.1) : 0.035 * sin((e.stoneIt + 0.45) * 2.1), sway: alive ? 0.03 * sin(Tm * 1.3) : 0, blink: alive && (Tm % 3.7) < 0.09 };
 }
 function applyIt(s, st) {
-  const it = s.it; it.root.position.set(st.p[0], 0, st.p[1]); it.root.rotation.y = rad(st.face);
-  it.body.rotation.set(st.lean, 0, st.sway); it.body.position.y += st.bob; it.head.rotation.set(st.hp, st.hy, 0, 'YXZ');
-  it.armL.rotation.x = st.aL[0]; it.foreL.rotation.x = st.aL[1]; it.armR.rotation.x = st.aR[0]; it.foreR.rotation.x = st.aR[1]; it.armL.rotation.z = 0.06; it.armR.rotation.z = -0.06;
-  it.eyeL.scale.y = it.eyeR.scale.y = st.blink ? 0.12 : 1;
+  const it = s.it, T = st.Tm, live = 1 - st.stone;
+  it.root.position.set(st.p[0], 0, st.p[1]); it.root.rotation.y = rad(st.face); it.root.scale.setScalar(0.85 * st.grow);
+  it.body.rotation.set(st.lean, 0, st.sway); it.body.position.y += st.bob; it.body.scale.y = st.stretch; it.head.rotation.set(st.hp, st.hy, st.roll, 'YXZ');
+  it.jaw.rotation.x = 0.04 + 0.62 * st.jaw;
+  it.armL.rotation.set(st.aL[0], 0, 0.06 + st.spread); it.foreL.rotation.x = st.aL[1]; it.armR.rotation.set(st.aR[0], 0, -0.06 - st.spread); it.foreR.rotation.x = st.aR[1];
+  it.eyeL.scale.y = it.eyeR.scale.y = st.blink ? 0.12 : st.eyeN;
+  it.pupL.position.x = it.pupR.position.x = clamp(-st.hy * 0.05, -0.035, 0.035);
+  for (const f of it.fingers) { const cu = st.curl + st.wig * sin(T * 8.5 + f.j * 0.9 + (f.sd === 'L' ? 0 : 2)); f.a.rotateX(-cu * (f.j === 4 ? 0.6 : 1)); f.b.rotateX(-cu * 1.1); }
+  // cloth: the cape and the torn strips trail behind when it moves and never hang quite still
+  const sp = Math.min(1, (st.speed ?? 0) / 2.2);
+  it.cape.forEach((o, j) => { o.rotateX(0.16 + 0.75 * sp + (0.07 + 0.1 * sp) * sin(T * 4.3 + j * 1.3)); o.rotateZ(0.06 * sin(T * 2.9 + j)); });
+  it.tatters.forEach((o, j) => { o.rotateX(0.1 + 0.3 * sp + (0.06 + 0.1 * sp) * sin(T * 3.7 + j * 2.1)); o.rotateY(0.1 * sin(T * 2.2 + j * 1.7)); });
   for (const o of it.mats) {
-    if (o.eye) { const lit = Math.min(1, st.eyes / 2); o.m.color.setRGB(lerp(0.45, o.c.r, lit), lerp(0.46, o.c.g, lit), lerp(0.5, o.c.b, lit)); o.m.emissiveIntensity = st.eyes; }
-    else { const g = o.m.name === 'itcloak' ? 0.8 : 1; o.m.color.setRGB(lerp(o.c.r, GREY[0] * g, st.stone), lerp(o.c.g, GREY[1] * g, st.stone), lerp(o.c.b, GREY[2] * g, st.stone)); o.m.roughness = lerp(o.r, 0.95, st.stone); if (o.m.emissive) o.m.emissiveIntensity = o.m.name === 'itclaw' ? 0.25 * (1 - st.stone) : o.m.emissiveIntensity; }
+    if (o.eye || o.mouth) { const lit = Math.min(1, st.eyes / 2); o.m.color.setRGB(lerp(0.45, o.c.r, lit), lerp(0.46, o.c.g, lit), lerp(0.5, o.c.b, lit)); o.m.emissiveIntensity = o.eye ? st.eyes : Math.min(2.4, 0.4 * st.eyes); }
+    else { const g = o.m.name === 'itcloak' ? 0.8 : o.m.name === 'itpupil' ? 0.55 : 1; o.m.color.setRGB(lerp(o.c.r, GREY[0] * g, st.stone), lerp(o.c.g, GREY[1] * g, st.stone), lerp(o.c.b, GREY[2] * g, st.stone)); o.m.roughness = lerp(o.r, 0.95, st.stone); if (o.m.name === 'itclaw') o.m.emissiveIntensity = 0.25 * live; }
   }
   it.glow.intensity = 0.5 * st.eyes;
 }
@@ -144,7 +161,7 @@ function applyIt(s, st) {
 // ---- everybody (base runs before each beat's act)
 const frozenEyes = (pos, facing, target, T, seed = 0) => [clamp(-wrap(faceTo(pos, target) - facing) / 55, -1, 1), 0.1 + 0.05 * sin(T * 23 + seed)];
 export function base(s, c) {
-  const e = ev(s), T = c.T, it = s.itS = itState(e, c); applyIt(s, it);
+  const e = ev(s), T = c.T, it = s.itS = itState(e, c); { const b = itState(e, { T: T - 0.1 }); it.speed = Math.hypot(it.p[0] - b.p[0], it.p[1] - b.p[1]) / 0.1; } applyIt(s, it);
   // the bell
   const a = bellAngle(e, T); s.bell.pivot.rotation.z = a; s.bell.rope.rotation.z = -a; s.bell.clapper.rotation.z = -1.5 * bellAngle(e, T - 0.14);
   // light: cold while It walks, warm once it is stone
@@ -261,7 +278,7 @@ export const beats = [
   // 2 ─ "It takes whoever moves": it passes right behind Poppy
   { id: 'takes', line: 'L02', pad: [0.1, 0.2], cuts: 1,
     shots: [itPass],
-    sfx: [{ at: 0.1, name: 'whoosh', gain: 0.35 }, { at: 'w:moves', name: 'boom', gain: 0.4 }],
+    sfx: [{ at: 0.1, name: 'whoosh', gain: 0.35 }, { at: 0.2, name: 'growl', gain: 0.5 }, { at: 'w:moves', name: 'boom', gain: 0.4 }],
     act() {} },
   // 3 ─ somebody has to sneeze
   { id: 'sneeze', dur: 1.1, focus: 'pickle',
@@ -275,7 +292,7 @@ export const beats = [
   // 4 ─ the take: one finger, and he is stone
   { id: 'touch', dur: 1.6, focus: 'pickle',
     shots: [takeCam],
-    sfx: [{ at: 0.1, name: 'whoosh', gain: 0.6 }, { at: 0.78, name: 'stone', gain: 0.9 }, { at: 0.8, name: 'boom', gain: 0.5 }],
+    sfx: [{ at: 0.1, name: 'whoosh', gain: 0.6 }, { at: 0.08, name: 'growl', gain: 0.8 }, { at: 0.78, name: 'stone', gain: 0.9 }, { at: 0.8, name: 'boom', gain: 0.5 }],
     act(s, c) {
       const e = ev(s), got = c.T >= e.touch;
       s.pickle.pose({ head: [got ? 10 : 4, got ? -30 : -20 * seg(c.t, 0.2, 0.5), 0], torso: [got ? -8 : 0, 0, got ? 0 : sin(c.T * 38) * 1.5], armL: [got ? 60 : 30, got ? 40 : 14, 0], armR: [got ? 60 : 30, got ? 40 : 14, 0] })
@@ -308,7 +325,7 @@ export const beats = [
   // 9 ─ It heard that
   { id: 'snap', dur: 1.05, focus: [-5.4, 1.9, -7.3],
     shots: [snapCam],
-    sfx: [{ at: 0.13, name: 'whoosh', gain: 0.6 }, { at: 0.2, name: 'sting', gain: 0.8 }],
+    sfx: [{ at: 0.13, name: 'whoosh', gain: 0.6 }, { at: 0.2, name: 'sting', gain: 0.8 }, { at: 0.18, name: 'growl', gain: 0.9 }],
     act() {} },
   // 10 ─ it can only watch one of us: a hop for It, a step for me
   { id: 'watch', line: 'L07', pad: [0.1, 0.7], cuts: 3, music: 'panic',
@@ -318,7 +335,7 @@ export const beats = [
   // 11 ─ one inch
   { id: 'inch', line: 'L08', pad: [0.15, 0.3], cuts: 2,
     shots: [{ on: 'poppy', dist: 1.0, yaw: 24, pitch: 0, fov: 46 }, loomCam],
-    sfx: [{ at: 0.1, name: 'rumble', gain: 0.6 }, { at: 'w:inch', name: 'sting', gain: 0.45 }],
+    sfx: [{ at: 0.1, name: 'rumble', gain: 0.6 }, { at: 0.15, name: 'growl', gain: 0.8 }, { at: 'w:inch', name: 'sting', gain: 0.45 }],
     act() {} },
   // 12 ─ "I JUMPED!"  → the second ring
   { id: 'jump', line: 'L09', pad: [0.15, 1.2], cuts: 2,
