@@ -18,3 +18,8 @@
 ## Not done
 - The bell model has a dark band between its waist and lip (cosmetic).
 - The full list of 678 studied town Shorts was not re-read for a bell or freeze premise; the top 60 have none.
+
+## Second pass (owner: "the monster isn't that scary nor that greatly animated")
+- It was rebuilt in Blender: horns, brow, slanted eyes with slit pupils, a glowing mouth with teeth and a jaw (ItJaw), bone spikes, a torn cape (ItCape0..4), hanging strips (ItTatter0..9), five jointed fingers per hand.
+- Motion added in shots.js: bent "mantis" arms, bird-like head twitches, jaw chatter and snaps, wiggling claws, cloth that trails with its speed, a stretch on every lunge, growing taller over Poppy, a growl sound.
+- Lesson: a monster needs a mouth, hands and cloth that move before it reads as alive; a smooth cone with two eyes reads as cute.
