@@ -18,6 +18,7 @@ Reusable sets, props and character variants for December and beyond, built in Bl
 | Gingerbread, original helper, toy soldier (v1 rig) | `lib/char_gingerbread.glb`, `lib/char_helper.glb`, `lib/char_toysoldier.glb` | 12-12 B, 12-16 B, 12-19 B | `thumbs/creatures.jpg` |
 | Cat (own quadruped rig) | `lib/char_cat.glb` | any | `thumbs/creatures.jpg` |
 | Shadow monster | `lib/char_shadow.glb` | 12-15 A | `thumbs/shadow_monster*.jpg` |
+| The present with no name (monster gift box: teeth on both jaws, slit eyes under the lid, ribbon tongue, name tag) + the same box as a plain present | `lib/char_giftbox.glb`, `lib/prop_giftbox.glb`, driven by `web/src/giftbox.js` | 12-04 town | `thumbs/gift_*.jpg` |
 | Phone, walkie-talkie, pause remote, mug | `lib/prop_pack.glb` | 12-13 A, 12-16 B, 12-17 B | `thumbs/props.jpg` |
 | Inflatable yard Santa | `lib/prop_inflatable_santa.glb` | 12-17 A | `thumbs/inflatable_santa.jpg` |
 

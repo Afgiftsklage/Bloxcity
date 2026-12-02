@@ -1,0 +1,248 @@
+{
+ "id": "dec04",
+ "title": "In This Town, Never Open a Present With No Name",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "style_note": "Long-format test (owner OK 2026-12-02): 90-120 s, one kid narrator (lines with as:'narrator' are voice-over: no lip sync) plus short lines from the sister and grandma. Town set at dusk. The present monster is a Blender library asset (lib/char_giftbox.glb). No title card. TTS text is lower case (no acronym readings).",
+ "characters": {
+  "kid": {
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "pitch_semitones": 3.5
+  },
+  "girl": {
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "pitch_semitones": 3.0
+  },
+  "grandma": {
+   "voice_id": "vFLqXa8bgbofGarf6fZh",
+   "voice_name": "Grandma Muffins Oxley",
+   "pitch_semitones": 1.0
+  }
+ },
+ "music": {
+  "file": "audio/music_src.mp3",
+  "source": "ElevenLabs music: the EP05 cue, reused",
+  "cues": {
+   "sneak": 0,
+   "spooky": 25,
+   "comedy": 44,
+   "chase": 51.5,
+   "party": 57
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "kid",
+   "tts": "[spooky storytelling] [high voice] In this town, never open a present with no name. [ominous] It opens you.",
+   "caption": "In this town never open a present with no name It opens YOU",
+   "as": "narrator"
+  },
+  {
+   "id": "L02",
+   "speaker": "kid",
+   "tts": "[storytelling, matter of fact] [high voice] The postie delivers them with tongs.",
+   "caption": "The postie delivers them with TONGS",
+   "as": "narrator"
+  },
+  {
+   "id": "L03",
+   "speaker": "kid",
+   "tts": "[storytelling, deadpan] [high voice] Birthdays here are terrifying.",
+   "caption": "Birthdays here are TERRIFYING",
+   "as": "narrator"
+  },
+  {
+   "id": "L04",
+   "speaker": "kid",
+   "tts": "[storytelling] [high voice] The mayor locks them up behind the town hall.",
+   "caption": "The mayor locks them up behind the town hall",
+   "as": "narrator"
+  },
+  {
+   "id": "L05",
+   "speaker": "kid",
+   "tts": "[storytelling, hushed] [high voice] And nobody has seen Mister Pickle since his birthday.",
+   "caption": "And nobody has seen Mr Pickle since his birthday",
+   "as": "narrator"
+  },
+  {
+   "id": "L06",
+   "speaker": "kid",
+   "tts": "[storytelling, hushed] [high voice] All they found was his party hat.",
+   "caption": "All they found was his party hat",
+   "as": "narrator"
+  },
+  {
+   "id": "L07",
+   "speaker": "kid",
+   "tts": "[storytelling, secretive] [high voice] But my grandma knows a trick.",
+   "caption": "But my grandma knows a trick",
+   "as": "narrator"
+  },
+  {
+   "id": "L08",
+   "speaker": "grandma",
+   "tts": "[old woman, knowing, slowly] It's only hungry while it's nobody's.",
+   "caption": "It's only hungry while it's NOBODY'S"
+  },
+  {
+   "id": "L09",
+   "speaker": "grandma",
+   "tts": "[old woman, knowing, with a little chuckle] Give it a name, and it's just a present.",
+   "caption": "Give it a name and it's just a present"
+  },
+  {
+   "id": "L10",
+   "speaker": "kid",
+   "tts": "[storytelling, grim] [high voice] Nobody was ever fast enough to try.",
+   "caption": "Nobody was ever fast enough to try",
+   "as": "narrator"
+  },
+  {
+   "id": "L11",
+   "speaker": "kid",
+   "tts": "[storytelling, tense] [high voice] Then one showed up under the town tree. [awed] The biggest one.",
+   "caption": "Then one showed up under the town tree The BIGGEST one",
+   "as": "narrator"
+  },
+  {
+   "id": "L12",
+   "speaker": "kid",
+   "tts": "[storytelling, annoyed] [high voice] My little sister saw it first.",
+   "caption": "My little sister saw it first",
+   "as": "narrator"
+  },
+  {
+   "id": "L13",
+   "speaker": "girl",
+   "tts": "[shouting, bratty] [high voice] It's mine!",
+   "caption": "It's MINE!"
+  },
+  {
+   "id": "L14",
+   "speaker": "kid",
+   "tts": "[shouting, angry] [high voice] No, it's mine!",
+   "caption": "No it's MINE!"
+  },
+  {
+   "id": "L15",
+   "speaker": "kid",
+   "tts": "[storytelling, building tension] [high voice] We pulled so hard, the tag flipped over.",
+   "caption": "We pulled so hard the tag flipped over",
+   "as": "narrator"
+  },
+  {
+   "id": "L16",
+   "speaker": "kid",
+   "tts": "[storytelling, dread, quietly] [high voice] There was no name on it.",
+   "caption": "There was no name on it",
+   "as": "narrator"
+  },
+  {
+   "id": "L17",
+   "speaker": "kid",
+   "tts": "[storytelling, shocked, fast] [high voice] It grabbed her before I could blink.",
+   "caption": "It grabbed her before I could blink",
+   "as": "narrator"
+  },
+  {
+   "id": "L18",
+   "speaker": "girl",
+   "tts": "[screaming, terrified] [high voice] Max! Help!",
+   "caption": "Max! HELP!"
+  },
+  {
+   "id": "L19",
+   "speaker": "kid",
+   "tts": "[storytelling, scared, urgent] [high voice] Three bites, and you're gone.",
+   "caption": "Three bites and you're GONE",
+   "as": "narrator"
+  },
+  {
+   "id": "L20",
+   "speaker": "kid",
+   "tts": "[storytelling, panicked, fast] [high voice] I needed a pen. The postie had one.",
+   "caption": "I needed a pen The postie had one",
+   "as": "narrator"
+  },
+  {
+   "id": "L21",
+   "speaker": "kid",
+   "tts": "[storytelling, fast, urgent] [high voice] But it only eats one at a time. So while it was busy with my sister,",
+   "caption": "But it only eats one at a time So while it was busy with my sister",
+   "as": "narrator"
+  },
+  {
+   "id": "L22",
+   "speaker": "kid",
+   "tts": "[storytelling, proud] [high voice] I wrote her name on it.",
+   "caption": "I wrote HER name on it",
+   "as": "narrator"
+  },
+  {
+   "id": "L23",
+   "speaker": "kid",
+   "tts": "[storytelling, relieved, amused] [high voice] It spat her out. With her present.",
+   "caption": "It spat her out With her present",
+   "as": "narrator"
+  },
+  {
+   "id": "L24",
+   "speaker": "girl",
+   "tts": "[disgusted, disbelief] [high voice] Socks?!",
+   "caption": "SOCKS?!"
+  },
+  {
+   "id": "L25",
+   "speaker": "kid",
+   "tts": "[storytelling, hushed, uneasy] [high voice] Then we heard knocking. From the mayor's pile.",
+   "caption": "Then we heard knocking From the mayor's pile",
+   "as": "narrator"
+  },
+  {
+   "id": "L26",
+   "speaker": "kid",
+   "tts": "[storytelling, slow realisation, awed] [high voice] Those weren't boxes. Those were our neighbours.",
+   "caption": "Those weren't boxes Those were our NEIGHBOURS",
+   "as": "narrator"
+  },
+  {
+   "id": "L27",
+   "speaker": "kid",
+   "tts": "[storytelling, determined, excited] [high voice] So we named every single one.",
+   "caption": "So we named every single one",
+   "as": "narrator"
+  },
+  {
+   "id": "L28",
+   "speaker": "kid",
+   "tts": "[storytelling, happy, listing] [high voice] Mister Pickle. The jogger. Even the mayor's dog.",
+   "caption": "Mr Pickle The jogger Even the mayor's dog",
+   "as": "narrator"
+  },
+  {
+   "id": "L29",
+   "speaker": "kid",
+   "tts": "[storytelling, warm, happy] [high voice] That night, the whole town opened presents. For the first time ever.",
+   "caption": "That night the whole town opened presents For the first time ever",
+   "as": "narrator"
+  },
+  {
+   "id": "L30",
+   "speaker": "kid",
+   "tts": "[storytelling, slow, uneasy] [high voice] One box was left. It already had a name. [quietly] Mine.",
+   "caption": "One box was left It already had a name MINE",
+   "as": "narrator"
+  },
+  {
+   "id": "L31",
+   "speaker": "kid",
+   "tts": "[whispering, scared] [high voice] In my handwriting.",
+   "caption": "In my handwriting",
+   "as": "narrator"
+  }
+ ]
+}

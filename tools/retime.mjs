@@ -38,6 +38,8 @@ for (const b of beats) {
     cuts.push(q(snap ?? c));
   }
   cuts.push(dur);
+  if (b.cutAt) { const wt = a => typeof a !== 'string' ? a : (bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === a.match(/^w:([a-z0-9]+)/)[1])?.start ?? 0) + (+(a.match(/[+-][\d.]+$/)?.[0] ?? 0));      // dec04: cutAt: [seconds | 'w:word+0.1', ...] puts the cuts exactly there
+    cuts.length = 0; cuts.push(0, ...b.cutAt.map(a => q(wt(a))), dur); n = cuts.length - 1; }
   for (let i = 0; i < n; i++) {
     const setup = i % b.shots.length, rep = Math.floor(i / b.shots.length);
     tl.shots.push({ i: shotIndex++, beat: b.id, setup, rep, start: q(start + cuts[i]), end: q(start + cuts[i + 1]) });

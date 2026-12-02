@@ -530,6 +530,42 @@
    "thumbs": [
     "lib/thumbs/inflatable_santa.jpg"
    ]
+  },
+  {
+   "id": "char_giftbox",
+   "file": "lib/char_giftbox.glb",
+   "kind": "creature-rig",
+   "needed_for": "12-04 town",
+   "helper": "web/src/giftbox.js (loadGifts, Gift)",
+   "parts": {
+    "GiftBody": "squash / stretch",
+    "GiftLidPivot": "hinge at the back: rotation.x = -angle (60 = roar)",
+    "GiftTeethLower/Upper": "scale.y 0.01 shut, 1 open",
+    "GiftEyeL/R": "slit eyes under the lid; scale.y blinks",
+    "GiftTongueRoot > GiftTongue0..11": "ribbon tongue chain (giftbox.js tongueTo routes it up over the rim to a world point)",
+    "GiftTagPivot > GiftTagFront/Back": "name card: rotation.y = pi flips it; giftbox.js draws TO: + a handwritten name"
+   },
+   "thumbs": [
+    "lib/thumbs/gift_shut.jpg",
+    "lib/thumbs/gift_peek.jpg",
+    "lib/thumbs/gift_roar.jpg",
+    "lib/thumbs/gift_side.jpg"
+   ]
+  },
+  {
+   "id": "prop_giftbox",
+   "file": "lib/prop_giftbox.glb",
+   "kind": "prop-rig",
+   "needed_for": "12-04 town",
+   "helper": "web/src/giftbox.js",
+   "parts": {
+    "GiftLidPivot": "hinge",
+    "GiftTagPivot": "name card"
+   },
+   "note": "the same box as an ordinary present (cream inside, no teeth, eyes or tongue); tint with Gift({ tint, ribbon })",
+   "thumbs": [
+    "lib/thumbs/gift_shut.jpg"
+   ]
   }
  ],
  "timings_2026_12_01": {
