@@ -1,0 +1,35 @@
+{
+  "about": "Shared music cues for voice-free gags and episodes. Generated with ElevenLabs music (eleven_music_v2_5, 900 credits per 2-minute cue), instrumental (a transcription pass found no words). Use them from script.json: \"music\": { \"cues\": { \"name\": { \"track\": \"christmas-comedy\", \"from\": \"jolly\" } } }. Section times are bar starts measured with tools/music-info.mjs (loudness and spectrum per bar). The owner listened to the test clip (episodes/cardtest) on 2026-12-01 and approved the sound, so both cues are cleared for reuse.",
+  "tracks": {
+    "christmas-comedy": {
+      "file": "christmas-comedy.mp3",
+      "title": "Christmas comedy (pizzicato, glockenspiel, sleigh bells)",
+      "generated": "2026-12-01",
+      "model": "eleven_music_v2_5",
+      "prompt": "Playful, mischievous Christmas comedy underscore for a kids' cartoon, instrumental only, no vocals. Pizzicato strings, glockenspiel, sleigh bells, woodblock and a bouncy bassoon bass line, around 120 bpm in a major key. Starts with a light tiptoeing sneaky groove, grows after about 20 seconds into a bright, jolly, full-band section with a catchy bell melody, and finishes with a clean, punchy \"ta-da\" button ending. Crisp, warm, modern cartoon production.",
+      "duration": 120.02,
+      "bpm": 119.75,
+      "beat": 0.501,
+      "bar": 2.004,
+      "firstBeat": 0.33,
+      "sections": { "sneak": 0.33, "bells": 8.35, "jolly": 24.38, "jolly2": 40.41, "outro": 115.07 },
+      "end": 119.0,
+      "notes": "Sparse tiptoe groove for the first 4 bars, bells join at 8.35 s, full band from 24.38 s to the end. The ending is four hits on the beat at 115.07, 116.07, 117.07 and 118.07 s, silent by 119.0: { \"endAt\": \"end\" } on a 2 s last beat puts the last two hits 0.07 s and 1.07 s into that beat. Cut on multiples of 0.5 s and every cut lands on a beat."
+    },
+    "cozy-christmas-morning": {
+      "file": "cozy-christmas-morning.mp3",
+      "title": "Cozy Christmas morning (music box, celesta, felt piano)",
+      "generated": "2026-12-01",
+      "model": "eleven_music_v2_5",
+      "prompt": "Warm, cozy Christmas morning instrumental for a kids' cartoon, no vocals. Music box and celesta melody over soft felt piano, gentle pizzicato strings and light sleigh bells, relaxed tempo around 90 bpm in a major key, heartwarming and a little sleepy at first. Builds gently after about 25 seconds into a brighter, happy, skipping section with glockenspiel and warm strings, and ends with a soft, sweet final chord. Intimate, clean, modern production.",
+      "duration": 120.02,
+      "bpm": 90,
+      "beat": 0.667,
+      "bar": 2.667,
+      "firstBeat": 0.35,
+      "sections": { "musicbox": 0.35, "bells": 11.02, "full": 32.35, "break": 48.35, "bright": 51.02 },
+      "end": 119.06,
+      "notes": "Music box alone for 4 bars (quiet: about 5 dB under the rest), bells and sparkle from 11.02 s, bass and the full arrangement from 32.35 s, a one-bar break at 48.35 s, brighter from 51.02 s. The last chord starts at about 115 s and has faded by 119 s."
+    }
+  }
+}

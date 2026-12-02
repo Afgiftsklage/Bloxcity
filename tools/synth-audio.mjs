@@ -70,6 +70,15 @@ const SFX = {
   squish: () => { const o = lowpass(noise(0.22, 0.03, 0.12), 520); mixin(o, tone(0.2, t => 150 - 260 * t, 'sine', 0.02, 0.1), 0.5); return norm(o, 0.42); },                                              // soft parcel: it's socks (EP07)
   sleigh: () => { const o = buf(0.75); for (let k = 0; k < 6; k++) { const at = k * 0.085; [2350, 3120, 4170, 5230, 6410].forEach((f, i) => mixin(o, decay(tone(0.16, f * (1 + 0.012 * rnd())), 0.03 + 0.012 * i), 0.5 / (1 + i * 0.35), at));
       mixin(o, decay(highpass(noise(0.05), 5000), 0.012), 0.35, at); } for (let i = 0; i < o.length; i++) o[i] *= 1 - 0.55 * i / o.length; return norm(o, 0.34); },                                         // sleigh bells (EP07)
+  // voice-free gags (Dec 2026)
+  alarm: () => { const o = buf(0.62); for (let k = 0; k < 4; k++) mixin(o, tone(0.07, 2050, 'square', 0.002, 0.008), 1, k * 0.14); return norm(lowpass(o, 6000), 0.4); },                                 // digital alarm clock: four beeps
+  freeze: () => { const o = buf(1.4), sw = bandpass(noise(0.9, 0.01, 0.25), 2500, 2.2, 9000); for (let i = 0; i < sw.length; i++) sw[i] *= Math.pow(i / sw.length, 0.6) * (0.55 + 0.45 * Math.sign(Math.sin(i / SR * TAU * (22 + 60 * i / sw.length))));
+    mixin(o, sw); for (let i = 0; i < 16; i++) mixin(o, decay(tone(0.12, 3200 + 5200 * Math.abs(rnd())), 0.025), 0.3, 0.05 + i * 0.05 + Math.abs(rnd()) * 0.02); mixin(o, decay(tone(0.55, 6270), 0.16), 0.4, 0.82); return norm(o, 0.5); },   // ice racing across a surface, ends on a glassy ping
+  clink: () => { const o = buf(0.5); [[3520, 1], [5274, 0.6], [7040, 0.3]].forEach(([f, g], i) => mixin(o, decay(tone(0.5, f), 0.1 / (1 + i)), g)); mixin(o, decay(highpass(noise(0.02), 4000), 0.004), 0.5); return norm(o, 0.4); },   // an ice cube
+  shiver: () => { const o = buf(0.6); for (let k = 0; k < 11; k++) mixin(o, decay(bandpass(noise(0.03), 2600 + 500 * (k % 2), 5), 0.005), 1, k * 0.052); return norm(o, 0.3); },                           // chattering teeth
+  glide: () => { const o = bandpass(noise(0.7, 0.05, 0.3), 5200, 3, 3000); for (let i = 0; i < o.length; i++) o[i] *= Math.pow(Math.sin(Math.PI * i / o.length), 0.8); return norm(highpass(o, 1800), 0.3); },          // a skate blade carving the ice
+  slip: () => { const o = buf(0.5); [0, 0.11, 0.2, 0.28].forEach((at, i) => mixin(o, tone(0.09, t => 900 + 700 * Math.sin(t / 0.09 * Math.PI) + i * 120, 'sine', 0.008, 0.03), 0.8, at)); return norm(o, 0.32); },      // feet scrabbling on ice (rubbery squeaks)
+  slurp: () => { const o = bandpass(noise(0.45, 0.04, 0.08), 500, 5, 2600); for (let i = 0; i < o.length; i++) o[i] *= 0.6 + 0.4 * Math.sin(i / SR * TAU * 31); mixin(o, decay(tone(0.1, t => 300 + 900 * t), 0.04), 0.5, 0.4); return norm(o, 0.4); },   // a smug sip
 };
 
 // ------------------------------------------------------------------ music (sections switch at the timeline's music cues)
@@ -79,7 +88,8 @@ const sections = tl.music.map((m, i) => ({ ...m, end: tl.music[i + 1]?.t ?? tl.d
 const sin2 = i => Math.sin(i * 1.7) * 0.4;
 const shaker = () => norm(decay(highpass(noise(0.05), 5000), 0.012), 0.2);
 const block = f => norm(decay(bandpass(noise(0.06), f, 8), 0.012), 0.5);
-if (!script.music?.file) for (const s of sections) {
+const FILE_MUSIC = !!(script.music?.file || Object.values(script.music?.cues ?? {}).some(c => c?.track));
+if (!FILE_MUSIC) for (const s of sections) {
   const len = s.end - s.t, tail = Math.round(s.end * SR), start = [music[0].slice(), music[1].slice()];
   const note = (m, t, dur, g, pan = 0, bright = 0.6) => { if (t < len - 0.02) put(music, pluck(mtof(m), dur, bright), s.t + t, g, pan); };
   if (s.name === 'sneak') {                       // tiptoe pizzicato in A minor, 104 bpm
@@ -116,31 +126,44 @@ if (!script.music?.file) for (const s of sections) {
   const fade = Math.round(0.07 * SR);
   for (const c of [0, 1]) { for (let i = tail - fade; i < N; i++) { if (i < 0) continue; const k = i < tail ? (tail - i) / fade : 0; music[c][i] = start[c][i] + (music[c][i] - start[c][i]) * k; } }
 }
-if (script.music?.file) fileMusic(); else {
+if (FILE_MUSIC) fileMusic(); else {
 for (const c of [0, 1]) for (let i = 0; i < N; i++) music[c][i] *= 0.6;
 // one small room reverb on the music for glue (4 feedback combs)
 for (const c of [0, 1]) { const dry = music[c].slice(); for (const [d, g] of [[0.0297 + c * 0.001, 0.72], [0.0371, 0.7], [0.0411 + c * 0.0013, 0.68], [0.0437, 0.66]]) { const D = Math.round(d * SR), y = new Float32Array(N); for (let i = D; i < N; i++) y[i] = dry[i - D] + y[i - D] * g; for (let i = 0; i < N; i++) music[c][i] += y[i] * 0.045; } }
 }
 
-// Music from an audio file (EP04+: ElevenLabs music). script.music = { file, cues: { name: startSec | { endAt: sec } } }.
-// Each timeline music section plays its cue's slice of the file; a cue used again resumes where it stopped; "stop" = silence.
+// Music from audio files. Two ways to point at them in script.json:
+//   EP04+   "music": { "file": "audio/music_src.mp3", "cues": { name: startSec | { "endAt": sec } | "continue" } }      one file inside the episode folder
+//   library "music": { "level_db": -16, "cues": { name: { "track": "christmas-comedy", "from": 16.3 | "jolly", "fadeIn": 0.03, "fadeOut": 0.07 } } }
+//           tracks live in music/ and are described in music/library.json (tempo, section starts, where the ending is); "from" may name a section, "endAt": "end" lands the track's own ending.
+// Each timeline music section plays its cue's slice; a cue used again resumes where it stopped; "continue" carries on the previous cue; "stop" = silence.
 // { endAt } starts the cue so that the file reaches endAt exactly when the episode ends (lands the track's own ending on the last frame).
 function fileMusic() {
-  const cfg = script.music, src = [decode(`${dir}/${cfg.file}`, 'pan=mono|c0=c0'), decode(`${dir}/${cfg.file}`, 'pan=mono|c0=c1')], head = {};
-  const fi = Math.round(0.03 * SR), fo = Math.round(0.07 * SR);
+  const cfg = script.music, lib = fs.existsSync('music/library.json') ? JSON.parse(fs.readFileSync('music/library.json')).tracks : {}, cache = {}, head = {};
+  const load = c => { const key = c.track ?? cfg.file, f = c.track ? `music/${lib[c.track]?.file ?? c.track + '.mp3'}` : `${dir}/${cfg.file}`;
+    if (!cache[key]) { const src = [decode(f, 'pan=mono|c0=c0'), decode(f, 'pan=mono|c0=c1')], act = [];
+      for (let i = 0; i < src[0].length; i += 2400) { const r = rms(src[0], i, Math.min(src[0].length, i + 2400)); if (r > 1e-4) act.push(r); }
+      cache[key] = { src, info: lib[c.track] ?? {}, gain: undb(cfg.level_db ?? LEVEL) / Math.max(1e-6, Math.sqrt(act.reduce((x, r) => x + r * r, 0) / Math.max(1, act.length))) }; }
+    return cache[key]; };
+  const LEVEL = tl.voices.length ? -24 : -16, perTrack = Object.values(cfg.cues).some(c => c?.track);       // nothing to duck under in a voice-free video, so the music sits 8 dB higher
+  let last = null;
   for (const s of sections) {
     if (s.name === 'stop' || cfg.cues[s.name] == null) continue;
-    const c = cfg.cues[s.name];
-    let from = head[s.name] ?? (typeof c === 'number' ? c : c.endAt - (tl.duration - s.t));
-    if (c === 'continue') from = head.__last ?? 0;
-    const a = Math.round(s.t * SR), b = Math.round(s.end * SR), o = Math.round(from * SR) - a;
-    for (let i = a; i < b && i < N; i++) { const j = i + o; if (j < 0 || j >= src[0].length) continue;
-      const g = Math.min(1, (i - a) / fi, (b - i) / fo); music[0][i] = src[0][j] * g; music[1][i] = src[1][j] * g; }
-    head[s.name] = head.__last = from + (s.end - s.t);
+    let c = cfg.cues[s.name]; if (c === 'continue') c = last ? { ...last.c, from: last.at } : 0;
+    if (typeof c === 'number') c = { from: c };
+    const t = load(c), sec = v => typeof v === 'string' ? (v === 'end' ? t.info.end : t.info.sections?.[v]) : v;
+    if (c.from != null && sec(c.from) == null || c.endAt != null && sec(c.endAt) == null) throw new Error(`music cue "${s.name}": unknown section "${c.from ?? c.endAt}" in ${c.track}`);
+    const from = head[s.name] ?? (c.from != null ? sec(c.from) : sec(c.endAt) - (tl.duration - s.t));
+    const a = Math.round(s.t * SR), b = Math.round(s.end * SR), o = Math.round(from * SR) - a, fi = Math.round((c.fadeIn ?? 0.03) * SR), fo = Math.round((c.fadeOut ?? 0.07) * SR), k = perTrack ? t.gain : 1;
+    for (let i = a; i < b && i < N; i++) { const j = i + o; if (j < 0 || j >= t.src[0].length) continue;
+      const g = Math.min(1, (i - a) / fi, (b - i) / fo) * k; music[0][i] = t.src[0][j] * g; music[1][i] = t.src[1][j] * g; }
+    head[s.name] = from + (s.end - s.t); last = { c, at: head[s.name] };
+    console.log(`music ${s.t.toFixed(2)}–${s.end.toFixed(2)} s  "${s.name}"  ${c.track ?? cfg.file} @ ${from.toFixed(2)}–${head[s.name].toFixed(2)} s`);
   }
-  // level: the bed's music sits at about -24 dBFS RMS (measured over the parts that play) before ducking
+  if (perTrack) return;       // library tracks are levelled per track (whole-file loudness), so a quiet intro stays quieter than the full band
+  // one episode file: the bed's music sits at level_db (-24 dBFS RMS with voices), measured over the parts that play, before ducking
   const act = []; for (let i = 0; i < N; i += 2400) { const r = rms(music[0], i, Math.min(N, i + 2400)); if (r > 1e-4) act.push(r); }
-  const lvl = Math.sqrt(act.reduce((x, r) => x + r * r, 0) / Math.max(1, act.length)), g = undb(cfg.level_db ?? -24) / Math.max(1e-6, lvl);
+  const lvl = Math.sqrt(act.reduce((x, r) => x + r * r, 0) / Math.max(1, act.length)), g = undb(cfg.level_db ?? LEVEL) / Math.max(1e-6, lvl);
   for (const ch of music) for (let i = 0; i < N; i++) ch[i] *= g;
 }
 

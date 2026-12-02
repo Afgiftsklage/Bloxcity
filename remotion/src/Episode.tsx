@@ -45,6 +45,30 @@ const Hook: React.FC<{ text: string; frames: number }> = ({ text, frames }) => {
   );
 };
 
+// Text cards (voice-free gags, Dec 2026): a beat's `cards` in shots.js -> timeline.cards = [{ text, style, start, end, x, y, size, rot, tail }]
+//   pop    = the spoken-caption look (big white Fredoka, black outline) for a word or a short phrase; "\n" breaks the line
+//   label  = small dark pill for a fact on screen ("FLOOR: -40°")
+//   bubble = white speech bubble for someone we cannot hear; tail: 'left' | 'right' | 'down' | 'up' points at the speaker
+export const CARD = { pop: { y: 68, size: 136, min: 70 }, label: { y: 30, size: 54 }, bubble: { y: 30, size: 60 }, outFrames: 4 };
+const FONT = "Fredoka, 'Noto Color Emoji', sans-serif";
+const Card: React.FC<{ card: any; frames: number }> = ({ card, frames }) => {
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), style = card.style as 'pop' | 'label' | 'bubble', d = CARD[style] ?? CARD.pop;
+  const pop = spring({ frame, fps, config: { damping: 11, stiffness: 320, mass: 0.45 }, durationInFrames: 8 }), out = Math.min(1, Math.max(0, (frames - frame) / CARD.outFrames));
+  const lines: string[] = String(card.text).split('\n'), longest = Math.max(...lines.map(l => [...l].length));
+  const size = card.size ?? (style === 'pop' ? Math.max(CARD.pop.min, longest > 9 ? CARD.pop.size * 9.5 / longest : CARD.pop.size) : d.size);
+  const box: React.CSSProperties = { position: 'absolute', left: `${card.x ?? 50}%`, top: `${card.y ?? d.y}%`, opacity: out,
+    transform: `translate(-50%, -50%) rotate(${card.rot ?? 0}deg) scale(${0.55 + 0.45 * pop})`, fontFamily: FONT, fontWeight: 700, fontSize: size, lineHeight: 1.08, textAlign: 'center', whiteSpace: 'pre' };
+  const body = lines.map((l, i) => <div key={i}>{l}</div>);
+  if (style === 'label') return <AbsoluteFill><div style={{ ...box, background: 'rgba(16,20,34,0.86)', color: '#fff', borderRadius: 999, padding: '16px 38px', border: '5px solid #fff', boxShadow: '0 8px 0 rgba(0,0,0,0.35)' }}>{body}</div></AbsoluteFill>;
+  if (style === 'bubble') {
+    const t = card.tail ?? 'left', tail: React.CSSProperties = { position: 'absolute', width: 44, height: 44, background: '#fff', borderRight: '6px solid #111', borderBottom: '6px solid #111',
+      ...(t === 'down' ? { left: '50%', bottom: -27, transform: 'translateX(-50%) rotate(45deg)' } : t === 'up' ? { left: '50%', top: -27, transform: 'translateX(-50%) rotate(225deg)' }
+        : t === 'left' ? { left: -27, top: '50%', transform: 'translateY(-50%) rotate(135deg)' } : { right: -27, top: '50%', transform: 'translateY(-50%) rotate(-45deg)' }) };
+    return <AbsoluteFill><div style={{ ...box, background: '#fff', color: '#111', borderRadius: 38, padding: '22px 40px', border: '6px solid #111', boxShadow: '0 10px 0 rgba(0,0,0,0.35)' }}><div style={tail} /><div style={{ position: 'relative' }}>{body}</div></div></AbsoluteFill>;
+  }
+  return <AbsoluteFill><div style={{ ...box, width: '100%', color: card.color ?? '#fff', letterSpacing: 1, lineHeight: 1, WebkitTextStroke: `${Math.round(CAPTION.stroke * Math.max(0.6, size / CAPTION.fontSize))}px #000`, paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.45)' }}>{body}</div></AbsoluteFill>;
+};
+
 export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig();
   useCaptionFont();
@@ -63,7 +87,9 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
           <Audio src={`${base}/${c.file}?v=${v}`} volume={MASTER} />
         </Sequence>
       ))}
-      {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
+      {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps) >= timeline.frames ? 1e9 : Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
+      {(timeline.cards ?? []).map((c: any, i: number) => { const from = Math.round(c.start * fps), dur = Math.max(2, Math.round(c.end * fps) - from);
+        return <Sequence key={'card' + i} from={from} durationInFrames={dur}><Card card={c} frames={dur} /></Sequence>; })}
       {pages.map((p, i) => {
         const from = Math.round(p.startMs / 1000 * fps), next = pages[i + 1]?.startMs ?? Infinity;
         const spokenEnd = timeline.captions[i]?.endMs ?? p.startMs + p.durationMs;      // a word leaves shortly after it was spoken (no captions over silent beats)

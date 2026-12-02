@@ -1,0 +1,21 @@
+{
+  "id": "cardtest",
+  "title": "When it's warm in bed but FREEZING on the floor",
+  "fps": 30,
+  "style_note": "Render test, not an episode: 8.2 s that exercise the text cards and the music library in a voice-free video (the opening of a dropped December gag). No lines, so there is no voices.json or words.json.",
+  "hook": {
+    "text": "When it's warm in bed but FREEZING on the floor 🥶",
+    "seconds": "all"
+  },
+  "characters": {},
+  "music": {
+    "source": "music/library.json: two ElevenLabs cues made for the December gags",
+    "level_db": -16,
+    "cues": {
+      "cozy": { "track": "cozy-christmas-morning", "from": "musicbox" },
+      "sneak": { "track": "christmas-comedy", "from": "sneak" },
+      "button": { "track": "christmas-comedy", "endAt": "end" }
+    }
+  },
+  "lines": []
+}
