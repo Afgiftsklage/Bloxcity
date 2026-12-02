@@ -19,6 +19,7 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 | EP07 | *(not posted yet: "When your sister finds the HIDDEN presents 😭🎁", see episodes/ep07/publish.md; post before ~22 Dec)* | | |
 | EP08 | *(not posted yet: "When your sister tells Santa EVERYTHING 😭🎅", see episodes/ep08/publish.md; post before ~22 Dec, after EP07)* | | |
 | EP10 | *(not posted yet: "In This Town, Your NOSE Glows When You Lie 🔴😳", town version, see episodes/ep10/publish.md; calendar slot 4 Dec, format test: read at 48 h and 1K views. The room version in episodes/ep10_room was rejected)* | | |
+| DEC04 | *(scheduled, not public yet: "In This Town, Never Open a Present With No Name 🎁", video id AhRI3Qt0Nf4, goes public 4 Dec 2026 16:00 Copenhagen; long-format test, 104 s: read at 48 h and 1K views, also note average seconds watched)* | | |
 
 Owner update 2026-11-30: the channel did ~50K views in the 48 hours before EP05 was made (per-episode split not recorded; fill in the table above).
 

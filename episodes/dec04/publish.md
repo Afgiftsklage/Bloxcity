@@ -30,3 +30,6 @@ Would you check the tag first? 🎁👀
 
 ## After posting
 Add the posted title, date, video id and views to the results table in PUBLISHING.md and to project memory.
+
+## Posted
+YouTube: uploaded 2 Dec 2026 as private, scheduled for 4 Dec 2026 16:00 Copenhagen. Video id `AhRI3Qt0Nf4` (https://www.youtube.com/watch?v=AhRI3Qt0Nf4). Not made for kids, category Film & Animation. The uploaded file is a 93 MB re-encode (upload limit 100 MB).
