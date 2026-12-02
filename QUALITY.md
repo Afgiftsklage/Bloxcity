@@ -144,3 +144,34 @@ Every episode must match these settings. The machine-readable copies live in `we
   with a cool spot light from the screen as the kids' face light.
 - A character can hide under the blanket lump with only its legs showing: hide every mesh except the leg meshes each frame (`s.dotRest` in EP05).
 - New synthesised effects in `tools/synth-audio.mjs`: `blip` (8-bit coin) and `jingle` (loud 8-bit title fanfare).
+
+## EP07 — "When your sister…" Christmas episode (Dec 2026)
+- Format picked from `research/2026-12-overnight-findings.md` (idea 1). EP01 recipe (toy characters, cozy room at night, pitched-up voices, Mom catches them), **16 lines → 47.9 s, 36 shots**.
+  The reasoning and the production log are in `episodes/ep07/MAKING_OF.md`.
+- **Premise card (opt-in):** `script.json` → `"hook": { "text": "When your sister … 😭🎁", "seconds": 2.7 }`. `retime.mjs` copies it to `timeline.hook` and `remotion/src/Episode.tsx`
+  shows it from frame 0: white rounded card, Fredoka Bold 62 px, black text, top at 8.5 % of the height, 86 % wide, fades out over the last 6 frames. No `hook` field = no card.
+  Keep the first shot's top 20 % free of faces.
+- No Blender: the whole Christmas set is code-built in `setup()` (tree, bulbs that twinkle from `base()`, presents, a walled giant present with a hinged lid, a Santa hat parented to `s.mom.head`, the HOMEWORK box).
+  A cone is `s.prim('cyl', [0, r, h])`.
+- Emissive values that survive the bloom in the night room: small bulbs 3, glowing eyes 0.9 with a 0.12 point light, a "treasure" glow 0.9 with a 0.5 point light. Anything near 3 at close range turns the frame white.
+- `on:` camera distances do not scale with the character: for Mom (scale 1.65) use about 1.1–1.3 where a kid shot uses 0.7–0.9, and `pitch: -10…-14` so her hat stays in frame.
+- A 9:16 frame is only ~1 m wide at 2 m: two kids fit side by side if they stand 0.3–0.5 m apart, one slightly behind the other; three subjects have to be stacked in depth or split into separate shots.
+- The toy arms are too short to lift a prop above the head: slide the held prop out past the fists (`inBoth(…, reach)` in `shots.js`) or it covers the face.
+- **Word timings:** `tools/transcribe.py` passes the caption as a prompt and whisper then returns evenly spread times on slow lines with pauses (EP07: "socks" 0.5 s early, the second "Ho" 1 s early).
+  Check `words.json` against the envelopes in `voices.json` (print both side by side) and correct by hand until the tool is fixed. EP07's `words.json` is hand-corrected.
+- New synthesised effects: `sleigh` (sleigh bells), `rattle` (loose pieces in a shaken box), `squish` (a soft parcel).
+- Music: the EP05 ElevenLabs cue reused (a music generation is a flat 1,500 credits). Decide per episode whether a new cue is worth it.
+- `tools/stills.mjs <ep> <out dir> <frames>` renders full-resolution review stills. Remotion renders with `concurrency: 1` by default (`--concurrency N` to override): parallel tabs left black fragments on the kitchen episode.
+
+## EP08 — "When your sister tells Santa EVERYTHING" (Dec 2026)
+- Research idea 2: the blame format with Santa as the judge. EP01 recipe, **17 lines → 46.5 s, 36 shots**. Reasoning and log: `episodes/ep08/MAKING_OF.md`.
+- **A character on a screen:** Santa is a 2D canvas drawing (`episodes/ep08/santa.js`, `drawSanta(ctx, W, H, state)`) on an `s.label` plane; `base()` redraws it every frame from the beat and time
+  and sets `material.map.needsUpdate`. Labels are not reset per frame, so set every animated property every frame.
+- Screen brightness: label `emissive: 1` blows out under the bloom; **`emissiveIntensity = 0.5`** with the base colour black reads as a lit screen. A spot light parented to the tablet lights the kids and takes the screen's tint.
+- Fill the frame with the screen for the on-screen character's lines (camera ~0.87 m from a 0.4 × 0.7 m screen at fov 46); zoom inside the canvas rather than with the camera, and keep it under ~0.45 or the eyes leave the frame.
+- **Unrolling paper:** a label plane whose `scale.y` and `map.repeat.y` / `map.offset.y` grow together (so the text is revealed, not stretched), plus a cylinder that shrinks and moves with the leading edge.
+- `on: 'mom'` cameras land inside the tree from where Mom stands in this layout. Use an explicit camera instead: about 1.5 m away, looking at y 1.2 (her face), fov 54.
+- Shots that look back at the kids from the table: camera at z −0.42, look y 0.71, fov 57 keeps Dottie's head in and both kids above the captions.
+- **Word timings without whisper:** `tools/align-words.py <ep>` (pocketsphinx, offline) writes `words.json`; unknown words fall back to the loudness envelope. Still check first words and long screams by hand.
+- **Network:** downloading generated voices needs the cloud environment "Bloxcity" (it allows the ElevenLabs audio host). The default environment can generate takes but not fetch them.
+

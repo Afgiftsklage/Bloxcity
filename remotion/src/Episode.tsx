@@ -31,6 +31,20 @@ const Word: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
+// Optional premise card (script.json "hook": { text, seconds }): the title situation on screen from frame 0, so a muted viewer gets it at once (EP07+)
+export const HOOK = { top: '8.5%', fontSize: 62, outFrames: 6 };
+const Hook: React.FC<{ text: string; frames: number }> = ({ text, frames }) => {
+  const frame = useCurrentFrame(), k = Math.min(1, Math.max(0, (frames - frame) / HOOK.outFrames));
+  return (
+    <AbsoluteFill>
+      <div style={{ position: 'absolute', top: HOOK.top, left: '7%', width: '86%', display: 'flex', justifyContent: 'center', opacity: k, transform: `scale(${0.9 + 0.1 * k})` }}>
+        <div style={{ background: '#fff', color: '#111', borderRadius: 30, padding: '22px 36px', fontFamily: "Fredoka, 'Noto Color Emoji', sans-serif", fontWeight: 700,
+          fontSize: HOOK.fontSize, lineHeight: 1.16, textAlign: 'center', boxShadow: '0 10px 0 rgba(0,0,0,0.35)' }}>{text}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig();
   useCaptionFont();
@@ -49,6 +63,7 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
           <Audio src={`${base}/${c.file}?v=${v}`} volume={MASTER} />
         </Sequence>
       ))}
+      {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
       {pages.map((p, i) => {
         const from = Math.round(p.startMs / 1000 * fps), next = pages[i + 1]?.startMs ?? Infinity;
         const spokenEnd = timeline.captions[i]?.endMs ?? p.startMs + p.durationMs;      // a word leaves shortly after it was spoken (no captions over silent beats)
