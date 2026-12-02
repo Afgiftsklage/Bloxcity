@@ -41,7 +41,7 @@ export class Stage {
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = this.exposure = day ? D.exposure : Q.exposure; r.outputColorSpace = THREE.SRGBColorSpace;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = this.scene = new THREE.Scene(); scene.background = new THREE.Color('#05060c');
-    this.camera = new THREE.PerspectiveCamera(Q.camera.fov, W / H, Q.camera.near, Q.camera.far);
+    this.camera = new THREE.PerspectiveCamera(Q.camera.fov, W / H, Q.camera.near, set.far ?? Q.camera.far);      // set.far: big outdoor sets (the town) see further than the room
 
     const gl = new GLTFLoader(), load = f => gl.loadAsync('/models/' + f);
     const [room, hdr, ...chars] = await Promise.all([load(set.model ?? 'room.glb'), new RGBELoader().loadAsync('/' + (day ? D.hdri.file : Q.hdri.file)), ...Object.entries(charDefs).map(([n, d]) => load(`${d.model ?? 'char_' + n}.glb`))]);
@@ -133,7 +133,7 @@ export class Stage {
     if (this.mats.ceilinglamp) this.mats.ceilinglamp.emissiveIntensity = 0.02 + 3 * v;
     if (this.mats.hallglow) this.mats.hallglow.emissiveIntensity = 2.2;
   }
-  setDoor(open) { this.obj('DoorPivot').rotation.y = -rad(105) * open; this.doorSpill.intensity = Q.doorSpill.intensity * open; }
+  setDoor(open) { const d = this.obj('DoorPivot'); if (d) d.rotation.y = -rad(105) * open; this.doorSpill.intensity = Q.doorSpill.intensity * open; }
   // text sign on an empty (shop signs, mailbox labels, cards): returns the mesh
   label(target, lines, { w = 1, h = 0.3, bg = null, color = '#fff', font = 'bold 120px "DejaVu Sans", sans-serif', px = 1024, draw = null, emissive = 0 } = {}) {
     const cv = document.createElement('canvas'); cv.width = px; cv.height = Math.round(px * h / w); const c = cv.getContext('2d');
