@@ -21,7 +21,7 @@ for (const line of script.lines) {
   a = Math.max(0, a - Math.round(SR * 0.04)); b = Math.min(x.length, b + Math.round(SR * 0.12));
   x = x.slice(a, b);
   // normalize speech level to -17 dBFS (gated RMS), then soft-limit peaks to -1 dBFS
-  const g = undb(TARGET_DB) / gatedRms(x), ceil = undb(PEAK_DB), knee = ceil * 0.7;
+  const g = undb(TARGET_DB + (line.gain_db ?? 0)) / gatedRms(x), ceil = undb(PEAK_DB), knee = ceil * 0.7;
   for (let i = 0; i < x.length; i++) {
     let v = x[i] * g; const av = Math.abs(v);
     if (av > knee) v = Math.sign(v) * (knee + (ceil - knee) * Math.tanh((av - knee) / (ceil - knee)));

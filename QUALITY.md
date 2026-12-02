@@ -145,6 +145,17 @@ Every episode must match these settings. The machine-readable copies live in `we
 - A character can hide under the blanket lump with only its legs showing: hide every mesh except the leg meshes each frame (`s.dotRest` in EP05).
 - New synthesised effects in `tools/synth-audio.mjs`: `blip` (8-bit coin) and `jingle` (loud 8-bit title fanfare).
 
+## EP06 — sister + cookie + 3 AM (Dec 2026)
+- Picked from the owner's YouTube Studio data (PUBLISHING.md): the sister/cookie rivalry and the 3 AM sneak are the two best patterns. 15 lines → 53.1 s, 37 shots.
+- Same recipe as EP04/EP05. The action is at the table: Bean at the left end, Dottie at the right end, so close-ups use `on:` shots and
+  the only full two-shot is a wide from z = 2.2 at 58° (a 9:16 frame is only ~0.85 m wide at 2 m with the default lens; use over-the-shoulder or wide for two characters 1.3 m apart).
+- Props in `setup()`: plate + crumbs, a standing note (`s.label` with a `draw` callback; two versions, the signed one shows from the reveal), coaster stack,
+  the coaster "cookie" (one copy per place it can be: table, plate, each hand, floor) and a marker. Bean's hand meshes get a cloned material that is tinted for the marker stains.
+- A prop held in the hand nearest the camera reads; the far hand hides behind the body. A rigid arm reaches the mouth at about `[110, -30, 0]`.
+- Close shots under the ceiling light clip faces and white props: `base()` lowers `toneMappingExposure` to 0.76× for those beats.
+- `script.json` lines accept `gain_db` (per-line trim) for one-word lines that land under −17 dBFS after the limiter.
+- Music: EP05's ElevenLabs cue reused (a new cue costs ~1500 credits and the monthly quota was nearly used); generate a fresh one when credits allow.
+
 ## EP07 — "When your sister…" Christmas episode (Dec 2026)
 - Format picked from `research/2026-12-overnight-findings.md` (idea 1). EP01 recipe (toy characters, cozy room at night, pitched-up voices, Mom catches them), **16 lines → 47.9 s, 36 shots**.
   The reasoning and the production log are in `episodes/ep07/MAKING_OF.md`.
