@@ -172,7 +172,7 @@ const dogAt = (s, c, x, z, heading, o = {}) => { life.dog(s.lib, c.T, { at: [x, 
 // lid of the big box when it bites: u = seconds since the bite starts
 const bite = u => u < 0 ? 64 : u < 0.11 ? lerp(64, 20, u / 0.11) : lerp(20, 64, backOut(seg(u, 0.16, 0.5)));
 // the big box in the square.  State of its tag follows the story.
-function big(s, c, o = {}) { const i = I[c.id]; return box(s, c, 'big', BB[0], BB[1], { flip: i < I.tug ? 0 : 1, text: i > I.wrote ? 'LILY' : '', ...o }); }
+function big(s, c, o = {}) { const i = I[c.id]; return box(s, c, 'big', BB[0], BB[1], { flip: i < I.tug ? 0 : 1, text: i > I.wrote ? 'POPPY' : '', ...o }); }
 // the sister in its jaws: level 1 = from the chest up, 2 = only her head and hands
 const JAW = [0, RIM - 0.3, RIM - 0.62];
 function lilyIn(s, c, y, o = {}) {
@@ -438,7 +438,7 @@ export const beats = [
     sfx: [{ at: 0.15, name: 'scratch', gain: 0.6 }, { at: 0.48, name: 'scratch', gain: 0.6 }, { at: 0.8, name: 'scratch', gain: 0.6 }, { at: 1.1, name: 'scratch', gain: 0.6 }],
     act(s, c) {
       const wr = seg(c.t, 0.12, 1.4);
-      lilyIn(s, c, JAW[2]); const g = big(s, c, { open: 60, eyes: 1, text: 'LILY', written: wr, tilt: sin(c.T * 12) * 0.8 }); penWrite(s, g, wr, 1.7);
+      lilyIn(s, c, JAW[2]); const g = big(s, c, { open: 60, eyes: 1, text: 'POPPY', written: wr, tilt: sin(c.T * 12) * 0.8 }); penWrite(s, g, wr, 1.7);
       s.kid.hide();
     } },
   // 23 ─ bite three.  Silence.
@@ -448,7 +448,7 @@ export const beats = [
     act(s, c) {
       const dn = smooth(seg(c.t, 0, 0.1)), v = c.t - 0.14, gl = c.t - 0.8;
       if (dn < 1) lilyIn(s, c, lerp(JAW[2], 0, dn));
-      big(s, c, { open: 60 * (1 - easeOut(seg(c.t, 0.03, 0.14))), eyes: c.t < 0.1 ? 1 : 0, text: 'LILY', squash: v > 0 ? 1 - 0.14 * Math.exp(-v * 7) * cos(v * 20) + (gl > 0 ? 0.08 * sin(sat(gl / 0.3) * PI) : 0) : 1 });
+      big(s, c, { open: 60 * (1 - easeOut(seg(c.t, 0.03, 0.14))), eyes: c.t < 0.1 ? 1 : 0, text: 'POPPY', squash: v > 0 ? 1 - 0.14 * Math.exp(-v * 7) * cos(v * 20) + (gl > 0 ? 0.08 * sin(sat(gl / 0.3) * PI) : 0) : 1 });
       const f1 = faceTo(MT, [bigTag.look[0], bigTag.look[2]]);
       put(s, 'kid', MT[0], MT[1], f1).hold('pen', s.pens.kid, true, 'R'); s.kid.pose({ armR: [70, 0, 0], torso: [lerp(26, -6, smooth(seg(c.t, 0.2, 0.5))), 0, 0], head: [24, 0, 0], auto: { blink: false } }).expr({ eyes: 'shock', brows: 'worried', mouth: 'o' });
       ring(s, c, { ex: { eyes: 'shock', brows: 'worried', mouth: 'o' }, each: ch => { ch.pose({ auto: { idle: 0 } }); } });
@@ -459,7 +459,7 @@ export const beats = [
     sfx: [{ at: 0.05, name: 'rattle', gain: 0.7 }, { at: 'w:spat', name: 'pop', gain: 1 }, { at: 'w:spat+0.03', name: 'whoosh', gain: 0.8 }, { at: 'w:spat+0.05', name: 'boing', gain: 0.6 }, { at: 'w:spat+0.85', name: 'thud', gain: 0.8 }, { at: 'w:with+0.1', name: 'pop', gain: 0.7 }, { at: 'w:present', name: 'squeak', gain: 0.6 }, { at: 'w:present+0.05', name: 'plink', note: 4 }],
     act(s, c) {
       const sp = c.w('spat'), u = c.t - sp, fly = sat(u / 0.85), land = u - 0.85, so = c.t - c.w('with') - 0.1, sf = sat(so / 0.7);
-      big(s, c, { text: 'LILY', teeth: 0, open: u > 0 ? 96 * backOut(sat(u / 0.14)) : 0, tilt: u < 0 ? sin(c.t * 40) * 2.5 : 0, squash: u > 0 ? 1 + 0.14 * Math.exp(-u * 6) * cos(u * 18) : 1 - 0.1 * sat(c.t / sp) });
+      big(s, c, { text: 'POPPY', teeth: 0, open: u > 0 ? 96 * backOut(sat(u / 0.14)) : 0, tilt: u < 0 ? sin(c.t * 40) * 2.5 : 0, squash: u > 0 ? 1 + 0.14 * Math.exp(-u * 6) * cos(u * 18) : 1 - 0.1 * sat(c.t / sp) });
       if (u > 0) { const p = mix2([BB[0], BB[1]], LL, fly), y = fly < 1 ? lerp(0.9, 0, fly) + 2.6 * sin(fly * PI) * (1 - 0.25 * fly) : 0;
         const g = put(s, 'girl', p[0], p[1], 10 + 360 * (1 - fly), y); if (fly < 1) { g.group.rotation.x = fly * PI * 2; g.pose({ armL: [150, 30, 0], armR: [150, 30, 0], legL: 20, legR: -20 }).expr({ eyes: 'shock', brows: 'worried', mouth: 'scream' }); }
         else { g.pose({ squash: 1 - 0.2 * Math.exp(-land * 8) * cos(land * 16), armL: [20, 40, 0], armR: [20, 40, 0], head: [so > 0 ? 30 * (1 - sf) + 0 : 0, 0, 0] }).expr({ eyes: sf >= 1 ? 'half' : 'wide', brows: sf >= 1 ? 'skeptic' : 'raised', mouth: sf >= 1 ? 'flat' : 'o', look: [0, sf >= 1 ? 0.7 : 0] }); } }
@@ -474,7 +474,7 @@ export const beats = [
     sfx: [{ at: 'w:socks', name: 'wah', gain: 0.6 }, { at: 'w:socks+0.5', name: 'squeak', gain: 0.4 }],
     act(s, c) {
       const so = c.w('socks'), sh = backOut(seg(c.t, so - 0.1, so + 0.1)), shake = c.t > so ? sin(c.t * 30) * 4 : 0;
-      big(s, c, { text: 'LILY', teeth: 0, open: 96 });
+      big(s, c, { text: 'POPPY', teeth: 0, open: 96 });
       put(s, 'girl', LL[0], LL[1], 10).hold('socks', s.socksH, true, 'L'); s.girl.pose({ armL: [lerp(84, 100, sh) + shake, 6, 0], armR: [20 + 40 * sh, 40, 0], head: [lerp(-14, 6, sh), lerp(-20, 0, sh), 0], torso: [0, 0, 0] })
         .expr({ eyes: sh > 0.5 ? 'angry' : 'half', brows: sh > 0.5 ? 'angry' : 'skeptic', mouth: sh > 0.5 ? 'scream' : 'flat', look: [sh > 0.5 ? 0 : -0.6, 0] });
       const k = put(s, 'kid', ML[0], ML[1], faceTo(ML, LL)); life.react(k, c.t, so + 0.25, 'laugh', { stay: true });
@@ -486,7 +486,7 @@ export const beats = [
     sfx: [{ at: 'w:knocking', name: 'knock', gain: 0.8 }, { at: 'w:knocking+0.3', name: 'knock', gain: 0.8 }, { at: 'w:knocking+0.6', name: 'knock', gain: 0.8 }, { at: 'w:from+0.2', name: 'knock', gain: 0.9 }, { at: 'w:from+0.5', name: 'rattle', gain: 0.8 }, { at: 'w:from+0.8', name: 'knock', gain: 0.9 }, { at: 'w:from+1.1', name: 'knock', gain: 0.9 }],
     act(s, c) {
       const kn = c.w('knocking') + 0.15, tu = life.spring(c.t - kn, 9, 6), PL = [3.6, -17.6];
-      big(s, c, { text: 'LILY', teeth: 0, open: 96 });
+      big(s, c, { text: 'POPPY', teeth: 0, open: 96 });
       put(s, 'girl', LL[0], LL[1], 10).hold('socks', s.socksH, true, 'L'); s.girl.pose({ armL: [lerp(96, 30, sat(tu)), 6, 0], head: [0, -62 * sat(tu), 0], torso: [0, -20 * sat(tu), 0], auto: { blink: false } }).expr({ eyes: tu > 0.3 ? 'wide' : 'half', brows: 'raised', mouth: tu > 0.3 ? 'o' : 'flat', look: [-0.6 * sat(tu), 0] });
       put(s, 'kid', ML[0], ML[1], -10).pose({ head: [0, -70 * sat(tu), 0], torso: [0, -20 * sat(tu), 0], armL: [10, 10, 0], armR: [10, 10, 0], auto: { blink: false } }).expr({ eyes: tu > 0.3 ? 'wide' : 'happy', brows: 'raised', mouth: tu > 0.3 ? 'o' : 'grin', look: [-0.6 * sat(tu), 0] });
       ring(s, c, { look: c.t > kn + 0.2 ? PL : LL, skip: ['dad', 'officer', 'kid_afro', 'postie', 'mayor', 'baker'], ex: { eyes: 'wide', brows: 'raised', mouth: 'o' } });
@@ -587,7 +587,7 @@ const PARTY = { pickle: [-1.75, -15.3], jogger: [1.8, -15.25], builder: [2.55, -
   teen: [-1.5, -17.6], artist: [-3.3, -15.2], boss: [-3.4, -17.4], fishmonger: [-2.5, -18.2], mayor: [1.6, -16.9], officer: [2.3, -17.6], postie: [3.3, -16.6], baker: [1.3, -17.9] };
 const GIFTS = { bday: [-1.2, -15.0, 'TIM'], dogb: [1.25, -15.1, 'REX'], f1: [-2.2, -16.1, 'BOB'], f2: [2.2, -16.6, 'ANNA'], f3: [-0.6, -15.3, 'TED'], f4: [2.3, -15.4, 'SUE'], gran: [-1.9, -15.75, 'GRAN'], pick: [-2.6, -14.9, 'PICKLE'], hook: [3.1, -15.7, 'JOGGER'] };
 function party(s, c) {
-  box(s, c, 'big', BB[0], BB[1], { text: 'LILY', teeth: 0, open: 96 });
+  box(s, c, 'big', BB[0], BB[1], { text: 'POPPY', teeth: 0, open: 96 });
   Object.entries(GIFTS).forEach(([k, [x, z, text]], j) => box(s, c, k, x, z, { sc: Math.min(1, s.gift[k].sc), text, teeth: 0, open: 100 * backOut(sat((c.t - 0.3 - 0.35 * j) / 0.2)), f: (hash(j) - 0.5) * 50 }));
   Object.entries(PARTY).forEach(([n, p], j) => { const h = hash(j + 3), ch = watch(s, c, n, p, [0, -14.8], { mood: 'happy', ex: { eyes: 'happy', brows: 'raised', mouth: j % 2 ? 'grin' : 'smile' }, amt: 0.4 });
     life.react(ch, c.t, 0.4 + 3.6 * h, j % 3 === 0 ? 'laugh' : j % 3 === 1 ? 'cheer' : 'wave', { hold: 1.6 }); });
