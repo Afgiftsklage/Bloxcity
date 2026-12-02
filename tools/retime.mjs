@@ -38,6 +38,7 @@ for (const b of beats) {
     cuts.push(q(snap ?? c));
   }
   cuts.push(dur);
+  if (b.cutAt) { cuts.length = 0; cuts.push(0, ...b.cutAt.map(q), dur); n = cuts.length - 1; }   // explicit beat-local cut times (dec02)
   for (let i = 0; i < n; i++) {
     const setup = i % b.shots.length, rep = Math.floor(i / b.shots.length);
     tl.shots.push({ i: shotIndex++, beat: b.id, setup, rep, start: q(start + cuts[i]), end: q(start + cuts[i + 1]) });
