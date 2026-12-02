@@ -1,6 +1,8 @@
 # DEC02 — In This Town, When the Bell Rings, Don't Move
 Picked by the council on 2 Dec 2026 (project files: `council/2026-12-02-in-this-town-top-two-verdict.md`). Rules and data: [PUBLISHING.md](../../PUBLISHING.md).
 
+Scheduled on YouTube (owner's OK 2 Dec): https://www.youtube.com/watch?v=vxY1l9QfJsA, private until it goes public at 16:00.
+
 Planned slot: **2 Dec 2026, 16:00 Copenhagen** (a second post that day: the Tooth Fairy Short went out earlier). First "In This Town" Short on the channel.
 Read it at 48 h and at least 1,000 views. Because it is the second post of the day, compare it with the other town Shorts, not with the Tooth Fairy one.
 

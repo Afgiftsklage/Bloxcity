@@ -16,6 +16,7 @@ Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube 
 | — | When your sister eats your hidden cake 😭🍰 | 1.1K (newest) | 2026-12-01 |
 | EP03 | Breaking the window | 1.1K | 2026-12-01 |
 | — | She said "don't open the box"… so the whole city chased me | 763 | 2026-12-01 |
+| DEC02 | In This Town, When the Bell Rings, Don't Move 🔔 | *(scheduled 2 Dec 2026 16:00 Copenhagen, video vxY1l9QfJsA)* | |
 | EP07 | *(not posted yet: "When your sister finds the HIDDEN presents 😭🎁", see episodes/ep07/publish.md; post before ~22 Dec)* | | |
 | EP08 | *(not posted yet: "When your sister tells Santa EVERYTHING 😭🎅", see episodes/ep08/publish.md; post before ~22 Dec, after EP07)* | | |
 | EP10 | *(not posted yet: "In This Town, Your NOSE Glows When You Lie 🔴😳", town version, see episodes/ep10/publish.md; calendar slot 4 Dec, format test: read at 48 h and 1K views. The room version in episodes/ep10_room was rejected)* | | |
