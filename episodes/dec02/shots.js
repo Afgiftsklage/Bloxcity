@@ -126,7 +126,7 @@ function itState(e, c) {
   const stone = smooth(seg(T, e.stoneIt, e.stoneIt + 1.1));
   let eyes = 6 * flare * (1 - smooth(seg(T, e.stoneIt + 0.3, e.stoneIt + 1.25)));
   if (T > e.stoneIt + 0.3 && T < e.stoneIt + 1.25) eyes *= 0.55 + 0.45 * sin(T * 47);
-  if (T >= e.eyesOn) { const u = T - e.eyesOn; eyes = 4 * (u < 0.08 ? 1 : u < 0.16 ? 0.1 : u < 0.26 ? 1 : u < 0.32 ? 0.2 : 1.15); }
+  if (T >= e.eyesOn) { const u = T - e.eyesOn; eyes = 1.4 * (u < 0.08 ? 1 : u < 0.16 ? 0.1 : u < 0.26 ? 1 : u < 0.32 ? 0.2 : 1.15); }
   return { p, face, hy, hp, lean, aL, aR, stone, eyes, bob: alive ? 0.035 * sin(Tm * 2.1) : 0.035 * sin((e.stoneIt + 0.45) * 2.1), sway: alive ? 0.03 * sin(Tm * 1.3) : 0, blink: alive && (Tm % 3.7) < 0.09 };
 }
 function applyIt(s, st) {
