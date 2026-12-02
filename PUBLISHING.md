@@ -40,6 +40,31 @@ EP06 and EP07 had been live only 2.5 and 4.8 hours at the pull, so their rows ar
 - Likes run 0.7–2.2 % per view. The benchmark channels below get 3–5 %, which points at endings people react to (a rescue, a "serves her right").
 - Shares are near zero everywhere; subscribers follow views (the cookies video alone brought 106).
 
+## December 2026 update (read first) — full data in [research/2026-12-overnight-findings.md](research/2026-12-overnight-findings.md)
+- Our top 4 are all **"When your sister…"** or **"In this town + monster"**. Default to "When your sister … 😭 + emoji".
+- In December search results **"POV" (5.2K median) and "3 AM" (1.9K) are now below the 8K baseline**: crowded. Avoid them as the main hook.
+- Holiday words lift views (12.7K median); **Grinch-style grump (54K), Elf on the Shelf gone wrong, fake Santa and Christmas-morning family chaos** are the hot topics.
+- EP07 is the first of these ideas (hidden presents). It also tests an on-screen premise card for the first 2.7 s: compare its swipe-away / average-viewed numbers with the cookies and blame videos.
+- EP08 is the second idea (tells Santa everything), with Santa as a 2D video call. Second test of the premise card.
+- Next ideas: *When your sister finds the hidden presents 😭🎁*, *When your sister tells Santa EVERYTHING you did 😭🎅*, *In This Town, a green grump steals ONE thing from every house 😨🎄*. Post holiday episodes before ~22 Dec.
+
+### Earlier Studio snapshot used for EP06 (owner's "Ask Studio" summary, 2026-12-01; superseded by the table above)
+| Short | Views | Stayed to watch | Avg % viewed |
+|---|---|---|---|
+| When your sister steals your cookies EVERY night 😭🍪 | ~30K | 81.8 % | 99 % |
+| When your sister blames EVERYTHING on you 😭 | 22K+ | 82.5 % | |
+| He touched the cake at 3 AM… 😳🍰 (EP01) | 14.1K+ | 80.5 % | 93 % |
+| In This Town, a Monster Copies Your MOM'S Voice 😨🚪 | ~13.9K | | 95.7 % |
+| POV: You sneak video games at 3 AM 🎮😭 (EP05) | | 75.2 % | |
+| The ghost came back!!! | | 31.3 % | |
+
+Two patterns win: **sister rivalry** (stealing snacks, shifting blame) and **3 AM / eerie tension** in one room; 55–60 s is watched almost to the end.
+EP06 combines them (sister + cookie + 3 AM). Ideas from the same summary not made yet: "POV your sister tries to frame you using a fake security camera",
+"In this town a monster copies your SISTER'S voice outside your bedroom door" (~45 s).
+
+What the channel's own numbers say so far: the one-room night story with a clear forbidden thing + a fake-out (EP01) wins by a mile;
+long and fast multi-location stories (EP03) and vague titles ("Breaking the window") do worst.
+
 ## What the niche data says (Nov 2026)
 Data: 883 public Shorts from 39 searches in our niche (Roblox-style / blocky animated family stories, 3 AM stories, "in this town" stories),
 scraped with `tools/research-titles.py`; raw rows in `research/2026-11-shorts-titles.csv`, searches in `research/queries.txt`.

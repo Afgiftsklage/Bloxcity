@@ -1,0 +1,417 @@
+{
+ "L01": [
+  {
+   "text": "I",
+   "start": 0,
+   "end": 0.22
+  },
+  {
+   "text": "ate",
+   "start": 0.22,
+   "end": 0.48
+  },
+  {
+   "text": "my",
+   "start": 0.48,
+   "end": 0.7
+  },
+  {
+   "text": "sister's",
+   "start": 0.7,
+   "end": 1.34
+  },
+  {
+   "text": "SECRET",
+   "start": 1.34,
+   "end": 1.7
+  },
+  {
+   "text": "cookie",
+   "start": 1.7,
+   "end": 2.02
+  },
+  {
+   "text": "and",
+   "start": 2.02,
+   "end": 2.76
+  },
+  {
+   "text": "she",
+   "start": 2.76,
+   "end": 2.92
+  },
+  {
+   "text": "wakes",
+   "start": 2.92,
+   "end": 3.14
+  },
+  {
+   "text": "up",
+   "start": 3.14,
+   "end": 3.36
+  },
+  {
+   "text": "at",
+   "start": 3.36,
+   "end": 3.54
+  },
+  {
+   "text": "3",
+   "start": 3.54,
+   "end": 3.84
+  },
+  {
+   "text": "AM",
+   "start": 3.84,
+   "end": 4.06
+  }
+ ],
+ "L02": [
+  {
+   "text": "I",
+   "start": 0,
+   "end": 0.14
+  },
+  {
+   "text": "just",
+   "start": 0.14,
+   "end": 0.36
+  },
+  {
+   "text": "need",
+   "start": 0.36,
+   "end": 0.58
+  },
+  {
+   "text": "a",
+   "start": 0.58,
+   "end": 0.76
+  },
+  {
+   "text": "new",
+   "start": 0.76,
+   "end": 0.98
+  },
+  {
+   "text": "one",
+   "start": 0.98,
+   "end": 1.42
+  },
+  {
+   "text": "Brown",
+   "start": 1.42,
+   "end": 2.14
+  },
+  {
+   "text": "coaster",
+   "start": 2.14,
+   "end": 2.8
+  },
+  {
+   "text": "marker",
+   "start": 2.8,
+   "end": 3.62
+  },
+  {
+   "text": "chips",
+   "start": 3.62,
+   "end": 4.06
+  }
+ ],
+ "L03": [
+  {
+   "text": "PERFECT",
+   "start": 0,
+   "end": 0.8
+  }
+ ],
+ "L04": [
+  {
+   "text": "She's",
+   "start": 0,
+   "end": 0.38
+  },
+  {
+   "text": "up!",
+   "start": 0.38,
+   "end": 0.68
+  },
+  {
+   "text": "Act",
+   "start": 1.08,
+   "end": 1.24
+  },
+  {
+   "text": "normal!",
+   "start": 1.24,
+   "end": 1.5
+  }
+ ],
+ "L05": [
+  {
+   "text": "Mmm",
+   "start": 0.03,
+   "end": 0.65
+  },
+  {
+   "text": "my",
+   "start": 0.83,
+   "end": 1.02
+  },
+  {
+   "text": "3",
+   "start": 1.02,
+   "end": 1.5
+  },
+  {
+   "text": "AM",
+   "start": 1.5,
+   "end": 1.82
+  },
+  {
+   "text": "cookie",
+   "start": 1.82,
+   "end": 2.26
+  }
+ ],
+ "L06": [
+  {
+   "text": "Why",
+   "start": 0,
+   "end": 0.28
+  },
+  {
+   "text": "does",
+   "start": 0.28,
+   "end": 0.48
+  },
+  {
+   "text": "my",
+   "start": 0.48,
+   "end": 0.7
+  },
+  {
+   "text": "cookie",
+   "start": 0.7,
+   "end": 1.08
+  },
+  {
+   "text": "taste",
+   "start": 1.08,
+   "end": 1.34
+  },
+  {
+   "text": "like",
+   "start": 1.34,
+   "end": 1.54
+  },
+  {
+   "text": "a",
+   "start": 1.54,
+   "end": 1.74
+  },
+  {
+   "text": "TABLE?",
+   "start": 1.74,
+   "end": 2.14
+  }
+ ],
+ "L07": [
+  {
+   "text": "Uh",
+   "start": 0,
+   "end": 0.46
+  },
+  {
+   "text": "new",
+   "start": 0.46,
+   "end": 1.12
+  },
+  {
+   "text": "recipe!",
+   "start": 1.12,
+   "end": 1.6
+  },
+  {
+   "text": "Extra",
+   "start": 2.2,
+   "end": 2.44
+  },
+  {
+   "text": "crunchy!",
+   "start": 2.44,
+   "end": 2.96
+  }
+ ],
+ "L08": [
+  {
+   "text": "Then",
+   "start": 0,
+   "end": 0.22
+  },
+  {
+   "text": "why",
+   "start": 0.22,
+   "end": 0.56
+  },
+  {
+   "text": "are",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "text": "your",
+   "start": 0.72,
+   "end": 0.86
+  },
+  {
+   "text": "hands",
+   "start": 0.86,
+   "end": 1.3
+  },
+  {
+   "text": "covered",
+   "start": 1.3,
+   "end": 1.64
+  },
+  {
+   "text": "in",
+   "start": 1.64,
+   "end": 1.84
+  },
+  {
+   "text": "MARKER?",
+   "start": 1.84,
+   "end": 2.38
+  }
+ ],
+ "L09": [
+  {
+   "text": "Okay!",
+   "start": 1.16,
+   "end": 1.76
+  },
+  {
+   "text": "I",
+   "start": 2.18,
+   "end": 2.52
+  },
+  {
+   "text": "ate",
+   "start": 2.52,
+   "end": 2.8
+  },
+  {
+   "text": "it!",
+   "start": 2.8,
+   "end": 3.08
+  },
+  {
+   "text": "I'm",
+   "start": 3.22,
+   "end": 3.46
+  },
+  {
+   "text": "sorry!",
+   "start": 3.46,
+   "end": 3.76
+  }
+ ],
+ "L10": [
+  {
+   "text": "Bean",
+   "start": 1.1,
+   "end": 1.55
+  },
+  {
+   "text": "that",
+   "start": 2.07,
+   "end": 2.33
+  },
+  {
+   "text": "wasn't",
+   "start": 2.33,
+   "end": 2.64
+  },
+  {
+   "text": "MY",
+   "start": 2.64,
+   "end": 2.98
+  },
+  {
+   "text": "cookie",
+   "start": 2.98,
+   "end": 3.3
+  }
+ ],
+ "L11": [
+  {
+   "text": "Then",
+   "start": 0,
+   "end": 0.44
+  },
+  {
+   "text": "whose",
+   "start": 0.44,
+   "end": 1.2
+  },
+  {
+   "text": "cookie",
+   "start": 1.2,
+   "end": 1.7
+  },
+  {
+   "text": "was",
+   "start": 1.7,
+   "end": 2.0
+  },
+  {
+   "text": "it?",
+   "start": 2.0,
+   "end": 2.24
+  }
+ ],
+ "L12": [
+  {
+   "text": "Mine",
+   "start": 0,
+   "end": 0.5
+  }
+ ],
+ "L13": [
+  {
+   "text": "AAAAAH!",
+   "start": 0,
+   "end": 0.86
+  }
+ ],
+ "L14": [
+  {
+   "text": "AAAH!",
+   "start": 0,
+   "end": 0.7
+  },
+  {
+   "text": "RUN!",
+   "start": 0.9,
+   "end": 1.32
+  }
+ ],
+ "L15": [
+  {
+   "text": "Hmm",
+   "start": 0,
+   "end": 0.84
+  },
+  {
+   "text": "extra",
+   "start": 0.84,
+   "end": 1.72
+  },
+  {
+   "text": "crunchy",
+   "start": 1.72,
+   "end": 2.68
+  }
+ ]
+}

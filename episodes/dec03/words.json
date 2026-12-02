@@ -1,0 +1,300 @@
+{
+ "L01": [
+  {
+   "text": "Dottie!",
+   "start": 0.05,
+   "end": 0.6
+  },
+  {
+   "text": "It's",
+   "start": 0.95,
+   "end": 1.07
+  },
+  {
+   "text": "only",
+   "start": 1.08,
+   "end": 1.33
+  },
+  {
+   "text": "December",
+   "start": 1.35,
+   "end": 1.8
+  },
+  {
+   "text": "THIRD!",
+   "start": 1.93,
+   "end": 2.4
+  }
+ ],
+ "L02": [
+  {
+   "text": "I",
+   "start": 0.05,
+   "end": 0.18
+  },
+  {
+   "text": "got",
+   "start": 0.2,
+   "end": 0.44
+  },
+  {
+   "text": "hungry",
+   "start": 0.46,
+   "end": 1.13
+  }
+ ],
+ "L03": [
+  {
+   "text": "You",
+   "start": 0.13,
+   "end": 0.38
+  },
+  {
+   "text": "ate",
+   "start": 0.4,
+   "end": 0.75
+  },
+  {
+   "text": "ALL",
+   "start": 0.77,
+   "end": 1.05
+  },
+  {
+   "text": "of",
+   "start": 1.07,
+   "end": 1.28
+  },
+  {
+   "text": "them?!",
+   "start": 1.3,
+   "end": 1.66
+  }
+ ],
+ "L04": [
+  {
+   "text": "No!",
+   "start": 0.03,
+   "end": 0.78
+  },
+  {
+   "text": "I",
+   "start": 0.8,
+   "end": 0.9
+  },
+  {
+   "text": "saved",
+   "start": 0.92,
+   "end": 1.35
+  },
+  {
+   "text": "you",
+   "start": 1.37,
+   "end": 1.71
+  },
+  {
+   "text": "ONE",
+   "start": 1.73,
+   "end": 2.31
+  }
+ ],
+ "L05": [
+  {
+   "text": "Twenty-FOUR!",
+   "start": 0.25,
+   "end": 1.51
+  },
+  {
+   "text": "The",
+   "start": 1.53,
+   "end": 1.93
+  },
+  {
+   "text": "BIG",
+   "start": 1.95,
+   "end": 2.2
+  },
+  {
+   "text": "one!",
+   "start": 2.22,
+   "end": 2.79
+  }
+ ],
+ "L06": [
+  {
+   "text": "Why",
+   "start": 0.52,
+   "end": 0.76
+  },
+  {
+   "text": "won't",
+   "start": 0.78,
+   "end": 1.08
+  },
+  {
+   "text": "it",
+   "start": 1.1,
+   "end": 1.45
+  },
+  {
+   "text": "OPEN?!",
+   "start": 1.47,
+   "end": 2.23
+  }
+ ],
+ "L07": [
+  {
+   "text": "I",
+   "start": 0.2,
+   "end": 0.43
+  },
+  {
+   "text": "tried.",
+   "start": 0.45,
+   "end": 1.08
+  },
+  {
+   "text": "I",
+   "start": 1.1,
+   "end": 1.23
+  },
+  {
+   "text": "even",
+   "start": 1.25,
+   "end": 1.68
+  },
+  {
+   "text": "BIT",
+   "start": 1.7,
+   "end": 1.86
+  },
+  {
+   "text": "it",
+   "start": 1.88,
+   "end": 2.39
+  }
+ ],
+ "L08": [
+  {
+   "text": "Wait",
+   "start": 0.03,
+   "end": 1.03
+  },
+  {
+   "text": "is",
+   "start": 1.05,
+   "end": 1.26
+  },
+  {
+   "text": "that",
+   "start": 1.28,
+   "end": 1.45
+  },
+  {
+   "text": "a",
+   "start": 1.47,
+   "end": 1.7
+  },
+  {
+   "text": "LOCK?",
+   "start": 1.72,
+   "end": 2.29
+  }
+ ],
+ "L09": [
+  {
+   "text": "Looking",
+   "start": 0.03,
+   "end": 0.38
+  },
+  {
+   "text": "for",
+   "start": 0.4,
+   "end": 0.63
+  },
+  {
+   "text": "THIS?",
+   "start": 0.65,
+   "end": 1.55
+  }
+ ],
+ "L10": [
+  {
+   "text": "Whoa",
+   "start": 0.05,
+   "end": 0.95
+  }
+ ],
+ "L11": [
+  {
+   "text": "Moms",
+   "start": 0.12,
+   "end": 0.8
+  },
+  {
+   "text": "ALWAYS",
+   "start": 0.82,
+   "end": 1.28
+  },
+  {
+   "text": "find",
+   "start": 1.3,
+   "end": 1.48
+  },
+  {
+   "text": "it",
+   "start": 1.5,
+   "end": 1.78
+  },
+  {
+   "text": "first",
+   "start": 1.8,
+   "end": 2.44
+  }
+ ],
+ "L12": [
+  {
+   "text": "NOOOO!",
+   "start": 0.13,
+   "end": 1.03
+  }
+ ],
+ "L13": [
+  {
+   "text": "NOOOO!",
+   "start": 0.06,
+   "end": 0.96
+  }
+ ],
+ "L14": [
+  {
+   "text": "Now",
+   "start": 0.12,
+   "end": 0.98
+  },
+  {
+   "text": "who",
+   "start": 1.0,
+   "end": 1.36
+  },
+  {
+   "text": "ate",
+   "start": 1.38,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.62,
+   "end": 1.86
+  },
+  {
+   "text": "other",
+   "start": 1.88,
+   "end": 2.18
+  },
+  {
+   "text": "twenty-three?",
+   "start": 2.2,
+   "end": 3.07
+  }
+ ]
+}

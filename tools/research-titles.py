@@ -1,8 +1,8 @@
 # Title research: scrape public YouTube search results (Shorts filter) -> titles + view counts.
 # usage: python3 -I tools/research-titles.py research/queries.txt out.json   (one search per line; ~1 s per query; no login needed)
 import json, re, sys, subprocess, urllib.parse, time
-OUT = sys.argv[1]
-queries = [l.strip() for l in open(sys.argv[2]) if l.strip()]
+OUT = sys.argv[2]
+queries = [l.strip() for l in open(sys.argv[1]) if l.strip()]
 SHORTS = 'EgIYAQ%3D%3D'   # sp filter: type=shorts (fallback: plain search)
 def views(t):
     if not t: return None

@@ -11,9 +11,11 @@ blender/build_ep02.py       block-style characters + street set (park, house, ca
 blender/bt.py               shared Blender helpers
 web/                        Three.js renderer (Vite): rig, canvas faces, camera, lights, post stack
 episodes/ep01/              script.json, shots.js (blocking + cameras), voices, timeline, audio, frames, out/
+episodes/ep07/MAKING_OF.md  how an episode is chosen from the research and made, step by step (written for EP07)
 research/                   title research data (tools/research-titles.py) used by PUBLISHING.md
-tools/                      fetch-assets, process-voices, transcribe, retime, synth-audio, check-mix, render-frames, render-video
-remotion/                   frames + voices + bed + word-by-word captions -> MP4
+tools/                      fetch-assets, process-voices, transcribe, retime, synth-audio, check-mix, render-frames, stills, render-video
+remotion/                   frames + voices + bed + word-by-word captions + text cards -> MP4
+music/                      shared music cues + library.json (tempo, sections) for voice-free videos; see QUALITY.md
 ```
 
 ## Setup (macOS or Linux)

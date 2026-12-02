@@ -1,0 +1,153 @@
+{
+  "id": "ep08",
+  "title": "When your sister tells Santa EVERYTHING",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "December episode picked from research/2026-12-overnight-findings.md (idea 2): 'When your sister…' + 😭 + Santa as the judge, the blame format of the channel's 22K video. EP01 recipe (toy characters, cozy room at night, pitched-up voices, normal speed, Mom catches them), ~50 s. Santa is a 2D video call drawn on a canvas. See episodes/ep08/MAKING_OF.md.",
+  "hook": {
+    "text": "When your sister tells Santa EVERYTHING 😭🎅",
+    "seconds": 2.7
+  },
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    },
+    "santa": {
+      "voice_id": "uDsPstFWFBUXjIBimV7s",
+      "voice_name": "Mr. Claus – The Classic Jolly Santa (library voice)",
+      "pitch_semitones": 0
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue, reused again (a new cue is 1,500 credits and the account had 1,621 left); sleigh bells are synthesised effects",
+    "cues": {
+      "sneak": 0,
+      "spooky": 25,
+      "comedy": 44,
+      "panic": {
+        "endAt": 66.7
+      },
+      "button": "continue",
+      "finale": {
+        "endAt": 66.7
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "dottie",
+      "tts": "[excited] [high voice] Santa! I wrote down EVERYTHING Bean did!",
+      "caption": "Santa! I wrote down EVERYTHING Bean did!"
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[panicked] [high voice] Dottie, NO! Not the list!",
+      "caption": "Dottie NO! Not the list!"
+    },
+    {
+      "id": "L03",
+      "speaker": "santa",
+      "tts": "[jolly] Ho ho ho! Go on...",
+      "caption": "Ho ho ho! Go on"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[tattling] [high voice] He ate YOUR cookies!",
+      "caption": "He ate YOUR cookies!"
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[nervous] [high voice] I was... checking for poison!",
+      "caption": "I was checking for poison!"
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[dramatic] [high voice] He licked the candy canes... and put them BACK!",
+      "caption": "He licked the candy canes and put them BACK!"
+    },
+    {
+      "id": "L07",
+      "speaker": "santa",
+      "tts": "[disgusted] Ewww. BEAN!",
+      "caption": "Ewww BEAN!"
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] Oh yeah? SHE found the hidden presents!",
+      "caption": "Oh yeah? SHE found the hidden presents!"
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[gasps] [high voice] That was OUR secret!",
+      "caption": "That was OUR secret!"
+    },
+    {
+      "id": "L10",
+      "speaker": "santa",
+      "tts": "[deep voice] [slowly] Kids... I see EVERYTHING.",
+      "caption": "Kids I see EVERYTHING"
+    },
+    {
+      "id": "L11",
+      "speaker": "bean",
+      "tts": "[screaming] [high voice] NOOOO!",
+      "caption": "NOOOO!"
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[screaming] [high voice] NOOOO!",
+      "caption": "NOOOO!"
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[stern] WHO are you talking to?",
+      "caption": "WHO are you talking to?"
+    },
+    {
+      "id": "L14",
+      "speaker": "santa",
+      "tts": "[cheerful] Mom! You ate my cookies LAST year.",
+      "caption": "Mom! You ate my cookies LAST year"
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[deadpan] ...It was Bean.",
+      "caption": "It was Bean"
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] I was a BABY!",
+      "caption": "I was a BABY!"
+    },
+    {
+      "id": "L17",
+      "speaker": "mom",
+      "tts": "[sweetly] Santa... I have a list TOO.",
+      "caption": "Santa I have a list TOO"
+    }
+  ]
+}

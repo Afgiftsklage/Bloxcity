@@ -1,0 +1,130 @@
+{
+  "id": "ep06",
+  "title": "POV: You ate your sister's SECRET cookie",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "EP01/EP04/EP05 recipe (toy characters, cozy room at night, pitched-up voices, normal speed, Mom catches them). Built from the channel's two best patterns: the sister + cookie rivalry (top Short, ~30K views) and 3 AM sneaking tension (EP01 cake). Target ~55 s.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[whispers] [high voice] I ate my sister's SECRET cookie... and she wakes up at 3 AM.",
+      "caption": "I ate my sister's SECRET cookie and she wakes up at 3 AM"
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[whispers] [high voice] I just need a new one. Brown coaster... marker chips...",
+      "caption": "I just need a new one Brown coaster marker chips"
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[mischievously] [high voice] PERFECT.",
+      "caption": "PERFECT",
+      "gain_db": 2.2
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[panicked whisper] [high voice] She's up! Act normal!",
+      "caption": "She's up! Act normal!"
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[sleepy] [high voice] Mmm... my 3 AM cookie...",
+      "caption": "Mmm my 3 AM cookie"
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[confused] [high voice] Why does my cookie taste like a TABLE?",
+      "caption": "Why does my cookie taste like a TABLE?"
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "tts": "[nervous] [high voice] Uh... new recipe! Extra crunchy!",
+      "caption": "Uh new recipe! Extra crunchy!"
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[suspicious] [high voice] Then why are your hands covered in MARKER?",
+      "caption": "Then why are your hands covered in MARKER?"
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[crying] [high voice] Okay! I ate it! I'm sorry!",
+      "caption": "Okay! I ate it! I'm sorry!"
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[giggles] [high voice] Bean... that wasn't MY cookie.",
+      "caption": "Bean that wasn't MY cookie"
+    },
+    {
+      "id": "L11",
+      "speaker": "bean",
+      "tts": "[trembling voice] [high voice] Then... whose cookie was it?",
+      "caption": "Then whose cookie was it?"
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[calm] [sarcastic] Mine.",
+      "caption": "Mine"
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "tts": "[screaming] [high voice] AAAAAH!",
+      "caption": "AAAAAH!"
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[screaming] [high voice] RUN!",
+      "caption": "AAAH! RUN!"
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[mischievously] Hmm... extra crunchy.",
+      "caption": "Hmm extra crunchy"
+    }
+  ],
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue, reused to save credits (a fresh cue costs ~1500 credits)",
+    "cues": {
+      "sneak": 0,
+      "spooky": 25,
+      "comedy": 44,
+      "panic": {
+        "endAt": 66.7
+      },
+      "button": "continue"
+    }
+  }
+}
