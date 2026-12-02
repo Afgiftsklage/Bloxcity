@@ -47,6 +47,10 @@ sneaking games/snacks), told so the viewer sees *themselves* in it. Family words
   "In This Town, If You Lie, You Grow 🌿" 1.4M · "In This Town, You Can't Say No" 1.4M.
 - It is a **story format, not just a title**: the whole short has to be built around the rule (rule → a kid breaks it → consequence → twist).
   Don't bolt "In this town" onto a story that has no rule.
+- **Update 2 Dec 2026 (full study: `research/2026-12-in-this-town.md`)**: the format exploded after mid-Oct 2026. The hits are a **monster or "It" with one precise mechanic**,
+  a planted loophole, a sibling/friend at risk and a reveal that reframes the town ("Nobody Steps on the Ground" 17.5M: the town is built on a sleeping giant).
+  **Lie rules flop** (a strong channel's two lowest videos are both lie rules), and so does "except me". Hits run long: median 125 s for videos over 1M, narrated by one kid.
+  Ten ranked premise ideas for our town are in the study.
 - Fits our sets: the cozy room (EP01/EP04), the street with houses, the candy shop and the park (EP02/EP03). Ideas for a rule episode:
   - "In This Town, Every Lie Makes Your Hair Grow 💇" (Dottie's excuses get longer, so does her hair; Mom's one tiny lie at the end)
   - "In This World, Candy Is ILLEGAL… 😭🍬" (Bean and Dottie smuggle a lollipop past Mr. Pickle; twist: Mr. Pickle runs the secret candy shop)
