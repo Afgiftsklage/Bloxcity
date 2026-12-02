@@ -46,7 +46,7 @@ for (const b of beats) {
     const setup = i % b.shots.length, rep = Math.floor(i / b.shots.length);
     tl.shots.push({ i: shotIndex++, beat: b.id, setup, rep, start: q(start + cuts[i]), end: q(start + cuts[i + 1]) });
   }
-  const at = a => typeof a === 'string' ? (bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === a.slice(2))?.start ?? 0) : a < 0 ? dur + a : a;
+  const at = a => { if (typeof a !== 'string') return a < 0 ? dur + a : a; const m = a.match(/^w:([a-z0-9]+)([+-][\d.]+)?$/i) || [0, a.slice(2)]; return (bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === m[1].toLowerCase())?.start ?? 0) + (m[2] ? +m[2] : 0); };   // 'w:word+0.25' (dec02c)
   for (const s of b.sfx || []) tl.cues.push({ ...s, t: +(start + at(s.at)).toFixed(3), beat: b.id });
   if (b.music) tl.music.push({ t: start, name: b.music });
   for (const c of b.cards || []) {                  // on-screen text: at = seconds into the beat | negative = before its end | 'w:word'; dur defaults to the rest of the beat
