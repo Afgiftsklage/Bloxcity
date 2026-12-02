@@ -1,0 +1,510 @@
+{
+ "L01": [
+  {
+   "text": "In",
+   "start": 0,
+   "end": 0.13
+  },
+  {
+   "text": "this",
+   "start": 0.14,
+   "end": 0.41
+  },
+  {
+   "text": "town",
+   "start": 0.42,
+   "end": 0.89
+  },
+  {
+   "text": "when",
+   "start": 1.27,
+   "end": 1.37
+  },
+  {
+   "text": "the",
+   "start": 1.38,
+   "end": 1.46
+  },
+  {
+   "text": "bell",
+   "start": 1.45,
+   "end": 1.76
+  },
+  {
+   "text": "rings",
+   "start": 1.77,
+   "end": 2.22
+  },
+  {
+   "text": "DON'T",
+   "start": 2.5,
+   "end": 2.84
+  },
+  {
+   "text": "move",
+   "start": 2.85,
+   "end": 3.32
+  }
+ ],
+ "L02": [
+  {
+   "text": "It",
+   "start": 0.0,
+   "end": 0.19
+  },
+  {
+   "text": "takes",
+   "start": 0.2,
+   "end": 0.55
+  },
+  {
+   "text": "whoever",
+   "start": 0.56,
+   "end": 1.01
+  },
+  {
+   "text": "moves",
+   "start": 1.02,
+   "end": 1.75
+  }
+ ],
+ "L03": [
+  {
+   "text": "The",
+   "start": 0,
+   "end": 0.13
+  },
+  {
+   "text": "baker",
+   "start": 0.14,
+   "end": 0.51
+  },
+  {
+   "text": "scratched",
+   "start": 0.52,
+   "end": 0.97
+  },
+  {
+   "text": "his",
+   "start": 0.98,
+   "end": 1.12
+  },
+  {
+   "text": "nose",
+   "start": 1.13,
+   "end": 1.63
+  },
+  {
+   "text": "The",
+   "start": 1.92,
+   "end": 2.03
+  },
+  {
+   "text": "mayor",
+   "start": 2.04,
+   "end": 2.48
+  },
+  {
+   "text": "waved",
+   "start": 2.49,
+   "end": 2.87
+  },
+  {
+   "text": "at",
+   "start": 2.88,
+   "end": 2.97
+  },
+  {
+   "text": "a",
+   "start": 2.98,
+   "end": 3.06
+  },
+  {
+   "text": "bee",
+   "start": 3.03,
+   "end": 3.44
+  }
+ ],
+ "L04": [
+  {
+   "text": "One",
+   "start": 0,
+   "end": 0.28
+  },
+  {
+   "text": "ring",
+   "start": 0.29,
+   "end": 0.94
+  },
+  {
+   "text": "we",
+   "start": 0.95,
+   "end": 1.09
+  },
+  {
+   "text": "freeze",
+   "start": 1.1,
+   "end": 1.84
+  },
+  {
+   "text": "Two",
+   "start": 2.33,
+   "end": 2.62
+  },
+  {
+   "text": "rings",
+   "start": 2.63,
+   "end": 3.09
+  },
+  {
+   "text": "IT",
+   "start": 3.29,
+   "end": 3.5
+  },
+  {
+   "text": "freezes",
+   "start": 3.51,
+   "end": 4.21
+  }
+ ],
+ "L05": [
+  {
+   "text": "But",
+   "start": 0,
+   "end": 0.13
+  },
+  {
+   "text": "nobody",
+   "start": 0.14,
+   "end": 0.72
+  },
+  {
+   "text": "ever",
+   "start": 0.73,
+   "end": 1.03
+  },
+  {
+   "text": "reached",
+   "start": 1.04,
+   "end": 1.44
+  },
+  {
+   "text": "the",
+   "start": 1.45,
+   "end": 1.53
+  },
+  {
+   "text": "rope",
+   "start": 1.54,
+   "end": 2.07
+  }
+ ],
+ "L06": [
+  {
+   "text": "Then",
+   "start": 0.02,
+   "end": 0.43
+  },
+  {
+   "text": "my",
+   "start": 0.44,
+   "end": 0.63
+  },
+  {
+   "text": "little",
+   "start": 0.64,
+   "end": 0.92
+  },
+  {
+   "text": "sister",
+   "start": 0.93,
+   "end": 1.43
+  },
+  {
+   "text": "got",
+   "start": 1.44,
+   "end": 1.64
+  },
+  {
+   "text": "the",
+   "start": 1.65,
+   "end": 1.73
+  },
+  {
+   "text": "HICCUPS",
+   "start": 1.73,
+   "end": 2.49
+  }
+ ],
+ "L07": [
+  {
+   "text": "It",
+   "start": 0.01,
+   "end": 0.12
+  },
+  {
+   "text": "can",
+   "start": 0.13,
+   "end": 0.28
+  },
+  {
+   "text": "only",
+   "start": 0.29,
+   "end": 0.59
+  },
+  {
+   "text": "watch",
+   "start": 0.6,
+   "end": 0.87
+  },
+  {
+   "text": "one",
+   "start": 0.88,
+   "end": 1.15
+  },
+  {
+   "text": "of",
+   "start": 1.16,
+   "end": 1.26
+  },
+  {
+   "text": "us",
+   "start": 1.27,
+   "end": 1.65
+  },
+  {
+   "text": "So",
+   "start": 1.99,
+   "end": 2.15
+  },
+  {
+   "text": "every",
+   "start": 2.16,
+   "end": 2.43
+  },
+  {
+   "text": "hiccup",
+   "start": 2.44,
+   "end": 3.11
+  },
+  {
+   "text": "I",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "text": "took",
+   "start": 3.21,
+   "end": 3.42
+  },
+  {
+   "text": "one",
+   "start": 3.43,
+   "end": 3.67
+  },
+  {
+   "text": "step",
+   "start": 3.68,
+   "end": 4.17
+  }
+ ],
+ "L08": [
+  {
+   "text": "It",
+   "start": 0.02,
+   "end": 0.22
+  },
+  {
+   "text": "was",
+   "start": 0.23,
+   "end": 0.4
+  },
+  {
+   "text": "one",
+   "start": 0.41,
+   "end": 0.73
+  },
+  {
+   "text": "inch",
+   "start": 0.74,
+   "end": 1.13
+  },
+  {
+   "text": "from",
+   "start": 1.14,
+   "end": 1.35
+  },
+  {
+   "text": "Poppy",
+   "start": 1.36,
+   "end": 2.01
+  }
+ ],
+ "L09": [
+  {
+   "text": "I",
+   "start": 0.03,
+   "end": 0.26
+  },
+  {
+   "text": "JUMPED!",
+   "start": 0.27,
+   "end": 1.13
+  }
+ ],
+ "L10": [
+  {
+   "text": "Two",
+   "start": 0,
+   "end": 0.58
+  },
+  {
+   "text": "rings",
+   "start": 0.59,
+   "end": 1.45
+  },
+  {
+   "text": "And",
+   "start": 1.46,
+   "end": 1.75
+  },
+  {
+   "text": "it",
+   "start": 1.76,
+   "end": 1.86
+  },
+  {
+   "text": "MOVED",
+   "start": 1.87,
+   "end": 2.58
+  }
+ ],
+ "L11": [
+  {
+   "text": "Then",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "every",
+   "start": 0.41,
+   "end": 0.92
+  },
+  {
+   "text": "statue",
+   "start": 0.93,
+   "end": 1.46
+  },
+  {
+   "text": "in",
+   "start": 1.47,
+   "end": 1.59
+  },
+  {
+   "text": "town",
+   "start": 1.6,
+   "end": 1.99
+  },
+  {
+   "text": "woke",
+   "start": 2.0,
+   "end": 2.25
+  },
+  {
+   "text": "up",
+   "start": 2.26,
+   "end": 2.62
+  }
+ ],
+ "L12": [
+  {
+   "text": "What",
+   "start": 0,
+   "end": 0.43
+  },
+  {
+   "text": "did",
+   "start": 0.44,
+   "end": 0.62
+  },
+  {
+   "text": "I",
+   "start": 0.63,
+   "end": 0.71
+  },
+  {
+   "text": "miss?",
+   "start": 0.72,
+   "end": 1.39
+  }
+ ],
+ "L13": [
+  {
+   "text": "Now",
+   "start": 0,
+   "end": 0.3
+  },
+  {
+   "text": "it's",
+   "start": 0.31,
+   "end": 0.45
+  },
+  {
+   "text": "our",
+   "start": 0.46,
+   "end": 0.6
+  },
+  {
+   "text": "only",
+   "start": 0.61,
+   "end": 0.95
+  },
+  {
+   "text": "statue",
+   "start": 0.96,
+   "end": 1.58
+  },
+  {
+   "text": "We",
+   "start": 2.09,
+   "end": 2.19
+  },
+  {
+   "text": "still",
+   "start": 2.2,
+   "end": 2.52
+  },
+  {
+   "text": "don't",
+   "start": 2.53,
+   "end": 2.72
+  },
+  {
+   "text": "move",
+   "start": 2.73,
+   "end": 3.17
+  },
+  {
+   "text": "Just",
+   "start": 3.66,
+   "end": 3.97
+  },
+  {
+   "text": "in",
+   "start": 3.98,
+   "end": 4.07
+  },
+  {
+   "text": "case",
+   "start": 4.08,
+   "end": 4.61
+  }
+ ],
+ "L14": [
+  {
+   "text": "Sorry",
+   "start": 0,
+   "end": 0.8
+  }
+ ]
+}

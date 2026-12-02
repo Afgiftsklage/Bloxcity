@@ -37,6 +37,14 @@ const mixin = (a, b, g = 1, at = 0) => { const o = Math.round(at * SR); for (let
 
 // ------------------------------------------------------------------ sound effects
 const SFX = {
+  // dec02 "the bell": a big bronze bell (inharmonic partials with a slow beat), a hiccup, stone cracking over somebody, a held-in sneeze
+  bell: () => { const o = buf(3.2), f0 = 196; [[0.5, 0.55, 2.6], [1, 1, 2.2], [1.19, 0.75, 1.7], [1.5, 0.45, 1.3], [2, 0.6, 1.0], [2.51, 0.3, 0.7], [3.01, 0.22, 0.5], [4.1, 0.14, 0.3]].forEach(([r, g, tau], i) => { mixin(o, decay(tone(3.2, f0 * r, 'sine', 0.002, 0.4), tau), g); mixin(o, decay(tone(3.2, f0 * r * 1.004, 'sine', 0.002, 0.4), tau), g * 0.5); });
+    mixin(o, decay(bandpass(noise(0.08), 2400, 1.5), 0.012), 0.9); return norm(o, 0.8); },
+  hic: () => { const o = tone(0.16, t => 520 + 2600 * Math.pow(t / 0.16, 1.6), 'tri', 0.004, 0.02); decay(o, 0.07); mixin(o, decay(tone(0.06, t => 300 + 500 * t / 0.06, 'saw', 0.002, 0.02), 0.02), 0.4); lowpass(o, 3800); return norm(o, 0.55); },
+  stone: () => { const o = buf(1.3); for (let i = 0; i < 16; i++) mixin(o, decay(bandpass(noise(0.07), 700 + 2600 * Math.abs(rnd()), 3), 0.012), 0.5 + 0.5 * Math.abs(rnd()), 0.05 + i * 0.065 + 0.03 * Math.abs(rnd()));
+    mixin(o, decay(tone(0.5, t => 42 + 50 * Math.exp(-t * 20)), 0.16), 1.1); mixin(o, decay(lowpass(noise(1.2, 0.02, 0.5), 500), 0.5), 0.5); mixin(o, decay(tone(0.4, t => 60 + 40 * Math.exp(-t * 20)), 0.12), 0.9, 1.0); return norm(o, 0.7); },
+  achoo: () => { const o = buf(0.75); mixin(o, tone(0.3, t => 300 + 500 * t / 0.3, 'saw', 0.05, 0.03), 0.25); mixin(o, bandpass(noise(0.3, 0.08, 0.02), 900, 2, 2200), 0.5);
+    mixin(o, decay(bandpass(noise(0.4, 0.004, 0.2), 2600, 1.2, 900), 0.11), 1.4, 0.32); mixin(o, decay(tone(0.3, t => 620 - 900 * t, 'saw', 0.003, 0.1), 0.08), 0.5, 0.32); lowpass(o, 5000); return norm(o, 0.6); },
   tick: () => norm(mixin(decay(bandpass(noise(0.05), 3200, 4), 0.006), decay(tone(0.05, 1900), 0.008), 0.5), 0.5),
   ding: () => { const o = buf(1.1); [[1318.5, 1], [2637, 0.5], [3990, 0.25], [5300, 0.12]].forEach(([f, g], i) => mixin(o, decay(tone(1.1, f), 0.42 / (1 + i * 0.5)), g)); return norm(o, 0.5); },
   gurgle: () => { const o = tone(0.7, t => 62 + 30 * Math.sin(t * 34) + 22 * Math.sin(t * 9.1), 'saw', 0.06, 0.2); lowpass(o, 420); mixin(o, bandpass(noise(0.7, 0.1, 0.2), 180, 3, 320), 0.6); for (let i = 0; i < o.length; i++) o[i] *= 0.6 + 0.4 * Math.sin(i / SR * 27); return norm(o, 0.55); },

@@ -1,0 +1,128 @@
+{
+  "id": "dec02",
+  "title": "In This Town, When the BELL Rings, Don't Move",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Second 'In This Town' Short (2 Dec 2026), picked by the council (project files council/2026-12-02-in-this-town-top-two-verdict.md). One kid narrator (voice-over, nobody's lips move: everybody is frozen), grandma through her teeth, one woken statue, the little sister. Monster 'It' and the bell are Blender assets (blender/library/bell_it.py). No title card.",
+  "characters": {
+    "vo": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "grandma": {
+      "voice_id": "vFLqXa8bgbofGarf6fZh",
+      "voice_name": "Grandma Muffins Oxley",
+      "pitch_semitones": 1.0
+    },
+    "pickle": {
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "voice_name": "Bill",
+      "pitch_semitones": 0.0
+    },
+    "poppy": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue, reused",
+    "cues": {
+      "sneak": 0,
+      "spooky": 25,
+      "comedy": 44,
+      "panic": {
+        "endAt": 66.7
+      },
+      "button": "continue"
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "vo",
+      "tts": "[hushed, scared] [high voice] In this town, when the bell rings, don't move.",
+      "caption": "In this town when the bell rings DON'T move"
+    },
+    {
+      "id": "L02",
+      "speaker": "vo",
+      "tts": "[whispering] [high voice] It takes whoever moves.",
+      "caption": "It takes whoever moves"
+    },
+    {
+      "id": "L03",
+      "speaker": "vo",
+      "tts": "[matter of fact] [high voice] The baker scratched his nose. The mayor waved at a bee.",
+      "caption": "The baker scratched his nose The mayor waved at a bee"
+    },
+    {
+      "id": "L04",
+      "speaker": "grandma",
+      "tts": "[whispering through clenched teeth] One ring, we freeze. Two rings, it freezes.",
+      "caption": "One ring we freeze Two rings IT freezes"
+    },
+    {
+      "id": "L05",
+      "speaker": "vo",
+      "tts": "[quiet, serious] [high voice] But nobody ever reached the rope.",
+      "caption": "But nobody ever reached the rope"
+    },
+    {
+      "id": "L06",
+      "speaker": "vo",
+      "tts": "[nervous] [high voice] Then my little sister got the hiccups.",
+      "caption": "Then my little sister got the HICCUPS"
+    },
+    {
+      "id": "L07",
+      "speaker": "vo",
+      "tts": "[whispering fast] [high voice] It can only watch one of us. So every hiccup, I took one step.",
+      "caption": "It can only watch one of us So every hiccup I took one step"
+    },
+    {
+      "id": "L08",
+      "speaker": "vo",
+      "tts": "[panicking] [high voice] It was one inch from Poppy.",
+      "caption": "It was one inch from Poppy"
+    },
+    {
+      "id": "L09",
+      "speaker": "vo",
+      "tts": "[shouting] [high voice] I jumped!",
+      "caption": "I JUMPED!"
+    },
+    {
+      "id": "L10",
+      "speaker": "vo",
+      "tts": "[amazed] [high voice] Two rings. And it moved.",
+      "caption": "Two rings And it MOVED"
+    },
+    {
+      "id": "L11",
+      "speaker": "vo",
+      "tts": "[happy, relieved] [high voice] Then every statue in town woke up.",
+      "caption": "Then every statue in town woke up"
+    },
+    {
+      "id": "L12",
+      "speaker": "pickle",
+      "tts": "[confused, groggy] What did I miss?",
+      "caption": "What did I miss?"
+    },
+    {
+      "id": "L13",
+      "speaker": "vo",
+      "tts": "[calm] [high voice] Now it's our only statue. We still don't move. [whispering] Just in case.",
+      "caption": "Now it's our only statue We still don't move Just in case"
+    },
+    {
+      "id": "L14",
+      "speaker": "poppy",
+      "tts": "[whispering, embarrassed] [high voice] Sorry.",
+      "caption": "Sorry"
+    }
+  ]
+}
