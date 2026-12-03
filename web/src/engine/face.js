@@ -115,6 +115,14 @@ export class Face {
   mouth(c, s, cx, y) {
     const o = s.open, m = s.mouth;
     c.strokeStyle = INK; c.lineWidth = 13; c.fillStyle = '#6b1f2a';
+    if (m === 'zip') {                                                 // dec04b: out of words. A zip across the mouth, with the pull tab on the viewer's right
+      const w = 78; c.lineWidth = 20; c.strokeStyle = '#8b93a1'; c.beginPath(); c.moveTo(cx - w, y); c.lineTo(cx + w, y); c.stroke();
+      c.lineWidth = 6; c.strokeStyle = INK; c.beginPath(); c.moveTo(cx - w, y - 13); c.lineTo(cx + w, y - 13); c.moveTo(cx - w, y + 13); c.lineTo(cx + w, y + 13);
+      for (let i = 0; i <= 9; i++) { const x = cx - w + i * (2 * w / 9); c.moveTo(x, y - 13); c.lineTo(x, y + 13); } c.stroke();
+      c.fillStyle = '#F2C14E'; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.roundRect(cx + w - 6, y - 20, 30, 40, 7); c.fill(); c.stroke();
+      c.beginPath(); c.roundRect(cx + w + 2, y + 16, 14, 30, 6); c.fill(); c.stroke();
+      return;
+    }
     const openShape = (w, h, teeth = true, tongue = true) => {
       c.save(); c.beginPath(); c.ellipse(cx, y, w, h, 0, 0, Math.PI * 2); c.fill(); c.clip();
       if (teeth) { c.fillStyle = '#fff'; c.fillRect(cx - w, y - h, w * 2, Math.min(h * 0.42, 20)); }

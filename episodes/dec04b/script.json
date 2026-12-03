@@ -1,0 +1,218 @@
+{
+ "id": "dec04b",
+ "title": "In This Town, Your Words Run Out",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "style_note": "Genre test 1 of 5. External third-person narrator (owner, 2026-12-03): narrator lines have as:'narrator' (voice-over, no lip sync). Town set by day. No title card. L03 is L26 cut off at 'that is a' (her words run out); L06 and L14 had sound before the words and are trimmed (originals in voices_orig/).",
+ "characters": {
+  "narrator": {
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "voice_name": "George",
+   "pitch_semitones": 0
+  },
+  "grandma": {
+   "voice_id": "vFLqXa8bgbofGarf6fZh",
+   "voice_name": "Grandma Muffins Oxley",
+   "pitch_semitones": 1.0
+  },
+  "mayor": {
+   "voice_id": "pNInz6obpgDQGcFmaJgB",
+   "voice_name": "Adam",
+   "pitch_semitones": -1.0
+  },
+  "girl": {
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "pitch_semitones": 3.0
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "narrator",
+   "tts": "[playful storybook narrator, brisk] In this town, you get one hundred words a day. [ominous] Run out, and you can't make a sound.",
+   "caption": "In this town you get ONE HUNDRED words a day Run out and you can't make a SOUND",
+   "as": "narrator"
+  },
+  {
+   "id": "L02",
+   "speaker": "narrator",
+   "tts": "Grandma's done by breakfast.",
+   "caption": "Grandma's done by BREAKFAST",
+   "as": "narrator"
+  },
+  {
+   "id": "L03",
+   "speaker": "grandma",
+   "tts": "and I said to Doris, I said, Doris, that is not a hat, that is a",
+   "caption": "and I said to Doris I said Doris that is not a hat that is a"
+  },
+  {
+   "id": "L04",
+   "speaker": "narrator",
+   "tts": "Nobody says hello. They wave.",
+   "caption": "Nobody says hello They WAVE",
+   "as": "narrator"
+  },
+  {
+   "id": "L05",
+   "speaker": "narrator",
+   "tts": "Dad saves his for emergencies.",
+   "caption": "Dad saves his for EMERGENCIES",
+   "as": "narrator"
+  },
+  {
+   "id": "L06",
+   "speaker": "narrator",
+   "tts": "But you can give words away. Just whisper them in someone's ear.",
+   "caption": "But you can GIVE words away Just whisper them in someone's ear",
+   "as": "narrator"
+  },
+  {
+   "id": "L07",
+   "speaker": "grandma",
+   "tts": "Thank you, dear.",
+   "caption": "Thank you dear"
+  },
+  {
+   "id": "L08",
+   "speaker": "narrator",
+   "tts": "The mayor has forty thousand.",
+   "caption": "The mayor has FORTY THOUSAND",
+   "as": "narrator"
+  },
+  {
+   "id": "L09",
+   "speaker": "mayor",
+   "tts": "Good morning! What a marvellous, magnificent, monumental morning!",
+   "caption": "Good morning What a marvellous magnificent monumental MORNING"
+  },
+  {
+   "id": "L10",
+   "speaker": "narrator",
+   "tts": "Because every morning, the whole town pays his word tax.",
+   "caption": "Because every morning the whole town pays his WORD TAX",
+   "as": "narrator"
+  },
+  {
+   "id": "L11",
+   "speaker": "narrator",
+   "tts": "And the town rule says: most words is mayor. He wrote it himself.",
+   "caption": "And the town rule says most words is MAYOR He wrote it himself",
+   "as": "narrator"
+  },
+  {
+   "id": "L12",
+   "speaker": "narrator",
+   "tts": "Then there's Max's little sister, Poppy. She hasn't said a word in a year.",
+   "caption": "Then there's Max's little sister Poppy She hasn't said a word in a YEAR",
+   "as": "narrator"
+  },
+  {
+   "id": "L13",
+   "speaker": "narrator",
+   "tts": "Everyone thinks she's shy. She's not. She's saving.",
+   "caption": "Everyone thinks she's shy She's not She's SAVING",
+   "as": "narrator"
+  },
+  {
+   "id": "L14",
+   "speaker": "mayor",
+   "tts": "New tax! Fifty words! Each!",
+   "caption": "New tax FIFTY words EACH"
+  },
+  {
+   "id": "L15",
+   "speaker": "narrator",
+   "tts": "Nobody dared complain. Complaining costs words.",
+   "caption": "Nobody dared complain Complaining costs WORDS",
+   "as": "narrator"
+  },
+  {
+   "id": "L16",
+   "speaker": "narrator",
+   "tts": "So Poppy pointed at her ear.",
+   "caption": "So Poppy pointed at her EAR",
+   "as": "narrator"
+  },
+  {
+   "id": "L17",
+   "speaker": "narrator",
+   "tts": "Grandma went first. Then the baker. Then everybody.",
+   "caption": "Grandma went first Then the baker Then EVERYBODY",
+   "as": "narrator"
+  },
+  {
+   "id": "L18",
+   "speaker": "narrator",
+   "tts": "Forty thousand. A tie. And the whole town was empty.",
+   "caption": "Forty thousand A TIE And the whole town was EMPTY",
+   "as": "narrator"
+  },
+  {
+   "id": "L19",
+   "speaker": "narrator",
+   "tts": "Except Max. Max had one word left.",
+   "caption": "Except Max Max had ONE word left",
+   "as": "narrator"
+  },
+  {
+   "id": "L20",
+   "speaker": "narrator",
+   "tts": "Forty thousand... and one!",
+   "caption": "Forty thousand and ONE",
+   "as": "narrator"
+  },
+  {
+   "id": "L21",
+   "speaker": "mayor",
+   "tts": "But... I made that rule!",
+   "caption": "But I MADE that rule"
+  },
+  {
+   "id": "L22",
+   "speaker": "narrator",
+   "tts": "And Poppy said her first words in a year.",
+   "caption": "And Poppy said her first words in a year",
+   "as": "narrator"
+  },
+  {
+   "id": "L23",
+   "speaker": "girl",
+   "tts": "Give. Them. Back.",
+   "caption": "GIVE THEM BACK"
+  },
+  {
+   "id": "L24",
+   "speaker": "narrator",
+   "tts": "Now everybody talks as much as they like.",
+   "caption": "Now everybody talks as much as they like",
+   "as": "narrator"
+  },
+  {
+   "id": "L25",
+   "speaker": "narrator",
+   "tts": "Which is lovely. Mostly. Though some people miss the days when",
+   "caption": "Which is lovely Mostly Though some people miss the days when",
+   "as": "narrator"
+  },
+  {
+   "id": "L26",
+   "speaker": "grandma",
+   "tts": "and I said to Doris, I said, Doris, that is not a hat, that is a tea cosy, and she said to me, well, she said",
+   "caption": "",
+   "gain_db": -11
+  }
+ ],
+ "music": {
+  "file": "audio/music_src.mp3",
+  "source": "ElevenLabs music (eleven_music_v2_5), new cue for this episode: quirky storybook comedy, 90 s",
+  "cues": {
+   "play": 0,
+   "soft": 10,
+   "march": 25,
+   "heist": 45,
+   "win": 70
+  }
+ }
+}

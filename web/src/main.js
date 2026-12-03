@@ -19,7 +19,7 @@ function runAct(t) {
   const bt = timeline.beats.find(b => t < b.end) || timeline.beats.at(-1), def = beatDefs[bt.id];
   const tl = t - bt.start, dur = bt.end - bt.start, f = Math.min(timeline.frames - 1, Math.max(0, Math.round(t * fps)));
   const level = n => timeline.mouth[n]?.[f] ?? 0;
-  const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
+  const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level, words: bt.words || [],
     w: (word, nth = 0) => { const ws = (bt.words || []).filter(x => x.text.toLowerCase().replace(/[^a-z0-9]/g, '') === word.toLowerCase()); return ws[nth] ? ws[nth].start : 0; } };
   episode.base?.(stage, ctx); def.act?.(stage, ctx);
   for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n));
@@ -33,6 +33,7 @@ function setFrame(f) {
   if (spec.track) { runAct(t); res = resolveShot(spec, stage); }
   else { runAct((spec.anchor != null ? beatTimes[shot.beat].start + spec.anchor : shot.start) + 0.5 / fps); res = resolveShot(spec, stage); runAct(t); }
   applyShot(stage.camera, res, (t - shot.start) / (shot.end - shot.start), t, shot.i, shot.rep);
+  episode.post?.(stage);                                  // dec04b: things that must face the camera (word counters) are placed after the camera is set
   let focusName = res.focus ?? def.focus ?? def.speaker ?? beatTimes[shot.beat].speaker, fp;
   if (Array.isArray(focusName)) fp = new V(...focusName); else if (stage.chars[focusName]) fp = stage.chars[focusName].headPos(new V()); else fp = res.look;
   const focusDist = typeof focusName === 'number' ? focusName : fp.distanceTo(stage.camera.position);

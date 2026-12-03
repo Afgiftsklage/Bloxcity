@@ -18,7 +18,7 @@ for (const b of beats) {
     for (const l of lines) {
       const v = voices[l.line], vs = q(start + pad[0] + l.at);
       tl.voices.push({ line: l.line, file: `voices/${l.line}.wav`, start: vs, dur: v.dur, speaker: v.speaker, as: v.as });
-      dur = Math.max(dur, pad[0] + l.at + v.dur + pad[1]);
+      if (!l.bg) dur = Math.max(dur, pad[0] + l.at + v.dur + pad[1]);      // dec04b: also: [{ line, at, bg: true }] = a background voice that may run past the beat
       for (const w of words[l.line]) tl.captions.push({ text: w.text, startMs: Math.round((vs + w.start) * 1000), endMs: Math.round((vs + w.end) * 1000), line: l.line });
       if (l.at === 0) bw = words[l.line].map(w => ({ text: w.text, start: +(vs - start + w.start).toFixed(3) }));
       v.env.forEach((e, i) => { const f = Math.round(vs * FPS) + i; (tl.mouth[v.as] ||= [])[f] = Math.max(tl.mouth[v.as][f] || 0, e); });

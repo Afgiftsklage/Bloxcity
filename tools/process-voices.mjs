@@ -27,6 +27,7 @@ for (const line of script.lines) {
     if (av > knee) v = Math.sign(v) * (knee + (ceil - knee) * Math.tanh((av - knee) / (ceil - knee)));
     x[i] = v;
   }
+  if (line.gain_db) { const k = undb(line.gain_db); for (let i = 0; i < x.length; i++) x[i] *= k; }      // dec04b: a background voice sits lower (script line: gain_db)
   const fade = Math.round(SR * 0.008);
   for (let i = 0; i < fade; i++) { x[i] *= i / fade; x[x.length - 1 - i] *= i / fade; }
   writeWav(`${dir}/voices/${line.id}.wav`, [x, x]);   // dual-mono stereo: Remotion would play a mono clip 3 dB quieter

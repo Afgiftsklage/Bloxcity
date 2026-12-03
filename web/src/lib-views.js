@@ -58,6 +58,10 @@ const crowd = (s) => {
 };
 const townSun = (s, focus) => { s.key.target.position.set(...focus); };
 export const VIEWS = {
+  // "Your Words Run Out" (dec04b): word counter tag, megaphone, ear horn, scoreboard, tax desk next to two townspeople
+  words_props: { set: TOWN_SET, chars: pick(['mayor', 'kid_pigtails']), props: [{ file: 'lib/prop_words_pack.glb', pos: [-6.2, 0, -7.5] }],
+    setup(s, T) { townDay(s, T); s.mayor.at(-2.2, -6.6, 10); s.kid_pigtails.at(-5.4, -6.4, 20); s.lib.WordTag.position.set(0.8, 1.35, 1.1); s.lib.Megaphone.position.y = 0.8; s.lib.EarHorn.position.y = 0.8; },
+    cam: { pos: [-1.2, 1.6, 0.6], look: [-1.2, 1.5, -7.5], fov: 62 } },
   // "When the Bell Rings, Don't Move" (2 Dec): the monster and the bell in the square at dusk
   it_square: { set: TOWN_SET, chars: pick(['kid_cap', 'grandma', 'baker', 'kid_pigtails']), props: [{ file: 'lib/char_it.glb', pos: [-1.2, 0, -7.6], rotY: 20 }, { file: 'lib/prop_bell.glb', pos: [2.6, 0, -9.2], rotY: -25 }],
     setup(s, T) { townDusk(s, T); s.kid_cap.at(0.6, -6.6, -20); s.kid_pigtails.at(-2.4, -6.4, 30); s.grandma.at(1.2, -6.2, -30); s.baker.at(-3.4, -7.4, 40);
