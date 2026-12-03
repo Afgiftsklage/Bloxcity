@@ -58,6 +58,14 @@ const crowd = (s) => {
 };
 const townSun = (s, focus) => { s.key.target.position.set(...focus); };
 export const VIEWS = {
+  // "When the Bell Rings, Don't Move" (2 Dec): the monster and the bell in the square at dusk
+  it_square: { set: TOWN_SET, chars: pick(['kid_cap', 'grandma', 'baker', 'kid_pigtails']), props: [{ file: 'lib/char_it.glb', pos: [-1.2, 0, -7.6], rotY: 20 }, { file: 'lib/prop_bell.glb', pos: [2.6, 0, -9.2], rotY: -25 }],
+    setup(s, T) { townDusk(s, T); s.kid_cap.at(0.6, -6.6, -20); s.kid_pigtails.at(-2.4, -6.4, 30); s.grandma.at(1.2, -6.2, -30); s.baker.at(-3.4, -7.4, 40);
+      s.lib.ItArmL.rotation.x = -1.2; s.lib.ItForeL.rotation.x = -0.5; s.lib.ItHead.rotation.x = 0.25; s.lib.BellPivot.rotation.z = 0.35; s.lib.BellRopePivot.rotation.z = -0.35; },
+    cam: { pos: [0.6, 1.5, -1.2], look: [0.6, 1.9, -8], fov: 62 } },
+  it_close: { set: TOWN_SET, chars: pick(['kid_cap']), props: [{ file: 'lib/char_it.glb', pos: [0, 0, -6.6], rotY: 0 }],
+    setup(s, T) { townDusk(s, T); s.kid_cap.at(0.9, -6.2, -30); s.lib.ItHead.rotation.x = 0.2; s.lib.ItJaw.rotation.x = 0.45; s.lib.ItArmR.rotation.x = -1.0; s.lib.ItForeR.rotation.x = -0.9; for (let j = 0; j < 5; j++) s.lib['ItFingerR' + j].rotation.x = -0.5; },
+    cam: { pos: [0.3, 1.7, -3.6], look: [0.1, 1.5, -6.6], fov: 50 } },
   // THE TOWN
   // the present with no name (giftbox.py): shut it is a present, open it is a monster; next to it the same box as an ordinary present with a name on it
   ...Object.fromEntries([['gift_shut', 0, 0, -8], ['gift_peek', 24, 0, -8], ['gift_roar', 62, 1, -8], ['gift_side', 62, 1, 40]].map(([id, lid, tongue, yaw]) => [id, { set: TOWN_SET, chars: pick(['kid_cap']),
