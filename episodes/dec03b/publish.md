@@ -13,11 +13,10 @@ Captions stop before the trap.
 (Shorts: Studio hides Test & Compare, so post title 1; keep 2 for a re-upload or the compilation.)
 
 ## YouTube
-Title: When your sister eats Mom's SECRET ice cream 😭🍦
+(Rule from Mads, 3 Dec: hashtags go in the title, description left empty.)
+Title: When your sister eats Mom's SECRET ice cream 😭🍦 #shorts #funny #siblings #animation
 
-Description:
-Mom's secret ice cream is GONE. My sister is literally frozen solid… and she still blamed ME 😭🥶 Then Mom asked ONE question.
-#shorts #animation #siblings #funny #sister
+Description: (empty)
 
 Tags: siblings, sister, animation, funny shorts, ice cream
 
