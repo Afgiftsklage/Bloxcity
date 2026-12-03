@@ -10,6 +10,17 @@ const episode = await shotMods[`../../episodes/${ep}/shots.js`]();
 const timeline = (await tlMods[`../../episodes/${ep}/timeline.json`]()).default;
 const canvas = document.getElementById('c');
 const stage = await new Stage().init(canvas, episode.characters, episode.set);
+// extra library GLBs (props that are not characters): `export const props = [{ file: 'lib/prop_x.glb', noCast: /Glass/ }]` -> stage.lib[name]; reset() restores them every frame
+stage.lib = {};
+if (episode.props?.length) {
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), gl = new GLTFLoader();
+  for (const p of episode.props) {
+    const g = (await gl.loadAsync('/models/' + p.file)).scene;
+    g.traverse(o => { if (o.isMesh) { o.castShadow = !(p.noCast ?? /Glass|Water/).test(o.name); o.receiveShadow = true; } if (o.name) stage.lib[o.name] = o;
+      stage.rest.set(o, { p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), v: o.visible }); });
+    stage.scene.add(g);
+  }
+}
 episode.setup?.(stage);
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;

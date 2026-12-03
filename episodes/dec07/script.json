@@ -1,0 +1,35 @@
+{
+  "id": "dec07",
+  "title": "When your sister starts a ROAST battle",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Mon 7 Dec 2026, 16:00. Genre test 4 of 5: a comeback / roast battle with an EXTERNAL narrator (owner, 3 Dec: a narrator tells what happens, the characters only throw their roasts). Kitchen set from the Blender library, new Blender prop pack (dish tower, goldfish bowl, potato, runaway socks, baby photo, sponge). Dottie's own rule (last word wins) beats her: Mom gets the last word, so both do the dishes. Last line 'Okay. New rule!' loops into the narrator's first line 'Dottie and Bean had ONE rule.' No title card, non-holiday.",
+  "characters": {
+    "narrator": { "voice_id": "JBFqnCBsd6RMkjVDRZzb", "voice_name": "George", "pitch_semitones": 0 },
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "New ElevenLabs music cue (eleven_music_v2_5, 3 Dec 2026): instrumental kid-friendly hip hop battle beat. Not synthesised.",
+    "cues": { "battle": 0, "dishes": "continue" }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "narrator", "tts": "[dry, playful storyteller, brisk] Dottie and Bean had one rule. The loser of the roast battle does the dishes.", "caption": "Dottie and Bean had ONE rule. The LOSER of the roast battle does the DISHES." },
+    { "id": "L02", "speaker": "dottie", "tts": "[smug, taunting] [high voice] your feet stink so bad, your socks ran away!", "caption": "Your feet STINK so bad, your SOCKS ran away!" },
+    { "id": "L03", "speaker": "bean", "tts": "[shouting back, cheeky] [high voice] you sing so bad, the goldfish plays dead!", "caption": "You SING so bad, the goldfish plays DEAD!" },
+    { "id": "L04", "speaker": "dottie", "tts": "[mocking] [high voice] you cried at a cartoon about a potato!", "caption": "You CRIED at a cartoon about a POTATO!" },
+    { "id": "L05", "speaker": "bean", "tts": "[triumphant] [high voice] you lost a staring contest to a potato!", "caption": "You LOST a staring contest TO a potato!" },
+    { "id": "L06", "speaker": "dottie", "tts": "[shouting, taunting] [high voice] your breath made the dog run away!", "caption": "Your BREATH made the dog run AWAY!" },
+    { "id": "L07", "speaker": "bean", "tts": "[confused, outraged] [high voice] we don't have a dog!", "caption": "We don't HAVE a dog!" },
+    { "id": "L08", "speaker": "dottie", "tts": "[smug, slow] [high voice] not anymore.", "caption": "Not ANYMORE." },
+    { "id": "L09", "speaker": "narrator", "tts": "[dry, deadpan] Bean had nothing left.", "caption": "Bean had NOTHING left." },
+    { "id": "L10", "speaker": "bean", "tts": "[flustered, stammering] [high voice] well... your face is... a face!", "caption": "Well... your FACE is... a FACE!" },
+    { "id": "L11", "speaker": "dottie", "tts": "[triumphant, gloating] [high voice] ha! last word wins! and i always get the last word!", "caption": "HA! Last word WINS! And I ALWAYS get the last word!" },
+    { "id": "L12", "speaker": "narrator", "tts": "[ominous, amused] Then Mom walked in.", "caption": "Then MOM walked in." },
+    { "id": "L13", "speaker": "mom", "tts": "[calm, deadpan, unimpressed] i changed both your diapers.", "caption": "I changed BOTH your DIAPERS." },
+    { "id": "L14", "speaker": "narrator", "tts": "[dry, amused storyteller] Nobody had a comeback for that. Mom got the last word. So they both did the dishes.", "caption": "Nobody had a comeback for THAT. Mom got the LAST word. So they BOTH did the dishes." },
+    { "id": "L15", "speaker": "dottie", "tts": "[grumbling, then scheming] [high voice] okay. new rule!", "caption": "Okay. NEW rule!" }
+  ]
+}

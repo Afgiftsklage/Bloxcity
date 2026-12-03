@@ -133,6 +133,23 @@ export const VIEWS = {
     },
     cam: { pos: [-0.35, 1.0, -1.1], look: [0.35, 1.0, 2.4], focus: [-0.05, 0.75, 1.8] },
   },
+  // ROAST PROP PACK (dec07): dish tower, goldfish bowl, potato, runaway socks, dog bowl, baby photo, wash tub, sponge, clean plate
+  roast_props: {
+    set: { model: 'lib/set_kitchen.glb', noCast: KITCHEN_NOCAST },
+    chars: { bean: { scale: 1.0, skin: '#F7C59A' } },
+    props: [{ file: 'lib/prop_roast_pack.glb' }],
+    setup(s, THREE) {
+      kitchenLights(s, THREE);
+      for (const n of ['FruitBowl', 'Fruit0', 'Fruit1', 'Fruit2', 'Fruit3', 'Banana', 'Chair2', 'Chair3']) s.obj(n).visible = false;
+      const L = s.lib, T = 0.62;
+      L.DishTower.position.set(-0.95, T, 0.45); L.FishBowl.position.set(-0.6, T, 0.62); L.Potato.position.set(-0.36, T, 0.7);
+      L.WashTub.position.set(-0.2, T, 0.4); L.Sponge.position.set(-0.05, T + 0.03, 0.72); L.CleanPlate.position.set(-0.42, T + 0.01, 0.3);
+      L.SockA.position.set(-0.75, 0, 1.25); L.SockB.position.set(-0.5, 0, 1.35); L.DogBowl.position.set(-0.15, 0, 1.3);
+      L.BabyPhoto.position.set(-1.0, 1.05, 0.9); L.BabyPhoto.rotation.x = -0.2;
+      s.bean.at(0.25, 0.75, -30).pose({ head: [4, -20, 0] });
+    },
+    cam: { pos: [-0.5, 1.05, 2.15], look: [-0.5, 0.6, 0.5], fov: 50 },
+  },
   // KITCHEN: wide, fridge + candy jar hero
   kitchen: {
     set: { model: 'lib/set_kitchen.glb', noCast: KITCHEN_NOCAST },

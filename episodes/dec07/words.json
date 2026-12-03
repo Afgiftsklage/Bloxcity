@@ -1,0 +1,592 @@
+{
+ "L01": [
+  {
+   "text": "Dottie",
+   "start": 0.08,
+   "end": 0.4
+  },
+  {
+   "text": "and",
+   "start": 0.44,
+   "end": 0.52
+  },
+  {
+   "text": "Bean",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "text": "had",
+   "start": 0.96,
+   "end": 1.2
+  },
+  {
+   "text": "ONE",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "rule.",
+   "start": 1.52,
+   "end": 2.04
+  },
+  {
+   "text": "The",
+   "start": 2.24,
+   "end": 2.4
+  },
+  {
+   "text": "LOSER",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "text": "of",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "the",
+   "start": 2.907,
+   "end": 2.987
+  },
+  {
+   "text": "roast",
+   "start": 2.96,
+   "end": 3.2
+  },
+  {
+   "text": "battle",
+   "start": 3.28,
+   "end": 3.68
+  },
+  {
+   "text": "does",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "text": "the",
+   "start": 4.0,
+   "end": 4.08
+  },
+  {
+   "text": "DISHES.",
+   "start": 4.12,
+   "end": 4.88
+  }
+ ],
+ "L02": [
+  {
+   "text": "Your",
+   "start": 0.12,
+   "end": 0.28
+  },
+  {
+   "text": "feet",
+   "start": 0.36,
+   "end": 0.6
+  },
+  {
+   "text": "STINK",
+   "start": 0.68,
+   "end": 1.08
+  },
+  {
+   "text": "so",
+   "start": 1.16,
+   "end": 1.48
+  },
+  {
+   "text": "bad,",
+   "start": 1.68,
+   "end": 2.0
+  },
+  {
+   "text": "your",
+   "start": 2.12,
+   "end": 2.36
+  },
+  {
+   "text": "SOCKS",
+   "start": 2.52,
+   "end": 2.76
+  },
+  {
+   "text": "ran",
+   "start": 2.84,
+   "end": 2.92
+  },
+  {
+   "text": "away!",
+   "start": 3.0,
+   "end": 3.53
+  }
+ ],
+ "L03": [
+  {
+   "text": "You",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "text": "SING",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "text": "so",
+   "start": 0.72,
+   "end": 0.96
+  },
+  {
+   "text": "bad,",
+   "start": 1.04,
+   "end": 1.4
+  },
+  {
+   "text": "the",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "goldfish",
+   "start": 1.76,
+   "end": 2.16
+  },
+  {
+   "text": "plays",
+   "start": 2.24,
+   "end": 2.56
+  },
+  {
+   "text": "DEAD!",
+   "start": 2.64,
+   "end": 3.2
+  }
+ ],
+ "L04": [
+  {
+   "text": "You",
+   "start": 0.17,
+   "end": 0.33
+  },
+  {
+   "text": "CRIED",
+   "start": 0.41,
+   "end": 0.65
+  },
+  {
+   "text": "at",
+   "start": 0.73,
+   "end": 0.81
+  },
+  {
+   "text": "a",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "text": "cartoon",
+   "start": 0.97,
+   "end": 1.53
+  },
+  {
+   "text": "about",
+   "start": 1.69,
+   "end": 1.77
+  },
+  {
+   "text": "a",
+   "start": 1.93,
+   "end": 2.063
+  },
+  {
+   "text": "POTATO!",
+   "start": 2.197,
+   "end": 2.96
+  }
+ ],
+ "L05": [
+  {
+   "text": "You",
+   "start": 0.11,
+   "end": 0.27
+  },
+  {
+   "text": "LOST",
+   "start": 0.35,
+   "end": 0.59
+  },
+  {
+   "text": "a",
+   "start": 0.67,
+   "end": 0.75
+  },
+  {
+   "text": "staring",
+   "start": 0.83,
+   "end": 1.15
+  },
+  {
+   "text": "contest",
+   "start": 1.23,
+   "end": 1.63
+  },
+  {
+   "text": "TO",
+   "start": 1.71,
+   "end": 1.79
+  },
+  {
+   "text": "a",
+   "start": 1.83,
+   "end": 1.91
+  },
+  {
+   "text": "potato!",
+   "start": 1.95,
+   "end": 2.79
+  }
+ ],
+ "L06": [
+  {
+   "text": "Your",
+   "start": 0.072,
+   "end": 0.232
+  },
+  {
+   "text": "BREATH",
+   "start": 0.392,
+   "end": 0.712
+  },
+  {
+   "text": "made",
+   "start": 0.792,
+   "end": 0.952
+  },
+  {
+   "text": "the",
+   "start": 1.032,
+   "end": 1.112
+  },
+  {
+   "text": "dog",
+   "start": 1.192,
+   "end": 1.432
+  },
+  {
+   "text": "run",
+   "start": 1.512,
+   "end": 1.592
+  },
+  {
+   "text": "AWAY!",
+   "start": 1.672,
+   "end": 2.27
+  }
+ ],
+ "L07": [
+  {
+   "text": "We",
+   "start": 0.12,
+   "end": 0.2
+  },
+  {
+   "text": "don't",
+   "start": 0.24,
+   "end": 0.44
+  },
+  {
+   "text": "HAVE",
+   "start": 0.6,
+   "end": 0.76
+  },
+  {
+   "text": "a",
+   "start": 0.84,
+   "end": 0.92
+  },
+  {
+   "text": "dog!",
+   "start": 1.0,
+   "end": 1.48
+  }
+ ],
+ "L08": [
+  {
+   "text": "Not",
+   "start": 0.31,
+   "end": 0.55
+  },
+  {
+   "text": "ANYMORE.",
+   "start": 0.63,
+   "end": 1.61
+  }
+ ],
+ "L09": [
+  {
+   "text": "Bean",
+   "start": 0.05,
+   "end": 0.29
+  },
+  {
+   "text": "had",
+   "start": 0.41,
+   "end": 0.53
+  },
+  {
+   "text": "NOTHING",
+   "start": 0.61,
+   "end": 0.93
+  },
+  {
+   "text": "left.",
+   "start": 1.01,
+   "end": 1.53
+  }
+ ],
+ "L10": [
+  {
+   "text": "Well...",
+   "start": 0.8,
+   "end": 1.11
+  },
+  {
+   "text": "your",
+   "start": 1.33,
+   "end": 1.57
+  },
+  {
+   "text": "FACE",
+   "start": 1.65,
+   "end": 1.97
+  },
+  {
+   "text": "is...",
+   "start": 2.05,
+   "end": 2.57
+  },
+  {
+   "text": "a",
+   "start": 2.61,
+   "end": 2.75
+  },
+  {
+   "text": "FACE!",
+   "start": 2.93,
+   "end": 3.4
+  }
+ ],
+ "L11": [
+  {
+   "text": "HA!",
+   "start": 0.08,
+   "end": 0.56
+  },
+  {
+   "text": "Last",
+   "start": 0.8,
+   "end": 1.12
+  },
+  {
+   "text": "word",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "text": "WINS!",
+   "start": 1.52,
+   "end": 2.12
+  },
+  {
+   "text": "And",
+   "start": 2.24,
+   "end": 2.48
+  },
+  {
+   "text": "I",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "text": "ALWAYS",
+   "start": 3.04,
+   "end": 3.36
+  },
+  {
+   "text": "get",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "text": "the",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "last",
+   "start": 3.84,
+   "end": 4.0
+  },
+  {
+   "text": "word!",
+   "start": 4.08,
+   "end": 4.56
+  }
+ ],
+ "L12": [
+  {
+   "text": "Then",
+   "start": 0.2,
+   "end": 0.52
+  },
+  {
+   "text": "MOM",
+   "start": 0.76,
+   "end": 1.08
+  },
+  {
+   "text": "walked",
+   "start": 1.16,
+   "end": 1.48
+  },
+  {
+   "text": "in.",
+   "start": 1.56,
+   "end": 1.96
+  }
+ ],
+ "L13": [
+  {
+   "text": "I",
+   "start": 0.17,
+   "end": 0.25
+  },
+  {
+   "text": "changed",
+   "start": 0.25,
+   "end": 0.65
+  },
+  {
+   "text": "BOTH",
+   "start": 0.73,
+   "end": 0.97
+  },
+  {
+   "text": "your",
+   "start": 1.05,
+   "end": 1.13
+  },
+  {
+   "text": "DIAPERS.",
+   "start": 1.21,
+   "end": 2.01
+  }
+ ],
+ "L14": [
+  {
+   "text": "Nobody",
+   "start": 0.21,
+   "end": 0.69
+  },
+  {
+   "text": "had",
+   "start": 0.73,
+   "end": 0.81
+  },
+  {
+   "text": "a",
+   "start": 0.93,
+   "end": 1.01
+  },
+  {
+   "text": "comeback",
+   "start": 1.09,
+   "end": 1.33
+  },
+  {
+   "text": "for",
+   "start": 1.41,
+   "end": 1.49
+  },
+  {
+   "text": "THAT.",
+   "start": 1.57,
+   "end": 2.37
+  },
+  {
+   "text": "Mom",
+   "start": 2.45,
+   "end": 2.69
+  },
+  {
+   "text": "got",
+   "start": 2.77,
+   "end": 2.85
+  },
+  {
+   "text": "the",
+   "start": 2.93,
+   "end": 3.01
+  },
+  {
+   "text": "LAST",
+   "start": 3.13,
+   "end": 3.25
+  },
+  {
+   "text": "word.",
+   "start": 3.33,
+   "end": 4.13
+  },
+  {
+   "text": "So",
+   "start": 4.21,
+   "end": 4.53
+  },
+  {
+   "text": "they",
+   "start": 4.61,
+   "end": 4.85
+  },
+  {
+   "text": "BOTH",
+   "start": 4.97,
+   "end": 5.09
+  },
+  {
+   "text": "did",
+   "start": 5.17,
+   "end": 5.25
+  },
+  {
+   "text": "the",
+   "start": 5.33,
+   "end": 5.41
+  },
+  {
+   "text": "dishes.",
+   "start": 5.57,
+   "end": 6.02
+  }
+ ],
+ "L15": [
+  {
+   "text": "Okay.",
+   "start": 0.81,
+   "end": 1.37
+  },
+  {
+   "text": "NEW",
+   "start": 1.61,
+   "end": 1.77
+  },
+  {
+   "text": "rule!",
+   "start": 1.85,
+   "end": 2.32
+  }
+ ]
+}
