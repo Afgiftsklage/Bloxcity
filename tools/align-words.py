@@ -19,13 +19,13 @@ def bursts(env, n):         # n loudest-separated onsets in the 30 fps envelope 
     return [i / fps for i in on[:n]]
 out = {}
 for line in script['lines']:
-    lid = line['id']; dur = voices[lid]['dur']; env = voices[lid]['env']; want = line['caption'].split()
+    lid = line['id']; dur = voices[lid]['dur']; tempo = line.get('tempo') or script['characters'][line['speaker']].get('tempo') or 1; env = voices[lid]['env']; want = line['caption'].split()
     txt = ' '.join(re.sub(r"[^a-z']", '', w.lower()) for w in want); raw = pcm(f'{d}/voices_raw/{lid}.mp3'); off = lead(raw); times = None
     try:
         dec = Decoder(hmm=os.path.join(mp, 'en-us/en-us'), dict=os.path.join(mp, 'en-us/cmudict-en-us.dict'), logfn='/dev/null', samprate=16000)
         dec.set_align_text(txt); dec.start_utt(); dec.process_raw(raw.tobytes(), full_utt=True); dec.end_utt()
         if dec.hyp():
-            segs = [(s.start_frame / 100 - off, s.end_frame / 100 - off) for s in dec.seg() if s.word not in ('<s>', '</s>', '<sil>', '(NULL)') and not s.word.startswith('[')]
+            segs = [((s.start_frame / 100 - off) / tempo, (s.end_frame / 100 - off) / tempo) for s in dec.seg() if s.word not in ('<s>', '</s>', '<sil>', '(NULL)') and not s.word.startswith('[')]
             if len(segs) == len(want): times = segs
     except Exception as e: pass
     how = 'aligned'

@@ -566,6 +566,30 @@
    "thumbs": [
     "lib/thumbs/gift_shut.jpg"
    ]
+  },
+  {
+   "id": "prop_gravity_pack",
+   "file": "lib/prop_gravity_pack.glb",
+   "kind": "prop-pack",
+   "needed_for": "12-05 gravity town",
+   "parts": {
+    "NetRoot": "net on 4 poles, 8 x 6 m, rim 7.5 m",
+    "NetTipPivot": "rotation.x > 0 tips the net forward",
+    "NetKnotFL/NetKnotFR": "front knots",
+    "NetSignLabel": "label target",
+    "IronBootL/IronBootR": "parent to legL/legR at y -0.403",
+    "IronBuckleL/R": "buckles",
+    "SoupBowl": "",
+    "SoupBlob": "",
+    "Feather": "",
+    "FloatHat": "",
+    "TetherRing": ""
+   },
+   "note": "see the header of blender/library/gravity.py",
+   "thumbs": [
+    "lib/thumbs/gravity_net.jpg",
+    "lib/thumbs/gravity_props.jpg"
+   ]
   }
  ],
  "timings_2026_12_01": {

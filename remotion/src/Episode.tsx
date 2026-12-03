@@ -45,6 +45,23 @@ const Hook: React.FC<{ text: string; frames: number }> = ({ text, frames }) => {
   );
 };
 
+// Optional on-screen clock (timeline.hud = [{ t, text }], from beat.clock in shots.js; dec05b): the town's time + whether gravity is on (off from 12:00 to 12:04)
+export const HUD = { top: '6.2%', fontSize: 104 };
+const Hud: React.FC<{ text: string; since: number }> = ({ text, since }) => {
+  const { fps } = useVideoConfig(), pop = spring({ frame: since, fps, config: { damping: 9, stiffness: 260, mass: 0.5 }, durationInFrames: 12 });
+  const off = text >= '12:00' && text < '12:05', col = off ? '#6FEBFF' : '#FFB648';
+  return (
+    <AbsoluteFill>
+      <div style={{ position: 'absolute', top: HUD.top, left: 0, width: '100%', display: 'flex', justifyContent: 'center', transform: `scale(${0.8 + 0.2 * pop})` }}>
+        <div style={{ background: 'rgba(12,16,34,0.86)', border: `7px solid ${col}`, borderRadius: 34, padding: '8px 40px 14px', textAlign: 'center', fontFamily: 'Fredoka', fontWeight: 700, boxShadow: '0 9px 0 rgba(0,0,0,0.35)' }}>
+          <div style={{ fontSize: HUD.fontSize, lineHeight: 1.05, color: '#fff', letterSpacing: 4 }}>{text}</div>
+          <div style={{ fontSize: 40, lineHeight: 1, color: col, letterSpacing: 3 }}>{off ? 'GRAVITY OFF' : 'GRAVITY ON'}</div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig();
   useCaptionFont();
@@ -64,6 +81,7 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
         </Sequence>
       ))}
       {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
+      {(() => { const h = [...(timeline.hud ?? [])].reverse().find((e: any) => Math.round(e.t * fps) <= frame); return h?.text ? <Hud text={h.text} since={frame - Math.round(h.t * fps)} /> : null; })()}
       {pages.map((p, i) => {
         const from = Math.round(p.startMs / 1000 * fps), next = pages[i + 1]?.startMs ?? Infinity;
         const spokenEnd = timeline.captions[i]?.endMs ?? p.startMs + p.durationMs;      // a word leaves shortly after it was spoken (no captions over silent beats)

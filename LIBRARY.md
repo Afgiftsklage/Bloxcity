@@ -19,6 +19,7 @@ Reusable sets, props and character variants for December and beyond, built in Bl
 | Cat (own quadruped rig) | `lib/char_cat.glb` | any | `thumbs/creatures.jpg` |
 | Shadow monster | `lib/char_shadow.glb` | 12-15 A | `thumbs/shadow_monster*.jpg` |
 | The present with no name (monster gift box: teeth on both jaws, slit eyes under the lid, ribbon tongue, name tag) + the same box as a plain present | `lib/char_giftbox.glb`, `lib/prop_giftbox.glb`, driven by `web/src/giftbox.js` | 12-04 town | `thumbs/gift_*.jpg` |
+| Gravity pack: the mayor's giant net on four striped poles (tips forward, two front knots, sign), iron boots with buckles, soup bowl + floating soup blob, pigeon feather, bowler hat, tether ring | `lib/prop_gravity_pack.glb` (parts listed at the top of `blender/library/gravity.py`) | 12-05 gravity town | `thumbs/gravity_*.jpg` |
 | Phone, walkie-talkie, pause remote, mug | `lib/prop_pack.glb` | 12-13 A, 12-16 B, 12-17 B | `thumbs/props.jpg` |
 | Inflatable yard Santa | `lib/prop_inflatable_santa.glb` | 12-17 A | `thumbs/inflatable_santa.jpg` |
 

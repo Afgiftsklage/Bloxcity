@@ -11,14 +11,15 @@ for (const line of script.lines) {
   const raw = `${dir}/voices_raw/${line.id}.mp3`;
   if (!fs.existsSync(raw)) { console.log('MISSING', raw); continue; }
   const st = line.pitch_semitones ?? script.characters[line.speaker].pitch_semitones ?? 0;
-  const pitch = Math.pow(2, st / 12);
+  const pitch = Math.pow(2, st / 12), tempo = SPEED * (line.tempo ?? script.characters[line.speaker].tempo ?? 1);     // tempo: per-character speed-up, pitch kept (dec05b narrator)
   // high-pitched cartoon voice: pitch shift with formants shifted too (duration unchanged)
-  let x = decode(raw, `highpass=f=70,rubberband=tempo=${SPEED}:pitch=${pitch.toFixed(5)}:formant=shifted:pitchq=quality`);
+  let x = decode(raw, `highpass=f=70,rubberband=tempo=${tempo}:pitch=${pitch.toFixed(5)}:formant=shifted:pitchq=quality`);
   // trim leading/trailing silence (below -45 dBFS), keep 40 ms pre-roll and 120 ms tail
   const win = Math.round(SR * 0.01), thr = undb(-45); let a = 0, b = x.length;
   while (a + win < b && rms(x, a, a + win) < thr) a += win;
   while (b - win > a && rms(x, b - win, b) < thr) b -= win;
   a = Math.max(0, a - Math.round(SR * 0.04)); b = Math.min(x.length, b + Math.round(SR * 0.12));
+  if (line.cut_at) b = Math.min(b, a + Math.round(SR * line.cut_at));      // cut_at: seconds of the trimmed clip to keep (a line that is cut off mid-sentence)
   x = x.slice(a, b);
   // normalize speech level to -17 dBFS (gated RMS), then soft-limit peaks to -1 dBFS
   const g = undb(TARGET_DB) / gatedRms(x), ceil = undb(PEAK_DB), knee = ceil * 0.7;

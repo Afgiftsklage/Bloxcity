@@ -8,7 +8,7 @@ const script = JSON.parse(fs.readFileSync(`${dir}/script.json`)), voices = JSON.
 const FPS = script.fps, K = 1 / (script.speed ?? 1);      // a 1.5x episode keeps the 1–2 s cut rhythm of the un-sped story: 0.67–1.33 s on screen
 const PAD = [0.1 * K, 0.2 * K], MIN_SHOT = 1.0 * K, MAX_SHOT = 2.0 * K, TARGET = 1.5 * K;
 const q = t => Math.round(t * FPS) / FPS;
-const tl = { ep, title: script.title, hook: script.hook ?? null, fps: FPS, beats: [], shots: [], voices: [], cues: [], music: [], captions: [], mouth: {} };
+const tl = { ep, title: script.title, hook: script.hook ?? null, fps: FPS, beats: [], shots: [], voices: [], cues: [], music: [], captions: [], mouth: {}, hud: [] };
 let t = 0, shotIndex = 0;
 for (const b of beats) {
   const start = t; let dur, vo = 0, vdur = 0, bw = [], speaker = b.speaker;
@@ -49,6 +49,7 @@ for (const b of beats) {
     return (bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === word)?.start ?? 0) + (off ? +off : 0); };
   for (const s of b.sfx || []) tl.cues.push({ ...s, t: +(start + at(s.at)).toFixed(3), beat: b.id });
   if (b.music) tl.music.push({ t: start, name: b.music });
+  if (b.clock !== undefined) for (const [a, text] of (Array.isArray(b.clock) ? b.clock : [[0, b.clock]])) tl.hud.push({ t: +(start + at(a)).toFixed(3), text });      // dec05b: on-screen clock, beat.clock = 'hh:mm' | [[at, 'hh:mm'], ...] ('' hides it); stays until the next entry
   t = end;
 }
 tl.duration = t; tl.frames = Math.round(t * FPS);
