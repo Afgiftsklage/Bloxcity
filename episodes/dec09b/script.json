@@ -1,0 +1,37 @@
+{
+  "id": "dec09b",
+  "title": "When your sister buys a MILLION gems on Mom's phone",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Wed 9 Dec 2026, 19:30 slot (second Short of the day in the same-day double-post test). Non-food, non-holiday sister blame: Dottie spams BUY in a game shop on Mom's phone (a MILLION gems), shoves the phone into Bean's hands as Mom walks in, fake-cries 'I don't even know how to play'. Mom's trap baits her pride: 'Whoever did this beat the DRAGON boss. Nobody beats the dragon boss.' Dottie: 'I did! First try! I'm the best player EVER!' ...oops. Punishment flips from Bean's week to Dottie's month. Mom puts the phone down, Dottie's hand creeps back to it and it loops to frame 1. Same toy family and cozy room at night, NO Christmas tree, non-Christmas music (EP05 cue). No title card.",
+  "characters": {
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music from EP05 (eleven_music_v2_5, cleared for the channel), non-Christmas. Not synthesised.",
+    "cues": { "sneak": 0, "comedy": 44, "spooky": 25, "panic": { "endAt": 66.7 } }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "bean", "tts": "[shouting] [high voice] dottie, no! not mom's phone!", "caption": "Dottie, NO! Not Mom's PHONE!" },
+    { "id": "L02", "speaker": "dottie", "tts": "[giggles] [high voice] just one teeny gem...", "caption": "Just ONE teeny gem..." },
+    { "id": "L03", "speaker": "bean", "tts": "[gasps] [high voice] you bought a million gems!", "caption": "You bought a MILLION gems!" },
+    { "id": "L04", "speaker": "dottie", "tts": "[whispers] [high voice] here. hold this.", "caption": "Here. HOLD this." },
+    { "id": "L05", "speaker": "mom", "tts": "[shouting] who just spent all my money?!", "caption": "WHO just spent ALL my money?!" },
+    { "id": "L06", "speaker": "dottie", "tts": "[fake sobbing] [high voice] bean did it! he's holding it!", "caption": "BEAN did it! He's HOLDING it!" },
+    { "id": "L07", "speaker": "bean", "tts": "[outraged] [high voice] she just gave it to me!", "caption": "She just GAVE it to me!" },
+    { "id": "L08", "speaker": "dottie", "tts": "[sniffling, innocent] [high voice] i don't even know how to play...", "caption": "I don't even KNOW how to play..." },
+    { "id": "L09", "speaker": "mom", "tts": "[stern] bean. no screens for a week.", "caption": "Bean. NO screens for a WEEK." },
+    { "id": "L10", "speaker": "bean", "tts": "[shouting] [high voice] a week?!", "caption": "A WEEK?!" },
+    { "id": "L11", "speaker": "dottie", "tts": "[whispers, smug] [high voice] bye bye, screens.", "caption": "Bye-bye, screens!" },
+    { "id": "L12", "speaker": "mom", "tts": "[looking at the phone, impressed] huh. whoever did this beat the dragon boss.", "caption": "Huh. Whoever did this beat the DRAGON boss." },
+    { "id": "L13", "speaker": "mom", "tts": "[slyly] nobody beats the dragon boss.", "caption": "NOBODY beats the dragon boss." },
+    { "id": "L14", "speaker": "dottie", "tts": "[proudly, shouting] [high voice] i did! first try! i'm the best player ever!", "caption": "I DID! FIRST try! I'm the BEST player EVER!" },
+    { "id": "L15", "speaker": "dottie", "tts": "[realizing, small voice] [high voice] ...oops.", "caption": "...oops." },
+    { "id": "L16", "speaker": "bean", "tts": "[shouting] [high voice] busted!", "caption": "BUSTED!" },
+    { "id": "L17", "speaker": "mom", "tts": "[stern] dottie. no screens for a month.", "caption": "Dottie. NO screens for a MONTH." },
+    { "id": "L18", "speaker": "dottie", "tts": "[screaming] [high voice] a month?!", "caption": "A MONTH?!" }
+  ]
+}
