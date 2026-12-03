@@ -209,7 +209,7 @@ const B = [
       life.idle(b, c.T, {}); life.lookAt(b, [JH[0], 1.35, JH[1]], 1); b.expr({ eyes: 'open', brows: out ? 'skeptic' : 'raised', mouth: out ? 'flat' : 'smile' });
       if (out) life.react(b, c.t, 3.2, 'shrug', { stay: true }); else life.react(b, c.t + 2, 0, 'nod', {});
       tag(s, 'jogger', v, { pop: since }); tag(s, 'baker', 88);
-      put(s, 'florist', 0, 0); life.stroll(s.florist, c.T + 4, [[-17, -2.6], [-7, -2.6]], { speed: 1.1 }); tag(s, 'florist', 74);
+      put(s, 'florist', 0, 0); life.stroll(s.florist, c.T + 4, [[-17, -4.55], [-7, -4.55]], { speed: 1.1 }); tag(s, 'florist', 74);
       stand(s, c, 'teen', [-14.4, -3.8], [-12, -3], { ex: { eyes: 'half', mouth: 'flat' }, mood: 'bored' }); tag(s, 'teen', 12);
     } },
   // 2 ─ Grandma's done by BREAKFAST: her counter races down while she talks at the postie
@@ -469,7 +469,7 @@ const B = [
     act(s, c) {
       if (c.t >= c.w('miss') - 0.05) {       // back where we started: the jogger and the baker, talking
         const j = put(s, 'jogger', JH[0], JH[1], -52), b = put(s, 'baker', BH[0], BH[1], 52); life.idle(j, c.T, { mood: 'happy' }); life.idle(b, c.T, {}); life.lookAt(j, [BH[0], 1.3, BH[1]], 1); life.lookAt(b, [JH[0], 1.35, JH[1]], 1); b.expr({ eyes: 'open', brows: 'raised', mouth: 'smile' }); life.talkGesture(j, c.T * 1.3, 0.9, 'both'); j.expr({ eyes: 'happy', brows: 'raised', mouth: 'smile', open: 0.25 + 0.4 * Math.abs(sin(c.T * 10)) });
-        put(s, 'florist', 0, 0); life.stroll(s.florist, c.T + 4, [[-17, -2.6], [-7, -2.6]], { speed: 1.1 }); stand(s, c, 'teen', [-14.4, -3.8], [-12, -3], { ex: { eyes: 'half', mouth: 'flat' }, mood: 'bored' });
+        put(s, 'florist', 0, 0); life.stroll(s.florist, c.T + 4, [[-17, -4.55], [-7, -4.55]], { speed: 1.1 }); stand(s, c, 'teen', [-14.4, -3.8], [-12, -3], { ex: { eyes: 'half', mouth: 'flat' }, mood: 'bored' });
         return;
       }
       const tired = smooth(seg(c.t, c.w('mostly') - 0.2, c.w('mostly') + 0.3));
