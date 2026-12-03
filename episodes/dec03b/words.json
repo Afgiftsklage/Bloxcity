@@ -1,0 +1,429 @@
+{
+ "L01": [
+  {
+   "text": "WHO",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "text": "ate",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "text": "my",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "text": "SECRET",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "text": "ice",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "cream?!",
+   "start": 1.6,
+   "end": 2.05
+  }
+ ],
+ "L02": [
+  {
+   "text": "B-b-Bean",
+   "start": 0.48,
+   "end": 1.15
+  },
+  {
+   "text": "did",
+   "start": 1.23,
+   "end": 1.31
+  },
+  {
+   "text": "it!",
+   "start": 1.39,
+   "end": 1.72
+  }
+ ],
+ "L03": [
+  {
+   "text": "Then",
+   "start": 0.05,
+   "end": 0.29
+  },
+  {
+   "text": "why",
+   "start": 0.37,
+   "end": 0.53
+  },
+  {
+   "text": "are",
+   "start": 0.61,
+   "end": 0.69
+  },
+  {
+   "text": "YOU",
+   "start": 0.77,
+   "end": 0.93
+  },
+  {
+   "text": "shivering?!",
+   "start": 1.01,
+   "end": 1.65
+  }
+ ],
+ "L04": [
+  {
+   "text": "I'm",
+   "start": 0.45,
+   "end": 0.69
+  },
+  {
+   "text": "N-N-NOT",
+   "start": 0.93,
+   "end": 1.41
+  },
+  {
+   "text": "shivering!",
+   "start": 1.49,
+   "end": 2.24
+  }
+ ],
+ "L05": [
+  {
+   "text": "You",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "text": "have",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "text": "an",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "text": "ICICLE",
+   "start": 0.8,
+   "end": 1.28
+  },
+  {
+   "text": "on",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "text": "your",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "text": "nose!",
+   "start": 1.68,
+   "end": 2.24
+  }
+ ],
+ "L06": [
+  {
+   "text": "It's",
+   "start": 0.01,
+   "end": 0.33
+  },
+  {
+   "text": "a...",
+   "start": 0.41,
+   "end": 1.21
+  },
+  {
+   "text": "d-d-decoration.",
+   "start": 1.45,
+   "end": 2.6
+  }
+ ],
+ "L07": [
+  {
+   "text": "Hmm.",
+   "start": 0,
+   "end": 0.64
+  },
+  {
+   "text": "That",
+   "start": 0.84,
+   "end": 1.0
+  },
+  {
+   "text": "ice",
+   "start": 1.08,
+   "end": 1.32
+  },
+  {
+   "text": "cream",
+   "start": 1.4,
+   "end": 1.56
+  },
+  {
+   "text": "was",
+   "start": 1.64,
+   "end": 1.88
+  },
+  {
+   "text": "SUPER",
+   "start": 2.04,
+   "end": 2.44
+  },
+  {
+   "text": "cold.",
+   "start": 2.52,
+   "end": 3.16
+  }
+ ],
+ "L08": [
+  {
+   "text": "Whoever",
+   "start": 0.21,
+   "end": 0.69
+  },
+  {
+   "text": "ate",
+   "start": 0.77,
+   "end": 0.93
+  },
+  {
+   "text": "it",
+   "start": 1.01,
+   "end": 1.09
+  },
+  {
+   "text": "ALL",
+   "start": 1.17,
+   "end": 1.33
+  },
+  {
+   "text": "in",
+   "start": 1.41,
+   "end": 1.57
+  },
+  {
+   "text": "one",
+   "start": 1.65,
+   "end": 1.89
+  },
+  {
+   "text": "go...",
+   "start": 1.97,
+   "end": 2.77
+  },
+  {
+   "text": "is",
+   "start": 2.85,
+   "end": 2.93
+  },
+  {
+   "text": "a",
+   "start": 3.05,
+   "end": 3.17
+  },
+  {
+   "text": "real",
+   "start": 3.25,
+   "end": 3.57
+  },
+  {
+   "text": "CHAMPION.",
+   "start": 3.65,
+   "end": 4.39
+  }
+ ],
+ "L09": [
+  {
+   "text": "In",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "text": "TEN",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "text": "seconds!",
+   "start": 0.8,
+   "end": 1.6
+  },
+  {
+   "text": "I'm",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "the",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "text": "FASTEST",
+   "start": 2.16,
+   "end": 2.56
+  },
+  {
+   "text": "in",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "text": "the",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "whole",
+   "start": 2.96,
+   "end": 3.28
+  },
+  {
+   "text": "world!",
+   "start": 3.36,
+   "end": 4.03
+  }
+ ],
+ "L10": [
+  {
+   "text": "...Oops.",
+   "start": 0.71,
+   "end": 1.82
+  }
+ ],
+ "L11": [
+  {
+   "text": "BUSTED!",
+   "start": 0.24,
+   "end": 1.12
+  }
+ ],
+ "L12": [
+  {
+   "text": "The",
+   "start": 0.9,
+   "end": 0.98
+  },
+  {
+   "text": "ice",
+   "start": 1.14,
+   "end": 1.38
+  },
+  {
+   "text": "cream",
+   "start": 1.46,
+   "end": 1.7
+  },
+  {
+   "text": "MADE",
+   "start": 1.78,
+   "end": 1.94
+  },
+  {
+   "text": "me",
+   "start": 2.06,
+   "end": 2.18
+  },
+  {
+   "text": "do",
+   "start": 2.26,
+   "end": 2.34
+  },
+  {
+   "text": "it!",
+   "start": 2.42,
+   "end": 2.84
+  }
+ ],
+ "L13": [
+  {
+   "text": "Room.",
+   "start": 0.14,
+   "end": 0.62
+  },
+  {
+   "text": "NOW.",
+   "start": 1.18,
+   "end": 1.72
+  }
+ ],
+ "L14": [
+  {
+   "text": "At",
+   "start": 0.91,
+   "end": 1.07
+  },
+  {
+   "text": "least",
+   "start": 1.19,
+   "end": 1.31
+  },
+  {
+   "text": "there's",
+   "start": 1.39,
+   "end": 1.55
+  },
+  {
+   "text": "ONE",
+   "start": 1.71,
+   "end": 1.87
+  },
+  {
+   "text": "lick",
+   "start": 1.95,
+   "end": 2.19
+  },
+  {
+   "text": "left...",
+   "start": 2.27,
+   "end": 2.86
+  }
+ ],
+ "L15": [
+  {
+   "text": "B-b-BRAIN",
+   "start": 0.54,
+   "end": 1.18
+  },
+  {
+   "text": "FREEZE!",
+   "start": 1.26,
+   "end": 1.94
+  }
+ ],
+ "L16": [
+  {
+   "text": "Then",
+   "start": 0.12,
+   "end": 0.36
+  },
+  {
+   "text": "why",
+   "start": 0.44,
+   "end": 0.6
+  },
+  {
+   "text": "are",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "text": "YOU",
+   "start": 0.88,
+   "end": 1.0
+  },
+  {
+   "text": "shivering?",
+   "start": 1.04,
+   "end": 1.76
+  }
+ ]
+}

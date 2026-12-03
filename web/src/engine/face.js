@@ -43,7 +43,7 @@ export class Face {
   }
   // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, choc, blink }
   set(st) {
-    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, blink: false, ...st };
+    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, frost: 0, blink: false, ...st };
     s.open = Math.round(clamp(s.open, 0, 1) * 6) / 6;
     s.look = [Math.round(s.look[0] * 8) / 8, Math.round(s.look[1] * 8) / 8];
     const key = JSON.stringify(s);
@@ -60,6 +60,15 @@ export class Face {
       const g = c.createRadialGradient(cx + sx * 215, 318, 4, cx + sx * 215, 318, 62);
       g.addColorStop(0, `rgba(255,95,110,${0.55 * s.blush})`); g.addColorStop(1, 'rgba(255,95,110,0)');
       c.fillStyle = g; c.fillRect(cx + sx * 215 - 70, 248, 140, 140);
+    }
+    if (s.frost > 0) {                                       // frozen face (dec03b): icy blue cheeks and nose, frost specks on the brow; 0..1
+      for (const [x, y, r] of [[-215, 318, 70], [215, 318, 70], [0, 290, 46]]) {
+        const g = c.createRadialGradient(cx + x, y, 4, cx + x, y, r);
+        g.addColorStop(0, `rgba(140,205,255,${0.7 * s.frost})`); g.addColorStop(1, 'rgba(140,205,255,0)');
+        c.fillStyle = g; c.fillRect(cx + x - r, y - r, r * 2, r * 2);
+      }
+      c.fillStyle = `rgba(255,255,255,${0.9 * s.frost})`;
+      for (const [x, y, r] of [[-200, 92, 9], [-150, 70, 6], [-90, 84, 7], [120, 76, 8], [175, 96, 6], [230, 80, 5], [-250, 130, 5], [40, 64, 5], [-30, 96, 4], [262, 150, 6]]) { c.beginPath(); c.arc(cx + x, y, r, 0, Math.PI * 2); c.fill(); }
     }
     const e = s.blink ? EYES.closed : (EYES[s.eyes] || EYES.open);
     for (const sx of [-1, 1]) {

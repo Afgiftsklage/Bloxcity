@@ -1,0 +1,35 @@
+{
+  "id": "dec03b",
+  "title": "When your sister eats Mom's SECRET ice cream",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Evening Short for 3 Dec 2026 (19:30, first Cadence trial). Non-holiday sister + secret food + blame. Mom's secret ice cream tub is empty; Dottie is visibly frozen (shivering, frosty cheeks, an icicle on her nose) and blames Bean anyway. Mom's trap baits her pride ('whoever ate it all in one go is a real champion'): 'In TEN seconds! ...Oops.' Fake sob: 'The ice cream MADE me do it!' Button: Mom licks the last bit off the lid, gets brain freeze and her own icicle; Dottie peeks back in: 'Then why are YOU shivering?' Same toy family and cozy room as dec02b/dec02c. No title card.",
+  "characters": {
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music: the playful cue from the project files (music/xmas_cue_01_playful_60s.mp3). Not synthesised.",
+    "cues": { "play": 0, "blame": 12, "sad": 24, "twist": 36, "finale": { "endAt": 60.0 } }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "mom", "tts": "[furious] [shouting] who ate my secret ice cream?!", "caption": "WHO ate my SECRET ice cream?!" },
+    { "id": "L02", "speaker": "dottie", "tts": "[shivering] [quickly] b-b-bean did it!", "caption": "B-b-Bean did it!" },
+    { "id": "L03", "speaker": "bean", "tts": "[outraged] then why are you shivering?!", "caption": "Then why are YOU shivering?!" },
+    { "id": "L04", "speaker": "dottie", "tts": "[teeth chattering] i'm n-n-not shivering!", "caption": "I'm N-N-NOT shivering!" },
+    { "id": "L05", "speaker": "bean", "tts": "[shouting] you have an icicle on your nose!", "caption": "You have an ICICLE on your nose!" },
+    { "id": "L06", "speaker": "dottie", "tts": "[innocent] it's a... d-d-decoration.", "caption": "It's a... d-d-decoration." },
+    { "id": "L07", "speaker": "mom", "tts": "[thoughtful] hmm. that ice cream was super cold.", "caption": "Hmm. That ice cream was SUPER cold." },
+    { "id": "L08", "speaker": "mom", "tts": "[impressed] whoever ate it all in one go... is a real champion.", "caption": "Whoever ate it ALL in one go... is a real CHAMPION." },
+    { "id": "L09", "speaker": "dottie", "tts": "[proudly] [shouting] in ten seconds! i'm the fastest in the whole world!", "caption": "In TEN seconds! I'm the FASTEST in the whole world!" },
+    { "id": "L10", "speaker": "dottie", "tts": "[quietly, realizing] ...oops.", "caption": "...Oops." },
+    { "id": "L11", "speaker": "bean", "tts": "[shouting] busted!", "caption": "BUSTED!" },
+    { "id": "L12", "speaker": "dottie", "tts": "[fake sobbing] the ice cream made me do it!", "caption": "The ice cream MADE me do it!" },
+    { "id": "L13", "speaker": "mom", "tts": "[stern] room. now.", "caption": "Room. NOW." },
+    { "id": "L14", "speaker": "mom", "tts": "[sighs] at least there's one lick left.", "caption": "At least there's ONE lick left..." },
+    { "id": "L15", "speaker": "mom", "tts": "[shivering] b-b-brain freeze!", "caption": "B-b-BRAIN FREEZE!" },
+    { "id": "L16", "speaker": "dottie", "tts": "[smug] then why are you shivering?", "caption": "Then why are YOU shivering?" }
+  ]
+}
