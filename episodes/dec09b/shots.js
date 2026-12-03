@@ -109,7 +109,7 @@ export function setup(s) {
   const mk = (k, draw) => { const m = s.label(P, [], { w: PW * 0.9, h: PH * 0.9, bg: '#000', px: 512, draw, emissive: 0.16 }); m.position.z = 0.0065; s.screens[k] = m; };
   mk('shop', screenShop(false)); mk('shopP', screenShop(true)); mk('bought', screenBought); mk('dragon', screenDragon);
   s.thumb = s.prim('group', []);
-  const th = s.prim('box', [0.028, 0.06, 0.026], { color: '#F2B890', rough: 0.6, parent: s.thumb, pos: [0, -0.03, 0] }); th.rotation.z = 0.35;
+  const th = s.prim('box', [0.022, 0.05, 0.02], { color: '#d99470', rough: 0.9, parent: s.thumb, pos: [0, -0.03, 0] }); th.rotation.z = 0.35;
   s.prim('box', [0.02, 0.012, 0.004], { color: '#f7d3c0', rough: 0.4, parent: s.thumb, pos: [0.004, -0.005, 0.014] });     // thumbnail
   s.phoneGlow = s.addLight('point', { color: '#a58cff', distance: 0.9, pos: [0, 0.6, 0] });
   // sparkly gems that pop off the phone while she spams BUY
@@ -154,7 +154,7 @@ function phoneLerp(s, A, B, u, arc = 0.08) {                          // hand-of
 function phoneInsert(s, tapT = -1) {
   s.phone.position.set(...INS); s.phone.rotation.set(0, 0, 0); s.phone.scale.setScalar(1);
   s.phoneGlow.position.set(INS[0], INS[1], INS[2] + 0.12); s.phoneGlow.intensity = 0.08;
-  if (tapT >= 0) { const d = Math.max(0, sin(tapT * 5.5 * PI * 2)); s.thumb.visible = true; s.thumb.position.set(INS[0] + 0.03, INS[1] - 0.06, INS[2] + 0.02 + 0.03 * (1 - d)); s.thumb.rotation.set(-0.3, 0, 0.2); }
+  // the thumb read as a pale card in close-up, so it stays hidden (s.thumb kept for reference)
 }
 const snap = s => [s.phone.position.x, s.phone.position.y, s.phone.position.z, s.phone.rotation.y];
 const momAt = (s, p, f) => { s.mom.group.visible = true; return s.mom.at(p[0], p[1], f); };
