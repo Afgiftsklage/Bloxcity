@@ -58,6 +58,14 @@ const crowd = (s) => {
 };
 const townSun = (s, focus) => { s.key.target.position.set(...focus); };
 export const VIEWS = {
+  // body-swap town props (swap_props.py): Gary the goat standing / rearing up for a hug, and the pack (pen, notice board, jail, lectern, wedding arch, veil, bouquet, top hat, ticket)
+  swap_goat: { set: TOWN_SET, chars: pick(['kid_cap', 'officer']), props: [{ file: 'lib/char_goat.glb', pos: [0, 0, -6.2], rotY: 25 }],
+    setup(s, T) { townDay(s, T); s.kid_cap.at(-1.0, -6.3, 20); s.officer.at(1.2, -6.6, -25); }, cam: { pos: [0.1, 0.9, -3.4], look: [0.05, 0.6, -6.3], fov: 50 } },
+  swap_goat_hug: { set: TOWN_SET, chars: pick(['kid_cap', 'officer']), props: [{ file: 'lib/char_goat.glb', pos: [0, 0, -6.2], rotY: 60 }],
+    setup(s, T) { townDay(s, T); s.kid_cap.at(-1.2, -6.0, 40); s.officer.at(0.72, -5.78, -120); const L = s.lib; L.GoatHip.rotation.x = -1.2; L.GoatLegFL.rotation.set(-0.5, 0, 0.9); L.GoatLegFR.rotation.set(-0.5, 0, -0.9); L.GoatNeck.rotation.x = 0.7; L.GoatJaw.rotation.x = 0.4; },
+    cam: { pos: [0.6, 1.0, -2.6], look: [0.3, 0.8, -6.0], fov: 50 } },
+  ...Object.fromEntries([['a', 0, 3.4, 62], ['b', 7.6, 3.6, 66], ['c', 13.2, 3.0, 62], ['d', 18.4, 2.2, 50]].map(([id, x, back, fov]) => ['swap_pack_' + id, { set: TOWN_SET, chars: pick(['kid_cap']), props: [{ file: 'lib/prop_swap_pack.glb', pos: [-x, 0, -1.2] }],
+    setup(s, T) { townDay(s, T, { wide: true }); s.kid_cap.at(1.3, -0.2, 0); }, cam: { pos: [0.3, 1.7, back], look: [0, 1.0, -1.2], fov } }])),
   // THE TOWN
   // the present with no name (giftbox.py): shut it is a present, open it is a monster; next to it the same box as an ordinary present with a name on it
   ...Object.fromEntries([['gift_shut', 0, 0, -8], ['gift_peek', 24, 0, -8], ['gift_roar', 62, 1, -8], ['gift_side', 62, 1, 40]].map(([id, lid, tongue, yaw]) => [id, { set: TOWN_SET, chars: pick(['kid_cap']),

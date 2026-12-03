@@ -566,6 +566,49 @@
    "thumbs": [
     "lib/thumbs/gift_shut.jpg"
    ]
+  },
+  {
+   "id": "char_goat",
+   "file": "lib/char_goat.glb",
+   "kind": "creature-rig",
+   "needed_for": "12-06 town (body swap)",
+   "helper": "goat() in episodes/dec06b/shots.js",
+   "parts": {
+    "GoatRoot": "place and turn; front = +z, shoulder 0.62 m",
+    "GoatHip": "rotation.x = -66 deg rears up on the hind legs",
+    "GoatLegFL/FR": "rotation.x swings, rotation.z spreads them for a hug",
+    "GoatLegBL/BR": "rotation.x swings",
+    "GoatNeck / GoatHead": "nod, turn, tilt",
+    "GoatJaw": "rotation.x opens (bleat, talk), rotation.y chews",
+    "GoatEarL/R, GoatTail": "flap, wag"
+   },
+   "thumbs": [
+    "lib/thumbs/swap_goat.jpg",
+    "lib/thumbs/swap_goat_hug.jpg"
+   ]
+  },
+  {
+   "id": "prop_swap_pack",
+   "file": "lib/prop_swap_pack.glb",
+   "kind": "prop-pack",
+   "needed_for": "12-06 town (body swap)",
+   "parts": {
+    "GoatPen": "3.6 x 2.6 m pen, 1.2 m gap in the front rail; GoatPenSignLabel empty for s.label",
+    "NoticeBoard": "NoticeBoardLabel empty at 1.8 m",
+    "JailCage": "1.5 x 1.3 x 2 m, JailLabel empty",
+    "Lectern": "with LecternStep behind it",
+    "WeddingArch": "flower arch",
+    "Veil / TopHat": "origin = top of a head",
+    "Bouquet": "origin = hand",
+    "Ticket": "yellow ticket"
+   },
+   "note": "roots lie along x in the file: move each root where it is needed (see setup() in episodes/dec06b/shots.js)",
+   "thumbs": [
+    "lib/thumbs/swap_pack_a.jpg",
+    "lib/thumbs/swap_pack_b.jpg",
+    "lib/thumbs/swap_pack_c.jpg",
+    "lib/thumbs/swap_pack_d.jpg"
+   ]
   }
  ],
  "timings_2026_12_01": {

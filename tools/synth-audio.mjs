@@ -49,6 +49,8 @@ const SFX = {
   boing: () => norm(decay(tone(0.5, t => 190 + 420 * t + 60 * Math.sin(t * 58) * Math.exp(-t * 5), 'tri'), 0.22), 0.5),
   slide: () => norm(tone(0.42, t => 1350 * Math.pow(0.28, t / 0.42), 'tri', 0.01, 0.08), 0.32),
   thud: () => norm(mixin(decay(tone(0.25, t => 48 + 70 * Math.exp(-t * 30)), 0.07), decay(lowpass(noise(0.05), 1200), 0.01), 0.5), 0.7),
+  bleat: () => { const n = tone(0.6, t => 455 * (1 - 0.14 * t) * (1 + 0.07 * Math.sin(t * TAU * 12)), 'saw', 0.03, 0.14); bandpass(n, 1350, 1.6, 500); for (let i = 0; i < n.length; i++) n[i] *= 0.55 + 0.45 * Math.sin(i / SR * TAU * 12); return norm(n, 0.5); },      // dec06b: Gary the goat
+  bark: () => { const o = buf(0.2), n = tone(0.16, t => 340 * Math.exp(-t * 4) + 120, 'saw', 0.005, 0.07); bandpass(n, 950, 1.4, 400); mixin(o, n, 1, 0); return norm(o, 0.5); },                                                                      // dec06b: the dog that is the mayor
   step: () => norm(mixin(decay(tone(0.09, t => 70 + 90 * Math.exp(-t * 50)), 0.025), decay(highpass(noise(0.03), 2500), 0.006), 0.25), 0.42),
   whoosh: () => { const o = bandpass(noise(0.45, 0.01, 0.1), 350, 1.6, 3400); for (let i = 0; i < o.length; i++) o[i] *= Math.pow(Math.sin(Math.PI * i / o.length), 1.5); return norm(o, 0.55); },
   pop: () => norm(decay(tone(0.09, t => 380 + 5200 * t), 0.03), 0.5),

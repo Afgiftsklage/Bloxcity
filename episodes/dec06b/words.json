@@ -1,0 +1,1177 @@
+{
+ "L01": [
+  {
+   "text": "In",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "text": "this",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "text": "town",
+   "start": 0.48,
+   "end": 0.92
+  },
+  {
+   "text": "if",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "text": "you",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "HUG",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "someone",
+   "start": 1.68,
+   "end": 2.28
+  },
+  {
+   "text": "you",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "text": "swap",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "text": "BODIES",
+   "start": 2.96,
+   "end": 3.69
+  }
+ ],
+ "L02": [
+  {
+   "text": "So",
+   "start": 0.13,
+   "end": 0.29
+  },
+  {
+   "text": "nobody",
+   "start": 0.45,
+   "end": 0.85
+  },
+  {
+   "text": "hugs",
+   "start": 0.93,
+   "end": 1.49
+  },
+  {
+   "text": "People",
+   "start": 1.65,
+   "end": 1.97
+  },
+  {
+   "text": "wave",
+   "start": 2.05,
+   "end": 2.69
+  },
+  {
+   "text": "From",
+   "start": 2.85,
+   "end": 3.01
+  },
+  {
+   "text": "VERY",
+   "start": 3.25,
+   "end": 3.57
+  },
+  {
+   "text": "far",
+   "start": 3.73,
+   "end": 3.89
+  },
+  {
+   "text": "away",
+   "start": 3.97,
+   "end": 4.47
+  }
+ ],
+ "L03": [
+  {
+   "text": "At",
+   "start": 0,
+   "end": 0.152
+  },
+  {
+   "text": "the",
+   "start": 0.192,
+   "end": 0.272
+  },
+  {
+   "text": "last",
+   "start": 0.312,
+   "end": 0.552
+  },
+  {
+   "text": "wedding",
+   "start": 0.632,
+   "end": 1.072
+  },
+  {
+   "text": "the",
+   "start": 1.192,
+   "end": 1.352
+  },
+  {
+   "text": "bride",
+   "start": 1.392,
+   "end": 1.592
+  },
+  {
+   "text": "and",
+   "start": 1.672,
+   "end": 1.752
+  },
+  {
+   "text": "groom",
+   "start": 1.792,
+   "end": 2.072
+  },
+  {
+   "text": "hugged",
+   "start": 2.152,
+   "end": 2.712
+  },
+  {
+   "text": "They",
+   "start": 2.952,
+   "end": 3.112
+  },
+  {
+   "text": "still",
+   "start": 3.192,
+   "end": 3.432
+  },
+  {
+   "text": "argue",
+   "start": 3.512,
+   "end": 3.752
+  },
+  {
+   "text": "about",
+   "start": 3.832,
+   "end": 4.072
+  },
+  {
+   "text": "who",
+   "start": 4.152,
+   "end": 4.232
+  },
+  {
+   "text": "is",
+   "start": 4.312,
+   "end": 4.392
+  },
+  {
+   "text": "WHO",
+   "start": 4.472,
+   "end": 4.86
+  }
+ ],
+ "L04": [
+  {
+   "text": "The",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "text": "mayor",
+   "start": 0.28,
+   "end": 0.56
+  },
+  {
+   "text": "once",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "text": "hugged",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "text": "his",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "text": "dog",
+   "start": 1.56,
+   "end": 1.96
+  },
+  {
+   "text": "The",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "text": "DOG",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "text": "runs",
+   "start": 2.72,
+   "end": 2.96
+  },
+  {
+   "text": "the",
+   "start": 3,
+   "end": 3.08
+  },
+  {
+   "text": "town",
+   "start": 3.12,
+   "end": 3.36
+  },
+  {
+   "text": "now",
+   "start": 3.44,
+   "end": 3.83
+  }
+ ],
+ "L05": [
+  {
+   "text": "Best",
+   "start": 0.32,
+   "end": 0.64
+  },
+  {
+   "text": "mayor",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "text": "they",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "text": "EVER",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "had",
+   "start": 1.88,
+   "end": 2.23
+  }
+ ],
+ "L06": [
+  {
+   "text": "And",
+   "start": 0.149,
+   "end": 0.229
+  },
+  {
+   "text": "little",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "text": "Poppy",
+   "start": 0.56,
+   "end": 0.96
+  },
+  {
+   "text": "hugged",
+   "start": 1.04,
+   "end": 1.28
+  },
+  {
+   "text": "her",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "text": "grandma",
+   "start": 1.52,
+   "end": 2.12
+  },
+  {
+   "text": "Just",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "text": "ONCE",
+   "start": 2.56,
+   "end": 3.12
+  }
+ ],
+ "L07": [
+  {
+   "text": "No",
+   "start": 0.94,
+   "end": 1.1
+  },
+  {
+   "text": "more",
+   "start": 1.18,
+   "end": 1.34
+  },
+  {
+   "text": "SCHOOL!",
+   "start": 1.5,
+   "end": 2.26
+  }
+ ],
+ "L08": [
+  {
+   "text": "I",
+   "start": 0.23,
+   "end": 0.31
+  },
+  {
+   "text": "have",
+   "start": 0.35,
+   "end": 0.59
+  },
+  {
+   "text": "HOMEWORK?",
+   "start": 0.75,
+   "end": 1.69
+  }
+ ],
+ "L09": [
+  {
+   "text": "But",
+   "start": 0.03,
+   "end": 0.11
+  },
+  {
+   "text": "the",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "text": "one",
+   "start": 0.35,
+   "end": 0.59
+  },
+  {
+   "text": "nobody",
+   "start": 0.75,
+   "end": 1.23
+  },
+  {
+   "text": "goes",
+   "start": 1.31,
+   "end": 1.55
+  },
+  {
+   "text": "near",
+   "start": 1.63,
+   "end": 1.95
+  },
+  {
+   "text": "is",
+   "start": 2.35,
+   "end": 2.51
+  },
+  {
+   "text": "Gary",
+   "start": 2.59,
+   "end": 2.91
+  },
+  {
+   "text": "the",
+   "start": 2.99,
+   "end": 3.07
+  },
+  {
+   "text": "GOAT",
+   "start": 3.15,
+   "end": 3.73
+  }
+ ],
+ "L10": [
+  {
+   "text": "Gary",
+   "start": 0.1,
+   "end": 0.42
+  },
+  {
+   "text": "hugs",
+   "start": 0.58,
+   "end": 0.98
+  },
+  {
+   "text": "EVERYONE",
+   "start": 1.06,
+   "end": 1.86
+  }
+ ],
+ "L11": [
+  {
+   "text": "Then",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "text": "there",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "text": "was",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "text": "Brick",
+   "start": 1.12,
+   "end": 1.84
+  },
+  {
+   "text": "The",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "text": "MEANEST",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "text": "kid",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "text": "in",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "text": "town",
+   "start": 3.36,
+   "end": 3.78
+  }
+ ],
+ "L12": [
+  {
+   "text": "He",
+   "start": 0.147,
+   "end": 0.227
+  },
+  {
+   "text": "chased",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "little",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "text": "Max",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "text": "home",
+   "start": 1.24,
+   "end": 1.44
+  },
+  {
+   "text": "every",
+   "start": 1.52,
+   "end": 1.84
+  },
+  {
+   "text": "single",
+   "start": 1.92,
+   "end": 2.24
+  },
+  {
+   "text": "day",
+   "start": 2.4,
+   "end": 2.7
+  }
+ ],
+ "L13": [
+  {
+   "text": "But",
+   "start": 0.035,
+   "end": 0.195
+  },
+  {
+   "text": "Brick",
+   "start": 0.275,
+   "end": 0.515
+  },
+  {
+   "text": "was",
+   "start": 0.635,
+   "end": 0.755
+  },
+  {
+   "text": "tired",
+   "start": 0.835,
+   "end": 1.155
+  },
+  {
+   "text": "of",
+   "start": 1.235,
+   "end": 1.315
+  },
+  {
+   "text": "being",
+   "start": 1.395,
+   "end": 1.555
+  },
+  {
+   "text": "a",
+   "start": 1.715,
+   "end": 1.928
+  },
+  {
+   "text": "kid",
+   "start": 2.142,
+   "end": 2.395
+  },
+  {
+   "text": "So",
+   "start": 2.435,
+   "end": 2.515
+  },
+  {
+   "text": "he",
+   "start": 2.595,
+   "end": 2.675
+  },
+  {
+   "text": "hugged",
+   "start": 2.755,
+   "end": 2.915
+  },
+  {
+   "text": "a",
+   "start": 2.995,
+   "end": 3.075
+  },
+  {
+   "text": "POLICE",
+   "start": 3.155,
+   "end": 3.395
+  },
+  {
+   "text": "officer",
+   "start": 3.475,
+   "end": 4.11
+  }
+ ],
+ "L14": [
+  {
+   "text": "I'm",
+   "start": 1.79,
+   "end": 2.03
+  },
+  {
+   "text": "the",
+   "start": 2.11,
+   "end": 2.19
+  },
+  {
+   "text": "LAW",
+   "start": 2.27,
+   "end": 2.51
+  },
+  {
+   "text": "now!",
+   "start": 2.67,
+   "end": 3.25
+  }
+ ],
+ "L15": [
+  {
+   "text": "He",
+   "start": 0.149,
+   "end": 0.229
+  },
+  {
+   "text": "gave",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "text": "everyone",
+   "start": 0.48,
+   "end": 0.88
+  },
+  {
+   "text": "tickets",
+   "start": 0.96,
+   "end": 1.56
+  },
+  {
+   "text": "He",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "text": "took",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "text": "their",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "text": "ice",
+   "start": 2.24,
+   "end": 2.4
+  },
+  {
+   "text": "cream",
+   "start": 2.48,
+   "end": 2.84
+  },
+  {
+   "text": "He",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "text": "even",
+   "start": 3.2,
+   "end": 3.44
+  },
+  {
+   "text": "put",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "text": "the",
+   "start": 3.72,
+   "end": 3.84
+  },
+  {
+   "text": "MAYOR",
+   "start": 3.96,
+   "end": 4.24
+  },
+  {
+   "text": "in",
+   "start": 4.36,
+   "end": 4.48
+  },
+  {
+   "text": "jail",
+   "start": 4.52,
+   "end": 5.02
+  }
+ ],
+ "L16": [
+  {
+   "text": "And",
+   "start": 0.04,
+   "end": 0.12
+  },
+  {
+   "text": "the",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "text": "real",
+   "start": 0.36,
+   "end": 0.6
+  },
+  {
+   "text": "officer",
+   "start": 0.68,
+   "end": 1.16
+  },
+  {
+   "text": "was",
+   "start": 1.28,
+   "end": 1.4
+  },
+  {
+   "text": "stuck",
+   "start": 1.48,
+   "end": 1.72
+  },
+  {
+   "text": "in",
+   "start": 1.8,
+   "end": 1.88
+  },
+  {
+   "text": "Brick's",
+   "start": 1.96,
+   "end": 2.28
+  },
+  {
+   "text": "body",
+   "start": 2.48,
+   "end": 3.0
+  },
+  {
+   "text": "Nobody",
+   "start": 3.32,
+   "end": 3.72
+  },
+  {
+   "text": "believed",
+   "start": 3.8,
+   "end": 4.2
+  },
+  {
+   "text": "him",
+   "start": 4.28,
+   "end": 4.62
+  }
+ ],
+ "L17": [
+  {
+   "text": "Nobody",
+   "start": 0.09,
+   "end": 0.57
+  },
+  {
+   "text": "dared",
+   "start": 0.73,
+   "end": 1.05
+  },
+  {
+   "text": "to",
+   "start": 1.13,
+   "end": 1.21
+  },
+  {
+   "text": "hug",
+   "start": 1.29,
+   "end": 1.45
+  },
+  {
+   "text": "Brick",
+   "start": 1.53,
+   "end": 1.77
+  },
+  {
+   "text": "back",
+   "start": 1.85,
+   "end": 2.45
+  },
+  {
+   "text": "But",
+   "start": 2.73,
+   "end": 2.81
+  },
+  {
+   "text": "Max",
+   "start": 2.89,
+   "end": 3.21
+  },
+  {
+   "text": "knew",
+   "start": 3.29,
+   "end": 3.45
+  },
+  {
+   "text": "someone",
+   "start": 3.53,
+   "end": 3.85
+  },
+  {
+   "text": "who",
+   "start": 3.93,
+   "end": 4.09
+  },
+  {
+   "text": "WOULD",
+   "start": 4.17,
+   "end": 4.54
+  }
+ ],
+ "L18": [
+  {
+   "text": "Hey",
+   "start": 0.063,
+   "end": 0.223
+  },
+  {
+   "text": "Brick!",
+   "start": 0.383,
+   "end": 0.903
+  },
+  {
+   "text": "You",
+   "start": 1.103,
+   "end": 1.263
+  },
+  {
+   "text": "run",
+   "start": 1.343,
+   "end": 1.423
+  },
+  {
+   "text": "like",
+   "start": 1.503,
+   "end": 1.583
+  },
+  {
+   "text": "a",
+   "start": 1.663,
+   "end": 1.823
+  },
+  {
+   "text": "GRANDMA!",
+   "start": 2.023,
+   "end": 2.67
+  }
+ ],
+ "L19": [
+  {
+   "text": "And",
+   "start": 0.149,
+   "end": 0.229
+  },
+  {
+   "text": "Max",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "text": "RAN",
+   "start": 0.72,
+   "end": 1.32
+  },
+  {
+   "text": "Just",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "like",
+   "start": 1.76,
+   "end": 2
+  },
+  {
+   "text": "every",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "text": "single",
+   "start": 2.48,
+   "end": 2.72
+  },
+  {
+   "text": "day",
+   "start": 2.8,
+   "end": 3.24
+  },
+  {
+   "text": "Straight",
+   "start": 3.44,
+   "end": 3.84
+  },
+  {
+   "text": "into",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "text": "Gary's",
+   "start": 4.32,
+   "end": 4.56
+  },
+  {
+   "text": "pen",
+   "start": 4.64,
+   "end": 5.04
+  }
+ ],
+ "L20": [
+  {
+   "text": "No",
+   "start": 0.705,
+   "end": 0.785
+  },
+  {
+   "text": "no",
+   "start": 0.773,
+   "end": 0.853
+  },
+  {
+   "text": "no",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "text": "no",
+   "start": 1.04,
+   "end": 1.253
+  },
+  {
+   "text": "NO!",
+   "start": 1.307,
+   "end": 1.57
+  }
+ ],
+ "L21": [
+  {
+   "text": "I'm",
+   "start": 1.18,
+   "end": 1.34
+  },
+  {
+   "text": "a",
+   "start": 1.38,
+   "end": 1.46
+  },
+  {
+   "text": "GOAT!",
+   "start": 1.66,
+   "end": 2.41
+  }
+ ],
+ "L22": [
+  {
+   "text": "The",
+   "start": 0.082,
+   "end": 0.162
+  },
+  {
+   "text": "officer",
+   "start": 0.242,
+   "end": 0.642
+  },
+  {
+   "text": "hugged",
+   "start": 0.722,
+   "end": 0.962
+  },
+  {
+   "text": "his",
+   "start": 1.042,
+   "end": 1.122
+  },
+  {
+   "text": "OWN",
+   "start": 1.202,
+   "end": 1.282
+  },
+  {
+   "text": "body",
+   "start": 1.362,
+   "end": 1.842
+  },
+  {
+   "text": "and",
+   "start": 2.002,
+   "end": 2.162
+  },
+  {
+   "text": "got",
+   "start": 2.242,
+   "end": 2.402
+  },
+  {
+   "text": "it",
+   "start": 2.482,
+   "end": 2.562
+  },
+  {
+   "text": "back",
+   "start": 2.722,
+   "end": 3.08
+  }
+ ],
+ "L23": [
+  {
+   "text": "So",
+   "start": 0.15,
+   "end": 0.31
+  },
+  {
+   "text": "now",
+   "start": 0.47,
+   "end": 0.71
+  },
+  {
+   "text": "Brick's",
+   "start": 0.79,
+   "end": 1.11
+  },
+  {
+   "text": "body",
+   "start": 1.19,
+   "end": 1.43
+  },
+  {
+   "text": "has",
+   "start": 1.51,
+   "end": 1.67
+  },
+  {
+   "text": "a",
+   "start": 1.75,
+   "end": 1.83
+  },
+  {
+   "text": "GOAT",
+   "start": 1.91,
+   "end": 2.15
+  },
+  {
+   "text": "inside",
+   "start": 2.43,
+   "end": 2.99
+  },
+  {
+   "text": "His",
+   "start": 3.27,
+   "end": 3.43
+  },
+  {
+   "text": "mom",
+   "start": 3.51,
+   "end": 3.75
+  },
+  {
+   "text": "says",
+   "start": 3.83,
+   "end": 4.07
+  },
+  {
+   "text": "he",
+   "start": 4.15,
+   "end": 4.23
+  },
+  {
+   "text": "has",
+   "start": 4.31,
+   "end": 4.63
+  },
+  {
+   "text": "never",
+   "start": 4.71,
+   "end": 4.95
+  },
+  {
+   "text": "been",
+   "start": 5.03,
+   "end": 5.19
+  },
+  {
+   "text": "so",
+   "start": 5.27,
+   "end": 5.43
+  },
+  {
+   "text": "POLITE",
+   "start": 5.51,
+   "end": 6.15
+  }
+ ],
+ "L24": [
+  {
+   "text": "And",
+   "start": 0,
+   "end": 0.14
+  },
+  {
+   "text": "Brick?",
+   "start": 0.22,
+   "end": 0.86
+  },
+  {
+   "text": "Brick",
+   "start": 1.18,
+   "end": 1.42
+  },
+  {
+   "text": "hugs",
+   "start": 1.5,
+   "end": 1.82
+  },
+  {
+   "text": "everyone",
+   "start": 1.9,
+   "end": 2.38
+  },
+  {
+   "text": "now",
+   "start": 2.46,
+   "end": 3.02
+  },
+  {
+   "text": "Nobody",
+   "start": 3.34,
+   "end": 3.74
+  },
+  {
+   "text": "hugs",
+   "start": 3.82,
+   "end": 4.06
+  },
+  {
+   "text": "BACK",
+   "start": 4.14,
+   "end": 4.62
+  }
+ ],
+ "L25": [
+  {
+   "text": "So",
+   "start": 0.085,
+   "end": 0.165
+  },
+  {
+   "text": "if",
+   "start": 0.245,
+   "end": 0.325
+  },
+  {
+   "text": "you",
+   "start": 0.405,
+   "end": 0.485
+  },
+  {
+   "text": "ever",
+   "start": 0.605,
+   "end": 0.725
+  },
+  {
+   "text": "visit",
+   "start": 0.805,
+   "end": 1.285
+  },
+  {
+   "text": "just",
+   "start": 1.445,
+   "end": 1.605
+  },
+  {
+   "text": "WAVE",
+   "start": 1.685,
+   "end": 2.245
+  },
+  {
+   "text": "Because...",
+   "start": 2.405,
+   "end": 3.11
+  }
+ ]
+}

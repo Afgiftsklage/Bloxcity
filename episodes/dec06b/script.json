@@ -1,0 +1,203 @@
+{
+ "id": "dec06b",
+ "title": "In This Town, You Swap Bodies With Whoever You Hug",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "style_note": "Genre test 3 of 5 (owner, 2026-12-03). External third-person narrator (speaker 'narrator': voice-over, no lip sync) plus short in-character lines; after a swap the VOICE moves to the other body ('as' = whose mouth moves). Town set by day. No title card. TTS text lower case for shouted words.",
+ "characters": {
+  "narrator": {
+   "voice_id": "Exv6tD1bSqqEOJlb8Ez7",
+   "voice_name": "Ben Chamsou - Narrator & Storyteller",
+   "pitch_semitones": 0
+  },
+  "kid": {
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "pitch_semitones": 3.5
+  },
+  "girl": {
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "pitch_semitones": 3.0
+  },
+  "grandma": {
+   "voice_id": "vFLqXa8bgbofGarf6fZh",
+   "voice_name": "Grandma Muffins Oxley",
+   "pitch_semitones": 1.0
+  },
+  "brick": {
+   "voice_id": "QZ1okeFI43NQd6lXAzQ5",
+   "voice_name": "Tate/Michael Dalton - Modern Male Lead",
+   "pitch_semitones": 1.5
+  }
+ },
+ "music": {
+  "file": "audio/music_src.mp3",
+  "source": "ElevenLabs eleven_music_v2_5, new cue made for this Short (900 credits): playful caper, 120 bpm, 100 s",
+  "cues": {
+   "sneak": 0,
+   "villain": 30,
+   "chase": 55,
+   "happy": {
+    "endAt": 97.3
+   }
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "narrator",
+   "tts": "[playful storyteller, brisk] In this town, if you hug someone, you swap bodies.",
+   "caption": "In this town if you HUG someone you swap BODIES"
+  },
+  {
+   "id": "L02",
+   "speaker": "narrator",
+   "tts": "[playful storyteller, dry humor, brisk] So nobody hugs. People wave. From very far away.",
+   "caption": "So nobody hugs People wave From VERY far away"
+  },
+  {
+   "id": "L03",
+   "speaker": "narrator",
+   "tts": "[playful storyteller, dry humor, brisk] At the last wedding, the bride and groom hugged. They still argue about who is who.",
+   "caption": "At the last wedding the bride and groom hugged They still argue about who is WHO"
+  },
+  {
+   "id": "L04",
+   "speaker": "narrator",
+   "tts": "[playful storyteller, brisk] The mayor once hugged his dog. The dog runs the town now.",
+   "caption": "The mayor once hugged his dog The DOG runs the town now"
+  },
+  {
+   "id": "L05",
+   "speaker": "narrator",
+   "tts": "[deadpan, amused] Best mayor they ever had.",
+   "caption": "Best mayor they EVER had"
+  },
+  {
+   "id": "L06",
+   "speaker": "narrator",
+   "tts": "[playful storyteller, brisk] And little Poppy hugged her grandma. Just once.",
+   "caption": "And little Poppy hugged her grandma Just ONCE"
+  },
+  {
+   "id": "L07",
+   "speaker": "girl",
+   "tts": "[excited little girl, cheering] [high voice] no more school!",
+   "caption": "No more SCHOOL!",
+   "as": "grandma"
+  },
+  {
+   "id": "L08",
+   "speaker": "grandma",
+   "tts": "[old lady, horrified] I have homework?",
+   "caption": "I have HOMEWORK?",
+   "as": "girl"
+  },
+  {
+   "id": "L09",
+   "speaker": "narrator",
+   "tts": "[storyteller, hushed warning] But the one nobody goes near is Gary the goat.",
+   "caption": "But the one nobody goes near is Gary the GOAT"
+  },
+  {
+   "id": "L10",
+   "speaker": "narrator",
+   "tts": "[deadpan] Gary hugs everyone.",
+   "caption": "Gary hugs EVERYONE"
+  },
+  {
+   "id": "L11",
+   "speaker": "narrator",
+   "tts": "[storyteller, ominous but playful] Then there was Brick. The meanest kid in town.",
+   "caption": "Then there was Brick The MEANEST kid in town"
+  },
+  {
+   "id": "L12",
+   "speaker": "narrator",
+   "tts": "[storyteller, brisk] He chased little Max home every single day.",
+   "caption": "He chased little Max home every single day"
+  },
+  {
+   "id": "L13",
+   "speaker": "narrator",
+   "tts": "[storyteller, building suspense, brisk] But Brick was tired of being a kid. So he hugged a police officer.",
+   "caption": "But Brick was tired of being a kid So he hugged a POLICE officer"
+  },
+  {
+   "id": "L14",
+   "speaker": "brick",
+   "tts": "[teenage bully, gloating] [evil laugh] I'm the law now!",
+   "caption": "I'm the LAW now!",
+   "as": "officer"
+  },
+  {
+   "id": "L15",
+   "speaker": "narrator",
+   "tts": "[storyteller, brisk, listing] He gave everyone tickets. He took their ice cream. He even put the mayor in jail.",
+   "caption": "He gave everyone tickets He took their ice cream He even put the MAYOR in jail"
+  },
+  {
+   "id": "L16",
+   "speaker": "narrator",
+   "tts": "[storyteller, sympathetic, dry] And the real officer was stuck in Brick's body. Nobody believed him.",
+   "caption": "And the real officer was stuck in Brick's body Nobody believed him"
+  },
+  {
+   "id": "L17",
+   "speaker": "narrator",
+   "tts": "[storyteller, sly, brisk] Nobody dared to hug Brick back. But Max knew someone who would.",
+   "caption": "Nobody dared to hug Brick back But Max knew someone who WOULD"
+  },
+  {
+   "id": "L18",
+   "speaker": "kid",
+   "tts": "[little boy, taunting, shouting] [high voice] hey Brick! you run like a grandma!",
+   "caption": "Hey Brick! You run like a GRANDMA!"
+  },
+  {
+   "id": "L19",
+   "speaker": "narrator",
+   "tts": "[storyteller, excited, fast] And Max ran. Just like every single day. Straight into Gary's pen.",
+   "caption": "And Max RAN Just like every single day Straight into Gary's pen"
+  },
+  {
+   "id": "L20",
+   "speaker": "brick",
+   "tts": "[teenage bully, panicking, fast] no, no, no, no, no!",
+   "caption": "No no no no NO!",
+   "as": "officer"
+  },
+  {
+   "id": "L21",
+   "speaker": "brick",
+   "tts": "[teenage bully, screaming, crying] I'm a goat!",
+   "caption": "I'm a GOAT!",
+   "as": "goat"
+  },
+  {
+   "id": "L22",
+   "speaker": "narrator",
+   "tts": "[storyteller, satisfied, brisk] The officer hugged his own body, and got it back.",
+   "caption": "The officer hugged his OWN body and got it back"
+  },
+  {
+   "id": "L23",
+   "speaker": "narrator",
+   "tts": "[storyteller, amused, dry humor] So now Brick's body has a goat inside. His mom says he has never been so polite.",
+   "caption": "So now Brick's body has a GOAT inside His mom says he has never been so POLITE"
+  },
+  {
+   "id": "L24",
+   "speaker": "narrator",
+   "tts": "[storyteller, deadpan] And Brick? Brick hugs everyone now. Nobody hugs back.",
+   "caption": "And Brick? Brick hugs everyone now Nobody hugs BACK"
+  },
+  {
+   "id": "L25",
+   "speaker": "narrator",
+   "tts": "[storyteller, friendly warning, brisk] So if you ever visit, just wave. Because",
+   "caption": "So if you ever visit just WAVE Because..."
+  }
+ ]
+}
