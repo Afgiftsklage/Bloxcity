@@ -187,3 +187,12 @@ Every episode must match these settings. The machine-readable copies live in `we
 - **Cameras:** `on:` cameras resolve at the shot start, so use `anchor:` when the character walks in. Adults: 1.5 m for a close-up. To see a crowd's faces, shoot from what they are looking at. Read prop positions from the GLB nodes before blocking.
 - `web/src/main.js` awaits `setup(stage, THREE)`. `tools/retime.mjs`: sfx `at` accepts `'w:word+0.3'`. `tools/synth-audio.mjs`: effects `buzz` (with `note`), `siren`, `powerdown`.
 - The town lint reports "camera inside TownFarMesh/TownHousesMesh" on every shot (merged meshes): ignore.
+
+## DEC05B — "In This Town, Gravity Turns Off at Noon" (Dec 2026)
+Genre test: a rule town without a monster, told by an outside narrator, about 118 s. Details in `episodes/dec05b/MAKING_OF.md`.
+- **Narrator voice-over**: nobody lip-syncs, so every line needs its own picture. Plan one gag or story step per line and cut on the words.
+- **On-screen clock**: `clock: 'hh:mm'` (or `[[at, 'hh:mm'], ...]`) on a beat drives both the tower clock and the clock pill drawn in Remotion (`timeline.hud`). Use it for any countdown story.
+- **Floating bodies**: `fl` (place a body by its middle), `hold` (one hand on something, body trails like a flag; roll above 90 degrees), `tie` (on a rope like a balloon), `rope` in `episodes/dec05b/shots.js`.
+- **Town cameras**: south of Main Street z > 5.5 is inside a house (white frame). Looking up toward the north above about 20 degrees catches the sun. Stay more than 2.4 m from the fountain centre.
+- **Pole huggers**: shoot from the side the body is on, or the pole covers the face.
+- **Thrown away from the camera = tiny at once**: throw across or up the frame.
