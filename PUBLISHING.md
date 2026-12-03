@@ -48,6 +48,18 @@ EP06 and EP07 had been live only 2.5 and 4.8 hours at the pull, so their rows ar
 - EP08 is the second idea (tells Santa everything), with Santa as a 2D video call. Second test of the premise card.
 - Next ideas: *When your sister finds the hidden presents 😭🎁*, *When your sister tells Santa EVERYTHING you did 😭🎅*, *In This Town, a green grump steals ONE thing from every house 😨🎄*. Post holiday episodes before ~22 Dec.
 
+## Lessons from 4 multi-million Shorts (watched 2026-12-03) — full notes + 9 premise ideas in [research/2026-12-03-reference-shorts.md](research/2026-12-03-reference-shorts.md)
+The four: tug-of-war gag (13 s, 72M), girlfriend comeback story (57 s, 15.8M), "Underwater 💦" (2:45, 23M in 12 days), "You Teleport Every Hour ✨" (2:16, 22M).
+1. **Premise in the first spoken sentence, inside 4 s, over a moving shot.** No title card.
+2. **A new shot with every sentence (every 2-4 s).** Long "In this world" videos open with a rapid list of everyday jokes the rule causes (movies are 59 min, dentists work fast).
+3. **Plant → payoff:** a side rule shown early becomes the solution, and the underdog's weakness becomes the win (scared of water → 4,015 saved minutes save 400 people).
+4. **The villain loses to his own rule** (ironic ending): it drives likes (2.8 % vs our 0.7-2.2 %).
+5. **Show the stakes as a big number on screen** (a counter on a hand, "40… 50… 59… 60").
+6. **"In this world": one kid narrator voices everything**, quoting the others. Sister Shorts keep acted dialogue.
+7. **Make the ending loop**: cut the last word off, or end on a line that leads back into the first.
+8. **Length by format:** sister 40-55 s; "In this world" 100-150 s is fine when it has the rapid list + twist; a wordless 10-15 s gag loop is a cheap extra format (no voice credits, can run as a PT2/PT3 series).
+9. **Titles can be 2-4 words + 1 emoji naming the rule** ("Underwater 💦"), not always "In this world…".
+
 ### Earlier Studio snapshot used for EP06 (owner's "Ask Studio" summary, 2026-12-01; superseded by the table above)
 | Short | Views | Stayed to watch | Avg % viewed |
 |---|---|---|---|
