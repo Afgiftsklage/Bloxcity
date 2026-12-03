@@ -1,0 +1,35 @@
+{
+  "id": "dec06",
+  "title": "When your sister draws on the WALL and blames you",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Non-holiday sister Short for Sun 6 Dec 2026 (owner asked for a non-holiday one; council test week). Dottie scribbles a giant picture on the living-room wall under the window, tosses the marker to Bean, then blames him because he is holding it. Fake tears with a peek; Mom makes Bean scrub. Trap: Mom praises the drawing as the best she has ever seen, Dottie can't resist taking the credit. Mom hands the artist the sponge. Loop: Dottie spots the marker and starts again, cut to frame 1. Same toy family and cozy room; no Christmas tree, no holiday props. No title card.",
+  "characters": {
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "EP05 cue (ElevenLabs music, already published with EP05; non-Christmas). Copied from episodes/ep05/audio/music_src.mp3. Not synthesised.",
+    "cues": { "play": 0, "blame": 44, "twist": 50, "finale": { "endAt": 66.7 } }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "bean", "tts": "[shouting] [high voice] Dottie, no! Not on the wall!", "caption": "Dottie, NO! Not on the WALL!" },
+    { "id": "L02", "speaker": "dottie", "tts": "[smug] [high voice] Relax. It's art.", "caption": "Relax. It's ART." },
+    { "id": "L03", "speaker": "dottie", "tts": "[playful] [high voice] Here. Catch!", "caption": "Here. CATCH!" },
+    { "id": "L04", "speaker": "mom", "tts": "[gasps] [shouting] What is that?!", "caption": "What is THAT?!" },
+    { "id": "L05", "speaker": "dottie", "tts": "[quickly] [high voice] Bean did it! He's holding the marker!", "caption": "Bean did it! He's HOLDING the marker!" },
+    { "id": "L06", "speaker": "bean", "tts": "[outraged] [high voice] She threw it at me!", "caption": "She THREW it at me!" },
+    { "id": "L07", "speaker": "dottie", "tts": "[fake sobbing] [high voice] I tried to stop him, Mom!", "caption": "I tried to STOP him, Mom!" },
+    { "id": "L08", "speaker": "mom", "tts": "[stern] Bean. Scrub it off. Now.", "caption": "Bean. Scrub it off. NOW." },
+    { "id": "L09", "speaker": "dottie", "tts": "[whispers] [smug] [high voice] Missed a spot.", "caption": "Missed a spot." },
+    { "id": "L10", "speaker": "mom", "tts": "[slowly] Hm. Wait.", "caption": "Hm. Wait." },
+    { "id": "L11", "speaker": "mom", "tts": "[amazed] Honestly? This is the best drawing I have ever seen.", "caption": "Honestly? This is the BEST drawing I've ever seen." },
+    { "id": "L12", "speaker": "dottie", "tts": "[proudly] [high voice] Thank you! I worked so hard on it!", "caption": "Thank you! I worked SO hard on it!" },
+    { "id": "L13", "speaker": "dottie", "tts": "[small voice] [high voice] ...oops.", "caption": "...Oops." },
+    { "id": "L14", "speaker": "bean", "tts": "[shouting] [high voice] Busted!", "caption": "BUSTED!" },
+    { "id": "L15", "speaker": "mom", "tts": "[sweetly] Great. Then the artist can clean it.", "caption": "Great. Then the ARTIST can clean it." },
+    { "id": "L16", "speaker": "dottie", "tts": "[whispers] [mischievous] [high voice] ...one more.", "caption": "...one more." }
+  ]
+}

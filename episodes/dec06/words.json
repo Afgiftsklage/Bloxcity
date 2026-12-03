@@ -1,0 +1,384 @@
+{
+ "L01": [
+  {
+   "text": "Dottie,",
+   "start": 0,
+   "end": 0.44
+  },
+  {
+   "text": "NO!",
+   "start": 0.45,
+   "end": 1.16
+  },
+  {
+   "text": "Not",
+   "start": 1.31,
+   "end": 1.55
+  },
+  {
+   "text": "on",
+   "start": 1.56,
+   "end": 1.67
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "WALL!",
+   "start": 1.75,
+   "end": 2.53
+  }
+ ],
+ "L02": [
+  {
+   "text": "Relax.",
+   "start": 0.01,
+   "end": 1.18
+  },
+  {
+   "text": "It's",
+   "start": 1.19,
+   "end": 1.41
+  },
+  {
+   "text": "ART.",
+   "start": 1.42,
+   "end": 2.2
+  }
+ ],
+ "L03": [
+  {
+   "text": "Here.",
+   "start": 0.067,
+   "end": 0.713
+  },
+  {
+   "text": "CATCH!",
+   "start": 0.733,
+   "end": 1.31
+  }
+ ],
+ "L04": [
+  {
+   "text": "What",
+   "start": 0.52,
+   "end": 0.8
+  },
+  {
+   "text": "is",
+   "start": 0.81,
+   "end": 1.14
+  },
+  {
+   "text": "THAT?!",
+   "start": 1.15,
+   "end": 1.72
+  }
+ ],
+ "L05": [
+  {
+   "text": "Bean",
+   "start": 0,
+   "end": 0.35
+  },
+  {
+   "text": "did",
+   "start": 0.36,
+   "end": 0.5
+  },
+  {
+   "text": "it!",
+   "start": 0.51,
+   "end": 0.69
+  },
+  {
+   "text": "He's",
+   "start": 0.7,
+   "end": 1.05
+  },
+  {
+   "text": "HOLDING",
+   "start": 1.06,
+   "end": 1.33
+  },
+  {
+   "text": "the",
+   "start": 1.34,
+   "end": 1.42
+  },
+  {
+   "text": "marker!",
+   "start": 1.42,
+   "end": 2.03
+  }
+ ],
+ "L06": [
+  {
+   "text": "She",
+   "start": 0,
+   "end": 0.29
+  },
+  {
+   "text": "THREW",
+   "start": 0.3,
+   "end": 0.8
+  },
+  {
+   "text": "it",
+   "start": 0.81,
+   "end": 0.89
+  },
+  {
+   "text": "at",
+   "start": 0.9,
+   "end": 1.08
+  },
+  {
+   "text": "me!",
+   "start": 1.09,
+   "end": 1.54
+  }
+ ],
+ "L07": [
+  {
+   "text": "I",
+   "start": 1.06,
+   "end": 1.15
+  },
+  {
+   "text": "tried",
+   "start": 1.16,
+   "end": 1.58
+  },
+  {
+   "text": "to",
+   "start": 1.59,
+   "end": 1.72
+  },
+  {
+   "text": "STOP",
+   "start": 1.73,
+   "end": 2.14
+  },
+  {
+   "text": "him,",
+   "start": 2.15,
+   "end": 2.43
+  },
+  {
+   "text": "Mom!",
+   "start": 2.44,
+   "end": 2.92
+  }
+ ],
+ "L08": [
+  {
+   "text": "Bean.",
+   "start": 0,
+   "end": 0.56
+  },
+  {
+   "text": "Scrub",
+   "start": 0.88,
+   "end": 1.33
+  },
+  {
+   "text": "it",
+   "start": 1.34,
+   "end": 1.45
+  },
+  {
+   "text": "off.",
+   "start": 1.46,
+   "end": 1.82
+  },
+  {
+   "text": "NOW.",
+   "start": 2.01,
+   "end": 2.66
+  }
+ ],
+ "L09": [
+  {
+   "text": "Missed",
+   "start": 0.1,
+   "end": 0.613
+  },
+  {
+   "text": "a",
+   "start": 0.633,
+   "end": 0.947
+  },
+  {
+   "text": "spot.",
+   "start": 0.967,
+   "end": 1.2
+  }
+ ],
+ "L10": [
+  {
+   "text": "Hm.",
+   "start": 0.58,
+   "end": 0.78
+  },
+  {
+   "text": "Wait.",
+   "start": 1.39,
+   "end": 2.36
+  }
+ ],
+ "L11": [
+  {
+   "text": "Honestly?",
+   "start": 0,
+   "end": 0.81
+  },
+  {
+   "text": "This",
+   "start": 1.07,
+   "end": 1.43
+  },
+  {
+   "text": "is",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.61,
+   "end": 1.73
+  },
+  {
+   "text": "BEST",
+   "start": 1.74,
+   "end": 2.32
+  },
+  {
+   "text": "drawing",
+   "start": 2.33,
+   "end": 2.75
+  },
+  {
+   "text": "I've",
+   "start": 2.76,
+   "end": 3.1
+  },
+  {
+   "text": "ever",
+   "start": 3.32,
+   "end": 3.67
+  },
+  {
+   "text": "seen.",
+   "start": 3.68,
+   "end": 4.3
+  }
+ ],
+ "L12": [
+  {
+   "text": "Thank",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "you!",
+   "start": 0.33,
+   "end": 0.69
+  },
+  {
+   "text": "I",
+   "start": 0.7,
+   "end": 0.79
+  },
+  {
+   "text": "worked",
+   "start": 1.08,
+   "end": 1.37
+  },
+  {
+   "text": "SO",
+   "start": 1.38,
+   "end": 1.89
+  },
+  {
+   "text": "hard",
+   "start": 1.9,
+   "end": 2.21
+  },
+  {
+   "text": "on",
+   "start": 2.22,
+   "end": 2.41
+  },
+  {
+   "text": "it!",
+   "start": 2.42,
+   "end": 2.8
+  }
+ ],
+ "L13": [
+  {
+   "text": "...Oops.",
+   "start": 0.24,
+   "end": 0.6
+  }
+ ],
+ "L14": [
+  {
+   "text": "BUSTED!",
+   "start": 0,
+   "end": 0.96
+  }
+ ],
+ "L15": [
+  {
+   "text": "Great.",
+   "start": 0.06,
+   "end": 0.87
+  },
+  {
+   "text": "Then",
+   "start": 0.88,
+   "end": 1.11
+  },
+  {
+   "text": "the",
+   "start": 1.12,
+   "end": 1.25
+  },
+  {
+   "text": "ARTIST",
+   "start": 1.26,
+   "end": 1.66
+  },
+  {
+   "text": "can",
+   "start": 1.67,
+   "end": 1.82
+  },
+  {
+   "text": "clean",
+   "start": 1.83,
+   "end": 2.1
+  },
+  {
+   "text": "it.",
+   "start": 2.11,
+   "end": 2.43
+  }
+ ],
+ "L16": [
+  {
+   "text": "...one",
+   "start": 0,
+   "end": 0.35
+  },
+  {
+   "text": "more.",
+   "start": 0.36,
+   "end": 0.73
+  }
+ ]
+}
