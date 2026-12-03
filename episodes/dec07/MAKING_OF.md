@@ -27,4 +27,4 @@ Voices about 1,000 credits (15 lines, one take each), music 900.
 - The music: it was asked for as instrumental; check there is no singing in it.
 
 ## Render
-Final frames and video rendered on the owner's Windows PC (owner, 3 Dec). `npm run frames -- dec07`, `npm run video -- dec07`.
+Rendered in the cloud (29 min frames + 5 min video): the owner was away from his PC and the PC could not send files back. `npm run frames -- dec07`, `npm run video -- dec07`.
