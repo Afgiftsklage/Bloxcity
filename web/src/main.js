@@ -10,7 +10,11 @@ const episode = await shotMods[`../../episodes/${ep}/shots.js`]();
 const timeline = (await tlMods[`../../episodes/${ep}/timeline.json`]()).default;
 const canvas = document.getElementById('c');
 const stage = await new Stage().init(canvas, episode.characters, episode.set);
-episode.setup?.(stage);
+// extra library GLBs for an episode: `export const props = { key: 'lib/prop_x.glb' }` -> stage.lib[key] (the GLB's root) and stage.lib[<node name>]; reset() restores them every frame
+if (episode.props) { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const gl = new GLTFLoader(); stage.lib ||= {};
+  for (const [key, file] of Object.entries(episode.props)) { const g = (await gl.loadAsync('/models/' + file)).scene; stage.scene.add(g); stage.lib[key] = g;
+    g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } if (o.name) stage.lib[o.name] = o; stage.rest.set(o, { p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), v: true }); }); } }
+await episode.setup?.(stage, THREE);
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
 

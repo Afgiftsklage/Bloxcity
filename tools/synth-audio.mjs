@@ -167,7 +167,9 @@ function fileMusic() {
   for (const ch of music) for (let i = 0; i < N; i++) ch[i] *= g;
 }
 
-for (const c of tl.cues) { const gen = SFX[c.sfx || c.name]; if (!gen) { console.warn('unknown sfx', c.name); continue; } put(sfx, gen(c), c.t, (c.gain ?? 1) * 0.8, c.pan ?? 0); }
+// a cue with `file` plays a recorded / generated effect from the episode folder (dec10: ElevenLabs sound effects), trimmed to `dur` s, normalised to peak 0.9
+for (const c of tl.cues) { if (c.file) { let x = decode(`${dir}/${c.file}`); if (c.from || c.dur) x = x.slice(Math.round((c.from ?? 0) * SR), c.dur ? Math.round(((c.from ?? 0) + c.dur) * SR) : undefined); let pk = 0; for (const v of x) pk = Math.max(pk, Math.abs(v)); x = x.map(v => v * 0.9 / (pk || 1)); const f = Math.min(x.length, Math.round(0.04 * SR)); for (let i = 0; i < f; i++) x[x.length - 1 - i] *= i / f; put(sfx, x, c.t, (c.gain ?? 1) * 0.8, c.pan ?? 0); continue; }
+  const gen = SFX[c.sfx || c.name]; if (!gen) { console.warn('unknown sfx', c.name); continue; } put(sfx, gen(c), c.t, (c.gain ?? 1) * 0.8, c.pan ?? 0); }
 
 // ------------------------------------------------------------------ voice track + ducking
 const voice = new Float32Array(N);

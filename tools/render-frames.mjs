@@ -12,7 +12,9 @@ const dir = `episodes/${ep}`, workers = +opt('workers', 3);
 const server = await createServer({ configFile: 'web/vite.config.js', server: { port: 5173, strictPort: false }, logLevel: 'error' });
 await server.listen(); const url = `http://localhost:${server.config.server.port}/?ep=${ep}`;
 const exe = process.env.CHROME_PATH || (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);   // pre-installed Chromium when the bundled one is missing
-const launch = () => chromium.launch({ executablePath: exe, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
+// BT_GPU=1 renders on the machine's real GPU (a desktop PC: many times faster); the default is software GL, which is what the cloud has
+const GL = process.env.BT_GPU ? ['--ignore-gpu-blocklist', '--enable-webgl', '--enable-gpu', '--use-angle=default'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'];
+const launch = () => chromium.launch({ executablePath: exe, headless: !process.env.BT_HEADED, args: [...GL, '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
 const browsers = [];
 async function openPage() {            // one browser process per worker: software GL is single-process, so this is what scales across cores
   const browser = await launch(); browsers.push(browser);

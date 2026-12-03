@@ -1,0 +1,14 @@
+{
+  "id": "dec10",
+  "title": "When your sister beats you at arm wrestling",
+  "fps": 30,
+  "style_note": "Wordless 13 s loop gag (genre test, 10 Dec). No lines: no voices.json / words.json. Music + two sound effects from ElevenLabs, the rest synthesised.",
+  "characters": {},
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs eleven_music_v2_5, 30 s, 120 bpm, first beat at 0.22 s (training-montage rock, instrumental)",
+    "level_db": -16,
+    "cues": { "pre": 6.22, "intro": 7.22, "montage": 0.22 }
+  },
+  "lines": []
+}
