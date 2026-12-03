@@ -92,7 +92,7 @@ export const VIEWS = {
       s.obj('ShopWindowBroken').visible = hit; s.obj('ShopWindowGlass').visible = !hit; life.townAmbient(s, t, { wind: 0.7 });
       // traffic
       life.drive(s.lib, 'Car', [[-40, 1.25], [30, 1.25]], life.travel(t, -3.2, 7.5, { accel: 1.5 }), t);
-      life.drive(s.lib, 'Bus', [[32, -1.25], [-40, -1.25]], life.travel(t, -1.0, 6.0, { accel: 1.5, stopAt: hit ? Math.min(72, life.travel(B, -1.0, 6.0, { accel: 1.5 }) + 7) : null }), t);
+      life.drive(s.lib, 'Bus', [[32, -1.25], [-60, -1.25]], life.travel(t, -6.5, 6.0, { accel: 1.5 }), t);        // passes before the window breaks
       // walkers (they stop and turn when the window breaks)
       const stopD = (v, t0) => life.travel(Math.min(t, B + 0.25), t0, v), walkOrStare = (ch, path, v, t0, gait, extra = {}) => { life.walk(ch, path, stopD(v, t0), t, { gait, moving: 1 - life.spring(t - B - 0.2, 0, 7) * 0 - (hit ? T.MathUtils.smoothstep(t, B, B + 0.4) : 0), ...extra });
         if (hit) { life.react(ch, t, B + 0.15 + ch.seed * 0.3, 'turn', { to: [shop[0], shop[2]] }); } };

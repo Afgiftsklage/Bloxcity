@@ -7,3 +7,4 @@ blender/*.blend1
 test.png
 episodes/*/out/*.mp4
 episodes/*/video.log
+.playwright-mcp/

@@ -145,6 +145,17 @@ Every episode must match these settings. The machine-readable copies live in `we
 - A character can hide under the blanket lump with only its legs showing: hide every mesh except the leg meshes each frame (`s.dotRest` in EP05).
 - New synthesised effects in `tools/synth-audio.mjs`: `blip` (8-bit coin) and `jingle` (loud 8-bit title fanfare).
 
+## EP06 — sister + cookie + 3 AM (Dec 2026)
+- Picked from the owner's YouTube Studio data (PUBLISHING.md): the sister/cookie rivalry and the 3 AM sneak are the two best patterns. 15 lines → 53.1 s, 37 shots.
+- Same recipe as EP04/EP05. The action is at the table: Bean at the left end, Dottie at the right end, so close-ups use `on:` shots and
+  the only full two-shot is a wide from z = 2.2 at 58° (a 9:16 frame is only ~0.85 m wide at 2 m with the default lens; use over-the-shoulder or wide for two characters 1.3 m apart).
+- Props in `setup()`: plate + crumbs, a standing note (`s.label` with a `draw` callback; two versions, the signed one shows from the reveal), coaster stack,
+  the coaster "cookie" (one copy per place it can be: table, plate, each hand, floor) and a marker. Bean's hand meshes get a cloned material that is tinted for the marker stains.
+- A prop held in the hand nearest the camera reads; the far hand hides behind the body. A rigid arm reaches the mouth at about `[110, -30, 0]`.
+- Close shots under the ceiling light clip faces and white props: `base()` lowers `toneMappingExposure` to 0.76× for those beats.
+- `script.json` lines accept `gain_db` (per-line trim) for one-word lines that land under −17 dBFS after the limiter.
+- Music: EP05's ElevenLabs cue reused (a new cue costs ~1500 credits and the monthly quota was nearly used); generate a fresh one when credits allow.
+
 ## EP07 — "When your sister…" Christmas episode (Dec 2026)
 - Format picked from `research/2026-12-overnight-findings.md` (idea 1). EP01 recipe (toy characters, cozy room at night, pitched-up voices, Mom catches them), **16 lines → 47.9 s, 36 shots**.
   The reasoning and the production log are in `episodes/ep07/MAKING_OF.md`.
@@ -187,3 +198,28 @@ Every episode must match these settings. The machine-readable copies live in `we
 - **Cameras:** `on:` cameras resolve at the shot start, so use `anchor:` when the character walks in. Adults: 1.5 m for a close-up. To see a crowd's faces, shoot from what they are looking at. Read prop positions from the GLB nodes before blocking.
 - `web/src/main.js` awaits `setup(stage, THREE)`. `tools/retime.mjs`: sfx `at` accepts `'w:word+0.3'`. `tools/synth-audio.mjs`: effects `buzz` (with `note`), `siren`, `powerdown`.
 - The town lint reports "camera inside TownFarMesh/TownHousesMesh" on every shot (merged meshes): ignore.
+
+## Voice-free videos: text cards and the music library (Dec 2026)
+Built for the December quick gags (15–30 s, no dialogue). Proven with `episodes/cardtest` (8.2 s render test, not an episode).
+- **No voices needed.** With no `lines` in `script.json` there is no `voices.json` / `words.json`; `npm run retime` times every beat by its `dur`. Skip `npm run voices` and `npm run captions`.
+- **Premise card for the whole video:** `"hook": { "text": "When … 🥶", "seconds": "all" }`. It does not fade at the end, so the loop point stays clean. Keep faces out of the top 20 % in every shot.
+- **Text cards** come from the shot file: a beat's `cards: [{ at, dur, text, style, x, y, size, rot, tail }]`. `at` is seconds into the beat (negative = before its end), `dur` defaults to the rest of the beat, `x` / `y` are per cent of the frame.
+
+  | style | Look | Use | Default place |
+  |---|---|---|---|
+  | `pop` | the spoken-caption look: white Fredoka Bold 136 px, black outline, spring pop-in; long text shrinks (min 70 px), `\n` breaks the line | a reaction word ("NOPE", "MY BLANKET?!") | centred at 68 % |
+  | `label` | white 54 px on a dark pill with a white border | a fact on screen ("FLOOR: -40°") | centred at 30 % |
+  | `bubble` | black 60 px in a white speech bubble; `tail: 'left' \| 'right' \| 'up' \| 'down'` points at the speaker | someone we cannot hear ("SCHOOL! NOW!") | centred at 30 % |
+
+  Reading time: 0.45 s + 0.22 s per word (a single pop word: 0.5 s). `npm run retime` lists every card and flags the ones that are up too briefly.
+  Cards must not give away the twist, the same rule as the captions. Emoji work (Noto Color Emoji).
+- **Music library:** `music/*.mp3` with `music/library.json` (prompt, tempo, bar length, section starts, where the ending is). In `script.json`:
+  `"music": { "level_db": -16, "cues": { "sneak": { "track": "christmas-comedy", "from": "sneak" }, "button": { "track": "christmas-comedy", "endAt": "end" } } }`.
+  `from` is seconds or a section name; `endAt: "end"` lands the track's own ending on the last frame; `fadeIn` / `fadeOut` (s) soften a switch; one video can mix tracks.
+  The older form (`"file": "audio/music_src.mp3"` with numeric cues) still works and gives the same result as before (EP08's bed rebuilds bit-identical).
+- **Level:** with no voice to duck under, music sits at **−16 dBFS RMS** (−24 with voices). `npm run check` then tests the bed (−20 … −12 dB RMS) and the peak instead of word margins.
+- **Cut on the beat:** make beat lengths multiples of the track's beat (0.5 s for the 120 bpm comedy cue) and every cut lands on a beat. `node tools/music-info.mjs music/<file>.mp3 [--beats]` prints tempo, the beat grid, loudness per second and where the sound ends.
+- **New cues:** ElevenLabs `eleven_music_v2_5`, one take, came to about 900 credits for a 2-minute cue. Checking a cue for vocals with a transcription pass cost another 660 credits per cue, so only do that when the prompt risks lyrics.
+  Sections were picked from loudness and spectrum per bar; the owner approved the sound of the test clip on 2026-12-01, so both cues are cleared for reuse.
+- New synthesised effects: `alarm`, `freeze`, `clink`, `shiver`, `glide`, `slip`, `slurp`.
+- A character can lie on a bed: `ch.at(x, zFeet, yaw, y)` then `ch.group.rotation.x = -Math.PI / 2` (head toward −z). Scale the `Duvet` / `DuvetFold` props in y to cover the body.
