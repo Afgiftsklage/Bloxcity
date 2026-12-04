@@ -9,7 +9,7 @@ Every episode must match these settings. The machine-readable copies live in `we
 | Canvas | 1080 × 1920 (9:16), 30 fps |
 | Length | ~60 s (EP01: 57.6 s) |
 | Cuts | hard cuts only, every 1–2 s (target 1.5 s), snapped to word starts; no dissolves |
-| Structure | hook in the first 2 s → escalation → twist/reveal → button that loops back to the hook |
+| Structure | hook in the first 2 s → escalation → **mid-video re-hook at ~45-55 %** → twist/reveal → button that loops back to the hook |
 | Characters | blocky avatars, cylinder head, 2D face decal; original designs (no third-party names, logos or assets) |
 
 ## 1. Blender (headless) — `blender/build_assets.py`
@@ -77,6 +77,15 @@ Every episode must match these settings. The machine-readable copies live in `we
   centred at **68 %** of the height, spring pop-in (scale 0.55 → 1 in ~8 frames).
   A word disappears 250 ms after it was spoken, so silent beats stay caption-free.
 - Encode: H.264, **CRF 12**, yuv420p, BT.709, PNG intermediate frames, AAC 320 kb/s.
+
+## Mid-video re-hook (owner rule, 2026-12-04)
+Viewers decide a second time around the middle. Every Short over ~20 s plants a **second hook between 45 % and 55 % of its length**
+(at ~20-27 s in a 45-55 s sister Short; at ~50-75 s in a 100-150 s "In this world" Short):
+- a **contradiction** of what we just learned (the sister who "never lies" is caught lying; the rule suddenly doesn't work on Mom), or
+- a spoken or shown **open question** that only the ending answers ("…so why was the cookie jar still full?").
+Rules: it must come from the story (no "wait for it", no on-screen "PART 2"), it must not give away the twist, and it gets its own shot plus a sting or music change.
+It is on top of "something new every 8-10 s", not instead of it. Mark it in the script as `[REHOOK]` and check it on the contact sheet.
+Wordless 10-15 s gag loops are exempt. Source: owner OK on 2026-12-04 after the razvanpb "hook script" prompt (second hook at 40-60 s of a long video, scaled down to Shorts).
 
 ## Episode workflow
 0. **Title first** → pick the title format from [PUBLISHING.md](PUBLISHING.md) (relatable POV / "When your…", or an "In this world" rule) and make sure the story delivers it.

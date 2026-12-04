@@ -144,6 +144,19 @@ What their hits share:
 Story ideas that fit these patterns: "My sister SAVED me from the thing under the bunk bed", "When Mom is home in 5 minutes and the vase is broken",
 "Every night my sister's door opened a little WIDER". Alternate two shapes: sister as rival (cookies, blame) and sister as rescuer.
 
+## Long-form: search titles, clip hooks and a weekly search video (owner rules, 2026-12-04)
+Shorts are found in the feed; long videos are found in **search** and suggested videos, and only long-form watch hours count toward YPP
+(Shorts-feed hours do not). So every long video (compilations included) is packaged for search:
+1. **Searchable title.** Lead with the words a viewer types, then the hook: `Funny Sister Stories 😭 | When Your Sister Blames You For EVERYTHING (Animated Compilation)`.
+   Use 1-2 phrases taken from YouTube's search autocomplete (check in the Claude app's built-in browser; the cloud is blocked from YouTube), plus `animated` / `animation` and `compilation`.
+   A **question title** is allowed when it is what people type ("Why does my sister always blame me?"). Still no "Roblox" or other brands. Keep the 3-title A/B test (Test & Compare) and make at least one of the 3 the plain search phrase.
+2. **One-line hook before each clip.** Each segment opens with a 2-3 s spoken or on-screen line that sets up the next story without the twist
+   ("Next: she ate Mom's SECRET chocolate… and blamed the dog."). It replaces a bare story label. The opener of the whole video is the strongest Short, with its premise in the first 5 s and matching the thumbnail.
+3. **One search-targeted long video a week, every Wednesday 16:00** (the weekly compilation slot from the monetization plan: Dec 9, 16, 23, then Dec 26 Christmas special).
+   Each week picks one search phrase and builds the compilation around it (only Shorts that fit the phrase, opener first). Planned topics are in `research/dec-calendar/CALENDAR.md` ("Weekly long video").
+4. Every long video goes in a playlist and becomes the Related video on its Shorts (see the monetization notes).
+The owner's YouTube metadata rule (tags in the title, empty description) still applies; the search words therefore live in the title.
+
 ## Title rules
 1. **Lead with a relatable situation**, in this order of preference: `POV: you …` → `When your sister/brother/mom …` → `In this world/town, <one rule>` → `He/She …` story line.
 2. Keep it short: ≤ 8 words before the emoji is the sweet spot (≤ 6 words: median 25K vs 15K for longer titles).
