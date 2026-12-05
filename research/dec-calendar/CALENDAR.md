@@ -11,6 +11,16 @@ Viewable page: https://claude.ai/artifact/86MX2xEksj2C3NSESYRyht (private to the
 - Dropped: the title card, cookie/cake repeats (the Santa's-cookies sequel), all snow/weather ideas and the new sets they needed (snow street, fireplace, attic, sky). Only existing sets: bedroom, kitchen, living room with tree, street.
 - Voices: ElevenLabs Creator, 121,905 credits until ~1 Jan 2027.
 
+## Weekly long video (owner rule, 2026-12-04): Wednesdays 16:00, search-targeted
+Rules in PUBLISHING.md ("Long-form: search titles…"). One long 16:9 video a week, on Wednesday, so it never competes with the Shorts bookings (the Shorts slots stay 16:00 and 19:30 on YouTube Shorts; long-form is a separate shelf). Check each phrase in YouTube autocomplete before the title is final.
+
+| Date | Search phrase (to verify) | Working title | Clips |
+|---|---|---|---|
+| Wed 9 Dec | funny sister stories / sister blames me | Funny Sister Stories 😭 \| When Your Sister Blames You For EVERYTHING (Animated Compilation) | Opener: cookies or blames hit; then secret chocolate, secret ice cream, story worse (public by then), cat haircut, gems if public |
+| Wed 16 Dec | christmas animation / christmas stories for kids | Christmas Sister Stories 🎄😭 \| Funny Animated Christmas Compilation | Advent calendar, broken ornament, Christmas-object sister Shorts from Dec 3-15 |
+| Wed 23 Dec | in this town scary stories / monster stories animated | In This Town… 😨 Scary Animated Stories (Compilation) | Bell, present with no name, words run out, gravity, mom-voice monster |
+| Sat 26 Dec | christmas compilation | All-Christmas compilation (already planned) | All Christmas Shorts of December |
+
 ## Calendar
 
 | Date | Slot | Category | Test | Title | Hook (includes the twist: keep it out of captions) | Format | Voice | Set | Why |
