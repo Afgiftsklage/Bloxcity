@@ -25,6 +25,7 @@ if (opt('still') !== undefined) {
   const out = opt('out', `${dir}/out/still_${opt('still')}.png`); await renderStill({ composition, serveUrl, inputProps, frame: +opt('still'), output: out, ...common }); console.log('wrote', out);
 } else {
   const out = `${dir}/out/${ep}${opt('from') !== undefined ? '_preview' : ''}.mp4`, t0 = Date.now(); let last = 0;
+  if (fs.existsSync(out)) { const keep = out.replace(/\.mp4$/, `.prev-${new Date(fs.statSync(out).mtimeMs).toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-')}.mp4`); fs.renameSync(out, keep); console.log('kept the previous render as', keep); }   // never overwrite a good render with a bad one
   await renderMedia({ composition, serveUrl, inputProps, codec: 'h264', crf: 12, pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'png', audioCodec: 'aac', audioBitrate: '320k', outputLocation: out, concurrency: +opt('concurrency', 1),   // 1: parallel tabs left black fragments in ~1 frame in 400 (found on the kitchen episode)
    
     frameRange: opt('from') !== undefined ? [+opt('from'), +opt('to')] : null, ...common,

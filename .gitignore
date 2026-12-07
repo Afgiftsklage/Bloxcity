@@ -8,3 +8,6 @@ test.png
 episodes/*/out/*.mp4
 episodes/*/video.log
 .playwright-mcp/
+episodes/*/STOP
+episodes/*/overlaps.json
+episodes/*/out/framecheck/

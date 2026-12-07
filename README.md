@@ -31,9 +31,12 @@ npm run voices -- ep01         # after the raw ElevenLabs takes are in episodes/
 npm run captions -- ep01
 npm run retime -- ep01
 npm run audio -- ep01 && npm run check -- ep01
+npm run preflight -- ep01      # before the voices: times the script, flags a slow hook / long lines / missing re-hook
 npm run contact -- ep01        # review episodes/ep01/contact_sheet.jpg, fix flagged shots
-npm run frames -- ep01
-npm run video -- ep01          # -> episodes/ep01/out/ep01.mp4
+npm run overlaps -- ep01       # hands or props inside a body, on every 2nd frame
+npm run frames -- ep01         # on the PC: tools/pc-check.ps1 first, then add --status <file.json> (STOP file pauses)
+npm run video -- ep01          # -> episodes/ep01/out/ep01.mp4 (an older render is kept, not overwritten)
+npm run framecheck -- episodes/ep01/out/ep01.mp4 --ref <best Short>.mp4   # one-frame pops, freezes, camera motion
 ```
 Preview and scrub in a browser: `npm run dev`, then open http://localhost:5173/?preview&ep=ep01 (add `&fast` to skip AO/DOF).
 

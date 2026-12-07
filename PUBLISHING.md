@@ -218,6 +218,19 @@ Export or paste stayed to watch, avg view duration, avg % viewed, engaged views,
 
 Before avg viewed arrives, score from the swipe gate alone and mark the row "early".
 
+**Post-mortem order** (from the Afgiftsklage pipeline, 7 Dec; fix the first thing that fails and stop there):
+1. Low stayed-to-watch → a hook problem. Nothing further down matters yet.
+2. Good hook, low % viewed → the middle sagged: look for long lines and still frames (`framecheck` MOTION, `preflight`).
+3. Good reach, few shares → is there a person to send it to? (a named habit: "the sister who always eats the last slice").
+4. Good reach and shares, few subs → the channel page or playlists, not the hook.
+5. Posting time last.
+
+Also note each Short's **outlier multiple**: its views ÷ the median views of our Shorts at the same age. It separates a real hit from a normal day.
+With fewer than ~10 Shorts in a group (sister, town, wordless), say "no pattern yet". Read at the same ages (+3 h, +24 h, +72 h), tag one variable
+per Short (opening type, ending type), and write the decision rule before a test ("no recipe change until 6-8 Shorts per version").
+Most "boost after posting" tricks (self-likes, planted comments, commenting on other channels) don't touch what ranks a Short; skip them,
+all the more on a kids' channel. Comment replies stay with Cadence.
+
 **Windsor trial limits** (as of 2026-12-01): only the last 30 days of history, and no forced refresh. Pulls can time out after 60 s;
 repeating the same call picks up the same pull. To keep data older than 30 days, it has to be written into this table before it ages out.
 

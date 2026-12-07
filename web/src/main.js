@@ -61,11 +61,55 @@ function lint(f) {
     const hit = ray.intersectObjects(solids, false).find(x => { let own = false; x.object.traverseAncestors(a => { if (a === c.group) own = true; }); return !own || /Arm|Hand/.test(x.object.name); });
     if (hit) issues.push(`${n} face blocked by ${hit.object.name}`);
   }
-  return issues;
+  return issues.concat(overlaps(solids));
 }
 const rad = d => d * Math.PI / 180;
 
+// Hand / prop overlap check (from the Afgiftsklage pipeline, where a hand went through the phone in every pose until a
+// collision check was added). Oriented boxes in each mesh's own space, so rotated arms and props are tested properly:
+//   a hand inside a prop (hand through the phone / present / remote), a prop or a hand inside a head, a prop inside a body.
+// Boxes are shrunk a little, so touching (a hand on the side of a present) passes and only real overlaps are listed.
+const _m4 = new THREE.Matrix4(), _lp = new V();
+function inside(mesh, pw, k) {
+  const g = mesh.geometry; if (!g || mesh.isInstancedMesh) return false; if (!g.boundingBox) g.computeBoundingBox();
+  const b = g.boundingBox; _lp.copy(pw).applyMatrix4(_m4.copy(mesh.matrixWorld).invert());
+  for (const a of ['x', 'y', 'z']) { const c = (b.min[a] + b.max[a]) / 2, h = (b.max[a] - b.min[a]) / 2 * k; if (!(Math.abs(_lp[a] - c) < h)) return false; }
+  return true;
+}
+function points(mesh, k) {     // the box centre and its 8 corners pulled toward the centre by k, in world space
+  const g = mesh.geometry; if (!g.boundingBox) g.computeBoundingBox();
+  const b = g.boundingBox, c = b.getCenter(new V()), h = b.getSize(new V()).multiplyScalar(k / 2), out = [c.clone().applyMatrix4(mesh.matrixWorld)];
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) out.push(new V(c.x + sx * h.x, c.y + sy * h.y, c.z + sz * h.z).applyMatrix4(mesh.matrixWorld));
+  return out;
+}
+const label = o => { for (let a = o; a; a = a.parent) if (a.name && a.name !== 'Scene') return a.name;
+  const d = new THREE.Box3().setFromObject(o).getSize(new V()); return `prop ${[d.x, d.y, d.z].map(v => Math.round(v * 100)).join('x')} cm`; };
+function overlaps(solids) {
+  const issues = [], body = new Set(), parts = [];
+  for (const [n, c] of Object.entries(stage.chars)) {
+    if (!solids.some(o => c.rest.has(o))) continue;                     // hidden character
+    for (const o of c.rest.keys()) if (o.isMesh) body.add(o);
+    const g = name => { const o = c.group.getObjectByName(name); return o && o.isMesh && c.rest.has(o) ? o : null; };
+    parts.push({ n, c, head: g('HeadMesh'), torso: g('TorsoMesh'), hands: [g('LeftHand'), g('RightHand')].filter(Boolean) });
+  }
+  const box = new THREE.Box3(), size = new V();
+  const solid = m => [].concat(m).every(x => !x.transparent || x.opacity > 0.9);   // smoke puffs, glows and beams pass through things on purpose
+  const props = solids.filter(o => !body.has(o) && o.name !== 'FaceDecal' && o.geometry && solid(o.material) && (box.setFromObject(o).getSize(size).length(), size.length() < 0.6 && size.length() > 0.08));   // props (phone, remote, present), not the set; crumbs and shards skipped
+  for (const P of parts) {
+    const handPts = P.hands.map(h => ({ h, p: points(h, 0)[0] }));
+    for (const pr of props) {
+      let onHead = false; pr.traverseAncestors(a => { if (a === P.c.head) onHead = true; });     // hats, frosting: meant to sit on the head
+      for (const { h, p } of handPts) if (inside(pr, p, 0.85)) issues.push(`${P.n} ${h.name === 'LeftHand' ? 'left' : 'right'} hand inside ${label(pr)}`);
+      if (!onHead && P.head && points(pr, 0.7).some(q => inside(P.head, q, 0.9))) issues.push(`${label(pr)} inside ${P.n}'s head`);
+      if (P.torso && inside(P.torso, points(pr, 0)[0], 0.9)) issues.push(`${label(pr)} inside ${P.n}'s body`);
+    }
+    for (const Q of parts) if (Q.head) for (const { h, p } of handPts) if (inside(Q.head, p, 0.95)) issues.push(`${P.n} ${h.name === 'LeftHand' ? 'left' : 'right'} hand inside ${Q === P ? 'own' : Q.n + "'s"} head`);
+  }
+  return issues;
+}
+
 window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint,
+  overlapCheck: f => { setFrame(f); stage.scene.updateMatrixWorld(true); const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible) { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } }); return overlaps(solids); },
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };
 
