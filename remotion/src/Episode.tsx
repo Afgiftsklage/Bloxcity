@@ -45,6 +45,19 @@ const Hook: React.FC<{ text: string; frames: number }> = ({ text, frames }) => {
   );
 };
 
+// Optional series tag (script.json "series": { "name": "Sister Stories", "no": 14 }), Mads 2026-12-07: a small corner pill like an episode number,
+// up for the whole video and never moving (text moves less than the picture). Top-left, below the app's top bar, clear of faces' usual spot.
+export const SERIES = { top: '10.5%', left: '5%', fontSize: 38 };
+const SeriesTag: React.FC<{ name: string; no?: number }> = ({ name, no }) => (
+  <AbsoluteFill>
+    <div style={{ position: 'absolute', top: SERIES.top, left: SERIES.left, display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(16,20,34,0.72)', color: '#fff',
+      borderRadius: 999, padding: '10px 24px 10px 12px', border: '3px solid rgba(255,255,255,0.85)', fontFamily: FONT, fontWeight: 700, fontSize: SERIES.fontSize, lineHeight: 1 }}>
+      {no != null ? <span style={{ background: '#ffcf3f', color: '#111', borderRadius: 999, padding: '6px 14px' }}>#{no}</span> : null}
+      <span>{name}</span>
+    </div>
+  </AbsoluteFill>
+);
+
 // Text cards (voice-free gags, Dec 2026): a beat's `cards` in shots.js -> timeline.cards = [{ text, style, start, end, x, y, size, rot, tail }]
 //   pop    = the spoken-caption look (big white Fredoka, black outline) for a word or a short phrase; "\n" breaks the line
 //   label  = small dark pill for a fact on screen ("FLOOR: -40°")
@@ -88,6 +101,7 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
         </Sequence>
       ))}
       {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps) >= timeline.frames ? 1e9 : Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
+      {timeline.series?.name ? <SeriesTag name={timeline.series.name} no={timeline.series.no} /> : null}
       {(timeline.cards ?? []).map((c: any, i: number) => { const from = Math.round(c.start * fps), dur = Math.max(2, Math.round(c.end * fps) - from);
         return <Sequence key={'card' + i} from={from} durationInFrames={dur}><Card card={c} frames={dur} /></Sequence>; })}
       {pages.map((p, i) => {

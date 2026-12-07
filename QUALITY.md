@@ -131,12 +131,26 @@ silhouettes pop in the dark room. If colours look off under ACES, test Khronos P
 - PC briefs must be self-contained (the PC can't read project memory): paths, rules, checks and the stop rule go in the brief itself.
 - ElevenLabs credits are one pool for both channels: check the balance before a batch of voices or a music cue.
 
+**Endings, CTA wording, series tag, AI label (Mads, 2026-12-07).**
+- **One CTA wording for both platforms:** say **"Follow for more!"** (the same Short goes to YouTube and Instagram; "follow" is understood on
+  YouTube, "subscribe" is wrong on Instagram). On-screen CTA text uses the same words. Don't say "subscribe" any more.
+- **Send line vs follow test (approved):** alternate the ending. Version A = the spoken "Follow for more!" as now. Version B = a spoken send line
+  that names the episode's habit as a person ("Send this to the sister who always eats the last slice"), with "Follow for more!" as quiet on-screen
+  text under it in the last 1.5 s (still a follow CTA on every Short, so the owner rule holds). Never two spoken asks in a row. Tag each Short
+  `ending: follow` or `ending: send` in its publish.md and the results table; compare shares per 1,000 views and subs gained per 1,000 views at +72 h;
+  decide after 6-8 Shorts per version, not before. Don't change the premise type at the same time (a Christmas Short and a new ending in one Short can't be separated).
+- **Series tag (approved, opt-in per episode):** `script.json` → `"series": { "name": "Sister Stories", "no": 14 }` draws a small pill at the top left
+  (yellow `#14` + the series name) for the whole video, like an episode number. It's a corner marker, not a title card: no premise text in it.
+  Number = the Short's place in its series in posting order; note it in the results table so the next thread continues the count.
+  Series names: "Sister Stories" (When your sister…), "In This Town" (town Shorts). Preview: project files `afgiftsklage-lessons/series-tag-preview.jpg`.
+- **No AI label** on screen or in captions (Mads' decision; the cartoon voices are not realistic). Revisit only if a platform asks for one.
+
 **Preflight before voicing.** Write **3 hooks** in 3 different shapes (cold open mid-action, a stake first, the familiar person: "the sister who
 always..."). Score each 0-2 on: the stake in the first 4 words · one concrete thing (the LAST slice, a million gems) · something at stake for a kid ·
 talks to one viewer · said in 2.5 s or less. Drop any with a greeting, "wait for it", "in this video", or a setup that turns out to be a dream or a joke.
 The score only removes weak hooks; it can't predict a hit (the method's own author measured almost coin-flip accuracy on real hooks).
 Then `npm run preflight -- <ep>` estimates every line from our voices' measured speed and flags a hook over 3 s, a line over 4 s, a premise
-later than 4 s, a missing `[REHOOK]` or one outside 45-55 %, and a missing follow/subscribe ending. Fix length by cutting words, never by speeding up the voice.
+later than 4 s, a missing `[REHOOK]` or one outside 45-55 %, and a missing follow ending (a spoken send line with the follow as on-screen text counts). Fix length by cutting words, never by speeding up the voice.
 Test each line for a 10-year-old: if they would ask "what does that mean?", rewrite it.
 
 ## Episode workflow

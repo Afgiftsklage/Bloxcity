@@ -237,6 +237,7 @@ repeating the same call picks up the same pull. To keep data older than 30 days,
 ## publish.md template
 ```
 # EPxx — <working title>
+Test tags: ending: follow | send · series: <name> #<no> (QUALITY.md, "Endings, CTA wording, series tag")
 ## Titles (best first)
 1. …
 2. …
