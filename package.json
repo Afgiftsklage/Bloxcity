@@ -12,7 +12,10 @@
     "contact": "node tools/render-frames.mjs --contact",
     "frames": "node tools/render-frames.mjs",
     "video": "node tools/render-video.mjs",
-    "check": "node tools/check-mix.mjs"
+    "check": "node tools/check-mix.mjs",
+    "overlaps": "node tools/render-frames.mjs --overlaps",
+    "framecheck": "python3 -I tools/framecheck.py",
+    "preflight": "node tools/preflight.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.290",

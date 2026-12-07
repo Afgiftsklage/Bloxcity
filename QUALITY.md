@@ -87,17 +87,86 @@ Rules: it must come from the story (no "wait for it", no on-screen "PART 2"), it
 It is on top of "something new every 8-10 s", not instead of it. Mark it in the script as `[REHOOK]` and check it on the contact sheet.
 Wordless 10-15 s gag loops are exempt. Source: owner OK on 2026-12-04 after the razvanpb "hook script" prompt (second hook at 40-60 s of a long video, scaled down to Shorts).
 
+## Checks and craft rules from the Afgiftsklage pipeline (2026-12-07)
+Mads' other channel (Afgiftsklage, same PC, same ElevenLabs pool, same Cadence) found these the hard way. Source: its lessons doc
+for Bloxcity (7 Dec) and the public repo `Afgiftsklage/afgiftsklage-media`. Only what fits our rules is here; the open questions are in the PR that added this.
+
+**Frame-to-frame check (every final).** One watch-through and a contact sheet missed broken frames there (half a bus missing, people
+through walls, jitter). `tools/framecheck.py` compares every frame with its neighbours on a 9 × 16 grid and lists one-frame pops (BROKEN),
+hitches (JUMP), doubled frames (FREEZE), stuck renders (HOLD) and black frames, grouped into events with one strip each. On a finished MP4
+it ignores the caption band (a new caption word is not a glitch). Expect lip-sync, fast arm snaps and same-character punch-ins in the list:
+the tool finds candidates, a person decides. Reference run on the chocolate Short: 16 events, mostly arm snaps and a flickering beam at 31-32 s.
+
+**Hand and prop overlap check.** Their figure held a phone with the hand through it in every pose until a box test was added.
+`BT.lint` (contact sheet) and `npm run overlaps` now test, in each mesh's own rotated box: a hand inside a prop (phone, remote, present),
+a prop or a hand inside a head, a prop inside a body. Touching passes; props under 8 cm (crumbs, shards) and see-through effects (smoke, glow)
+are skipped. First runs: EP09 flags Mom's raised hand inside her head (shot 38), dec02c a hand inside Bean's head for one frame (shot 24),
+dec09b passes.
+
+**Calm camera: one subject, one move per shot.** Their owner (7 Dec): "the camera moves a bit too much... which can confuse the viewer".
+Our cuts every 1-2 s already carry the energy, so inside a shot:
+- the shot holds one subject and makes at most **one** move: the default push-in, or a reveal, or a follow; otherwise only the handheld drift;
+- at most **one whip pan per video**, no orbit around a character, and a focus pull counts as the move;
+- each new shot starts with its subject where the eye was at the end of the last one.
+Measure it: `framecheck` prints MOTION (mean change inside shots). With `--ref` it compares with the best Short and says
+"CALM THE CAMERA" above 1.5×. Measured: chocolate 2.55 (the reference), story-worse 3.24, bell town 1.90.
+
+**Animation craft that transfers 1:1 to our three.js pipeline:** every move starts on a word cue (we have word timings); nothing moves at constant
+speed (ease in and out); anticipation → action → small reaction (a felt, not seen, shake that dies in ~0.25 s); stagger anything plural by
+0.09-0.27 s (crowds, presents, gems); light is an actor (a lamp blinks once before a reveal); captions pop once and stand still.
+
+**Vinyl-toy look (to test, not adopted).** Their look test got most of its lift from real materials and a key + rim light on the models they
+already had. Our sets already use Poly Haven PBR textures and an HDRI; the characters are still flat colours. Try on one shot first and put the frame
+next to the chocolate Short: character material roughness ~0.35-0.5 with slight variation (never uniform), metalness ~0, keep the cool rim so
+silhouettes pop in the dark room. If colours look off under ACES, test Khronos PBR Neutral tone mapping. Check every new HDRI for logos or billboards
+(no brands rule). Poly Haven is CC0: no account, no credit needed.
+
+**Shared render PC.** The PC also runs Afgiftsklage's Blender queue (Cycles jobs of 40-90 h on weekdays, nights included).
+- Before a render: `powershell -ExecutionPolicy Bypass -File tools\pc-check.ps1` (read-only). WAIT = ask Mads; never stop his jobs.
+- Wallpaper Engine and Medal take ~11-25 % of the GPU and restart at login: ask Mads to close them for a long render.
+- `npm run frames -- <ep> --status <OneDrive folder>\bloxcity-status.json` writes progress every ~2 min (job, stage, done/total, ETA)
+  so Mads can see if it stopped. A file named `STOP` in the episode folder (or next to the status file) pauses it after the current frames;
+  delete it and run the same command to resume (finished frames are skipped).
+- A driver install can crash a running render: only between jobs. Never overwrite an earlier render (render-video keeps the old MP4).
+- PC briefs must be self-contained (the PC can't read project memory): paths, rules, checks and the stop rule go in the brief itself.
+- ElevenLabs credits are one pool for both channels: check the balance before a batch of voices or a music cue.
+
+**Endings, CTA wording, series tag, AI label (Mads, 2026-12-07).**
+- **One CTA wording for both platforms:** say **"Follow for more!"** (the same Short goes to YouTube and Instagram; "follow" is understood on
+  YouTube, "subscribe" is wrong on Instagram). On-screen CTA text uses the same words. Don't say "subscribe" any more.
+- **Send line vs follow test (approved):** alternate the ending. Version A = the spoken "Follow for more!" as now. Version B = a spoken send line
+  that names the episode's habit as a person ("Send this to the sister who always eats the last slice"), with "Follow for more!" as quiet on-screen
+  text under it in the last 1.5 s (still a follow CTA on every Short, so the owner rule holds). Never two spoken asks in a row. Tag each Short
+  `ending: follow` or `ending: send` in its publish.md and the results table; compare shares per 1,000 views and subs gained per 1,000 views at +72 h;
+  decide after 6-8 Shorts per version, not before. Don't change the premise type at the same time (a Christmas Short and a new ending in one Short can't be separated).
+- **Series tag (approved, opt-in per episode):** `script.json` → `"series": { "name": "Sister Stories", "no": 14 }` draws a small pill at the top left
+  (yellow `#14` + the series name) for the whole video, like an episode number. It's a corner marker, not a title card: no premise text in it.
+  Number = the Short's place in its series in posting order; note it in the results table so the next thread continues the count.
+  Series names: "Sister Stories" (When your sister…), "In This Town" (town Shorts). Preview: project files `afgiftsklage-lessons/series-tag-preview.jpg`.
+- **No AI label** on screen or in captions (Mads' decision; the cartoon voices are not realistic). Revisit only if a platform asks for one.
+
+**Preflight before voicing.** Write **3 hooks** in 3 different shapes (cold open mid-action, a stake first, the familiar person: "the sister who
+always..."). Score each 0-2 on: the stake in the first 4 words · one concrete thing (the LAST slice, a million gems) · something at stake for a kid ·
+talks to one viewer · said in 2.5 s or less. Drop any with a greeting, "wait for it", "in this video", or a setup that turns out to be a dream or a joke.
+The score only removes weak hooks; it can't predict a hit (the method's own author measured almost coin-flip accuracy on real hooks).
+Then `npm run preflight -- <ep>` estimates every line from our voices' measured speed and flags a hook over 3 s, a line over 4 s, a premise
+later than 4 s, a missing `[REHOOK]` or one outside 45-55 %, and a missing follow ending (a spoken send line with the follow as on-screen text counts). Fix length by cutting words, never by speeding up the voice.
+Test each line for a 10-year-old: if they would ask "what does that mean?", rewrite it.
+
 ## Episode workflow
 0. **Title first** → pick the title format from [PUBLISHING.md](PUBLISHING.md) (relatable POV / "When your…", or an "In this world" rule) and make sure the story delivers it.
 1. **Script** → `episodes/<ep>/script.json` (lines, speaker, TTS text with tags, caption text).
+   **Preflight before any voice credits** → hook score by hand + `npm run preflight -- <ep>` (see "Preflight" below).
 2. **Voices** → ElevenLabs, one take per line → `voices_raw/` → `npm run voices -- <ep>` → `npm run captions -- <ep>`.
 3. **Retime** → `npm run retime -- <ep>` fits every beat and cut to the real voice lengths (prints any shot outside 1–2 s).
 4. **Audio** → `npm run audio -- <ep>` then `npm run check -- <ep>` (must print `MIX CHECK PASSED`).
 5. **Contact sheet** → `npm run contact -- <ep>`: one still per shot + framing lint. Fix every flagged shot
-   (camera inside objects, arms covering faces, characters cut off) **before** the full render.
-6. **Frames** → `npm run frames -- <ep>`.
-7. **Video** → `npm run video -- <ep>` → `episodes/<ep>/out/<ep>.mp4`.
-8. **Final check** → still frames across the video (captions, framing) + the mix check, then deliver the MP4.
+   (camera inside objects, arms covering faces, characters cut off, hands or props inside a body) **before** the full render.
+   Then `npm run overlaps -- <ep>`: the same hand/prop test on every 2nd frame, so a pose between keyframes can't slip through.
+6. **Frames** → `npm run frames -- <ep>` (on the PC: run `tools/pc-check.ps1` first and add `--status`, see "Shared render PC").
+7. **Video** → `npm run video -- <ep>` → `episodes/<ep>/out/<ep>.mp4` (an older render is kept as `<ep>.prev-<date>.mp4`, never overwritten).
+8. **Final check** → `npm run framecheck -- episodes/<ep>/out/<ep>.mp4 --ref <best Short>.mp4`, look at every strip it lists,
+   then still frames across the video (captions, framing) + the mix check, then deliver the MP4.
 9. **Publish** → `episodes/<ep>/publish.md` (titles, YouTube description + tags, Instagram caption + max 5 tags) per PUBLISHING.md; after posting, add the episode's views to the results table there.
 
 ## Character styles
