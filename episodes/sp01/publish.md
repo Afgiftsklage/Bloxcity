@@ -2,7 +2,7 @@
 Rules and data behind these choices: [PUBLISHING.md](../../PUBLISHING.md). How and why this episode was made: [MAKING_OF.md](MAKING_OF.md).
 
 Slot: **Tue 15 December 2026, 16:00 Copenhagen** (season plan: Ep 1 of 30, one a day; Movie 1 recut on Wed 30 Dec).
-Corner tag: "#1 Secret Puppy ⭐ 0/20". Ending: spoken "Follow for more!" (ending test tag: follow). No AI label.
+Corner tag: "#1 Secret Puppy ⭐ 0/20". Ending: no spoken CTA, it ends on the Duchess tease (Mads, 10 Dec: "dont end it on follow for more"). No AI label.
 Captions name the situation and stop before the dinner twist (the bark, the cloth, the hood).
 
 ## YouTube (owner rule 3 Dec: hashtags in the title, description left EMPTY)
