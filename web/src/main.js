@@ -14,6 +14,7 @@ if (episode.props) {                               // extra library GLBs (props/
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), gl = new GLTFLoader(); stage.lib = {};
   for (const p of episode.props) { const g = (await gl.loadAsync('/models/' + p.file)).scene; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); stage.lib[p.name] = g; stage.scene.add(g); }
 }
+stage.THREE = THREE;
 episode.setup?.(stage);
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
@@ -42,7 +43,7 @@ function setFrame(f) {
   const focusDist = typeof focusName === 'number' ? focusName : fp.distanceTo(stage.camera.position);
   return { shot, focusDist, focus: fp, res };
 }
-function renderFrame(f) { const info = setFrame(f); stage.render(info.focusDist, info.focus); return info; }
+function renderFrame(f) { const info = setFrame(f); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
 
 // automatic framing lint used by the contact sheet: camera inside the room / not inside objects, speaker's head in frame and not occluded
 function lint(f) {
