@@ -247,11 +247,12 @@ export const beats = [
       const shh = c.t < c.w('your'), boop = pulse(c.t, c.w('waffles'), 0.4);
       s.dottie.at(DB[0], DB[1], DF).pose(kneel(1, s.dottie)).pose({ armL: [shh ? 130 : 40, shh ? -10 : 14, 0], armR: [lerp(30, 62, boop), 10, 0], head: [6, 0, 6 * sin(c.T * 2)], torso: [10, 0, 0] })
         .expr(shh ? { eyes: 'wide', brows: 'worried', mouth: 'whisper', look: [0.2, -0.2] } : c.t > c.w('super') ? { eyes: 'squint', brows: 'worried', mouth: 'whisper' } : { eyes: 'happy', brows: 'raised', mouth: 'smile', blush: 0.4 });
-      pup(s.pup, c, { at: PUP_CLOSET, f: -63, k: 0.7, sit: 1, wag: 1.4, ears: 0.5, tilt: c.t > c.w('waffles') ? 18 : 0, pitch: 12, tongue: 1 });
+      const ease = smooth(seg(c.t, 0.15, 0.75));   // continue from the recap's last pose (no pop at the join)
+      pup(s.pup, c, { at: PUP_CLOSET, f: lerp(-100, -63, ease), k: 0.7, sit: 1, wag: 1 + 0.4 * ease, ears: lerp(0.7, 0.5, ease), tilt: c.t > c.w('waffles') ? 18 : lerp(14, 0, ease), pitch: 12 * ease, tongue: 1 });
     } },
   // 5 ─ YIP! Waffles barks right in her face
   { id: 'yip', dur: 0.85, music: 'stop',
-    shots: [{ ...pupCU, shake: 0.4 }],
+    shots: [{ ...pupCU, pos: [1.22, 0.36, -0.7], fov: 36, shake: 0.4 }],
     sfx: [{ at: 0.08, name: 'file', file: 'audio/sfx/bark1.mp3', gain: 0.9 }],
     act(s, c) {
       s.dottie.at(DB[0], DB[1], DF).pose(kneel(1, s.dottie)).pose({ armL: [60, 20, 0], armR: [60, 20, 0], torso: [-8, 0, 0] }).expr({ eyes: 'shock', brows: 'raised', mouth: 'o' });
@@ -311,7 +312,7 @@ export const beats = [
     } },
   // 11 ─ Mom (off): "Kids! DINNER!"  Dottie stuffs Waffles into her hood
   { id: 'dinner', line: 'L10', pad: [0.05, 0.45], cutAt: ['w:dinner-0.05'],
-    shots: [dotStandCU(faceTo(DB, BDOOR)), hoodSideCam],
+    shots: [{ ...dotStandCU(faceTo(DB, BDOOR)), fov: 34 }, hoodSideCam],
     sfx: [{ at: 'w:dinner+0.2', name: 'whoosh', gain: 0.5 }, { at: 'w:dinner+0.75', name: 'squish', gain: 0.4 }],
     act(s, c) {
       const d0 = c.w('dinner'), grab = smooth(seg(c.t, d0 - 0.05, d0 + 0.3)), over = easeInOut(seg(c.t, d0 + 0.3, d0 + 0.8)), f = lerp(faceTo(DB, BDOOR), DF, smooth(seg(c.t, d0 - 0.4, d0)));
@@ -380,7 +381,7 @@ export const beats = [
     } },
   // 17 ─ Bean: "My tummy doesn't BARK!"
   { id: 'notbark', line: 'L15', pad: [0.05, 0.15],
-    shots: [{ ...beanCU, shake: 0.15 }],
+    shots: [{ ...beanCU, fov: 34, shake: 0.15 }],
     sfx: [{ at: 'w:bark', name: 'tick', gain: 0.4 }],
     act(s, c) {
       s.bean.pose({ armL: [100, 30, 0], armR: [100, 30, 0], head: [6, 30, 0] }).expr({ eyes: 'angry', brows: 'angry', mouth: 'scream', look: [0.6, 0] });
@@ -421,7 +422,7 @@ export const beats = [
     } },
   // 21 ─ Mom lifts the cloth (music stops)... POV under the table: only Duchess, glaring
   { id: 'lift', dur: 1.7, music: 'stop', cutAt: [0.75],
-    shots: [{ ...momCam, focus: 'mom' }, povCam],
+    shots: [{ ...frontCam(MK, FMK, 1.9, 1.0, 0.8, 70, 46), focus: 'mom' }, povCam],
     sfx: [{ at: 0.1, name: 'slide', gain: 0.4 }, { at: 0.85, name: 'meow', gain: 0.6 }],
     act(s, c) {
       const lift = smooth(seg(c.t, 0.1, 0.6));
