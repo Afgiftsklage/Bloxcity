@@ -14,6 +14,7 @@ if (episode.props) {                               // extra library GLBs (props/
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), gl = new GLTFLoader(); stage.lib = {};
   for (const p of episode.props) { const g = (await gl.loadAsync('/models/' + p.file)).scene; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); stage.lib[p.name] = g; stage.scene.add(g); }
 }
+if (episode.locations) { const { initLocations } = await import('./locations.js'); await initLocations(stage, episode, THREE, Q); }   // several sets in one episode (locations.js)
 episode.setup?.(stage);
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
@@ -21,6 +22,7 @@ const fps = timeline.fps, V = THREE.Vector3;
 function runAct(t) {
   stage.reset();
   const bt = timeline.beats.find(b => t < b.end) || timeline.beats.at(-1), def = beatDefs[bt.id];
+  if (stage.setLocation) stage.setLocation(def.loc ?? episode.defaultLoc ?? Object.keys(stage.locs)[0]);
   const tl = t - bt.start, dur = bt.end - bt.start, f = Math.min(timeline.frames - 1, Math.max(0, Math.round(t * fps)));
   const level = n => timeline.mouth[n]?.[f] ?? 0;
   const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
@@ -47,7 +49,7 @@ function renderFrame(f) { const info = setFrame(f); stage.render(info.focusDist,
 // automatic framing lint used by the contact sheet: camera inside the room / not inside objects, speaker's head in frame and not occluded
 function lint(f) {
   const { shot, focus } = setFrame(f), cam = stage.camera, issues = [];
-  const p = cam.position, B = episode.set?.bounds ?? { x: [-2.33, 2.33], y: [0.08, 2.62], z: [-2.33, 2.33] };
+  const p = cam.position, B = stage.loc?.bounds ?? episode.set?.bounds ?? { x: [-2.33, 2.33], y: [0.08, 2.62], z: [-2.33, 2.33] };
   if (p.x < B.x[0] || p.x > B.x[1] || p.z < B.z[0] || p.z > B.z[1] || p.y < B.y[0] || p.y > B.y[1]) issues.push('camera outside the set');
   stage.scene.updateMatrixWorld(true);
   const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } });

@@ -1,0 +1,199 @@
+{
+  "id": "sp01",
+  "title": "When your sister hides a PUPPY in her closet",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Secret Puppy ⭐ 0/20",
+    "no": 1
+  },
+  "ending": "follow",
+  "style_note": "Secret Puppy season, Ep 1 (Tue 15 Dec 2026 16:00). RECAP SCENE (reused by every later episode): Bean's voice-over over Dottie finding Waffles under the snowy hedge, hiding him behind her back from Mom at the front door, and a push into her closet where Waffles peeks out. DAY 1: Bean catches her, she blackmails him (the remote Duchess broke). Dinner: Mom repeats NO PETS, Waffles barks under the tablecloth, Dottie blames Bean's tummy, Bean's real tummy gurgles, Mom lifts the cloth [REHOOK] and finds only Duchess; Waffles is in Dottie's hood. Bean is sent to his room; Mom hangs the gold-star chart: 20 stars and we'll talk about a pet (0/20). Tease: the cat saw everything. Follow for more! Bean narrates in first person (sister format), no title card.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music: new Secret Puppy series theme (playful tiptoe pizzicato), reused by every episode of the season. Not synthesised.",
+    "cues": {
+      "theme": 0,
+      "finale": {
+        "endAt": 84.99
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] my sister found a puppy in our yard.",
+      "caption": "My sister found a PUPPY in our yard."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[high voice] but mom says we can never have pets.",
+      "caption": "But Mom says we can NEVER have pets."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[high voice] so she hid it... in her closet.",
+      "caption": "So she hid it… in her CLOSET."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[whispers] [high voice] shh! your name is waffles. be super quiet.",
+      "caption": "Shh! Your name is WAFFLES. Be SUPER quiet."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[panicked whisper] [high voice] no! no barking!",
+      "caption": "No! NO barking!"
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[shocked] [high voice] dottie... is that a dog?!",
+      "caption": "Dottie… is that a DOG?!"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[threatening whisper] [high voice] tell mom, and i'll say you broke the remote.",
+      "caption": "Tell Mom, and I'll say YOU broke the remote."
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] that was duchess!",
+      "caption": "That was DUCHESS!"
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] mom doesn't know that.",
+      "caption": "Mom doesn't know that."
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[calling from downstairs] kids! dinner!",
+      "caption": "Kids! DINNER!"
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[firm] remember. no pets in this house. not even a fish.",
+      "caption": "Remember. NO pets in this house. Not even a FISH."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[sweetly] [high voice] of course, mommy. no pets.",
+      "caption": "Of course, Mommy. No pets."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[freezes] ...what was that?",
+      "caption": "…What was THAT?",
+      "note": "[REHOOK] music stops dead on the bark at dinner; Mom freezes: will she find the puppy?"
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[quickly] [high voice] bean's tummy. he's sooo hungry.",
+      "caption": "Bean's TUMMY. He's SO hungry."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] my tummy doesn't bark!",
+      "caption": "My tummy doesn't BARK!"
+    },
+    {
+      "id": "L16",
+      "speaker": "dottie",
+      "tts": "[innocent] [high voice] see? it's getting worse.",
+      "caption": "See? It's getting WORSE."
+    },
+    {
+      "id": "L17",
+      "speaker": "mom",
+      "tts": "[suspicious, slow] hmm. it came from under the table.",
+      "caption": "Hmm. It came from UNDER the table."
+    },
+    {
+      "id": "L18",
+      "speaker": "mom",
+      "tts": "[flat] it's just duchess.",
+      "caption": "It's just Duchess."
+    },
+    {
+      "id": "L19",
+      "speaker": "bean",
+      "tts": "[desperate] [high voice] no! dottie has a dog! on her lap!",
+      "caption": "No! Dottie has a DOG! On her LAP!"
+    },
+    {
+      "id": "L20",
+      "speaker": "dottie",
+      "tts": "[innocent] [high voice] what dog?",
+      "caption": "What dog?"
+    },
+    {
+      "id": "L21",
+      "speaker": "mom",
+      "tts": "[stern] blaming the cat? go to your room.",
+      "caption": "Blaming the CAT? Go to your ROOM.",
+      "note": "take came out without 'bean.' at the start; caption/tts match the take"
+    },
+    {
+      "id": "L22",
+      "speaker": "bean",
+      "tts": "[groans] [high voice] ugh! so unfair!",
+      "caption": "UGH! So UNFAIR!"
+    },
+    {
+      "id": "L23",
+      "speaker": "mom",
+      "tts": "[warm] dottie, sweetie. twenty gold stars... and we'll talk about a pet.",
+      "caption": "Dottie, sweetie. 20 gold stars… and we'll TALK about a pet."
+    },
+    {
+      "id": "L24",
+      "speaker": "dottie",
+      "tts": "[delighted gasp] [high voice] twenty stars? easy!",
+      "caption": "20 stars? EASY!"
+    },
+    {
+      "id": "L25",
+      "speaker": "bean",
+      "tts": "[ominous whisper] [high voice] but the cat... saw everything.",
+      "caption": "But the cat… saw EVERYTHING."
+    },
+    {
+      "id": "L26",
+      "speaker": "bean",
+      "tts": "[cheerful] [high voice] follow for more!",
+      "caption": "Follow for more!"
+    }
+  ]
+}
