@@ -72,6 +72,26 @@ const Card: React.FC<{ card: any; frames: number }> = ({ card, frames }) => {
   const box: React.CSSProperties = { position: 'absolute', left: `${card.x ?? 50}%`, top: `${card.y ?? d.y}%`, opacity: out,
     transform: `translate(-50%, -50%) rotate(${card.rot ?? 0}deg) scale(${0.55 + 0.45 * pop})`, fontFamily: FONT, fontWeight: 700, fontSize: size, lineHeight: 1.08, textAlign: 'center', whiteSpace: 'pre' };
   const body = lines.map((l, i) => <div key={i}>{l}</div>);
+  if ((card.style as string) === 'live') {          // dec14: the picture is someone's livestream: red LIVE pill, viewer count (can count up), @handle, chat lines, optional emoji flood
+    const sec = frame / fps, ui: React.CSSProperties = { fontFamily: FONT, fontWeight: 700, color: '#fff', lineHeight: 1 };
+    const cu = card.count ?? 0, n = typeof cu === 'number' ? cu : Math.round(cu.from + (cu.to - cu.from) * Math.min(1, Math.max(0, (sec - (cu.at ?? 0)) / (cu.dur ?? 1))) ** 2);
+    const jump = typeof cu === 'number' ? 0 : Math.max(0, 1 - Math.abs(sec - (cu.at ?? 0) - (cu.dur ?? 1)) * 4);
+    const chat = (card.chat ?? []).filter((m: any) => sec >= m.at).slice(-4);
+    const flood = card.flood ? Array.from({ length: 26 }, (_, i) => ({ i, t0: card.flood.at + i * (card.flood.dur ?? 1.2) / 26 })).filter(e => sec >= e.t0 && sec < e.t0 + 1.6) : [];
+    return <AbsoluteFill style={{ opacity: Math.min(1, frame / 2) }}>
+      <div style={{ position: 'absolute', top: '16.5%', left: '5%', display: 'flex', gap: 14, alignItems: 'center' }}>
+        <div style={{ ...ui, background: '#ff2a4a', borderRadius: 12, padding: '10px 20px', fontSize: 44, letterSpacing: 2, boxShadow: '0 4px 0 rgba(0,0,0,0.35)' }}>LIVE</div>
+        <div style={{ ...ui, background: 'rgba(16,20,34,0.72)', borderRadius: 12, padding: '10px 20px', fontSize: 44, transform: `scale(${1 + 0.25 * jump})`, transformOrigin: 'left center' }}>👁 {n.toLocaleString('en-US')}</div>
+      </div>
+      {card.handle ? <div style={{ ...ui, position: 'absolute', top: '16.9%', right: '5%', fontSize: 38, textShadow: '0 3px 8px rgba(0,0,0,0.7)' }}>{card.handle}</div> : null}
+      <div style={{ position: 'absolute', left: '5%', top: '44%', width: '62%', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {chat.map((m: any) => <div key={m.at + m.text} style={{ ...ui, fontSize: 36, background: 'rgba(16,20,34,0.55)', borderRadius: 18, padding: '10px 18px', alignSelf: 'flex-start',
+          opacity: Math.min(1, (sec - m.at) * 6), transform: `translateY(${Math.max(0, 1 - (sec - m.at) * 6) * 30}px)` }}><span style={{ color: m.color ?? '#ffcf3f' }}>{m.user ?? 'viewer'}</span> {m.text}</div>)}
+      </div>
+      {flood.map(e => { const k = (sec - e.t0) / 1.6, x = 58 + ((e.i * 37) % 36), s = 70 + (e.i * 13) % 50;
+        return <div key={e.i} style={{ position: 'absolute', left: `${x}%`, top: `${62 - k * 46}%`, fontSize: s, fontFamily: FONT, opacity: Math.min(1, (1 - k) * 3), transform: `translateX(${Math.sin(k * 6 + e.i) * 30}px)` }}>{card.flood.emoji ?? '😂'}</div>; })}
+    </AbsoluteFill>;
+  }
   if ((card.style as string) === 'rec') {           // dec12: the picture is a phone recording playing back: corner brackets, blinking red REC dot, running timer, play bar
     const sec = (card.t0 ?? 0) + frame / fps, mm = String(Math.floor(sec / 60)).padStart(2, '0'), ss = String(Math.floor(sec % 60)).padStart(2, '0');
     const on = Math.floor(frame / (fps * 0.5)) % 2 === 0, br = (pos: React.CSSProperties): React.CSSProperties => ({ position: 'absolute', width: 120, height: 120, borderColor: 'rgba(255,255,255,0.92)', borderStyle: 'solid', borderWidth: 0, ...pos });
