@@ -1,0 +1,35 @@
+{
+  "id": "dec08",
+  "title": "When your sister gives the CAT a haircut",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Non-holiday sister Short for Tue 8 Dec 2026 16:00 (baseline day of the two-Shorts-per-day test). Dottie shaves Muffin the fat orange cat with Dad's beard trimmer (viewer sees it in second 1), hands the trimmer to Bean as Mom walks in, and blames him. Mom punishes Bean, then asks Bean one question: 'did you use my kitchen scissors?' Know-it-all Dottie can't resist correcting him: 'it was Dad's beard trimmer, obviously... oops.' Button: Dottie grabs the trimmer again and eyes the cat's last pom-pom; loops into frame 1. Same toy family and cozy room at night; no Christmas tree (non-holiday). No title card.",
+  "characters": {
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue (non-Christmas), reused as in EP06-EP08. Not synthesised.",
+    "cues": { "sneak": 0, "spooky": 25, "comedy": 44, "panic": { "endAt": 66.7 }, "finale": { "endAt": 66.7 } }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "bean", "tts": "[shouting] [high voice] dottie, no! not the cat!", "caption": "Dottie, NO! Not the CAT!" },
+    { "id": "L02", "speaker": "dottie", "tts": "[giggles] [high voice] look! he's a poodle now!", "caption": "Look! He's a POODLE now!" },
+    { "id": "L03", "speaker": "bean", "tts": "[horrified] [high voice] mom is gonna freak out!", "caption": "Mom is gonna FREAK out!" },
+    { "id": "L04", "speaker": "dottie", "tts": "[quickly] [high voice] here. hold this.", "caption": "Here. Hold this." },
+    { "id": "L05", "speaker": "mom", "tts": "[shocked] [shouting] what happened to muffin?!", "caption": "WHAT happened to Muffin?!" },
+    { "id": "L06", "speaker": "dottie", "tts": "[tattling] [high voice] bean did it! he's still holding it!", "caption": "Bean did it! He's still HOLDING it!" },
+    { "id": "L07", "speaker": "bean", "tts": "[outraged] [high voice] she just gave it to me!", "caption": "She just GAVE it to me!" },
+    { "id": "L08", "speaker": "dottie", "tts": "[fake sobbing] [high voice] i tried to stop him, mommy!", "caption": "I tried to STOP him, Mommy!" },
+    { "id": "L09", "speaker": "mom", "tts": "[stern] bean. no video games for a week.", "caption": "Bean. No video games for a WEEK." },
+    { "id": "L10", "speaker": "dottie", "tts": "[whispers] [smug] [high voice] bye bye, video games.", "caption": "Bye bye, video games" },
+    { "id": "L11", "speaker": "mom", "tts": "[suspicious] hmm. bean... did you use my kitchen scissors?", "caption": "Hmm. Bean... did you use my KITCHEN scissors?" },
+    { "id": "L12", "speaker": "bean", "tts": "[confused] [high voice] what scissors?", "caption": "What scissors?" },
+    { "id": "L13", "speaker": "dottie", "tts": "[smug, know-it-all] [high voice] ugh. it was dad's beard trimmer, obviously.", "caption": "Ugh. It was DAD'S beard trimmer, obviously." },
+    { "id": "L14", "speaker": "dottie", "tts": "[realizing, small voice] [high voice] ...oops.", "caption": "...Oops." },
+    { "id": "L15", "speaker": "bean", "tts": "[shouting] [high voice] busted!", "caption": "BUSTED!" },
+    { "id": "L16", "speaker": "mom", "tts": "[stern] dottie. room. now.", "caption": "Dottie. Room. NOW." }
+  ]
+}
