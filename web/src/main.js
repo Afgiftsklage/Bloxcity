@@ -33,7 +33,9 @@ function runAct(t) {
 // Natural motion (Mads 2026-12-10): blend each character's joints with where they were a moment ago, so pose switches ease in,
 // the head leads a turn and the arms follow through. Samples are clamped to the start of the shot (no slides across cuts, and the
 // same weights on every frame: dropping samples near a cut made motion that starts there stutter).
-const N_LAG = 6, LAG = Object.fromEntries(Object.entries({ head: 1.2, body: 2.4, arm: 3.2, leg: 2.0 }).map(([k, tau]) => [k, Array.from({ length: N_LAG + 1 }, (_, i) => Math.exp(-i / tau))]));   // samples 1 frame apart (no aliasing)
+// Smoothing window per joint kind (frames back). Hann-shaped weights (tiny weight on the current frame) turn any hard pose switch
+// into a smooth S-curve over the window instead of a pop. v2 used exponential weights: the current frame kept ~36 % so snaps still popped.
+const N_LAG = 10, LAG = Object.fromEntries(Object.entries({ head: 7, body: 10, arm: 10, leg: 8 }).map(([k, n]) => [k, Array.from({ length: N_LAG + 1 }, (_, i) => i > n ? 0 : Math.sin(Math.PI * (i + 1) / (n + 2)) ** 2)]));   // samples 1 frame apart (no aliasing)
 function runActSmooth(t, t0) {
   if (episode.smooth === false || window.NOSMOOTH) return runAct(t);
   const dt = 1 / fps, snaps = [];
@@ -47,7 +49,7 @@ function runActSmooth(t, t0) {
     if (!use.length) continue;
     c.joints().forEach(([o, kind], i) => {
       const W = LAG[kind]; let wsum = W[0]; q.copy(now.q[i]);
-      for (const s of use) { const w = W[s.k]; wsum += w; const sq = s.sn[n].q[i]; if (q.dot(sq) < 0) sq.set(-sq.x, -sq.y, -sq.z, -sq.w); q.slerp(sq, w / wsum); }
+      for (const s of use) { const w = W[s.k]; if (!w) continue; wsum += w; const sq = s.sn[n].q[i]; if (q.dot(sq) < 0) sq.set(-sq.x, -sq.y, -sq.z, -sq.w); q.slerp(sq, w / wsum); }
       o.quaternion.copy(q);
     });
     const W = LAG.body; let wsum = W[0]; const p = now.pos.clone();

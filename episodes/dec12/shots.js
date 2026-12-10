@@ -30,6 +30,7 @@ const JG = [1.75, 0.38];                                     // Jade at the shel
 const sin = Math.sin, cos = Math.cos, PI = Math.PI;
 const faceTo = (from, to) => Math.atan2(to[0] - from[0], to[1] - from[1]) * 180 / PI;
 const wrap = a => ((a + 540) % 360) - 180;
+const lerpA = (a, b, k) => a + wrap(b - a) * k;   // shortest-way angle blend
 const yawTo = (pos, facing, target, max = 62) => Math.max(-max, Math.min(max, wrap(faceTo(pos, target) - facing)));
 const mix2 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
 const PH2 = [PH[0], PH[2]];
@@ -281,7 +282,7 @@ export const beats = [
     sfx: [{ at: 0.05, name: 'step', gain: 0.5 }, { at: 0.35, name: 'step', gain: 0.5 }, { at: 'w:week', name: 'wah', gain: 0.5 }],
     act(s, c) {
       const go = smooth(seg(c.t, 0, 0.7)), P = mix2(MDOOR, MP, go), pt = backOut(seg(c.t, c.w('no') - 0.2, c.w('no') + 0.05));
-      s.mom.at(P[0], P[1], go < 1 ? faceTo(MDOOR, MP) : FMPB).pose({ ...MOM_POINT(pt), head: [-10, 0, 0], ...(go > 0 && go < 1 ? walk(c, 0.8, 9) : {}) }).expr({ eyes: 'angry', brows: 'angry', mouth: 'frown', look: [0, 0.5] });
+      s.mom.at(P[0], P[1], lerpA(faceTo(MDOOR, MP), FMPB, smooth(seg(c.t, 0.55, 1.15)))).pose({ ...MOM_POINT(pt), head: [-10, 0, 0], ...(go > 0 && go < 1 ? walk(c, 0.8, 9) : {}) }).expr({ eyes: 'angry', brows: 'angry', mouth: 'frown', look: [0, 0.5] });
       s.bean.at(BS[0], BS[1], FBM).pose({ armL: [-6, 30, 0], elbowL: 18, armR: [-6, 30, 0], elbowR: 18, head: [14, 0, 0] }).expr(c.t > c.w('week') ? { eyes: 'sad', brows: 'sad', mouth: 'frown' } : { eyes: 'shock', brows: 'worried', mouth: 'o' });
       jadeAt(s, JS, FJB + 30).pose(CROSS).expr({ eyes: 'half', brows: 'raised', mouth: 'smirk' });
     } },
@@ -302,8 +303,8 @@ export const beats = [
     shots: [{ pos: [1.45, 1.35, 0.85], look: 'mom', fov: 46, focus: 'mom' }, shelfCU],
     sfx: [{ at: 'w:hmm', name: 'tick', gain: 0.5 }, { at: 'w:phone', name: 'blip', gain: 0.4 }, { at: 'w:shelf', name: 'sting', gain: 0.4 }],
     act(s, c) {
-      const turn = smooth(seg(c.t, 0.0, 0.6));
-      s.mom.at(MP[0], MP[1], lerp(FMPB, FMPS, turn)).pose({ armL: [-6, 18, 0], elbowL: 20, armR: [lerp(82, 40, turn), 10, 0], elbowR: lerp(6, 110, turn), head: [-4, 10 * turn, 6 * turn] })
+      const turn = smooth(seg(c.t, 0.0, 1.0));
+      s.mom.at(MP[0], MP[1], lerpA(FMPB, FMPS, turn)).pose({ armL: [-6, 18, 0], elbowL: 20, armR: [lerp(82, 40, turn), 10, 0], elbowR: lerp(6, 110, turn), head: [-4, 10 * turn, 6 * turn] })
         .expr({ eyes: 'half', brows: 'skeptic', mouth: 'flat', look: [0.5, 0.2] });
       const drop = c.t > c.w('phone');
       jadeAt(s, JS, FJB + 30).pose(drop ? { armL: [60, -10, 0], elbowL: 110, armR: [58, -14, 0], elbowR: 115, head: [4, 20, 0] } : CROSS)
@@ -339,14 +340,15 @@ export const beats = [
     act(s, c) {
       const grab = c.t > 0.35, show = smooth(seg(c.t, c.w('watch') - 0.35, c.w('watch') + 0.1));
       s.phShelf.visible = !grab;
-      const reach = backOut(seg(c.t, 0.1, 0.4)), go = smooth(seg(c.t, 0.55, 1.9)), P = mix2(JG, JT, go);
-      const fac = c.t < 0.5 ? faceTo(JG, PH2) : lerp(faceTo(JG, PH2), go < 1 ? faceTo(JG, JT) : FTM, smooth(seg(c.t, 0.4, 0.75)));
-      const fac2 = go >= 0.98 ? lerp(faceTo(JG, JT), FTM + 35, smooth(seg(c.t, 1.8, 2.2))) : fac;   // ends half-turned to the camera, showing off, head to Mom
-      const atShelf = go < 0.02;
-      const j = jadeAt(s, P, fac2).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [atShelf ? lerp(30, 70, reach) : lerp(40, 72, show), atShelf ? 10 : lerp(10, -6, show), 0], elbowR: atShelf ? lerp(70, 15, reach) : lerp(90, 22, show),
-        head: [-6, -28 * smooth(seg(c.t, 1.9, 2.3)), 6 * sin(c.T * 4)], ...(go > 0.02 && go < 0.98 ? walk(c, 1, 10) : {}), lift: c.t > c.w('ever') ? Math.abs(sin((c.t - c.w('ever')) * 9)) * 0.02 * (1 - show) : 0 })
+      const reach = smooth(seg(c.t, 0.1, 0.4)), go = smooth(seg(c.t, 0.55, 1.9)), P = mix2(JG, JT, go);
+      const turnA = smooth(seg(c.t, 0.35, 0.85)), turnB = smooth(seg(c.t, 1.65, 2.3));       // every switch is a blend: no pops
+      const fac2 = lerpA(lerpA(faceTo(JG, PH2), faceTo(JG, JT), turnA), FTM + 35, turnB);   // ends half-turned to the camera, showing off
+      const carry = smooth(seg(c.t, 0.4, 0.75)), stride = smooth(seg(c.t, 0.5, 0.8)) * (1 - smooth(seg(c.t, 1.7, 1.95)));
+      const armRx = lerp(lerp(30, 70, reach), lerp(40, 72, show), carry), armRy = lerp(10, lerp(10, -6, show), carry), elR = lerp(lerp(70, 15, reach), lerp(90, 22, show), carry);
+      const j = jadeAt(s, P, fac2).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [armRx, armRy, 0], elbowR: elR,
+        head: [-6, -28 * smooth(seg(c.t, 1.9, 2.4)), 6 * sin(c.T * 4)], ...walk(c, stride, 10), lift: c.t > c.w('ever') ? Math.abs(sin((c.t - c.w('ever')) * 9)) * 0.02 * (1 - show) : 0 })
         .expr({ eyes: 'happy', brows: 'raised', mouth: 'grin' });
-      if (grab) holdPhone(j, s.phHand, { rx: atShelf ? -60 : -90 + 70 * show, ry: 180, rz: 0 });
+      if (grab) holdPhone(j, s.phHand, { rx: lerp(-60, -90 + 70 * show, carry), ry: 180, rz: 0 });
       s.mom.at(MP[0], MP[1], FMPT).pose({ ...CROSS, head: [-8, 0, 0] }).expr({ eyes: 'half', brows: 'raised', mouth: 'smirk' });
       s.bean.at(BS[0], BS[1], FBT).pose({}).expr({ eyes: 'open', brows: 'raised', mouth: 'o' });
     } },
@@ -421,8 +423,8 @@ export const beats = [
     sfx: [{ at: 0.1, name: 'whoosh', gain: 0.4 }, { at: 0.75, name: 'click', gain: 0.4 }],
     act(s, c) {
       s.phShelf.visible = true; s.phoneLive = true;
-      const back = easeOut(sat(c.t / 0.7)), P = mix2([1.35, 0.15], J0, back);
-      jadeAt(s, P, lerp(faceTo([1.35, 0.15], J0), FJP, back)).pose(back < 1 ? { ...walk(c, 1 - back, 10), armL: [-4, 26, 0], elbowL: 30, armR: [-4, 26, 0], elbowR: 30 } : dance(c.T))
+      const back = smooth(sat(c.t / 0.95)), P = mix2([1.35, 0.15], J0, back);
+      jadeAt(s, P, lerpA(faceTo([1.35, 0.15], J0), FJP, smooth(sat((c.t - 0.35) / 0.75)))).pose(back < 1 ? { ...walk(c, 1 - back, 10), armL: [-4, 26, 0], elbowL: 30, armR: [-4, 26, 0], elbowR: 30 } : dance(c.T))
         .expr({ eyes: 'half', brows: 'raised', mouth: 'smirk', look: [0.4, 0] });
       s.mirTilt.visible = true; mirror(s, c, false);
     } },
