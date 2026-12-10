@@ -30,13 +30,38 @@ function runAct(t) {
   for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n));
   return { bt, def };
 }
+// Natural motion (Mads 2026-12-10): blend each character's joints with where they were a moment ago, so pose switches ease in,
+// the head leads a turn and the arms follow through. Samples never reach back past the start of the shot (no slides across cuts).
+const LAG = { head: [0.55, 0.25, 0.12, 0.06, 0.02], body: [0.34, 0.25, 0.18, 0.13, 0.10], arm: [0.28, 0.23, 0.19, 0.16, 0.14], leg: [0.42, 0.26, 0.16, 0.10, 0.06] };
+function runActSmooth(t, t0) {
+  if (episode.smooth === false) return runAct(t);
+  const dt = 0.055, snaps = [];
+  for (let k = 4; k >= 1; k--) { const ts = t - k * dt; if (ts < t0) continue; runAct(ts); const sn = {}; for (const [n, c] of Object.entries(stage.chars)) sn[n] = c.snapshot(); snaps.push({ k, sn }); }
+  const out = runAct(t);
+  if (!snaps.length) return out;
+  const q = new THREE.Quaternion();
+  for (const [n, c] of Object.entries(stage.chars)) {
+    if (!c.group.visible) continue;
+    const now = c.snapshot(), use = snaps.filter(s => s.sn[n].vis && s.sn[n].pos.distanceTo(now.pos) < 0.35);
+    if (!use.length) continue;
+    c.joints().forEach(([o, kind], i) => {
+      const W = LAG[kind]; let wsum = W[0]; q.copy(now.q[i]);
+      for (const s of use) { const w = W[s.k]; wsum += w; const sq = s.sn[n].q[i]; if (q.dot(sq) < 0) sq.set(-sq.x, -sq.y, -sq.z, -sq.w); q.slerp(sq, w / wsum); }
+      o.quaternion.copy(q);
+    });
+    const W = LAG.body; let wsum = W[0]; const p = now.pos.clone();
+    for (const s of use) { const w = W[s.k]; wsum += w; p.lerp(s.sn[n].pos, w / wsum); }
+    c.group.position.copy(p);
+  }
+  return out;
+}
 function setFrame(f) {
   const t = (f + 0.5) / fps;
   const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat];
   const spec = def.shots[shot.setup];
   let res;
-  if (spec.track) { runAct(t); res = resolveShot(spec, stage); }
-  else { runAct((spec.anchor != null ? beatTimes[shot.beat].start + spec.anchor : shot.start) + 0.5 / fps); res = resolveShot(spec, stage); runAct(t); }
+  if (spec.track) { runActSmooth(t, shot.start); res = resolveShot(spec, stage); }
+  else { runAct((spec.anchor != null ? beatTimes[shot.beat].start + spec.anchor : shot.start) + 0.5 / fps); res = resolveShot(spec, stage); runActSmooth(t, shot.start); }
   applyShot(stage.camera, res, (t - shot.start) / (shot.end - shot.start), t, shot.i, shot.rep);
   let focusName = res.focus ?? def.focus ?? def.speaker ?? beatTimes[shot.beat].speaker, fp;
   if (Array.isArray(focusName)) fp = new V(...focusName); else if (stage.chars[focusName]) fp = stage.chars[focusName].headPos(new V()); else fp = res.look;

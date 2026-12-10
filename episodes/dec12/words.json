@@ -47,32 +47,32 @@
   {
    "text": "Relax.",
    "start": 0,
-   "end": 1.01
+   "end": 0.88
   },
   {
    "text": "YOU'RE",
-   "start": 1.29,
-   "end": 1.42
+   "start": 1.22,
+   "end": 1.4
   },
   {
    "text": "getting",
-   "start": 1.43,
-   "end": 1.77
+   "start": 1.41,
+   "end": 1.7
   },
   {
    "text": "blamed",
-   "start": 1.78,
-   "end": 2.17
+   "start": 1.71,
+   "end": 2.06
   },
   {
    "text": "for",
-   "start": 2.18,
-   "end": 2.35
+   "start": 2.07,
+   "end": 2.23
   },
   {
    "text": "this.",
-   "start": 2.36,
-   "end": 2.62
+   "start": 2.24,
+   "end": 2.85
   }
  ],
  "L04": [
@@ -101,27 +101,27 @@
   {
    "text": "Mom!",
    "start": 0,
-   "end": 0.76
+   "end": 0.7
   },
   {
    "text": "Bean",
-   "start": 1.08,
-   "end": 1.26
+   "start": 1.04,
+   "end": 1.33
   },
   {
    "text": "SMASHED",
-   "start": 1.5,
-   "end": 1.85
+   "start": 1.34,
+   "end": 1.83
   },
   {
    "text": "your",
-   "start": 1.86,
-   "end": 2.01
+   "start": 1.84,
+   "end": 1.94
   },
   {
    "text": "mirror!",
-   "start": 2.02,
-   "end": 2.91
+   "start": 1.95,
+   "end": 2.7
   }
  ],
  "L06": [
@@ -191,18 +191,18 @@
  "L08": [
   {
    "text": "Sorry,",
-   "start": 0.167,
-   "end": 0.78
+   "start": 0.01,
+   "end": 0.65
   },
   {
    "text": "little",
-   "start": 0.8,
-   "end": 1.047
+   "start": 0.66,
+   "end": 0.91
   },
   {
    "text": "bro.",
-   "start": 1.067,
-   "end": 1.64
+   "start": 0.92,
+   "end": 1.55
   }
  ],
  "L09": [
@@ -251,17 +251,17 @@
   {
    "text": "Uh...",
    "start": 0,
-   "end": 0.31
+   "end": 0.3
   },
   {
    "text": "no",
-   "start": 0.83,
-   "end": 1.28
+   "start": 0.87,
+   "end": 1.07
   },
   {
    "text": "REASON.",
-   "start": 1.29,
-   "end": 1.69
+   "start": 1.08,
+   "end": 1.44
   }
  ],
  "L11": [
@@ -310,44 +310,44 @@
   {
    "text": "Okay!",
    "start": 0,
-   "end": 0.96
+   "end": 1.0
   },
   {
    "text": "It's",
-   "start": 0.97,
-   "end": 1.11
+   "start": 1.01,
+   "end": 1.17
   },
   {
    "text": "my",
-   "start": 1.12,
-   "end": 1.26
+   "start": 1.18,
+   "end": 1.33
   },
   {
    "text": "BEST",
-   "start": 1.27,
-   "end": 1.74
+   "start": 1.34,
+   "end": 1.81
   },
   {
    "text": "one",
-   "start": 1.75,
-   "end": 1.93
+   "start": 1.82,
+   "end": 2.03
   },
   {
    "text": "EVER!",
-   "start": 1.94,
-   "end": 2.59
+   "start": 2.25,
+   "end": 2.7
   },
   {
    "text": "Watch!",
-   "start": 2.79,
-   "end": 3.01
+   "start": 2.99,
+   "end": 3.58
   }
  ],
  "L13": [
   {
    "text": "...Oops.",
-   "start": 1.29,
-   "end": 1.62
+   "start": 0.03,
+   "end": 0.53
   }
  ],
  "L14": [

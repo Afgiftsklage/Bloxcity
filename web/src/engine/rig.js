@@ -80,6 +80,13 @@ export class Character {
   }
   headPos(target = new THREE.Vector3()) { this.group.updateWorldMatrix(true, true); return this.head.localToWorld(target.set(0, this.headH * 0.5, 0)); }
   facing() { return this.group.rotation.y; }
+  // temporal smoothing (main.js runActSmooth): the joints a shot animates, and how much each lags behind (head leads, arms follow through)
+  joints() {
+    if (!this._joints) this._joints = [[this.group, 'body'], [this.torso, 'body'], [this.head, 'head'], [this.armL, 'arm'], [this.armR, 'arm'], [this.legL, 'leg'], [this.legR, 'leg'],
+      [this.elbowL, 'arm'], [this.elbowR, 'arm'], [this.kneeL, 'leg'], [this.kneeR, 'leg']].filter(j => j[0]);
+    return this._joints;
+  }
+  snapshot() { return { vis: this.group.visible, pos: this.group.position.clone(), q: this.joints().map(([o]) => o.quaternion.clone()) }; }
   // automatic secondary motion: breathing, blinking, talk-bob + lip sync from the voice envelope
   finish(t, level = 0) {
     const a = this.auto, s = this.seed * 10;
@@ -95,6 +102,13 @@ export class Character {
       const sway = Math.sin(t * 1.3 + s) * 3 * (a.idle || 0);
       if (!this.jset.eL) this.elbowL.rotation.set(rad(-(14 + sway)), 0, 0);
       if (!this.jset.eR) this.elbowR.rotation.set(rad(-(14 - sway)), 0, 0);
+      // weight shift (Mads 2026-12-10: "stiff, make them bend more naturally"): slow hip sway onto one leg, the other knee softens
+      const w = Math.sin(t * 0.8 + s) * (a.idle || 0);
+      this.torso.rotation.z += w * 0.025;
+      if (!this.jset.kL && this.kneeL) this.kneeL.rotation.x = rad(3 + 6 * Math.max(0, w));
+      if (!this.jset.kR && this.kneeR) this.kneeR.rotation.x = rad(3 + 6 * Math.max(0, -w));
+      // talking hands: the elbows pump a little with the voice
+      if (level > 0.05 && a.talk) { const g = rad(level * 9 * a.talk); this.elbowL.rotation.x -= g * (0.5 + 0.5 * Math.sin(t * 5.1 + s)); this.elbowR.rotation.x -= g * (0.5 + 0.5 * Math.sin(t * 4.3 + s + 1)); }
     }
     const period = 2.6 + this.seed * 1.4, ph = (t + this.seed * 5) % period;
     const st = { ...this.faceState };

@@ -261,7 +261,7 @@ export const beats = [
         : { armL: [140, -20, 0], elbowL: 140, armR: [86, -2, 0], elbowR: 10, head: [2, 10, 0], torso: [0, 0, 0] })
         .expr({ eyes: 'sad', brows: 'sad', mouth: 'frown', blush: 0.4 });
       s.mom.at(MDOOR[0], MDOOR[1], FMD).pose({ ...HIPS, head: [-6, 0, 0] }).expr({ eyes: 'half', brows: 'skeptic', mouth: 'frown' });
-      s.bean.at(BS[0], BS[1], lerp(faceTo(BS, MDOOR), FBJ, smooth(seg(c.t, c.w('bean'), c.w('bean') + 0.4)))).pose({ armL: [-6, 30, 0], elbowL: 20, armR: [-6, 30, 0], elbowR: 20 }).expr({ eyes: 'shock', brows: 'worried', mouth: 'o', look: [0.3, 0] });
+      s.bean.at(BS[0], BS[1], lerp(faceTo(BS, MDOOR), FBJ, smooth(seg(c.t, c.w('bean') - 0.55, c.w('bean') - 0.05)))).pose({ armL: [-6, 30, 0], elbowL: 20, armR: [-6, 30, 0], elbowR: 20 }).expr({ eyes: 'shock', brows: 'worried', mouth: 'o', look: [0.3, 0] });
     } },
   // 7 ─ Bean, arms out: "WHAT? I was on the FLOOR!"  (points down at his blocks)
   { id: 'floor', line: 'L06', pad: [0.05, 0.2], cutAt: ['w:i-0.05'],
@@ -372,13 +372,13 @@ export const beats = [
       s.setLights(0); s.phShelf.visible = false;
     } },
   // 15 ─ silence. Jade's grin melts; the phone sinks. "...Oops."
-  { id: 'oops', line: 'L13', music: 'stop', pad: [0.15, 0.25], cutAt: ['w:oops-0.4'],
+  { id: 'oops', line: 'L13', music: 'stop', pad: [1.0, 0.3], cutAt: ['w:oops-0.45'],
     shots: [{ ...momCam, yaw: -45, dist: 1.0, pitch: 0 }, { ...jadeCU, dist: 0.72, yaw: -40, dolly: [0, 0, -0.06] }],
     sfx: [{ at: 0.02, name: 'scratch', gain: 0.6 }, { at: 'w:oops', name: 'tick', gain: 0.6 }],
     act(s, c) {
       const P = JT, sink = smooth(seg(c.t, c.w('oops') - 0.3, c.w('oops') + 0.3));
       const j = jadeAt(s, P, faceTo(P, MP)).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [lerp(70, 20, sink), -6, 0], elbowR: lerp(25, 80, sink), head: [lerp(-6, 8, sink), 0, 0], auto: { blink: false } })
-        .expr(c.t < c.w('oops') - 0.4 ? { eyes: 'happy', brows: 'raised', mouth: 'grin' } : { eyes: 'wide', brows: 'worried', mouth: 'teeth', look: [0.3, 0] });
+        .expr(c.t < c.w('oops') - 0.25 ? { eyes: 'happy', brows: 'raised', mouth: 'grin' } : { eyes: 'wide', brows: 'worried', mouth: 'teeth', look: [0.3, 0] });
       holdPhone(j, s.phHand, { rx: -20, ry: 180 });
       s.mom.at(MP[0], MP[1], FMPT).pose({ ...HIPS, head: [-8, 0, 0] }).expr({ eyes: 'half', brows: 'angry', mouth: 'flat', look: [0, 0.3] });
       s.bean.at(BS[0], BS[1], FBM).pose({}).expr({ eyes: 'open', brows: 'raised', mouth: 'smirk' });
