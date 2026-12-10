@@ -530,6 +530,80 @@
    "thumbs": [
     "lib/thumbs/inflatable_santa.jpg"
    ]
+  },
+  {
+   "id": "char_puppy",
+   "file": "lib/char_puppy.glb",
+   "kind": "prop",
+   "needed_for": "Secret Puppy season (Waffles), from 15 Dec 2026",
+   "parts": {
+    "PuppyRoot > PuppyBody": "0.24 m at the shoulder; body pivot at y 0.17",
+    "PuppyHead": "turn/tilt; PuppyEarL/R floppy (rotation.x/z); PuppyEyeL/R scale y to blink; PuppyJaw rotation.x opens the mouth; PuppyTongue scale 0 to hide",
+    "PuppyTail": "wag rotation.y, raise rotation.x",
+    "PuppyLegFL/FR/BL/BR": "hip pivots, swing rotation.x",
+    "PuppyCollar": "red collar + gold tag, hide when the collar is stolen (eps 9-10)"
+   },
+   "thumbs": [
+    "lib/thumbs/puppy.jpg"
+   ]
+  },
+  {
+   "id": "set_bathroom",
+   "file": "lib/set_bathroom.glb",
+   "kind": "set",
+   "needed_for": "Secret Puppy ep 4 (flood), any bath story",
+   "room": {
+    "x": [
+     -1.5,
+     1.5
+    ],
+    "z": [
+     -1.6,
+     1.6
+    ],
+    "height": 2.5
+   },
+   "hero": "pink clawfoot tub on the back wall (hollow, water inside), mirror over the sink",
+   "parts": {
+    "BathDoor_Pivot": "rotation.y = -rad(105)*open (right wall)",
+    "BathWater": "water surface in the tub; BathBubble0..8 foam",
+    "FloodWater": "floor-wide water sheet: set visible=false unless flooding",
+    "ToiletLidPivot": "rotation.x = -rad(100)*open",
+    "RubberDuck": "loose prop on the tub rim",
+    "ShowerCurtain0..4": "pleated curtain bunched at the tub's left end"
+   },
+   "thumbs": [
+    "lib/thumbs/bathroom.jpg"
+   ]
+  },
+  {
+   "id": "set_livingroom",
+   "file": "lib/set_livingroom.glb",
+   "kind": "set",
+   "needed_for": "Secret Puppy eps 5/17/24/28, any family-sofa story",
+   "room": {
+    "x": [
+     -2.5,
+     2.5
+    ],
+    "z": [
+     -2.3,
+     2.3
+    ],
+    "height": 2.6
+   },
+   "hero": "big back-wall window with curtains; long green sofa facing the TV on the right wall",
+   "parts": {
+    "LivingDoor_Pivot": "rotation.y = -rad(105)*open (left wall, warm hall stub)",
+    "UnderSofa": "dark 0.16 m gap under the sofa for peeking eyes",
+    "SofaCushion0..2": "loose seat cushions",
+    "GrandmaChair": "Grandma's velvet armchair by the window + GrandmaBlanket, YarnBall, standing lamp",
+    "TVScreen": "material tvscreen (emissive)",
+    "CatBasket": "the cat's bed (no dog bed on purpose)"
+   },
+   "thumbs": [
+    "lib/thumbs/livingroom.jpg"
+   ]
   }
  ],
  "timings_2026_12_01": {

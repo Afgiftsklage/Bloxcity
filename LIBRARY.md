@@ -19,6 +19,9 @@ Reusable sets, props and character variants for December and beyond, built in Bl
 | Cat (own quadruped rig) | `lib/char_cat.glb` | any | `thumbs/creatures.jpg` |
 | Shadow monster | `lib/char_shadow.glb` | 12-15 A | `thumbs/shadow_monster*.jpg` |
 | Phone, walkie-talkie, pause remote, mug | `lib/prop_pack.glb` | 12-13 A, 12-16 B, 12-17 B | `thumbs/props.jpg` |
+| Waffles the puppy (quadruped like the cat; floppy ears, jaw, tongue, collar) | `lib/char_puppy.glb` | Secret Puppy season, 15 Dec on | `thumbs/puppy.jpg` |
+| Bathroom: hollow clawfoot tub with water, flood sheet, toilet, sink, mirror | `lib/set_bathroom.glb` | Secret Puppy ep 4 | `thumbs/bathroom.jpg` |
+| Living room: green sofa (hiding gap underneath), TV, Grandma's armchair, big window | `lib/set_livingroom.glb` | Secret Puppy eps 5, 17, 24, 28 | `thumbs/livingroom.jpg` |
 | Inflatable yard Santa | `lib/prop_inflatable_santa.glb` | 12-17 A | `thumbs/inflatable_santa.jpg` |
 
 `room.glb` and `street.glb` are untouched.

@@ -250,6 +250,45 @@ export const VIEWS = {
     },
     cam: { pos: [0.2, 0.75, 2.3], look: [0.2, 0.42, 0.5], focus: [0.2, 0.3, 0.65], fov: 62 },
   },
+  // PUPPY (Secret Puppy season, Dec 10): Waffles in the bedroom with Dottie, Bean and the cat for scale
+  puppy: {
+    set: { model: 'lib/set_bedroom.glb', noCast: BED_NOCAST },
+    chars: { bean: { scale: 1.0, skin: '#F7C59A' }, dottie: { scale: 1.12, skin: '#F2B890' } },
+    props: [{ file: 'lib/char_puppy.glb', pos: [0.05, 0, 0.55], rotY: 50 }, { file: 'lib/char_cat.glb', pos: [-0.75, 0, -0.1], rotY: 35 }],
+    setup(s, THREE) {
+      bedNight(s, THREE); s.obj('ClosetDoorR_Pivot').rotation.y = 70 * Math.PI / 180;
+      s.dottie.at(0.45, 0.2, -30).pose({ head: [25, 0, 0], armL: [40, 0, 0], armR: [40, 0, 0] }).expr({ eyes: 'happy', mouth: 'grin' });
+      s.bean.at(-0.35, -0.35, 20).pose({ head: [20, 0, 0] }).expr({ eyes: 'wide', mouth: 'o' });
+    },
+    cam: { pos: [0.1, 0.9, 2.2], look: [0.0, 0.55, 0.0], focus: [0.05, 0.25, 0.55], fov: 58 },
+  },
+  // BATHROOM (Secret Puppy ep 4): Waffles in the tub, Dottie at the tub, Bean in the doorway
+  bathroom: {
+    set: { model: 'lib/set_bathroom.glb', noCast: /^(Wall_|Ceiling|Skirting|BathWin_|BathDoor_Stub|CeilingLamp|BathWater|FloodWater|Tiles_|TileCap_)/ },
+    chars: { bean: { scale: 1.0, skin: '#F7C59A' }, dottie: { scale: 1.12, skin: '#F2B890' } },
+    props: [{ file: 'lib/char_puppy.glb', pos: [0.5, 0.4, -1.18], rotY: 25 }],
+    setup(s, THREE) {
+      s.key.intensity = 18; s.practical.intensity = 0;
+      night(s, THREE, [['#fff1d6', 3.4, [0, 2.3, 0], 4.5], ['#ffd9a0', 2, [1.2, 1.4, 1.2], 4]]);
+      s.obj('BathDoor_Pivot').rotation.y = -80 * Math.PI / 180; s.obj('FloodWater').visible = false;
+      s.dottie.at(-0.45, -0.75, 125).pose({ armL: [70, 0, 0], armR: [70, 0, 0], head: [15, 0, 0] }).expr({ eyes: 'happy', mouth: 'grin' });
+      s.bean.at(1.0, 0.45, 235).pose({ head: [0, 10, 0] }).expr({ eyes: 'wide', mouth: 'o' });
+    },
+    cam: { pos: [-0.55, 1.6, 1.5], look: [0.25, 0.7, -0.9], focus: [0.4, 0.6, -1.0], fov: 72 },
+  },
+  // LIVING ROOM (Secret Puppy eps 5/17/24/28): Waffles peeking from under the sofa, the cat in its basket
+  livingroom: {
+    set: { model: 'lib/set_livingroom.glb', noCast: /^(Wall_|Ceiling|Skirting|LivingWin_|LivingDoor_Stub|Curtain|CeilingLamp|UnderSofa|LampShade|TVScreen)/ },
+    chars: { bean: { scale: 1.0, skin: '#F7C59A' }, dottie: { scale: 1.12, skin: '#F2B890' } },
+    props: [{ file: 'lib/char_puppy.glb', pos: [-0.88, 0, 0.65], rotY: 90 }, { file: 'lib/char_cat.glb', pos: [0.55, 0.13, -1.55], rotY: 20 }],
+    setup(s, THREE) {
+      s.key.intensity = 18; s.practical.intensity = 0;
+      night(s, THREE, [['#ffe0b0', 3.2, [2.2, 1.6, -1.8], 4.5], ['#fff1d6', 2.4, [0, 2.3, 0.3], 5]]);
+      s.dottie.at(-0.35, -0.35, 40).pose({ head: [0, -35, 0], armR: [60, 0, 0] }).expr({ eyes: 'wide', mouth: 'grin' });
+      s.bean.at(0.75, 0.05, 0).pose({ head: [10, -40, 0] }).expr({ eyes: 'wide', brows: 'worried' });
+    },
+    cam: { pos: [1.6, 1.05, 2.15], look: [-0.4, 0.6, -0.9], focus: [0.1, 0.6, 0.0], fov: 68 },
+  },
   // SHADOW MONSTER glimpse: in the bedroom closet, only the eyes and grin pop
   shadow_monster: {
     set: { model: 'lib/set_bedroom.glb', noCast: BED_NOCAST },
