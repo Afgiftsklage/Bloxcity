@@ -41,9 +41,9 @@ export class Face {
     this.mesh = new THREE.Mesh(geo, this.mat); this.mesh.position.y = y0 + height / 2; this.mesh.renderOrder = 2; this.mesh.name = 'FaceDecal';
     this.key = ''; this.state = {};
   }
-  // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, choc, blink }
+  // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, choc, sauce, blink }
   set(st) {
-    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, blink: false, ...st };
+    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, sauce: 0, blink: false, ...st };
     s.open = Math.round(clamp(s.open, 0, 1) * 6) / 6;
     s.look = [Math.round(s.look[0] * 8) / 8, Math.round(s.look[1] * 8) / 8];
     const key = JSON.stringify(s);
@@ -109,6 +109,11 @@ export class Face {
       const blobs = [[-112, 396, 44], [-150, 352, 34], [118, 392, 42], [156, 350, 30], [-58, 452, 34], [64, 454, 32], [0, 470, 30], [-200, 318, 20], [206, 326, 18], [-238, 280, 12], [112, 296, 14]];
       c.fillStyle = '#5a2f17'; for (const [x, y, r] of blobs.slice(0, Math.ceil(blobs.length * Math.min(1, s.choc)))) { c.beginPath(); c.ellipse(cx + x, y, r * 1.15, r * 0.9, x * 0.01, 0, Math.PI * 2); c.fill(); }
       c.fillStyle = '#8a5230'; for (const [x, y, r] of [[-122, 384, 11], [112, 380, 10], [-56, 444, 8]].slice(0, s.choc >= 1 ? 3 : 1)) { c.beginPath(); c.arc(cx + x, y, r, 0, Math.PI * 2); c.fill(); }
+    }
+    if (s.sauce > 0) {                                       // tomato sauce round the mouth (dec11 pizza); sauce < 1 = just a dab at the corner
+      const blobs = [[-96, 410, 30], [92, 406, 28], [-40, 446, 22], [44, 448, 20], [-128, 384, 16], [128, 380, 14]];
+      c.fillStyle = '#c8321e'; for (const [x, y, r] of blobs.slice(0, Math.ceil(blobs.length * Math.min(1, s.sauce)))) { c.beginPath(); c.ellipse(cx + x, y, r * 1.2, r * 0.85, x * 0.01, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#ffd25a'; for (const [x, y, r] of [[-104, 402, 7], [86, 412, 6]].slice(0, s.sauce >= 1 ? 2 : 0)) { c.beginPath(); c.arc(cx + x, y, r, 0, Math.PI * 2); c.fill(); }
     }
   }
   mouth(c, s, cx, y) {

@@ -32,5 +32,9 @@
   },
   "devDependencies": {
     "playwright": "^1.49.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.0": true,
+    "esbuild@0.21.5": true
   }
 }
