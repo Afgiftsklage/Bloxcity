@@ -88,7 +88,7 @@ const Card: React.FC<{ card: any; frames: number }> = ({ card, frames }) => {
         {chat.map((m: any) => <div key={m.at + m.text} style={{ ...ui, fontSize: 36, background: 'rgba(16,20,34,0.55)', borderRadius: 18, padding: '10px 18px', alignSelf: 'flex-start',
           opacity: Math.min(1, (sec - m.at) * 6), transform: `translateY(${Math.max(0, 1 - (sec - m.at) * 6) * 30}px)` }}><span style={{ color: m.color ?? '#ffcf3f' }}>{m.user ?? 'viewer'}</span> {m.text}</div>)}
       </div>
-      {flood.map(e => { const k = (sec - e.t0) / 1.6, x = 58 + ((e.i * 37) % 36), s = 70 + (e.i * 13) % 50;
+      {flood.map(e => { const k = (sec - e.t0) / 1.6, x = 4 + ((e.i * 37) % 88), s = 60 + (e.i * 13) % 40;
         return <div key={e.i} style={{ position: 'absolute', left: `${x}%`, top: `${62 - k * 46}%`, fontSize: s, fontFamily: FONT, opacity: Math.min(1, (1 - k) * 3), transform: `translateX(${Math.sin(k * 6 + e.i) * 30}px)` }}>{card.flood.emoji ?? '😂'}</div>; })}
     </AbsoluteFill>;
   }

@@ -178,16 +178,23 @@ const holdIn = (ch, g, hand, { x = 0, y = -0.24, z = 0.05, rx = -90, ry = 0, rz 
 const jadeFilm = (s, P, f, extra = {}, face = { eyes: 'half', brows: 'raised', mouth: 'smirk' }) => {
   const j = s.jade.at(P[0], P[1], f).pose({ ...FILM, ...extra }).expr(face); holdIn(j, s.jPhone, 'R', { rx: -95, ry: 0 }); return j; };
 const tylerStream = (s, c, pose, face, P = T0, f = FTC) => s.tyler.at(P[0], P[1], f).pose(pose).expr(face);
+// the spare/removed sunglasses ride Tyler's right hand in world space (lenses facing the way his face does), never parented to the rig
+function shadesInHand(s, k = 1) {
+  const T = s.THREE, g = s.tyler.group; g.updateMatrixWorld(true);
+  const hand = g.getObjectByName('RightHand'), p = hand.getWorldPosition(new T.Vector3()), q = s.tyler.head.getWorldQuaternion(new T.Quaternion());
+  const fwd = new T.Vector3(0, 0, 1).applyQuaternion(q);
+  s.shades2.visible = true; s.shades2.position.copy(p).addScaledVector(fwd, 0.06); s.shades2.quaternion.copy(q); s.shades2.scale.setScalar(s.tyler.scale * k);
+}
 
 export const beats = [
   // 1 ─ HOOK, through Tyler's own stream (LIVE · 3 viewers): shades at night, chain out, arms wide. Behind him, Jade peeks past the backdrop with her phone up.
   { id: 'hook', line: 'L01', music: 'sneak', pad: [0.0, 0.15], cuts: 1,
-    shots: [{ ...streamCam, fov: 50 }],
+    shots: [{ ...streamCam, fov: 54, dolly: [0, 0, -0.03] }],
     cards: [LIVE_T({ chat: [{ at: 0.6, user: 'kev_22', text: 'first' }, { at: 2.0, user: 'm0m_lol', text: 'is that real gold??' }] })],
     sfx: [{ at: 'w:millionaires', name: 'kaching', gain: 0.35 }],
     act(s, c) {
       const k = easeInOut(seg(c.t, 0.0, 0.9)), flash = smooth(seg(c.t, c.w('ten') - 0.3, c.w('ten') + 0.2));
-      tylerStream(s, c, flash < 0.5 ? HYPE(k) : { ...HYPE(1 - flash), ...CHAIN, head: [4, 0, 4] }, { eyes: 'happy', brows: 'raised', mouth: 'grin' });
+      tylerStream(s, c, { ...HYPE(lerp(k, 0.35, flash)), ...(flash > 0 ? { armL: [lerp(60, 62, flash), lerp(55, -26, flash), 0], elbowL: lerp(55, 112, flash) } : {}), head: [4, 0, 4 * flash] }, { eyes: 'happy', brows: 'raised', mouth: 'grin' });
       const up = smooth(seg(c.t, 0.4, 1.4));
       jadeFilm(s, JP, FJPT + 10, { armR: [lerp(10, 78, up), -8, 0], elbowR: lerp(20, 62, up), head: [0, 8, 0] }, { eyes: 'half', brows: 'raised', mouth: 'smirk', look: [0.4, 0] });
     } },
@@ -222,7 +229,7 @@ export const beats = [
       s.jade.at(P[0], P[1], lerp(FJT, FJT, 1)).pose({ ...(step < 1 ? walk(c, 1 - step) : {}), armL: [lerp(-4, 58, poke), lerp(24, -4, poke), 0], elbowL: lerp(22, 30, poke), armR: [-4, 24, 0], elbowR: 22, head: [-4, 0, 6] })
         .expr({ eyes: 'happy', brows: 'raised', mouth: 'grin', look: [0.3, -0.2] });
       holdIn(s.jade, s.jPhone, 'R', { rx: -60 });
-      const look = smooth(seg(c.t, c.w('price'), c.w('price') + 0.4));
+      const look = smooth(seg(c.t, c.w('price') - 0.1, c.w('price') + 0.7));
       tylerStream(s, c, { ...CHAIN, armR: [lerp(62, 20, look), lerp(-26, 10, look), 0], elbowR: lerp(112, 60, look), armL: [-6, 20, 0], elbowL: 25, head: [lerp(4, -22, look), 0, 0] },
         look > 0.5 ? { eyes: 'shock', brows: 'worried', mouth: 'o', look: [0, -0.6] } : { eyes: 'half', brows: 'raised', mouth: 'smirk' }, T0, lerp(FTC, FTC - 10, look));
     } },
@@ -250,8 +257,8 @@ export const beats = [
         armL: [lerp(-4, 120, tug) - 70 * pull, 10, 0], elbowL: lerp(20, 10, tug), armR: [-4, 24, 0], elbowR: 22, head: [6 * tug, -10, 0] })
         .expr({ eyes: 'happy', brows: 'raised', mouth: 'grin' });
       holdIn(s.jade, s.jPhone, 'R', { rx: -60 });
-      const turn = smooth(seg(c.t, c.w('view') + 0.4, c.w('view') + 0.9));
-      tylerStream(s, c, { ...HYPE(0.25), head: [0, 0, 0], torso: [0, -20 * turn, 0] }, turn > 0.3 ? { eyes: 'shock', brows: 'worried', mouth: 'o' } : { eyes: 'half', brows: 'worried', mouth: 'flat' }, T0, lerp(FTC, FTC + 160, turn));
+      const turn = easeInOut(seg(c.t, c.w('view') + 0.3, c.w('view') + 1.25));
+      tylerStream(s, c, { ...HYPE(0.25), head: [0, 0, 0], torso: [0, -20 * turn, 0] }, turn > 0.3 ? { eyes: 'shock', brows: 'worried', mouth: 'o' } : { eyes: 'half', brows: 'worried', mouth: 'flat' }, T0, lerp(FTC, FTC + 125, turn));
     } },
   // 7 ─ Tyler, sweating, laughs it off to his camera: "Heh. That's my... OTHER penthouse."
   { id: 'other', line: 'L07', pad: [0.05, 0.2], cuts: 1,
@@ -292,7 +299,7 @@ export const beats = [
       const out = smooth(seg(c.t, 0.15, 0.8)), push = smooth(seg(c.t, c.w('look') - 0.2, c.w('gains') + 0.2));
       const t = tylerStream(s, c, { armL: [-6, 22, 0], elbowL: 25, armR: [lerp(30, 84 + 6 * push, out), lerp(10, -26, out), 0], elbowR: lerp(110, 16 - 10 * push, out), torso: [6 * push, 0, 0], head: [4, 0, 0] },
         { eyes: 'happy', brows: 'raised', mouth: 'grin' }, T0, lerp(FTJ, FTC, smooth(seg(c.t, 0, 0.5))));
-      holdIn(t, s.tyPhone, 'R', { rx: c.t < c.w('gains') ? lerp(-60, -150, out) : lerp(-150, 90, smooth(seg(c.t, c.w('gains'), c.w('gains') + 0.3))), ry: 0, y: -0.27, z: 0.02 });
+      holdIn(t, s.tyPhone, 'R', { rx: c.t < c.w('gains') - 0.2 ? lerp(-60, -150, out) : lerp(-150, 90, smooth(seg(c.t, c.w('gains') - 0.2, c.w('gains') + 0.4))), ry: 0, y: -0.27, z: 0.02 });
     } },
   // 11 ─ close on his phone screen: MY CRYPTO $3.12, ▼ 99.7 %, one long crash. Jade (off): "Three dollars... and TWELVE CENTS."
   { id: 'cents', line: 'L11', music: 'stop', pad: [0.15, 0.25], cuts: 1,
@@ -321,10 +328,10 @@ export const beats = [
     sfx: [{ at: 0.02, name: 'click', gain: 0.8 }, { at: 0.05, name: 'creak', gain: 0.4 }, { at: 'w:sunglasses', name: 'sting', gain: 0.4 }],
     act(s, c) {
       s.mom.at(MDOOR[0], MDOOR[1], 55).pose({ ...HIPS, head: [-6, 30, 0] }).expr({ eyes: 'half', brows: 'angry', mouth: 'frown' });
-      const off = smooth(seg(c.t, c.w('sunglasses') - 0.5, c.w('back') + 0.2));
-      const t = tylerStream(s, c, { armL: [-6, 22, 0], elbowL: 25, armR: [lerp(-6, 150, sin(off * PI) > 0 ? Math.min(1, off * 2.2) : 0) * (off < 0.95 ? 1 : 1 - (off - 0.95) * 20), 14, 0], elbowR: lerp(20, 135, Math.min(1, off * 2.2)), head: [-8, 0, 0], torso: [6, 0, 0] },
+      const up = smooth(seg(c.t, c.w('sunglasses') - 0.55, c.w('sunglasses') - 0.05)), down = smooth(seg(c.t, c.w('sunglasses') + 0.05, c.w('back') + 0.35));
+      const t = tylerStream(s, c, { armL: [-6, 22, 0], elbowL: 25, armR: [lerp(lerp(-6, 96, up), 58, down), lerp(lerp(14, -38, up), -8, down), 0], elbowR: lerp(lerp(20, 124, up), 80, down), head: [lerp(-8, -2, up) - 6 * down, 0, 0], torso: [6, 0, 0] },
         { eyes: 'sad', brows: 'sad', mouth: 'frown' }, T0, faceTo(T0, MDOOR) * 0.6);
-      if (off > 0.45) { s.shades.visible = false; holdIn(t, s.shades2, 'R', { rx: 0, ry: 0, y: -0.33, z: 0.06, sc: 1.16 }); }
+      if (c.t > c.w('sunglasses')) { s.shades.visible = false; shadesInHand(s); }
       s.jade.at(JN[0] - 0.05, JN[1] - 0.05, faceTo(JN, MDOOR)).pose({ armL: [62, -18, 0], elbowL: 105, armR: [58, -24, 0], elbowR: 110 }).expr({ eyes: 'happy', brows: 'raised', mouth: 'grin' });
       holdIn(s.jade, s.jPhone, 'R', { rx: -10, y: -0.2 });
     } },
@@ -343,7 +350,7 @@ export const beats = [
   // 15 ─ ENDING B: to us, through her stream: "Send this to your brother who's 'into crypto'."  + "Follow for more!" on screen
   { id: 'send', line: 'L15', music: 'finale', pad: [0.05, 0.6], cuts: 1,
     shots: [{ on: 'jade', dist: 0.62, yaw: 0, pitch: 4, fov: 50, dolly: [0, 0, -0.03] }],
-    cards: [LIVE_J({ count: 9763 }), { style: 'label', text: 'Follow for more!', at: -1.6, y: 58, size: 64 }],
+    cards: [LIVE_J({ count: 9763 }), { style: 'label', text: 'Follow for more!', at: -1.6, y: 25, size: 64 }],
     sfx: [{ at: 'w:crypto', name: 'sparkle', gain: 0.35 }],
     act(s, c) {
       const P = [JN[0] - 0.05, JN[1] - 0.05];
@@ -359,9 +366,10 @@ export const beats = [
     sfx: [{ at: 0.15, name: 'whoosh', gain: 0.4 }, { at: 1.0, name: 'click', gain: 0.4 }],
     act(s, c) {
       const pull = smooth(seg(c.t, 0.1, 0.6)), on = smooth(seg(c.t, 0.6, 1.1)), wide = easeInOut(seg(c.t, 1.15, 1.8));
-      const t = tylerStream(s, c, wide > 0 ? HYPE(wide) : { armL: [-6, 22, 0], elbowL: 25, armR: [lerp(40, 160, on), lerp(10, 18, on), 0], elbowR: lerp(110, 130, on), head: [-4 + 8 * on, 0, 0] },
+      const H = HYPE(0), R0 = { armR: [lerp(40, 160, on), lerp(10, 18, on), 0], elbowR: lerp(110, 130, on) };
+      const t = tylerStream(s, c, { ...H, armL: [lerp(-6, H.armL[0], wide), lerp(22, H.armL[1], wide), 0], elbowL: lerp(25, H.elbowL, wide), armR: [lerp(R0.armR[0], H.armR[0], wide), lerp(R0.armR[1], H.armR[1], wide), 0], elbowR: lerp(R0.elbowR, H.elbowR, wide), head: [lerp(-4 + 8 * on, H.head[0], wide), 0, 0] },
         { eyes: wide > 0 ? 'happy' : 'half', brows: 'raised', mouth: wide > 0 ? 'grin' : 'smirk' });
       s.shades.visible = on >= 1;
-      if (on < 1) holdIn(t, s.shades2, 'R', { rx: 0, y: -0.33, z: 0.06, sc: 1.16 });
+      if (on < 1) shadesInHand(s);
     } },
 ];
