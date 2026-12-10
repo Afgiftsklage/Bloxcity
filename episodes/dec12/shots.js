@@ -194,8 +194,8 @@ const jadeAt = (s, p, f) => s.jade.at(p[0], p[1], f);
 export const beats = [
   // 1 ─ HOOK: behind the phone on the shelf: its screen shows Jade dancing, REC blinking; the real Jade beyond, Mom's mirror right behind her.
   //     Bean on the floor: "Jade! WATCH OUT! Mom's MIRROR!"  She keeps dancing, backing up.
-  { id: 'hook', line: 'L01', music: 'sneak', pad: [0.07, 0.1], cutAt: ['w:out-0.1'],
-    shots: [phoneCam, { pos: [0.3, 0.62, -0.2], look: [-0.42, 0.45, -0.42], fov: 50, focus: 'bean' }],
+  { id: 'hook', line: 'L01', music: 'sneak', pad: [0.07, 0.1], cuts: 1,
+    shots: [phoneCam],
     sfx: [{ at: 0.0, name: 'pop', gain: 0.35 }, { at: 'w:mirror', name: 'sting', gain: 0.35 }],
     act(s, c) {
       s.phoneLive = true;
@@ -206,8 +206,8 @@ export const beats = [
       else beanFloorPose(s, c, { armL: [95, 24, 0], elbowL: 25, armR: [70, -10, 0], elbowR: 30, torso: [4, 18, 0], head: [-4, 30, 0] }, { eyes: 'shock', brows: 'worried', mouth: 'scream', look: [0.7, 0.2] });
     } },
   // 2 ─ CRASH: one last move, her back hits the glass. It cracks, shards rain down. Jade freezes mid-pose.
-  { id: 'crash', dur: 1.2, music: 'stop', cuts: 2,
-    shots: [{ pos: [1.55, 0.95, 0.15], look: [0.75, 0.8, -0.68], fov: 50, focus: 'jade' }, { pos: [0.1, 0.55, 0.55], look: [0.55, 0.45, -0.75], fov: 52, focus: [0.6, 0.3, -0.7] }],
+  { id: 'crash', dur: 1.2, music: 'stop', cuts: 1,
+    shots: [{ pos: [1.9, 1.05, 0.55], look: [0.75, 0.8, -0.68], fov: 50, focus: 'jade' }],
     sfx: [{ at: 0.18, name: 'thud', gain: 0.7 }, { at: 0.2, name: 'crash', gain: 1.0 }, { at: 0.55, name: 'clink', gain: 0.5 }, { at: 0.78, name: 'clink', gain: 0.4 }],
     act(s, c) {
       const k = sat((c.t - 0.2) / 0.8), P = c.t < 0.2 ? mix2(mix2(J0, JH, 0.88), JH, c.t / 0.2) : mix2(JH, JS, easeOut(sat((c.t - 0.3) / 0.6)));
@@ -218,8 +218,8 @@ export const beats = [
       beanFloorPose(s, c, { armL: [120, 30, 0], elbowL: 40, armR: [120, 30, 0], elbowR: 40, torso: [-4, 18, 0], head: [-2, 30, 0] }, { eyes: 'shock', brows: 'worried', mouth: 'o', look: [0.7, 0.1] });
     } },
   // 3 ─ Bean scrambles to his feet: "You BROKE it!"
-  { id: 'broke', line: 'L02', pad: [0.05, 0.15], cutAt: ['w:broke-0.05'],
-    shots: [{ pos: [0.12, 0.82, 0.78], look: [-0.36, 0.6, -0.4], fov: 54, focus: 'bean' }, beanCam],
+  { id: 'broke', line: 'L02', pad: [0.05, 0.15], cuts: 1,
+    shots: [{ pos: [0.45, 0.85, 0.25], look: [-0.32, 0.6, -0.4], fov: 54, focus: 'bean' }],
     sfx: [{ at: 0.1, name: 'step', gain: 0.5 }, { at: 'w:broke', name: 'boing', gain: 0.3 }],
     act(s, c) {
       const up = easeOut(seg(c.t, 0.05, 0.55)), P = mix2(BF, BS, up);
@@ -229,8 +229,8 @@ export const beats = [
       jadeAt(s, JS, lerp(FJP - 20, FREL, smooth(seg(c.t, 0.3, c.dur)))).pose({ armL: [60, 20, 0], elbowL: 80, armR: [70, 20, 0], elbowR: 90, head: [-6, -40, 0] }).expr({ eyes: 'wide', brows: 'worried', mouth: 'teeth', look: [-0.6, 0] });
     } },
   // 4 ─ Jade turns to Bean, cool as anything, points at him: "Relax. YOU'RE getting blamed for this."  (the phone on the shelf is still recording)
-  { id: 'relax', line: 'L03', pad: [0.05, 0.25], cutAt: ['w:youre-0.05'],
-    shots: [{ ...jadeCam, yaw: -30 }, phoneCam],
+  { id: 'relax', line: 'L03', pad: [0.05, 0.25], cuts: 1,
+    shots: [phoneCam],
     sfx: [{ at: 'w:youre', name: 'tick', gain: 0.4 }, { at: 'w:this', name: 'sting', gain: 0.35 }],
     act(s, c) {
       s.phoneLive = true;
@@ -251,8 +251,8 @@ export const beats = [
       s.bean.at(BS[0], BS[1], FBJ).pose({ head: [6, -30, 0] }).expr({ eyes: 'wide', brows: 'worried', mouth: 'o' });
     } },
   // 6 ─ Jade's instant fake-upset face, hands to her cheeks, then a pointing finger: "Mom! Bean SMASHED your mirror!"
-  { id: 'smashed', line: 'L05', music: 'spooky', pad: [0.05, 0.2], cutAt: ['w:bean-0.05'],
-    shots: [{ ...jadeCU, yaw: 30 }, { pos: [0.55, 0.95, 0.35], look: [-0.32, 0.75, -0.4], fov: 48, focus: 'bean' }],
+  { id: 'smashed', line: 'L05', music: 'spooky', pad: [0.05, 0.2], cuts: 1,
+    shots: [{ ...jadeCam, yaw: 30, dist: 1.15 }],
     sfx: [{ at: 'w:smashed', name: 'sting', gain: 0.45 }],
     act(s, c) {
       const pt = backOut(seg(c.t, c.w('bean') - 0.15, c.w('bean') + 0.1)), fj = faceTo(JS, MDOOR);
@@ -264,8 +264,8 @@ export const beats = [
       s.bean.at(BS[0], BS[1], lerp(faceTo(BS, MDOOR), FBJ, smooth(seg(c.t, c.w('bean') - 0.55, c.w('bean') - 0.05)))).pose({ armL: [-6, 30, 0], elbowL: 20, armR: [-6, 30, 0], elbowR: 20 }).expr({ eyes: 'shock', brows: 'worried', mouth: 'o', look: [0.3, 0] });
     } },
   // 7 ─ Bean, arms out: "WHAT? I was on the FLOOR!"  (points down at his blocks)
-  { id: 'floor', line: 'L06', pad: [0.05, 0.2], cutAt: ['w:i-0.05'],
-    shots: [beanCam, { ...beanCam, yaw: -40, dist: 1.05, pitch: 10 }],
+  { id: 'floor', line: 'L06', pad: [0.05, 0.2], cuts: 1,
+    shots: [{ ...beanCam, dist: 1.1 }],
     sfx: [{ at: 'w:what', name: 'boing', gain: 0.3 }],
     act(s, c) {
       const pt = smooth(seg(c.t, c.w('floor') - 0.2, c.w('floor') + 0.1));
@@ -276,8 +276,8 @@ export const beats = [
       jadeAt(s, JS, FJB + 30).pose(CROSS).expr({ eyes: 'half', brows: 'raised', mouth: 'flat' });
     } },
   // 8 ─ Mom walks in, points at Bean: "Bean. No TABLET for a week."
-  { id: 'tablet', line: 'L07', music: 'stop', pad: [0.05, 0.25], cutAt: ['w:tablet-0.1'],
-    shots: [{ pos: [-0.1, 1.55, 2.1], look: [-0.2, 1.2, -0.3], fov: 60, focus: 'mom' }, momCam],
+  { id: 'tablet', line: 'L07', music: 'stop', pad: [0.05, 0.25], cuts: 1,
+    shots: [{ pos: [-0.1, 1.5, 2.1], look: 'mom', fov: 56, focus: 'mom', track: true }],
     sfx: [{ at: 0.05, name: 'step', gain: 0.5 }, { at: 0.35, name: 'step', gain: 0.5 }, { at: 'w:week', name: 'wah', gain: 0.5 }],
     act(s, c) {
       const go = smooth(seg(c.t, 0, 0.7)), P = mix2(MDOOR, MP, go), pt = backOut(seg(c.t, c.w('no') - 0.2, c.w('no') + 0.05));
@@ -286,8 +286,8 @@ export const beats = [
       jadeAt(s, JS, FJB + 30).pose(CROSS).expr({ eyes: 'half', brows: 'raised', mouth: 'smirk' });
     } },
   // 9 ─ behind Mom's back, Jade wiggles her fingers at Bean: "Sorry, little bro." (whisper)
-  { id: 'bro', line: 'L08', music: 'comedy', pad: [0.05, 0.2],
-    shots: [{ pos: [0.3, 1.05, 1.1], look: [0.85, 0.9, -0.4], fov: 50, focus: 'jade' }, { ...jadeCU, yaw: 20 }],
+  { id: 'bro', line: 'L08', music: 'comedy', pad: [0.05, 0.2], cuts: 1,
+    shots: [{ pos: [0.3, 1.05, 1.1], look: [0.85, 0.9, -0.4], fov: 50, focus: 'jade' }],
     sfx: [{ at: 'w:bro', name: 'sparkle', gain: 0.35 }],
     act(s, c) {
       s.mom.at(MP[0], MP[1], FMPB).pose({ ...MOM_POINT(1), head: [-10, 0, 0] }).expr({ eyes: 'angry', brows: 'angry', mouth: 'frown' });
@@ -298,8 +298,8 @@ export const beats = [
       s.bean.at(BS[0], BS[1], FBM).pose({ head: [14, 0, 0] }).expr({ eyes: 'sad', brows: 'sad', mouth: 'frown' });
     } },
   // 10 ─ [REHOOK] Mom turns away... stops. Blink, blink: the red light on the shelf. "Hmm. Why is your PHONE on the shelf?"
-  { id: 'shelf', line: 'L09', music: 'stop', pad: [0.05, 0.2], cutAt: ['w:why-0.05', 'w:phone-0.05', 'w:shelf'],
-    shots: [{ pos: [1.45, 1.35, 0.85], look: 'mom', fov: 46, focus: 'mom' }, shelfCU, { ...jadeCU, yaw: 40, dist: 0.85 }, { pos: [1.45, 1.35, 0.85], look: 'mom', fov: 44, focus: 'mom' }],
+  { id: 'shelf', line: 'L09', music: 'stop', pad: [0.05, 0.2], cutAt: ['w:phone-0.05'],
+    shots: [{ pos: [1.45, 1.35, 0.85], look: 'mom', fov: 46, focus: 'mom' }, shelfCU],
     sfx: [{ at: 'w:hmm', name: 'tick', gain: 0.5 }, { at: 'w:phone', name: 'blip', gain: 0.4 }, { at: 'w:shelf', name: 'sting', gain: 0.4 }],
     act(s, c) {
       const turn = smooth(seg(c.t, 0.0, 0.6));
@@ -311,8 +311,8 @@ export const beats = [
       s.bean.at(BS[0], BS[1], FBM).pose({ head: [10, 20, 0] }).expr({ eyes: 'open', brows: 'raised', mouth: 'flat', look: [0.5, 0.2] });
     } },
   // 11 ─ Jade scratches the back of her head (elbow way up), too fast: "Uh... no REASON."
-  { id: 'reason', line: 'L10', pad: [0.05, 0.2],
-    shots: [{ ...jadeCU, yaw: 40, dist: 0.85 }],
+  { id: 'reason', line: 'L10', pad: [0.05, 0.2], cuts: 1,
+    shots: [{ ...jadeCU, yaw: 40, dist: 0.95 }],
     sfx: [{ at: 'w:reason', name: 'squeak', gain: 0.3 }],
     act(s, c) {
       jadeAt(s, JS, faceTo(JS, MP)).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [165, 30, 0], elbowR: 125 + 10 * sin(c.T * 16), head: [2, 8, -6], torso: [0, 0, -4] })
@@ -321,8 +321,8 @@ export const beats = [
       s.bean.at(BS[0], BS[1], FBJ).pose({}).expr({ eyes: 'half', brows: 'raised', mouth: 'smirk' });
     } },
   // 12 ─ Mom, sweet and sly, hands clasped: "Filming a DANCE? I'd LOVE to see it."
-  { id: 'dance', line: 'L11', music: 'spooky', pad: [0.05, 0.25], cutAt: ['w:id-0.05'],
-    shots: [{ ...momCam, yaw: -34, dist: 1.1 }, { ...jadeCam, yaw: 40 }],
+  { id: 'dance', line: 'L11', music: 'spooky', pad: [0.05, 0.25], cuts: 1,
+    shots: [{ pos: [2.0, 1.35, 0.5], look: [0.5, 0.95, -0.38], fov: 58, focus: 'jade' }],
     sfx: [{ at: 'w:dance', name: 'ding', gain: 0.3 }],
     act(s, c) {
       s.mom.at(MP[0], MP[1], FMPJ).pose({ armL: [52, -20, 0], elbowL: 100, armR: [52, -20, 0], elbowR: 100, head: [-4, 0, 8 * sin(c.t * 2)], torso: [4, 0, 0] })
@@ -333,21 +333,19 @@ export const beats = [
       s.bean.at(BS[0], BS[1], FBM).pose({}).expr({ eyes: 'shock', brows: 'worried', mouth: 'o' });
     } },
   // 13 ─ Jade lights up, snatches the phone off the shelf, hurries back and holds it out to Mom: "Okay! It's my BEST one EVER! Watch!"
-  { id: 'best', line: 'L12', pad: [0.05, 0.15], cutAt: ['w:its-0.05', 'w:watch-0.1'],
-    shots: [{ pos: [1.0, 1.2, 1.25], look: [1.7, 1.0, 0.42], fov: 50, focus: 'jade' }, { pos: [-0.1, 1.1, -0.62], look: 'jade', fov: 46, focus: 'jade' }, { ...momCam, yaw: -45, dist: 1.0, pitch: 0 }],
+  { id: 'best', line: 'L12', pad: [0.05, 0.15], cuts: 1,
+    shots: [{ pos: [0.95, 1.2, 1.1], look: 'jade', fov: 50, focus: 'jade', track: true }],
     sfx: [{ at: 0.05, name: 'whoosh', gain: 0.5 }, { at: 'w:ever', name: 'sparkle', gain: 0.4 }, { at: 'w:watch', name: 'click', gain: 0.5 }],
     act(s, c) {
-      const atShelf = c.t < c.w('its') - 0.05, grab = c.t > 0.35, show = smooth(seg(c.t, c.w('watch') - 0.3, c.w('watch') + 0.1));
+      const grab = c.t > 0.35, show = smooth(seg(c.t, c.w('watch') - 0.35, c.w('watch') + 0.1));
       s.phShelf.visible = !grab;
-      let j;
-      if (atShelf) {
-        const reach = backOut(seg(c.t, 0.1, 0.4)), back = smooth(seg(c.t, 0.4, 0.9));
-        j = jadeAt(s, JG, lerp(faceTo(JG, PH2), faceTo(JG, JT), back)).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [lerp(30, 70, reach) - 30 * back, 10, 0], elbowR: lerp(70, 15, reach) + 60 * back, head: [-4, 0, 0], ...(back > 0 ? walk(c, back) : {}) })
-          .expr({ eyes: 'happy', brows: 'raised', mouth: 'grin' });
-      } else {
-        j = jadeAt(s, JT, FTM).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [lerp(40, 72, show), lerp(10, -6, show), 0], elbowR: lerp(90, 22, show), head: [-6, 0, 6 * sin(c.T * 4)], lift: c.t > c.w('ever') ? Math.abs(sin((c.t - c.w('ever')) * 9)) * 0.025 : 0 })
-          .expr({ eyes: 'happy', brows: 'raised', mouth: 'grin' });
-      }
+      const reach = backOut(seg(c.t, 0.1, 0.4)), go = smooth(seg(c.t, 0.55, 1.9)), P = mix2(JG, JT, go);
+      const fac = c.t < 0.5 ? faceTo(JG, PH2) : lerp(faceTo(JG, PH2), go < 1 ? faceTo(JG, JT) : FTM, smooth(seg(c.t, 0.4, 0.75)));
+      const fac2 = go >= 0.98 ? lerp(faceTo(JG, JT), FTM + 35, smooth(seg(c.t, 1.8, 2.2))) : fac;   // ends half-turned to the camera, showing off, head to Mom
+      const atShelf = go < 0.02;
+      const j = jadeAt(s, P, fac2).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [atShelf ? lerp(30, 70, reach) : lerp(40, 72, show), atShelf ? 10 : lerp(10, -6, show), 0], elbowR: atShelf ? lerp(70, 15, reach) : lerp(90, 22, show),
+        head: [-6, -28 * smooth(seg(c.t, 1.9, 2.3)), 6 * sin(c.T * 4)], ...(go > 0.02 && go < 0.98 ? walk(c, 1, 10) : {}), lift: c.t > c.w('ever') ? Math.abs(sin((c.t - c.w('ever')) * 9)) * 0.02 * (1 - show) : 0 })
+        .expr({ eyes: 'happy', brows: 'raised', mouth: 'grin' });
       if (grab) holdPhone(j, s.phHand, { rx: atShelf ? -60 : -90 + 70 * show, ry: 180, rz: 0 });
       s.mom.at(MP[0], MP[1], FMPT).pose({ ...CROSS, head: [-8, 0, 0] }).expr({ eyes: 'half', brows: 'raised', mouth: 'smirk' });
       s.bean.at(BS[0], BS[1], FBT).pose({}).expr({ eyes: 'open', brows: 'raised', mouth: 'o' });
@@ -372,19 +370,19 @@ export const beats = [
       s.setLights(0); s.phShelf.visible = false;
     } },
   // 15 ─ silence. Jade's grin melts; the phone sinks. "...Oops."
-  { id: 'oops', line: 'L13', music: 'stop', pad: [1.0, 0.3], cutAt: ['w:oops-0.45'],
-    shots: [{ ...momCam, yaw: -45, dist: 1.0, pitch: 0 }, { ...jadeCU, dist: 0.72, yaw: -40, dolly: [0, 0, -0.06] }],
+  { id: 'oops', line: 'L13', music: 'stop', pad: [1.0, 0.3], cuts: 1,
+    shots: [{ ...jadeCU, dist: 0.8, yaw: 50, dolly: [0, 0, -0.06] }],
     sfx: [{ at: 0.02, name: 'scratch', gain: 0.6 }, { at: 'w:oops', name: 'tick', gain: 0.6 }],
     act(s, c) {
       const P = JT, sink = smooth(seg(c.t, c.w('oops') - 0.3, c.w('oops') + 0.3));
       const j = jadeAt(s, P, faceTo(P, MP)).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [lerp(70, 20, sink), -6, 0], elbowR: lerp(25, 80, sink), head: [lerp(-6, 8, sink), 0, 0], auto: { blink: false } })
         .expr(c.t < c.w('oops') - 0.25 ? { eyes: 'happy', brows: 'raised', mouth: 'grin' } : { eyes: 'wide', brows: 'worried', mouth: 'teeth', look: [0.3, 0] });
       holdPhone(j, s.phHand, { rx: -20, ry: 180 });
-      s.mom.at(MP[0], MP[1], FMPT).pose({ ...HIPS, head: [-8, 0, 0] }).expr({ eyes: 'half', brows: 'angry', mouth: 'flat', look: [0, 0.3] });
+      s.mom.at(MP[0], MP[1], FMPT).pose({ ...CROSS, head: [-8, 0, 0] }).expr({ eyes: 'half', brows: 'angry', mouth: 'flat', look: [0, 0.3] });
       s.bean.at(BS[0], BS[1], FBM).pose({}).expr({ eyes: 'open', brows: 'raised', mouth: 'smirk' });
     } },
   // 16 ─ Bean jumps, points with both arms: "BUSTED!"
-  { id: 'busted', line: 'L14', music: 'comedy', pad: [0.05, 0.2],
+  { id: 'busted', line: 'L14', music: 'comedy', pad: [0.05, 0.2], cuts: 1,
     shots: [{ pos: [-0.3, 0.78, 0.6], look: 'bean', fov: 46, focus: 'bean' }],
     sfx: [{ at: 'w:busted', name: 'kaching', gain: 0.4 }],
     act(s, c) {
@@ -396,8 +394,8 @@ export const beats = [
       s.mom.at(MP[0], MP[1], FMPT).pose(HIPS).expr({ eyes: 'half', brows: 'angry', mouth: 'flat' });
     } },
   // 17 ─ Mom's open hand: "Jade. PHONE. Now. For a WEEK." Jade drags her feet and hands it over.
-  { id: 'week', line: 'L15', music: 'stop', pad: [0.05, 0.25], cutAt: ['w:phone-0.05', 'w:for-0.05'],
-    shots: [{ ...momCam, yaw: -45, dist: 1.1 }, { pos: [1.0, 1.45, 1.9], look: [0.45, 1.0, 0.0], fov: 46, focus: [0.5, 0.95, -0.02] }, { ...jadeCU, yaw: -60, dist: 0.62 }],
+  { id: 'week', line: 'L15', music: 'stop', pad: [0.05, 0.25], cuts: 1,
+    shots: [{ pos: [1.0, 1.45, 1.9], look: [0.45, 1.0, 0.0], fov: 46, focus: [0.5, 0.95, -0.02] }],
     sfx: [{ at: 'w:phone', name: 'thud', gain: 0.4 }, { at: 'w:week', name: 'wah', gain: 0.5 }],
     act(s, c) {
       const hand = smooth(seg(c.t, c.w('phone') - 0.3, c.w('phone') + 0.1)), give = smooth(seg(c.t, c.w('now'), c.w('now') + 0.6));
@@ -409,7 +407,7 @@ export const beats = [
       s.bean.at(BS[0], BS[1], FBT).pose(HIPS).expr({ eyes: 'happy', brows: 'raised', mouth: 'smirk' });
     } },
   // 18 ─ ENDING A: Bean, to us, with a big wave: "Follow for more!"
-  { id: 'follow', line: 'L16', music: 'finale', pad: [0.05, 0.2],
+  { id: 'follow', line: 'L16', music: 'finale', pad: [0.05, 0.2], cuts: 1,
     shots: [{ on: 'bean', dist: 0.85, yaw: 0, pitch: 2, fov: 44 }],
     sfx: [{ at: 'w:more', name: 'sparkle', gain: 0.35 }],
     act(s, c) {
@@ -418,17 +416,14 @@ export const beats = [
       jadeAt(s, [0.66, -0.07], FTM).pose({ armL: [-4, 26, 0], elbowL: 20, armR: [-4, 26, 0], elbowR: 20, head: [12, 0, 0], torso: [8, 0, 0] }).expr({ eyes: 'sad', brows: 'sad', mouth: 'frown' });
     } },
   // 19 ─ LOOP: later, lights off. Jade pulls a SECOND phone out of her hoodie, props it on the shelf, starts the dance... -> cut to frame 1
-  { id: 'loop', dur: 1.7, music: 'stop', cuts: 2,
-    shots: [{ pos: [2.0, 1.15, 0.95], look: [1.6, 1.0, 0.25], fov: 50, focus: 'jade' }, phoneCam],
+  { id: 'loop', dur: 1.7, music: 'stop', cuts: 1,
+    shots: [phoneCam],
     sfx: [{ at: 0.1, name: 'whoosh', gain: 0.4 }, { at: 0.75, name: 'click', gain: 0.4 }],
     act(s, c) {
-      const pull = smooth(seg(c.t, 0.05, 0.45)), place = c.t > 0.85;
-      s.phShelf.visible = place;
-      if (place) s.phoneLive = true;
-      const P = place ? mix2([1.6, 0.25], J0, easeOut(sat((c.t - 0.85) / 0.6))) : [1.6, 0.25];
-      const j = jadeAt(s, P, place ? FJP : faceTo([1.6, 0.25], PH2)).pose(place ? dance(c.T) : { armL: [-4, 26, 0], elbowL: 20, armR: [lerp(10, 80, pull), lerp(-10, 6, pull), 0], elbowR: lerp(110, 40, pull), head: [4, 0, 0] })
+      s.phShelf.visible = true; s.phoneLive = true;
+      const back = easeOut(sat(c.t / 0.7)), P = mix2([1.35, 0.15], J0, back);
+      jadeAt(s, P, lerp(faceTo([1.35, 0.15], J0), FJP, back)).pose(back < 1 ? { ...walk(c, 1 - back, 10), armL: [-4, 26, 0], elbowL: 30, armR: [-4, 26, 0], elbowR: 30 } : dance(c.T))
         .expr({ eyes: 'half', brows: 'raised', mouth: 'smirk', look: [0.4, 0] });
-      if (!place) holdPhone(j, s.phPocket, { rx: -60, ry: 180 });
       s.mirTilt.visible = true; mirror(s, c, false);
     } },
 ];

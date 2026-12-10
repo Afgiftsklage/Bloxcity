@@ -31,12 +31,13 @@ function runAct(t) {
   return { bt, def };
 }
 // Natural motion (Mads 2026-12-10): blend each character's joints with where they were a moment ago, so pose switches ease in,
-// the head leads a turn and the arms follow through. Samples never reach back past the start of the shot (no slides across cuts).
-const LAG = { head: [0.55, 0.25, 0.12, 0.06, 0.02], body: [0.34, 0.25, 0.18, 0.13, 0.10], arm: [0.28, 0.23, 0.19, 0.16, 0.14], leg: [0.42, 0.26, 0.16, 0.10, 0.06] };
+// the head leads a turn and the arms follow through. Samples are clamped to the start of the shot (no slides across cuts, and the
+// same weights on every frame: dropping samples near a cut made motion that starts there stutter).
+const N_LAG = 6, LAG = Object.fromEntries(Object.entries({ head: 1.2, body: 2.4, arm: 3.2, leg: 2.0 }).map(([k, tau]) => [k, Array.from({ length: N_LAG + 1 }, (_, i) => Math.exp(-i / tau))]));   // samples 1 frame apart (no aliasing)
 function runActSmooth(t, t0) {
-  if (episode.smooth === false) return runAct(t);
-  const dt = 0.055, snaps = [];
-  for (let k = 4; k >= 1; k--) { const ts = t - k * dt; if (ts < t0) continue; runAct(ts); const sn = {}; for (const [n, c] of Object.entries(stage.chars)) sn[n] = c.snapshot(); snaps.push({ k, sn }); }
+  if (episode.smooth === false || window.NOSMOOTH) return runAct(t);
+  const dt = 1 / fps, snaps = [];
+  for (let k = N_LAG; k >= 1; k--) { const ts = Math.max(t0, t - k * dt); if (t - t0 < 0.5 / fps) break; runAct(ts); const sn = {}; for (const [n, c] of Object.entries(stage.chars)) sn[n] = c.snapshot(); snaps.push({ k, sn }); }
   const out = runAct(t);
   if (!snaps.length) return out;
   const q = new THREE.Quaternion();

@@ -107,8 +107,7 @@ export class Character {
       this.torso.rotation.z += w * 0.025;
       if (!this.jset.kL && this.kneeL) this.kneeL.rotation.x = rad(3 + 6 * Math.max(0, w));
       if (!this.jset.kR && this.kneeR) this.kneeR.rotation.x = rad(3 + 6 * Math.max(0, -w));
-      // talking hands: the elbows pump a little with the voice
-      if (level > 0.05 && a.talk) { const g = rad(level * 9 * a.talk); this.elbowL.rotation.x -= g * (0.5 + 0.5 * Math.sin(t * 5.1 + s)); this.elbowR.rotation.x -= g * (0.5 + 0.5 * Math.sin(t * 4.3 + s + 1)); }
+      // (no envelope-driven elbow pump: the voice envelope changes every frame and made arms jitter, Mads 2026-12-10 'glitchy')
     }
     const period = 2.6 + this.seed * 1.4, ph = (t + this.seed * 5) % period;
     const st = { ...this.faceState };
@@ -116,7 +115,7 @@ export class Character {
     if (level > 0.05 && st.open == null) {
       // lip-sync: openness from the voice envelope, sharpened so the mouth closes between syllables; shape (round <-> wide) changes each syllable
       st.open = Math.pow(level, 0.8);
-      const syl = Math.floor(t * 7 + this.seed * 3); st.vis = ((syl * 7919 + 13) % 11) / 10;
+      st.vis = 0.5 + 0.32 * Math.sin(t * 5.3 + this.seed * 7) + 0.18 * Math.sin(t * 8.9 + this.seed * 3);   // smooth oo/ah/ee drift (no random per-frame flips)
     }
     if (st.mouth === 'chew' && st.open == null) {   // chewing: ~2.6 jaw cycles a second, head bobs along
       const ph = (t * 2.6 + this.seed) % 1; st.open = 0.5 + 0.5 * Math.sin(ph * 2 * Math.PI); st.vis = Math.floor(t * 2.6) % 2 ? 0.25 : 0.75;
