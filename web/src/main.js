@@ -1,7 +1,10 @@
 // Deterministic frame renderer: window.BT.renderFrame(n) poses everything for frame n and draws it.
 import * as THREE from 'three';
 import { Stage } from './engine/stage.js';
-import { resolveShot, applyShot } from './engine/camera.js';
+import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
+import { makeWhen } from './engine/when.js';
+import { compileTracks } from './engine/tracks.js';
+import { compileCamera } from './engine/cam.js';
 import { QUALITY as Q } from './quality.js';
 
 const params = new URLSearchParams(location.search), ep = params.get('ep') || 'ep01';
@@ -18,10 +21,18 @@ stage.THREE = THREE;
 episode.setup?.(stage);
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
+// One-scene episodes (Mads 2026-12-10): `export const scene = { tracks, camera }` in shots.js. Every character runs on its own track on the
+// video's clock (several move at once, walks run across line changes) and the camera makes eased moves in long takes instead of cutting.
+const when = makeWhen(timeline), SC = episode.scene;
+const headYs = Object.fromEntries(Object.entries(stage.chars).map(([n, c]) => [n, { ...episode.characters[n], headY: episode.characters[n]?.headY ?? c.reset().headPos(new V()).y }]));
+const TRACKS = SC?.tracks ? compileTracks(SC.tracks, when, headYs) : null;
+const CAM = SC?.camera ? compileCamera(SC.camera, when, TRACKS, { duration: timeline.duration }) : null;
+for (const w of TRACKS?.warnings ?? []) console.warn('track:', w);
 
 function runAct(t) {
   stage.reset();
-  const bt = timeline.beats.find(b => t < b.end) || timeline.beats.at(-1), def = beatDefs[bt.id];
+  const bt = timeline.beats.find(b => t < b.end) || timeline.beats.at(-1), def = beatDefs[bt.id] || {};
+  TRACKS?.apply(stage, t);                          // one-scene episodes: everyone's track first, then base/act add on top
   const tl = t - bt.start, dur = bt.end - bt.start, f = Math.min(timeline.frames - 1, Math.max(0, Math.round(t * fps)));
   const level = n => timeline.mouth[n]?.[f] ?? 0;
   const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
@@ -60,7 +71,13 @@ function runActSmooth(t, t0) {
 }
 function setFrame(f) {
   const t = (f + 0.5) / fps;
-  const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat];
+  const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat] || {};
+  if (CAM) {                                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
+    runActSmooth(t, shot.start);
+    const fr = CAM.at(t); applyFraming(stage.camera, fr, t, fr.seg.i);
+    const fp = new V(...fr.focus);
+    return { shot, focusDist: fp.distanceTo(stage.camera.position), focus: fp, res: { look: new V(...fr.look) }, cam: fr };
+  }
   const spec = def.shots[shot.setup];
   let res;
   if (spec.track) { runActSmooth(t, shot.start); res = resolveShot(spec, stage); }
@@ -82,8 +99,8 @@ function lint(f) {
   const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } });
   const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep)/;
   for (const o of solids) { box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
-  const def = beatDefs[shot.beat], spec = def.shots[shot.setup];
-  const names = (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
+  const def = beatDefs[shot.beat] || {}, spec = CAM ? {} : def.shots[shot.setup];
+  const names = CAM ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
   for (const n of names) {
     const c = stage.chars[n]; if (!c.group.visible) continue;
     const h = c.headPos(new V()), ndc = h.clone().project(cam), r = c.headR * c.scale, d = h.distanceTo(p);
@@ -141,7 +158,7 @@ function overlaps(solids) {
   return issues;
 }
 
-window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint,
+window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, cam: CAM, tracks: TRACKS,
   overlapCheck: f => { setFrame(f); stage.scene.updateMatrixWorld(true); const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible) { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } }); return overlaps(solids); },
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };

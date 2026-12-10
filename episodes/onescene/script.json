@@ -1,0 +1,18 @@
+{
+  "id": "onescene",
+  "title": "One scene, no cuts: engine demo",
+  "fps": 30,
+  "style_note": "Engine demo for Mads (10 Dec 2026), not an episode: three characters move at the same time on their own tracks and one continuous camera take (push-in, follow, hand-over, orbit, pull-back) replaces the cuts. Voice-free; labels name the camera moves.",
+  "hook": { "text": "ONE SCENE, NO CUTS 🎥", "seconds": "all" },
+  "characters": {},
+  "music": {
+    "source": "music/library.json: the christmas-comedy cue (demo only)",
+    "level_db": -16,
+    "cues": {
+      "sneak": { "track": "christmas-comedy", "from": "sneak" },
+      "jolly": { "track": "christmas-comedy", "from": "jolly" },
+      "outro": { "track": "christmas-comedy", "from": "outro", "endAt": "end" }
+    }
+  },
+  "lines": []
+}
