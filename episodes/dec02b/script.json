@@ -1,0 +1,35 @@
+{
+  "id": "dec02b",
+  "title": "When your sister tells Mom the story WAY worse",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Extra Short for 2 Dec 2026 (calendar idea 'When your sister tells Mom the story WAY worse', pulled forward from 9 Dec). 'When your sister…' format, EP09 recipe: toy Bean/Dottie/Mom, the cozy room at night with the tree. Bean spills ONE drop of hot chocolate; Dottie's version (shown as a saturated 'imagination' cutaway) grows into a flood, a burning toaster and a shark. Mom's bait question makes Dottie knock over Mom's own mug: a real flood. Loops into frame 1. No title card. See MAKING_OF.md.",
+  "characters": {
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music: the playful Christmas cue from the project files (music/xmas_cue_01_playful_60s.mp3). Not synthesised.",
+    "cues": { "play": 0, "blame": 12, "sad": 24, "twist": 36, "finale": { "endAt": 60.0 } }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "dottie", "tts": "[shouting] [high voice] Mooom! Bean flooded the living room!", "caption": "MOOOM! Bean FLOODED the living room!" },
+    { "id": "L02", "speaker": "bean", "tts": "[panicked] [high voice] It was one drop!", "caption": "It was ONE drop!" },
+    { "id": "L03", "speaker": "mom", "tts": "[shocked] Flooded?!", "caption": "FLOODED?!" },
+    { "id": "L04", "speaker": "dottie", "tts": "[dramatic] [high voice] He spilled his hot chocolate... and it just kept coming!", "caption": "He spilled his hot chocolate and it just kept COMING!" },
+    { "id": "L05", "speaker": "bean", "tts": "[annoyed] [high voice] One. Drop.", "caption": "ONE. DROP." },
+    { "id": "L06", "speaker": "dottie", "tts": "[dramatic] [high voice] Then the toaster caught on fire!", "caption": "Then the toaster caught on FIRE!" },
+    { "id": "L07", "speaker": "bean", "tts": "[outraged] [high voice] We don't even have a toaster!", "caption": "We don't even HAVE a toaster!" },
+    { "id": "L08", "speaker": "dottie", "tts": "[gasps] [high voice] And then... a shark came out of the hot chocolate!", "caption": "And then a SHARK came out of the hot chocolate!" },
+    { "id": "L09", "speaker": "mom", "tts": "[gasps] A shark?!", "caption": "A SHARK?!" },
+    { "id": "L10", "speaker": "bean", "tts": "[shouting] [high voice] Mom! Look at the floor!", "caption": "Mom! LOOK at the floor!" },
+    { "id": "L11", "speaker": "mom", "tts": "[stern] Bean. Paper towel. Now.", "caption": "Bean. Paper towel. NOW." },
+    { "id": "L12", "speaker": "dottie", "tts": "[whispers] [high voice] Missed a spot.", "caption": "Missed a spot" },
+    { "id": "L13", "speaker": "mom", "tts": "[curious] Wow, Dottie. And who saved everyone from the shark?", "caption": "Wow Dottie. And who saved everyone from the SHARK?" },
+    { "id": "L14", "speaker": "dottie", "tts": "[proud] [high voice] Me! It was this big!", "caption": "ME! It was THIS big!" },
+    { "id": "L15", "speaker": "bean", "tts": "[deadpan] [high voice] ...Now it's a flood.", "caption": "NOW it's a flood" },
+    { "id": "L16", "speaker": "dottie", "tts": "(same take as L01, reused for the loop)", "caption": "MOOOM!" }
+  ]
+}

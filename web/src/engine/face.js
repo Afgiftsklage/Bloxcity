@@ -122,7 +122,7 @@ export class Face {
     };
     if (m === 'scream') return openShape(58 + 14 * o, 62 + 26 * o);
     if (m === 'o') return openShape(26 + 8 * o, 30 + 14 * o, false, false);
-    if (o > 0.08 && m !== 'teeth' && m !== 'wobble') {                // talking: openness follows the voice envelope
+    if (o > 0.08 && m !== 'teeth' && m !== 'wobble' && m !== 'puff') {                // talking: openness follows the voice envelope
       const wide = m === 'grin' || m === 'smile' ? 1.15 : m === 'frown' || m === 'whisper' ? 0.8 : 1;
       return openShape((34 + 26 * o) * wide, 8 + 46 * o * (m === 'whisper' ? 0.7 : 1), o > 0.3);
     }
@@ -137,6 +137,16 @@ export class Face {
       c.beginPath(); c.moveTo(cx - w, y - 18); c.quadraticCurveTo(cx, y - 2, cx + w, y - 18); c.quadraticCurveTo(cx + w * 0.72, y + h, cx, y + h); c.quadraticCurveTo(cx - w * 0.72, y + h, cx - w, y - 18); c.closePath();
       c.fillStyle = '#fff'; c.fill(); c.stroke();
       if (m === 'teeth') { c.lineWidth = 6; c.beginPath(); c.moveTo(cx - w * 0.8, y + 12); c.lineTo(cx + w * 0.8, y + 12); for (const t of [-0.5, -0.17, 0.17, 0.5]) { c.moveTo(cx + w * t, y - 6); c.lineTo(cx + w * t, y + 34); } c.stroke(); }
+    }
+    else if (m === 'puff') {                                          // cheeks full of air, lips pressed (holding breath, dec02c); open = how hard
+      const r = 66 + 10 * o;
+      for (const sx of [-1, 1]) {
+        const x = cx + sx * 150, g = c.createRadialGradient(x, y - 14, 6, x, y - 14, r);
+        g.addColorStop(0, 'rgba(255,110,110,0.32)'); g.addColorStop(1, 'rgba(255,110,110,0.04)');
+        c.fillStyle = g; c.beginPath(); c.arc(x, y - 14, r, 0, Math.PI * 2); c.fill();
+        c.lineWidth = 8; c.beginPath(); c.arc(x, y - 14, r, sx > 0 ? -0.4 * Math.PI : 0.6 * Math.PI, sx > 0 ? 0.4 * Math.PI : 1.4 * Math.PI); c.stroke();
+      }
+      c.lineWidth = 12; c.beginPath(); c.moveTo(cx - 22, y + 10); c.quadraticCurveTo(cx, y - 8, cx + 22, y + 10); c.stroke();
     }
     else { c.arc(cx, y - 36, 62, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }
   }

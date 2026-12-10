@@ -1,0 +1,35 @@
+{
+  "id": "dec02c",
+  "title": "When your sister eats Mom's SECRET chocolate",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "style_note": "Extra Short for 2 Dec 2026 evening, made from the Dec 2 Studio analysis: the hits are sneaky-sister / blame / secret-food stories (SECRET cookie 24k, cake 30k, blames-you 22k). Mom's secret chocolate is gone; Dottie (chocolate on her face) instantly blames Bean. Mom does a breath test: Bean is minty, Dottie holds her breath until she explodes in a brown cloud and a wrapper flies out. Twist: Mom's backup stash is empty too, and Bean was minty because he brushed his teeth after eating it. Bean puffs his cheeks exactly like Dottie. Loops into frame 1. Same toy family and cozy room at night as dec02b. No title card.",
+  "characters": {
+    "bean": { "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "pitch_semitones": 3.5 },
+    "dottie": { "voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica", "pitch_semitones": 3.0 },
+    "mom": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "voice_name": "Sarah", "pitch_semitones": 1.5 }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music: the playful Christmas cue from the project files (music/xmas_cue_01_playful_60s.mp3). Not synthesised.",
+    "cues": { "play": 0, "blame": 12, "sad": 24, "twist": 36, "finale": { "endAt": 60.0 } }
+  },
+  "lines": [
+    { "id": "L01", "speaker": "mom", "tts": "[furious] [shouting] who ate my secret chocolate?!", "caption": "WHO ate my SECRET chocolate?!" },
+    { "id": "L02", "speaker": "dottie", "tts": "[quickly] [high voice] Bean did it!", "caption": "Bean did it!" },
+    { "id": "L03", "speaker": "bean", "tts": "[outraged] [high voice] I was asleep!", "caption": "I was ASLEEP!" },
+    { "id": "L04", "speaker": "bean", "tts": "[shouting] [high voice] Mom! Look at her face!", "caption": "Mom! LOOK at her face!" },
+    { "id": "L05", "speaker": "dottie", "tts": "[innocent] [high voice] What face?", "caption": "What face?" },
+    { "id": "L06", "speaker": "mom", "tts": "[suspicious] Okay. Everybody breathe on me.", "caption": "Okay. Everybody BREATHE on me." },
+    { "id": "L07", "speaker": "bean", "tts": "[breathes out loudly] [high voice] Haaaah.", "caption": "Haaaah" },
+    { "id": "L08", "speaker": "mom", "tts": "[sniffs] Minty. ...Dottie?", "caption": "Minty. ...Dottie?" },
+    { "id": "L09", "speaker": "dottie", "tts": "[mouth closed, humming] [high voice] Mm-mm!", "caption": "Mm-mm!" },
+    { "id": "L10", "speaker": "mom", "tts": "[stern] Dottie. Breathe.", "caption": "Dottie. BREATHE." },
+    { "id": "L11", "speaker": "dottie", "tts": "[exhales loudly] [high voice] Haaaaaaah!", "caption": "HAAAAAAH!" },
+    { "id": "L12", "speaker": "dottie", "tts": "[innocent] [high voice] That was Bean's breath.", "caption": "That was BEAN'S breath" },
+    { "id": "L13", "speaker": "mom", "tts": "[stern] Room. Now.", "caption": "Room. NOW." },
+    { "id": "L14", "speaker": "mom", "tts": "[sighs] Good thing I hid a backup.", "caption": "Good thing I hid a backup" },
+    { "id": "L15", "speaker": "mom", "tts": "[slowly, suspicious] Minty breath, huh? ...Bean?", "caption": "Minty breath, huh? ...Bean?" },
+    { "id": "L16", "speaker": "bean", "tts": "[mouth closed, humming] [high voice] Mm-mm!", "caption": "Mm-mm!" }
+  ]
+}
