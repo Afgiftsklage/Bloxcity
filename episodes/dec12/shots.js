@@ -236,7 +236,7 @@ export const beats = [
     act(s, c) {
       s.phoneLive = true;
       const pt = backOut(seg(c.t, c.w('youre') - 0.2, c.w('youre') + 0.05));
-      jadeAt(s, JS, FREL).pose({ armL: [-4, 30, 0], elbowL: 95, armR: [lerp(-4, 80, pt), lerp(-30, -50, pt), 0], elbowR: lerp(95, 12, pt), torso: [0, -8, 6], head: [4, -25, 10 * sin(c.t * 2)] })
+      jadeAt(s, JS, lerpA(FREL, FJB, 0.5 * smooth(seg(c.t, c.w('youre') - 0.45, c.w('youre') + 0.1)))).pose({ armL: [-4, 30, 0], elbowL: 95, armR: [lerp(-4, 82, pt), lerp(-30, -14, pt), 0], elbowR: lerp(95, 10, pt), torso: [0, -8, 6], head: [4, lerp(-25, 8, pt), 10 * sin(c.t * 2)] })   // points at BEAN (Mads 10 Dec: not at the camera)
         .expr(c.t < c.w('youre') ? { eyes: 'half', brows: 'raised', mouth: 'smile' } : { eyes: 'half', brows: 'raised', mouth: 'smirk', look: [-0.3, 0] });
       s.bean.at(BS[0], BS[1], FBJ).pose({ armL: [-6, 30, 0], elbowL: 20, armR: [-6, 30, 0], elbowR: 20, head: [6, 0, 0] }).expr({ eyes: 'shock', brows: 'worried', mouth: 'o' });
     } },
