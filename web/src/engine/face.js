@@ -44,7 +44,7 @@ export class Face {
   // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, choc, sauce, blink }
   set(st) {
     const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, sauce: 0, blink: false, ...st };
-    s.open = Math.round(clamp(s.open, 0, 1) * 6) / 6;
+    s.open = Math.round(clamp(s.open, 0, 1) * 10) / 10; s.vis = Math.round(clamp(s.vis ?? 0.5, 0, 1) * 4) / 4;   // vis: mouth shape 0 = round (oo) .. 1 = wide (ee), varies per syllable (lip-sync, Mads 2026-12-10)
     s.look = [Math.round(s.look[0] * 8) / 8, Math.round(s.look[1] * 8) / 8];
     const key = JSON.stringify(s);
     if (key === this.key) return;
@@ -127,9 +127,22 @@ export class Face {
     };
     if (m === 'scream') return openShape(58 + 14 * o, 62 + 26 * o);
     if (m === 'o') return openShape(26 + 8 * o, 30 + 14 * o, false, false);
-    if (o > 0.08 && m !== 'teeth' && m !== 'wobble' && m !== 'puff') {                // talking: openness follows the voice envelope
-      const wide = m === 'grin' || m === 'smile' ? 1.15 : m === 'frown' || m === 'whisper' ? 0.8 : 1;
-      return openShape((34 + 26 * o) * wide, 8 + 46 * o * (m === 'whisper' ? 0.7 : 1), o > 0.3);
+    if (m === 'chew') {                                               // chewing (eating, Mads 2026-12-10): closed lips that squash and stretch with the jaw, cheeks bulge
+      const w = 40 + 14 * o, h = 6 + 16 * o;
+      for (const sx of [-1, 1]) { c.fillStyle = 'rgba(255,120,110,0.22)'; c.beginPath(); c.arc(cx + sx * 120, y - 6, 44 + 12 * (1 - o), 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#6b1f2a'; c.beginPath(); c.ellipse(cx + 8 * (s.vis - 0.5), y, w, h, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = INK; c.lineWidth = 11; c.stroke();
+      return;
+    }
+    if (o > 0.08 && m === 'teeth') {                                  // nervous clenched teeth, still talking: the rows part with the voice
+      const w = 70 + 10 * o * s.vis, h = 14 + 30 * o;
+      c.save(); c.beginPath(); c.ellipse(cx, y + 10, w, h, 0, 0, Math.PI * 2); c.fillStyle = '#6b1f2a'; c.fill(); c.clip();
+      c.fillStyle = '#fff'; c.fillRect(cx - w, y + 10 - h, w * 2, Math.min(h * 0.45, 18)); c.fillRect(cx - w, y + 10 + h - Math.min(h * 0.4, 15), w * 2, 15);
+      c.restore(); c.strokeStyle = INK; c.lineWidth = 11; c.beginPath(); c.ellipse(cx, y + 10, w, h, 0, 0, Math.PI * 2); c.stroke();
+      return;
+    }
+    if (o > 0.08 && m !== 'wobble' && m !== 'puff') {                // talking: openness follows the voice envelope; the shape varies per syllable (oo / ah / ee)
+      const wide = (m === 'grin' || m === 'smile' ? 1.15 : m === 'frown' || m === 'whisper' ? 0.8 : 1) * (0.72 + 0.5 * s.vis);
+      return openShape((34 + 26 * o) * wide, (8 + 46 * o * (m === 'whisper' ? 0.7 : 1)) * (1.18 - 0.3 * s.vis), o > 0.3);
     }
     c.beginPath();
     if (m === 'smile') { c.arc(cx, y - 36, 62, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }

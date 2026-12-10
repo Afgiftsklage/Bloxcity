@@ -289,3 +289,13 @@ Built for the December quick gags (15–30 s, no dialogue). Proven with `episode
   Sections were picked from loudness and spectrum per bar; the owner approved the sound of the test clip on 2026-12-01, so both cues are cleared for reuse.
 - New synthesised effects: `alarm`, `freeze`, `clink`, `shiver`, `glide`, `slip`, `slurp`.
 - A character can lie on a bed: `ch.at(x, zFeet, yaw, y)` then `ch.group.rotation.x = -Math.PI / 2` (head toward −z). Scale the `Duvet` / `DuvetFold` props in y to cover the body.
+
+## Natural motion, lip-sync and eating (Mads, 10 Dec 2026)
+- "Animate them more, arms can bend": use the bendy rig (`characters.x.bend = true`; `pose()` takes `elbowL/R`, `kneeL/R` in degrees).
+- "Quite stiff, turn and bend more naturally": main.js blends every character's joints with where they were up to ~0.2 s earlier in the same shot
+  (head leads, arms follow through), and idle characters shift their weight between legs. Pose switches no longer snap. `episode.smooth = false` opts out.
+- "Mouths must move with the speech": every mouth talks (also `teeth`), closes between syllables and changes shape per syllable. Don't give a speaking
+  character `mouth: 'wobble'` or `'puff'` (those stay still).
+- "Food disappears and they don't chew": never hide food in one frame. Use `s.eat(t, biteTimes)` + `s.bite(mesh, bites / total, axis, end)` so it shrinks
+  bite by bite, bring the hand to the mouth on each bite, and set `mouth: 'chew'` while chewing (jaw + cheeks + head bob are automatic).
+- Voices: check a new voice's raw take for energy above 3 kHz before using it (Penelope had almost none and sounded "like through a microwave").
