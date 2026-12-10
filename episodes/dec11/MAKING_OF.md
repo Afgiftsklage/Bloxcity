@@ -30,3 +30,8 @@ Ending B: Bean's send line + "Follow for more!" on screen; Dottie's hand creeps 
 - L02 whispered "Too late." and L11 whispered "Mmm. So good."
 - L15 "...Oops." and L16 "BUSTED!"
 - L01 Bean shouting from another room.
+
+## Finish (cloud, 2026-12-10 afternoon)
+The Mac Remote Control session froze after the draft frames, so the episode was copied to the cloud (branch `claude/project-thread-oyye67`) and finished there.
+Polish: shot 2 ("Too late") camera moved to yaw 28 so the slice sits beside Dottie's face instead of over it; loop shot 36 now has Dottie at
+DC [0.02, -1.02] peeking past Bean's slice with a smirk (before, her arm read like a hug from behind). Final render: cloud, 4 workers.
