@@ -144,7 +144,7 @@ export function setup(s) {
 
 // ---- beat order + per-frame defaults
 const ORDER = ['rc1', 'rc2', 'rc3', 'shh', 'yip', 'nobark', 'dog', 'threat', 'duchess', 'know', 'dinner',
-  'remember', 'course', 'arf', 'what', 'tummy', 'notbark', 'gurgle', 'worse', 'under', 'lift', 'justcat', 'lap', 'whatdog', 'room', 'unfair', 'stars', 'easy', 'saw', 'follow'];
+  'remember', 'course', 'arf', 'what', 'tummy', 'notbark', 'gurgle', 'worse', 'under', 'lift', 'justcat', 'lap', 'whatdog', 'room', 'unfair', 'stars', 'easy', 'saw'];
 const I = Object.fromEntries(ORDER.map((id, i) => [id, i]));
 const LOC = id => I[id] <= I.rc2 ? 'yard' : I[id] <= I.dinner ? 'bed' : 'kitchen';
 export function base(s, c) {
@@ -253,10 +253,10 @@ export const beats = [
   // 5 ─ YIP! Waffles barks right in her face
   { id: 'yip', dur: 0.85, music: 'stop',
     shots: [{ ...pupCU, pos: [1.22, 0.36, -0.7], fov: 36, shake: 0.4 }],
-    sfx: [{ at: 0.08, name: 'file', file: 'audio/sfx/bark1.mp3', gain: 0.9 }],
+    sfx: [{ at: 0.05, name: 'file', file: 'audio/sfx/barkA.wav', gain: 1.5, peak: 0.95 }],
     act(s, c) {
       s.dottie.at(DB[0], DB[1], DF).pose(kneel(1, s.dottie)).pose({ armL: [60, 20, 0], armR: [60, 20, 0], torso: [-8, 0, 0] }).expr({ eyes: 'shock', brows: 'raised', mouth: 'o' });
-      pup(s.pup, c, { at: PUP_CLOSET, f: -63, k: 0.7, sit: 1, wag: 2, ears: 1, pitch: 22, bark: pulse(c.t, 0.08, 0.35) });
+      pup(s.pup, c, { at: PUP_CLOSET, f: -63, k: 0.7, sit: 1, wag: 2, ears: 1, pitch: 22, bark: pulse(c.t, 0.08, 0.3) });
     } },
   // 6 ─ "No! NO barking!" (finger wag) ... the bedroom door creaks open behind her
   { id: 'nobark', line: 'L05', music: 'theme', pad: [0.05, 0.4], cutAt: ['w:barking-0.35'],
@@ -355,7 +355,7 @@ export const beats = [
   // 14 ─ ARF! ARF!  (music stops dead)
   { id: 'arf', dur: 1.0, music: 'stop',
     shots: [{ ...underCam, shake: 0.5 }],
-    sfx: [{ at: 0.08, name: 'file', file: 'audio/sfx/bark1.mp3', gain: 0.95 }, { at: 0.45, name: 'file', file: 'audio/sfx/bark1.mp3', gain: 0.95 }],
+    sfx: [{ at: 0.05, name: 'file', file: 'audio/sfx/barkA.wav', gain: 1.5, peak: 0.95 }, { at: 0.42, name: 'file', file: 'audio/sfx/barkB.wav', gain: 1.5, peak: 0.95 }],
     act(s, c) {
       s.dottie.pose({ armL: [60, -10, 0], armR: [60, -10, 0] }).expr({ eyes: 'shock', brows: 'raised', mouth: 'o' });
       pup(s.pup, c, { at: LAP, f: 0, k: 0.5, sit: 1, wag: 2, ears: 1, pitch: 25, bark: Math.max(pulse(c.t, 0.08, 0.3), pulse(c.t, 0.45, 0.3)) });
@@ -505,7 +505,7 @@ export const beats = [
   // 28 ─ "20 stars? EASY!"  thumbs up -> behind her shoulder Waffles pops up, tongue out
   { id: 'easy', line: 'L24', pad: [0.05, 0.3], cutAt: ['w:easy-0.1'],
     shots: [{ ...frontCam(DFR, faceTo(DFR, MFR), 1.0, 0.98, 0.86, -45, 42), focus: 'dottie' }, { ...frontCam(DFR, faceTo(DFR, MFR), 1.0, 1.0, 0.8, 180, 46), focus: [DFR[0], 0.85, DFR[1]] }],
-    sfx: [{ at: 'w:easy', name: 'boing', gain: 0.45 }, { at: 'w:easy+0.3', name: 'file', file: 'audio/sfx/bark1.mp3', gain: 0.35 }],
+    sfx: [{ at: 'w:easy', name: 'boing', gain: 0.45 }, { at: 'w:easy+0.27', name: 'file', file: 'audio/sfx/barkC.wav', gain: 1.2, peak: 0.95 }],
     act(s, c) {
       const e = c.w('easy'), pt = backOut(seg(c.t, e - 0.15, e + 0.05));
       s.dottie.at(DFR[0], DFR[1], faceTo(DFR, MFR)).pose({ armL: [-8, 30, 0], armR: [lerp(-8, 120, pt), 10, 0], head: [6, 0, 8] }).expr(c.t > e ? { eyes: 'happy', brows: 'raised', mouth: 'grin' } : { eyes: 'half', brows: 'raised', mouth: 'smirk' });
@@ -515,7 +515,7 @@ export const beats = [
       s.bean.group.visible = false;
     } },
   // 29 ─ push in on Duchess, tail flicking: "But the cat... saw EVERYTHING."
-  { id: 'saw', line: 'L25', pad: [0.05, 0.4], cuts: 1,
+  { id: 'saw', line: 'L25', pad: [0.05, 1.3], cuts: 1,
     shots: [{ pos: [0.38, 0.32, 1.85], look: [0.3, 0.28, 1.05], fov: 42, dolly: [-0.03, 0.0, -0.25], focus: [0.3, 0.3, 1.05] }],
     sfx: [{ at: 'w:everything', name: 'sting', gain: 0.45 }],
     act(s, c) {
@@ -524,15 +524,6 @@ export const beats = [
       hoodPup(s, c, 0);
       momAt(s, MFR, FCH).pose(HIPS);
       s.bean.group.visible = false;
-    } },
-  // 30 ─ Bean peeks back in through the kitchen door: "Follow for more!"
-  { id: 'follow', line: 'L26', pad: [0.05, 0.9], cuts: 1,
-    shots: [{ ...frontCam(BDOOR_K, 90, 1.25, 0.88, 0.76, -10, 42), focus: 'bean' }],
-    sfx: [{ at: 'w:more+0.2', name: 'pop', gain: 0.4 }],
-    act(s, c) {
-      const lean = smooth(seg(c.t, 0, 0.3));
-      beanAt(s, [BDOOR_K[0] - 0.15 * (1 - lean), BDOOR_K[1]], 90).pose({ armL: [-8, 30, 0], armR: [lerp(-8, 70, lean), 20, 0], head: [6, 0, -14 * lean], torso: [0, 0, -10 * lean] }).expr({ eyes: 'happy', brows: 'raised', mouth: 'smile' });
-      s.dottie.group.visible = false; s.mom.group.visible = false; s.fridgeLight.intensity = 0.9; s.fridgeLight.position.set(-1.55, 1.1, 0.8);
     } },
 ];
 for (const b of beats) b.loc ??= LOC(b.id);

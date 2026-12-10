@@ -7,8 +7,8 @@
     "name": "Secret Puppy ⭐ 0/20",
     "no": 1
   },
-  "ending": "follow",
-  "style_note": "Secret Puppy season, Ep 1 (Tue 15 Dec 2026 16:00). RECAP SCENE (reused by every later episode): Bean's voice-over over Dottie finding Waffles under the snowy hedge, hiding him behind her back from Mom at the front door, and a push into her closet where Waffles peeks out. DAY 1: Bean catches her, she blackmails him (the remote Duchess broke). Dinner: Mom repeats NO PETS, Waffles barks under the tablecloth, Dottie blames Bean's tummy, Bean's real tummy gurgles, Mom lifts the cloth [REHOOK] and finds only Duchess; Waffles is in Dottie's hood. Bean is sent to his room; Mom hangs the gold-star chart: 20 stars and we'll talk about a pet (0/20). Tease: the cat saw everything. Follow for more! Bean narrates in first person (sister format), no title card.",
+  "ending": "none",
+  "style_note": "Secret Puppy season, Ep 1 (Tue 15 Dec 2026 16:00). RECAP SCENE (reused by every later episode): Bean's voice-over over Dottie finding Waffles under the snowy hedge, hiding him behind her back from Mom at the front door, and a push into her closet where Waffles peeks out. DAY 1: Bean catches her, she blackmails him (the remote Duchess broke). Dinner: Mom repeats NO PETS, Waffles barks under the tablecloth, Dottie blames Bean's tummy, Bean's real tummy gurgles, Mom lifts the cloth [REHOOK] and finds only Duchess; Waffles is in Dottie's hood. Bean is sent to his room; Mom hangs the gold-star chart: 20 stars and we'll talk about a pet (0/20). Tease: the cat saw everything. Bean narrates in first person (sister format), no title card.",
   "characters": {
     "bean": {
       "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
@@ -188,12 +188,6 @@
       "speaker": "bean",
       "tts": "[ominous whisper] [high voice] but the cat... saw everything.",
       "caption": "But the cat… saw EVERYTHING."
-    },
-    {
-      "id": "L26",
-      "speaker": "bean",
-      "tts": "[cheerful] [high voice] follow for more!",
-      "caption": "Follow for more!"
     }
   ]
 }
