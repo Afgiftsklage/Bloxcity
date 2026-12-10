@@ -157,6 +157,11 @@ Shorts are found in the feed; long videos are found in **search** and suggested 
 4. Every long video goes in a playlist and becomes the Related video on its Shorts (see the monetization notes).
 The owner's YouTube metadata rule (tags in the title, empty description) still applies; the search words therefore live in the title.
 
+## Secret Puppy serial: ending and pinned comment (Mads, 2026-12-10)
+- No spoken follow line; on-screen "Ep N+1 tomorrow!" at the end (QUALITY.md, "Secret Puppy exception").
+- publish.md of every episode carries a **pinned comment**: "Missed an episode? Watch the whole story in order 👉 <Secret Puppy playlist link>". Pin it as soon as the Short is live (YouTube; on Instagram as the first comment).
+- Playlist name: **"Secret Puppy"**. Related video: Ep 1, later the newest movie.
+
 ## Title rules
 1. **Lead with a relatable situation**, in this order of preference: `POV: you …` → `When your sister/brother/mom …` → `In this world/town, <one rule>` → `He/She …` story line.
 2. Keep it short: ≤ 8 words before the emoji is the sweet spot (≤ 6 words: median 25K vs 15K for longer titles).

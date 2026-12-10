@@ -37,7 +37,10 @@ if (rh) { const p = rh.start / total * 100; console.log(`re-hook at ~${p.toFixed
 else if (total > 20) flags.push('no line is marked [REHOOK] (QUALITY.md: every Short over ~20 s plants one at 45-55 %)');
 const last = rows.at(-1), end = String(last?.text || '');
 if (/subscribe/i.test(end)) flags.push(`${last.id}: say "Follow for more!", not "subscribe" (one wording for YouTube + Instagram, Mads Dec 7)`);
-if (last && !/follow/i.test(end) && !/send this/i.test(end)) flags.push('no ending CTA: end on "Follow for more!" (version A) or a send line with "Follow for more!" as on-screen text (version B)');
+const puppy = /secret puppy/i.test(s.series?.name || '');
+if (puppy) console.log('Secret Puppy: no spoken follow line; end on the tease + on-screen "Ep N+1 tomorrow!", pinned playlist comment in publish.md');
+if (puppy && /follow for more/i.test(end)) flags.push(`${last.id}: Secret Puppy episodes have no spoken "Follow for more!" (Mads, Dec 10)`);
+if (!puppy && last && !/follow/i.test(end) && !/send this/i.test(end)) flags.push('no ending CTA: end on "Follow for more!" (version A) or a send line with "Follow for more!" as on-screen text (version B)');
 if (/send this/i.test(end)) console.log('ending: send line (version B): put "Follow for more!" on screen in the last 1.5 s and tag publish.md "ending: send"');
 if (!s.series) console.log('no series tag: add "series": { "name": "Sister Stories", "no": N } if this Short belongs to a series');
 console.log(flags.length ? '\nFLAGS\n- ' + flags.join('\n- ') : '\nPREFLIGHT OK');
