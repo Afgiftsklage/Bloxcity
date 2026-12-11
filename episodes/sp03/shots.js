@@ -211,7 +211,7 @@ export const scene = {
       { move: 'handover', to: cam.F([-10.6, 1.15, -0.55], [-10.4, 0.72, -3.9], { fov: 54, focus: 'bean' }), at: 'b:mailman', dur: 1.3, subject: ['bean', 'postie'] },
       { move: 'crash', fov: 47, at: 'b:bark+0.55', subject: ['waffles', 'postie'] },
       { move: 'handover', to: cam.F([-10.9, 1.25, -2.1], { on: 'postie', up: -0.15 }, { fov: 38 }), at: 'b:justbark-0.05', dur: 1.0, subject: 'postie' },
-      { move: 'handover', to: cam.F([-10.55, 1.0, -1.6], [-11.6, 0.68, -3.45], { fov: 48, focus: 'dottie' }), at: 'b:sleep+0.1', dur: 1.2, subject: ['dottie', 'bean'] },
+      { move: 'handover', to: cam.F([-10.55, 1.0, -1.6], [-11.6, 0.68, -3.45], { fov: 48, focus: 'dottie' }), at: 'b:sleep+0.05', dur: 1.9, ease: 'io', subject: ['dottie', 'bean'] },
       { move: 'push', to: cam.F([-10.65, 0.95, -2.2], { on: 'bean', up: -0.1 }, { fov: 44 }), at: 'b:barkcmd+0.1', dur: 0.9, subject: 'bean' },
       { move: 'pull', to: cam.F([-10.2, 1.3, -0.35], [-10.1, 0.95, -4.4], { fov: 56, focus: 'mom' }), at: 'b:okay', dur: 1.4, subject: ['mom', 'bean', 'postie'] },
       { move: 'crash', fov: 50, at: 'w:mom:bean', subject: ['mom', 'bean'] },

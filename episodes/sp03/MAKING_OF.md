@@ -16,6 +16,9 @@ Recap (Ep 1 rc1-rc3) -> Dottie pushes Waffles down Main Street in Bean's old bab
 - Clipping planes are world-space: they don't follow a parented prop. Use a partial SphereGeometry for a canopy.
 - Mom's door path: walk out past the open door panel, then turn, or she clips the door.
 
+- framecheck caught a 62°/s handover at 0:37 (camera check WARN): slowed to 1.9 s and re-rendered only frames 1088-1160 (`--from --to --force`).
+- Speech check: faster-whisper model download is blocked (huggingface.co not allowed); per-line pocketsphinx alignment against the script was used instead.
+
 ## Listen to
 L15 "…Woof." (possible sigh before it), L16 "O-kay then." (two parts), L06 (gap after "Smile."), the bark/growl SFX, and the two new voices: George (grandpa) and Charlie (mailman).
 
