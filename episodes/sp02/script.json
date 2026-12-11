@@ -1,0 +1,168 @@
+{
+  "id": "sp02",
+  "title": "When your sister blames the chewed shoes on me",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Secret Puppy ⭐ 1/20",
+    "no": 2
+  },
+  "ending": "none",
+  "style_note": "Secret Puppy season, Ep 2 (Wed 16 Dec 2026 16:00). Recap = Ep 1's first scene (L01-L03 reused), then a match-move out of Dottie's bedroom door into the HALLWAY (one continuous take, one-scene engine): Waffles trots out and chews Mom's new red shoes, zoomies round Dottie, Mom calls from the kitchen, Waffles goes in the hood, Dottie tosses the shoe to Bean as Mom walks in [REHOOK]; Bean loses his tablet for a week; Dottie 'helps clean'. KITCHEN (one take): Mom gives Dottie a gold star (1/20); Duchess drags in the other shoe as proof, Bean holds it up, Mom sees Bean with ANOTHER shoe: two weeks. Tease: Waffles pops out of the hood with his leash: it needs a walk. No spoken follow line; on-screen 'Ep 3 tomorrow!'.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music: new Secret Puppy series theme (playful tiptoe pizzicato), reused by every episode of the season. Not synthesised.",
+    "cues": {
+      "theme": 0,
+      "finale": {
+        "endAt": 84.99
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] my sister found a puppy in our yard.",
+      "caption": "My sister found a PUPPY in our yard."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[high voice] but mom says we can never have pets.",
+      "caption": "But Mom says we can NEVER have pets."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[high voice] so she hid it... in her closet.",
+      "caption": "So she hid it… in her CLOSET."
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[high voice] and tonight, it found mom's new shoes.",
+      "caption": "And tonight, it found Mom's NEW shoes."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[panicked whisper] [high voice] waffles, no! mom's gonna freak out!",
+      "caption": "Waffles, NO! Mom's gonna FREAK out!"
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "tts": "[calling from another room] has anyone seen my new shoes?",
+      "caption": "Has anyone seen my NEW shoes?"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[urgent whisper] [high voice] into the hood. now!",
+      "caption": "Into the hood. NOW!"
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[sweetly] [high voice] bean! catch!",
+      "caption": "Bean! CATCH!"
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "tts": "[shocked, angry] bean! you chewed my shoes?!",
+      "caption": "BEAN! You chewed my SHOES?!",
+      "note": "[REHOOK] Mom catches Bean holding the chewed shoe"
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[panicked] [high voice] what? no! she has a dog in her hood!",
+      "caption": "What? NO! She has a DOG in her HOOD!"
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[sweet, innocent] [high voice] mommy, he's been chewing everything. like a little puppy.",
+      "caption": "Mommy, he's been chewing EVERYTHING. Like a little puppy."
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[stern] a dog. sure. no tablet for a week.",
+      "caption": "A dog. Sure. No tablet for a WEEK."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[sweetly] dottie, sweetie, help me clean up?",
+      "caption": "Dottie, sweetie, help me clean up?"
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[overly sweet] [high voice] anything for you, mommy!",
+      "caption": "Anything for you, Mommy!"
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[warmly] one gold star. for being so helpful.",
+      "caption": "One gold star. For being SO helpful."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[flat, bitter] [high voice] unbelievable.",
+      "caption": "Unbelievable."
+    },
+    {
+      "id": "L17",
+      "speaker": "bean",
+      "tts": "[excited whisper] [high voice] duchess! the other shoe! tiny teeth marks!",
+      "caption": "Duchess! The other shoe! TINY teeth marks!"
+    },
+    {
+      "id": "L18",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] mom! look!",
+      "caption": "MOM! LOOK!"
+    },
+    {
+      "id": "L19",
+      "speaker": "mom",
+      "tts": "[furious] another one?! two weeks!",
+      "caption": "ANOTHER one?! TWO weeks!"
+    },
+    {
+      "id": "L20",
+      "speaker": "bean",
+      "tts": "[groans] [high voice] ugh! come on!",
+      "caption": "UGH! Come ON!"
+    },
+    {
+      "id": "L21",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] and tomorrow... it needs a walk.",
+      "caption": "And tomorrow… it needs a WALK."
+    }
+  ]
+}

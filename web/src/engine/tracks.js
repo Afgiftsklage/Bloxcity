@@ -14,6 +14,7 @@
 // Key fields (all optional except t):
 //   t       when the key happens (seconds | 'b:beat+0.2' | 'e:beat' | 'w:beat:word', see when.js). For a key with a new `at`, t is the ARRIVAL time.
 //   at      [x, z] floor mark. A changed mark = a walk from the last mark, along `via` waypoints, eased (accelerate, cruise, slow down).
+//   snap    true: jump to `at` at t with no walk (a new location / off-screen reset)
 //   leave   when the walk starts (default: as late as the gait speed allows, so the character arrives exactly at t)
 //   speed   m/s (default by gait)      gait  'walk' | 'run' | 'tiptoe' | 'stomp'      y  height off the floor (blended along a walk)
 //   face    degrees (0 = toward +z / the viewer, 90 = +x) | 'charName' (turn to face them, follows them) | [x, z]. Default after a walk: the travel direction.
@@ -90,7 +91,7 @@ export function compileTracks(defs = {}, when, charDefs = {}) {
       const k = { ...r, t: when(r.t ?? 0) };
       k.at = r.at ?? prev?.at ?? [0, 0]; k.y = r.y ?? prev?.y ?? 0;
       k.g = GAIT[r.gait ?? prev?.g?.name ?? 'walk'] ?? GAIT.walk;
-      if (prev && (dist2(prev.at, k.at) > 1e-3 || r.via)) {
+      if (prev && !r.snap && (dist2(prev.at, k.at) > 1e-3 || r.via)) {
         const pts = [prev.at, ...(r.via || []), k.at], cum = [0];
         for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist2(pts[i - 1], pts[i]));
         const len = cum.at(-1), speed = r.speed ?? k.g.speed, need = len / speed + 0.3;

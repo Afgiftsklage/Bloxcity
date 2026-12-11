@@ -26,7 +26,9 @@ const fps = timeline.fps, V = THREE.Vector3;
 // video's clock (several move at once, walks run across line changes) and the camera makes eased moves in long takes instead of cutting.
 const when = makeWhen(timeline), SC = episode.scene;
 const headYs = Object.fromEntries(Object.entries(stage.chars).map(([n, c]) => [n, { ...episode.characters[n], headY: episode.characters[n]?.headY ?? c.reset().headPos(new V()).y }]));
+Object.assign(headYs, episode.trackOnly ?? {});     // tracks for non-rig actors (sp02: Waffles, Duchess): { name: { scale, headY } }; shots.js poses them from stage.tracks
 const TRACKS = SC?.tracks ? compileTracks(SC.tracks, when, headYs) : null;
+stage.tracks = TRACKS;
 const CAM = SC?.camera ? compileCamera(SC.camera, when, TRACKS, { duration: timeline.duration }) : null;
 for (const w of TRACKS?.warnings ?? []) console.warn('track:', w);
 
@@ -37,7 +39,7 @@ function runAct(t) {
   TRACKS?.apply(stage, t);                          // one-scene episodes: everyone's track first, then base/act add on top
   const tl = t - bt.start, dur = bt.end - bt.start, f = Math.min(timeline.frames - 1, Math.max(0, Math.round(t * fps)));
   const level = n => timeline.mouth[n]?.[f] ?? 0;
-  const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
+  const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, tm: when, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
     w: (word, nth = 0) => { const ws = (bt.words || []).filter(x => x.text.toLowerCase().replace(/[^a-z0-9]/g, '') === word.toLowerCase()); return ws[nth] ? ws[nth].start : 0; } };
   episode.base?.(stage, ctx); def.act?.(stage, ctx);
   for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n));
@@ -74,7 +76,7 @@ function runActSmooth(t, t0) {
 function setFrame(f) {
   const t = (f + 0.5) / fps;
   const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat] || {};
-  if (CAM) {                                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
+  if (CAM && !shot.legacy) {                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
     runActSmooth(t, shot.start);
     const fr = CAM.at(t); applyFraming(stage.camera, fr, t, fr.seg.i);
     const fp = new V(...fr.focus);
@@ -101,8 +103,8 @@ function lint(f) {
   const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } });
   const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep)/;
   for (const o of solids) { box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
-  const def = beatDefs[shot.beat] || {}, spec = CAM ? {} : def.shots[shot.setup];
-  const names = CAM ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
+  const def = beatDefs[shot.beat] || {}, sc = CAM && !shot.legacy, spec = sc ? {} : def.shots[shot.setup];
+  const names = sc ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
   for (const n of names) {
     const c = stage.chars[n]; if (!c.group.visible) continue;
     const h = c.headPos(new V()), ndc = h.clone().project(cam), r = c.headR * c.scale, d = h.distanceTo(p);
