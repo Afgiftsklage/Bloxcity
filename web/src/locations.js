@@ -27,6 +27,25 @@ export const LOCATION_PRESETS = {
     point(s, THREE, '#ffcf8a', 4, [0.75, 2.0, 0.9], 6); point(s, THREE, '#ffd9a0', 1.5, [0, 1.3, -0.9], 3);
     point(s, THREE, '#ffe3a6', 14, [-6.5, 3.3, 10.3], 11); point(s, THREE, '#ffe3a6', 14, [6.5, 3.3, 10.3], 11);
   },
+  // the town by day (Secret Puppy Ep 3, 2026-12-11): a night-rigged stage (bedroom main set) can still show the daylight town.
+  // Loads the day HDRI as background + environment, adds its own sun (shadow box follows s.sunFocus, set per frame in base()) and sky rim.
+  async townDay(s, THREE, L) {
+    const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js'), D = s.Qday;
+    const hdr = await new RGBELoader().loadAsync('/' + D.hdri.file), pm = new THREE.PMREMGenerator(s.renderer);
+    s.scene.environment = pm.fromEquirectangular(hdr).texture; pm.dispose();
+    hdr.mapping = THREE.EquirectangularReflectionMapping; s.scene.background = hdr; s.scene.backgroundIntensity = D.hdri.background;
+    s.scene.backgroundRotation.y = s.scene.environmentRotation.y = D.hdri.rotation; s.scene.environmentIntensity = D.hdri.intensity;
+    s.scene.fog = new THREE.Fog('#cfe6f7', 70, 240); s.renderer.toneMappingExposure = D.exposure;
+    s.key.intensity = 0; s.practical.intensity = 0; s.rim.intensity = 0; s.hemi.intensity = D.hemi.intensity; s.hemi.color.set(D.hemi.sky); s.hemi.groundColor.set(D.hemi.ground);
+    const sun = s.townSun = new THREE.DirectionalLight(D.sun.color, D.sun.intensity); sun.castShadow = true; sun.shadow.mapSize.set(D.sun.mapSize, D.sun.mapSize);
+    sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012; const h = 7; Object.assign(sun.shadow.camera, { left: -h, right: h, top: h, bottom: -h, near: 0.5, far: 60 });
+    const rim = s.townRim = new THREE.DirectionalLight(D.rim.color, D.rim.intensity); s.scene.add(sun, sun.target, rim, rim.target);
+    s.aimTownSun = (f) => { sun.target.position.set(...f); sun.position.set(f[0] + D.sun.offset[0], f[1] + D.sun.offset[1], f[2] + D.sun.offset[2]);
+      rim.target.position.set(...f); rim.position.set(f[0] + D.rim.offset[0], f[1] + D.rim.offset[1], f[2] + D.rim.offset[2]); };
+    s.aimTownSun([0, 0, 0]);
+    L.root.traverse(o => { if (o.isMesh && o.material?.name === 'town_glass') { const m = o.material; m.transparent = true; m.opacity = 0.22; m.depthWrite = false; } });
+    L.bloom = D.bloom;
+  },
   hallNight(s, THREE) {
     s.key.intensity = 0; s.practical.intensity = 0; s.rim.intensity = 0.6;
     for (const [c, i, p, d] of [['#ffd59a', 3.5, [0.9, 0.9, 1.7], 5], ['#ffd9a0', 2.5, [1.6, 1.2, -0.3], 3], ['#9fb4ff', 1.6, [0, 1.6, -3.0], 4], ['#ffc089', 2, [0, 2.2, 2.5], 5]]) point(s, THREE, c, i, p, d);
@@ -38,8 +57,10 @@ export async function initLocations(stage, episode, THREE, Q) {
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), gl = new GLTFLoader(), S = stage, sc = S.scene;
   const env = () => ({ fog: sc.fog, bg: sc.background, bgI: sc.backgroundIntensity, envI: sc.environmentIntensity, exp: S.renderer.toneMappingExposure,
     key: [S.key.intensity, S.key.color.clone()], rim: [S.rim.intensity, S.rim.color.clone()], hemi: [S.hemi.intensity, S.hemi.color.clone(), S.hemi.groundColor.clone()],
+    envMap: sc.environment, bgRot: sc.backgroundRotation.y, envRot: sc.environmentRotation.y, bloom: [S.bloom.strength, S.bloom.radius, S.bloom.threshold],
     prac: S.practical?.intensity ?? 0, ceil: S.ceiling?.intensity ?? 0, door: S.doorSpill?.intensity ?? 0 });
   const put = e => {
+    sc.environment = e.envMap; sc.backgroundRotation.y = e.bgRot; sc.environmentRotation.y = e.envRot; [S.bloom.strength, S.bloom.radius, S.bloom.threshold] = e.bloom;
     sc.fog = e.fog; sc.background = e.bg; sc.backgroundIntensity = e.bgI; sc.environmentIntensity = e.envI; S.renderer.toneMappingExposure = e.exp;
     S.key.intensity = e.key[0]; S.key.color.copy(e.key[1]); S.rim.intensity = e.rim[0]; S.rim.color.copy(e.rim[1]);
     S.hemi.intensity = e.hemi[0]; S.hemi.color.copy(e.hemi[1]); S.hemi.groundColor.copy(e.hemi[2]);
@@ -61,7 +82,8 @@ export async function initLocations(stage, episode, THREE, Q) {
     }
     const objs = new Map(); root.traverse(o => { if (o.name && !objs.has(o.name)) objs.set(o.name, o); });
     const before = new Set(sc.children), base = env(), loc = { name, root, obj: n => objs.get(n), bounds: L.bounds ?? null };
-    LOCATION_PRESETS[L.light]?.(S, THREE, loc);
+    S.Qday = Q.day; await LOCATION_PRESETS[L.light]?.(S, THREE, loc);
+    if (loc.bloom) { S.bloom.strength = loc.bloom.strength; S.bloom.radius = loc.bloom.radius; S.bloom.threshold = loc.bloom.threshold; }
     loc.lights = sc.children.filter(o => !before.has(o) && o.isLight); loc.lightI = loc.lights.map(l => l.intensity);
     loc.env = env(); put(base); for (const l of loc.lights) l.visible = false;
     S.locs[name] = loc;
