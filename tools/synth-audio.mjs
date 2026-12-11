@@ -169,6 +169,8 @@ function fileMusic() {
   for (const ch of music) for (let i = 0; i < N; i++) ch[i] *= g;
 }
 
+const fileSfx = {};       // a recorded effect in the episode folder: { name: 'file', file: 'audio/sfx/bark1.mp3', peak } (Secret Puppy barks, ElevenLabs sound effects)
+SFX.file = c => (fileSfx[c.file] ||= norm(decode(`${dir}/${c.file}`), c.peak ?? 0.6));
 for (const c of tl.cues) { const gen = SFX[c.sfx || c.name]; if (!gen) { console.warn('unknown sfx', c.name); continue; } put(sfx, gen(c), c.t, (c.gain ?? 1) * 0.8, c.pan ?? 0); }
 
 // ------------------------------------------------------------------ voice track + ducking
