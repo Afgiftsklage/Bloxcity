@@ -185,7 +185,7 @@ export const scene = {
     duchess: [
       { t: 0, at: [-2.5, 0.75], face: 90, hide: true },
       { t: 'b:drag', hide: false },
-      { t: 'b:drag+3.1', at: KCAT_END, via: [[-1.5, 1.2], [-0.4, 1.32], [0.34, 0.78]], leave: 'b:drag+0.05', speed: 1.1, pose: { drag: 1 } },
+      { t: 'b:drag+3.1', at: KCAT_END, via: [[-1.5, 1.0], [-0.5, 1.05], [0.32, 0.72]], leave: 'b:drag+0.05', speed: 1.1, pose: { drag: 1 } },
       { t: 'b:drag+3.2', face: 'bean', turn: 0.4, pose: { drag: 0, sit: 1 } },
       { t: 'w:teeth:the', face: 'dottie', pose: { sit: 1, glare: 1 } },
     ],
@@ -206,11 +206,11 @@ export const scene = {
       { move: 'pull', to: cam.F([0.65, 1.25, 1.7], [-0.1, 0.8, -0.5], { fov: 56, focus: 'bean' }), at: 'b:clean+0.6', dur: 2.0, subject: ['bean'] },
     ])),
     // KITCHEN: one take. Start close on the chart as the star goes on, pull back to the room, hand over to Bean, pan with Duchess, back to the room, push to the hood.
-    cam.seg('kitchen', 'e:anything', 'end', cam.take(cam.F([1.65, 1.02, -0.55], [1.6, 0.98, -1.37], { fov: 40, focus: [1.6, 0.98, -1.37] }), [
+    cam.seg('kitchen', 'e:anything', 'end', cam.take(cam.F([1.95, 1.0, -0.62], [1.6, 0.98, -1.37], { fov: 40, focus: [1.6, 0.98, -1.37] }), [
       { move: 'pull', to: cam.F([0.6, 1.3, 1.65], [0.35, 0.8, -0.6], { fov: 58, focus: 'mom' }), at: 'e:anything', dur: 2.4, ease: 'io', subject: ['mom', 'dottie'] },
       { move: 'handover', to: cam.F([0.1, 0.95, 1.3], { on: 'bean', up: -0.1 }, { fov: 44 }), at: 'b:unbeliev-0.2', dur: 1.1, subject: 'bean' },
-      { move: 'handover', to: cam.F([0.7, 0.75, 2.1], [-1.3, 0.3, 1.0], { fov: 56, focus: [-1.3, 0.3, 1.0] }), at: 'b:drag-0.1', dur: 1.6, subject: 'duchess' },
-      { move: 'pan', to: cam.F([0.7, 0.75, 2.1], [0.05, 0.4, 0.25], { fov: 56, focus: 'duchess' }), at: 'b:drag+2.0', dur: 1.25, ease: 'io', subject: ['duchess', 'bean'] },
+      { move: 'handover', to: cam.F([0.7, 0.8, 2.15], [-1.3, 0.22, 0.95], { fov: 58, focus: [-1.3, 0.22, 0.95] }), at: 'b:drag-0.15', dur: 1.35, subject: 'duchess' },
+      { move: 'pan', to: cam.F([0.7, 0.8, 2.15], { on: 'duchess', up: 0.05 }, { fov: 58 }), at: 'b:drag+1.75', dur: 1.05, ease: 'io', subject: ['duchess', 'bean'] },
       { move: 'handover', to: cam.F([0.75, 0.95, 0.9], [-0.05, 0.45, -0.45], { fov: 50, focus: 'bean' }), at: 'b:teeth', dur: 1.2, subject: ['bean', 'duchess'] },
       { move: 'pull', to: cam.F([0.65, 1.3, 1.75], [0.45, 0.85, -0.6], { fov: 58, focus: 'mom' }), at: 'b:look+0.1', dur: 1.3, subject: ['mom', 'bean'] },
       { move: 'crash', fov: 50, at: 'w:another:another', subject: ['mom', 'bean'] },
@@ -302,7 +302,7 @@ export function base(s, c) {
   if (loc === 'hall') {
     const L = s.locs.hall, tm = x => c.tm(x);
     // Dottie's door (L2): cracked at the match-move, Waffles noses it open; flung open when she runs out
-    const dOpen = T < tm('b:freak-0.1') ? lerp(0.32, 0.62, smooth(seg(T, tm('b:shoes+0.15'), tm('b:shoes+0.8')))) : lerp(0.62, 1, easeOut(seg(T, tm('b:freak-0.1'), tm('b:freak+0.2'))));
+    const dOpen = T < tm('b:freak-0.1') ? lerp(0.32, 0.9, smooth(seg(T, tm('b:shoes+0.15'), tm('b:shoes+0.8')))) : lerp(0.9, 1, easeOut(seg(T, tm('b:freak-0.1'), tm('b:freak+0.2'))));
     L.obj('HallDoorL2_Pivot').rotation.y = -rad(105) * dOpen * (1 - 0.85 * smooth(seg(T, tm('b:hood+0.3'), tm('b:hood+1.1'))));
     L.obj('HallDoorL1_Pivot').rotation.y = -rad(105) * (T < tm('b:turn+0.6') ? 0 : easeOut(seg(T, tm('b:turn+0.6'), tm('b:turn+1.1'))));
     L.obj('HallDoorR1_Pivot').rotation.y = -rad(105) * (T < tm('e:catch-0.5') ? 0.12 : lerp(0.12, 1, easeOut(seg(T, tm('e:catch-0.5'), tm('e:catch-0.1')))));
@@ -361,13 +361,17 @@ const actOf = {
   hood(s, c) {
     const T = c.T, w0 = c.tm('w:hood:hood'), n0 = c.tm('w:hood:now');
     const crouch = smooth(seg(T, w0 - 0.35, w0)) * (1 - smooth(seg(T, n0 + 0.1, n0 + 0.5)));
-    const fly = easeInOut(seg(T, w0, n0 + 0.35));
+    const fly = easeInOut(seg(T, w0, n0 + 0.35)), rest = 1 - smooth(seg(T, n0 + 0.3, n0 + 0.9));   // rest: the arms ease from the previous key's pose to rest, so the hand-back to the track at the beat end is seamless
     s.dottie.pose({ torso: [35 * crouch, 0, 0], kneeL: 50 * crouch, kneeR: 50 * crouch, legL: 30 * crouch, legR: 30 * crouch, lift: -0.06 * crouch,
-      armL: [lerp(20, 75, crouch) + 90 * fly * (1 - smooth(seg(T, n0 + 0.2, n0 + 0.5))), 10, 0], elbowL: 30, armR: [lerp(20, 75, crouch), 10, 0], elbowR: 30 });
-    if (T >= w0 && fly < 1) {
-      const hp = s.dottie.headPos(), f = rad(s.dottie.group.rotation.y * 180 / PI), hood = [hp.x - sin(f) * 0.38, hp.y - 0.2, hp.z - cos(f) * 0.38];
-      const from = [PUP_SIT[0], 0, PUP_SIT[1]], arc = mix3(from, hood, fly), sw = sin(fly * PI); arc[1] += sw * 0.5; arc[0] += cos(f) * 0.38 * sw; arc[2] -= sin(f) * 0.38 * sw;   // swings round her side, not through her head
-      animPup(s.pup, T, { at: arc, f: s.dottie.group.rotation.y * 180 / PI, k: 0.62, sit: 1 - fly * 0.6, wag: 2, ears: 1, tongue: 1, excite: 1 });
+      armL: [lerp(-10 * rest, 75, crouch) + 90 * fly * (1 - smooth(seg(T, n0 + 0.2, n0 + 0.5))), lerp(18 * rest, 10, crouch), 0], elbowL: lerp(20 * rest, 30, crouch),
+      armR: [lerp(-10 * rest, 75, crouch), lerp(18 * rest, 10, crouch), 0], elbowR: lerp(20 * rest, 30, crouch) });
+    if (T >= w0 && fly < 1) {               // arcs round her shoulder into the hood (torso space, so it lands exactly in the hood)
+      const V = s.THREE.Vector3, tor = s.dottie.torso; s.dottie.group.updateMatrixWorld(true);
+      const W = (x, y, z) => { const v = tor.localToWorld(new V(x, y, z)); return [v.x, v.y, v.z]; };
+      const a = [PUP_SIT[0], 0, PUP_SIT[1]], m = W(0.42, 0.35, -0.05), b = W(0, -0.13, -0.19), u = fly, w = 1 - u;
+      const arc = [0, 1, 2].map(i => w * w * a[i] + 2 * w * u * m[i] + u * u * b[i]);
+      const fd = s.dottie.group.rotation.y * 180 / PI;
+      animPup(s.pup, T, { at: arc, f: fd + 180 * smooth(seg(u, 0.2, 0.9)), k: lerp(0.62, 0.45, smooth(seg(u, 0.5, 1))), sit: 1 - u * 0.6, wag: 2, ears: 1, tongue: 1, excite: 1 });
     }
   },
   // the throw: wind-up and release on "catch"
