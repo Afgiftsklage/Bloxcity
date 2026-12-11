@@ -39,3 +39,13 @@ export function applyShot(cam, r, u, t, seed, rep = 0) {
   cam.rotateZ(rad(wobble(t * 0.7, seed + 6) * C.driftRot * k));
   cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
 }
+
+// One-scene episodes (engine/cam.js): put a resolved framing { pos, look, fov, shake } on the camera, with the same handheld drift as a shot
+export function applyFraming(cam, fr, t, seed = 0) {
+  const k = 1 + (fr.shake || 0) * 6, pos = new V(...fr.pos), look = new V(...fr.look);
+  pos.x += wobble(t * 1.1, seed + 1) * C.driftPos * k; pos.y += wobble(t * 1.3, seed + 2) * C.driftPos * 0.8 * k; pos.z += wobble(t * 0.9, seed + 3) * C.driftPos * k;
+  look.x += wobble(t * 0.8, seed + 4) * C.driftPos * 1.2 * k; look.y += wobble(t * 1.0, seed + 5) * C.driftPos * 1.2 * k;
+  cam.position.copy(pos); cam.fov = fr.fov; cam.up.set(0, 1, 0); cam.lookAt(look);
+  cam.rotateZ(rad(wobble(t * 0.7, seed + 6) * C.driftRot * k));
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+}

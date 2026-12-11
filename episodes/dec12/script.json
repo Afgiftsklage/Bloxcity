@@ -1,0 +1,143 @@
+{
+  "id": "dec12",
+  "title": "When your sister's PHONE snitches on her",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 17
+  },
+  "ending": "follow",
+  "style_note": "Genre test (council 2026-12-10, older audience): same 'When your sister...' format, Bean and Mom, but a new TEEN big sister, Jade, and a teen-world object (her phone). Night, the cozy room. Frame 1: Jade dances for her phone (propped on the shelf, red REC dot = the viewer's clue) and backs toward Mom's tall mirror; Bean on the floor: 'Jade! WATCH OUT! Mom's MIRROR!' CRASH. Jade: 'Relax. YOU'RE getting blamed for this.' (planted: the phone records it). Mom: 'What was that NOISE?!' Jade blames Bean with a fake-upset story; Mom punishes Bean; Jade gloats. [REHOOK] Mom spots the blinking phone on the shelf. Trap baits Jade's pride: 'Were you filming a DANCE? I'd LOVE to see it.' 'It's my BEST one EVER!' Phone POV replay: the crash and her own 'Relax. YOU'RE getting blamed for this.' ...oops. BUSTED. Mom takes the phone. Ending A: Bean spoken 'Follow for more!'; last shot Jade sneaks the phone back onto the shelf and starts dancing again -> loops to frame 1. No brands, no romance.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "jade": {
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "voice_name": "Laura (premade: young, sassy, quirky); recast 10 Dec after Penelope sounded muffled",
+      "pitch_semitones": 1.5
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue (non-Christmas), reused as in dec08 and dec11. Not synthesised.",
+    "cues": {
+      "sneak": 0,
+      "spooky": 25,
+      "comedy": 44,
+      "panic": {
+        "endAt": 66.7
+      },
+      "finale": {
+        "endAt": 66.7
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] jade! watch out! mom's mirror!",
+      "caption": "Jade! WATCH OUT! Mom's MIRROR!"
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[gasps] [high voice] you broke it!",
+      "caption": "You BROKE it!"
+    },
+    {
+      "id": "L03",
+      "speaker": "jade",
+      "tts": "[smug, unbothered] relax. you're getting blamed for this.",
+      "caption": "Relax. YOU'RE getting blamed for this."
+    },
+    {
+      "id": "L04",
+      "speaker": "mom",
+      "tts": "[alarmed, calling out] what was that noise?",
+      "caption": "What was that NOISE?!"
+    },
+    {
+      "id": "L05",
+      "speaker": "jade",
+      "tts": "[fake upset, dramatic] mom! bean smashed your mirror!",
+      "caption": "Mom! Bean SMASHED your mirror!"
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] what? i was on the floor!",
+      "caption": "WHAT? I was on the FLOOR!"
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "tts": "[stern] bean. no tablet for a week.",
+      "caption": "Bean. No TABLET for a week."
+    },
+    {
+      "id": "L08",
+      "speaker": "jade",
+      "tts": "[whispers] [smug] sorry, little bro.",
+      "caption": "Sorry, little bro."
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "tts": "[curious, slow] hmm. why is your phone on the shelf?",
+      "caption": "Hmm. Why is your PHONE on the shelf?",
+      "note": "[REHOOK] open question: the blinking red dot. Jade's face drops for a split second."
+    },
+    {
+      "id": "L10",
+      "speaker": "jade",
+      "tts": "[nervous, too fast] uh... no reason.",
+      "caption": "Uh... no REASON."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[sweet, sly] filming a dance? i'd love to see it.",
+      "caption": "Filming a DANCE? I'd LOVE to see it."
+    },
+    {
+      "id": "L12",
+      "speaker": "jade",
+      "tts": "[proud, showing off] okay! it's my best one ever! watch!",
+      "caption": "Okay! It's my BEST one EVER! Watch!"
+    },
+    {
+      "id": "L13",
+      "speaker": "jade",
+      "tts": "[realizing, small voice] ...oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L14",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!"
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[stern] jade. phone. now. for a week.",
+      "caption": "Jade. PHONE. Now. For a WEEK."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] follow for more!",
+      "caption": "Follow for more!"
+    }
+  ]
+}

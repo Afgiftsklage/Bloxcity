@@ -1,0 +1,154 @@
+{
+  "id": "dec11",
+  "title": "When your sister eats your LAST SLICE",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 16
+  },
+  "style_note": "Sister Stories #16, non-holiday, for Fri 11 Dec 2026 16:00 (council 2026-12-10: most relatable premise). The last slice of pizza is Bean's: Mom made it with a pepperoni SMILEY and left a 'FOR BEAN' note in the lid. Bean calls from the hallway; the viewer sees Dottie gobble it in the first 5 s, Bean never sees the smiley. Dottie blames the sleeping cat (cat opens one offended eye), Mom: 'Muffin is ASLEEP', so she flips the blame to Bean with fake tears [REHOOK]. Bean: 'I never even SAW it!' (plants the trap). Mom's trap baits Dottie's pride: 'only a real pizza EXPERT would know what was on it' - 'Easy! A pepperoni SMILEY face!' ... oops. Payoff: Bean gets a fresh smiley slice, Dottie gets crusts. Ending B (send line) with 'Follow for more!' on screen; last shot Dottie's hand creeps to Bean's new slice -> loops to frame 1. Same toy family and cozy room at night; no Christmas tree.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue (non-Christmas), reused as in EP06-EP08 and dec08. Not synthesised.",
+    "cues": {
+      "sneak": 0,
+      "spooky": 25,
+      "comedy": 44,
+      "panic": {
+        "endAt": 66.7
+      },
+      "finale": {
+        "endAt": 66.7
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[shouting from another room] [high voice] dottie! don't touch my pizza!",
+      "caption": "Dottie! Don't touch my PIZZA!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[whispers] [mischievous] [high voice] too late.",
+      "caption": "Too late."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[gasps] [high voice] my slice! that was mine!",
+      "caption": "My SLICE! That was MINE!"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[innocent, mouth full] [high voice] wasn't me.",
+      "caption": "Wasn't me."
+    },
+    {
+      "id": "L05",
+      "speaker": "mom",
+      "tts": "[surprised] who ate bean's slice?",
+      "caption": "Who ate Bean's SLICE?"
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[pointing, quickly] [high voice] the cat did it!",
+      "caption": "The CAT did it!"
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "tts": "[flat] muffin is asleep.",
+      "caption": "Muffin is ASLEEP."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[fake sobbing] [high voice] then it was bean! he eats everything!",
+      "caption": "Then it was BEAN! He eats EVERYTHING!"
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] i never even saw it!",
+      "caption": "I never even SAW it!"
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[stern] bean. no dessert tonight.",
+      "caption": "Bean. No dessert TONIGHT."
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] mmm. so good.",
+      "caption": "Mmm. So good."
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[thoughtful] hmm. i made that slice special.",
+      "caption": "Hmm. I made that slice SPECIAL.",
+      "note": "[REHOOK] open question: what was special about it? Mom's look says she suspects Dottie."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[sly] only a pizza expert would know what was on it.",
+      "caption": "Only a pizza EXPERT would know what was on it."
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[proud, showing off] [high voice] easy! a pepperoni smiley face! i'm the best!",
+      "caption": "Easy! A pepperoni SMILEY face! I'm the BEST!"
+    },
+    {
+      "id": "L15",
+      "speaker": "dottie",
+      "tts": "[realizing, small voice] [high voice] ...oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!"
+    },
+    {
+      "id": "L17",
+      "speaker": "mom",
+      "tts": "[stern] dottie. crusts only. all week.",
+      "caption": "Dottie. Crusts ONLY. All week."
+    },
+    {
+      "id": "L18",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] send this to your slice-stealing sister!",
+      "caption": "Send this to your slice-STEALING sister!"
+    }
+  ]
+}

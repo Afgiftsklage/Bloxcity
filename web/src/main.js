@@ -1,7 +1,10 @@
 // Deterministic frame renderer: window.BT.renderFrame(n) poses everything for frame n and draws it.
 import * as THREE from 'three';
 import { Stage } from './engine/stage.js';
-import { resolveShot, applyShot } from './engine/camera.js';
+import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
+import { makeWhen } from './engine/when.js';
+import { compileTracks } from './engine/tracks.js';
+import { compileCamera } from './engine/cam.js';
 import { QUALITY as Q } from './quality.js';
 
 const params = new URLSearchParams(location.search), ep = params.get('ep') || 'ep01';
@@ -10,13 +13,26 @@ const episode = await shotMods[`../../episodes/${ep}/shots.js`]();
 const timeline = (await tlMods[`../../episodes/${ep}/timeline.json`]()).default;
 const canvas = document.getElementById('c');
 const stage = await new Stage().init(canvas, episode.characters, episode.set);
+if (episode.props) {                               // extra library GLBs (props/creatures that are not v1 rigs): stage.lib[name] = scene
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), gl = new GLTFLoader(); stage.lib = {};
+  for (const p of episode.props) { const g = (await gl.loadAsync('/models/' + p.file)).scene; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); stage.lib[p.name] = g; stage.scene.add(g); }
+}
+stage.THREE = THREE;
 episode.setup?.(stage);
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
+// One-scene episodes (Mads 2026-12-10): `export const scene = { tracks, camera }` in shots.js. Every character runs on its own track on the
+// video's clock (several move at once, walks run across line changes) and the camera makes eased moves in long takes instead of cutting.
+const when = makeWhen(timeline), SC = episode.scene;
+const headYs = Object.fromEntries(Object.entries(stage.chars).map(([n, c]) => [n, { ...episode.characters[n], headY: episode.characters[n]?.headY ?? c.reset().headPos(new V()).y }]));
+const TRACKS = SC?.tracks ? compileTracks(SC.tracks, when, headYs) : null;
+const CAM = SC?.camera ? compileCamera(SC.camera, when, TRACKS, { duration: timeline.duration }) : null;
+for (const w of TRACKS?.warnings ?? []) console.warn('track:', w);
 
 function runAct(t) {
   stage.reset();
-  const bt = timeline.beats.find(b => t < b.end) || timeline.beats.at(-1), def = beatDefs[bt.id];
+  const bt = timeline.beats.find(b => t < b.end) || timeline.beats.at(-1), def = beatDefs[bt.id] || {};
+  TRACKS?.apply(stage, t);                          // one-scene episodes: everyone's track first, then base/act add on top
   const tl = t - bt.start, dur = bt.end - bt.start, f = Math.min(timeline.frames - 1, Math.max(0, Math.round(t * fps)));
   const level = n => timeline.mouth[n]?.[f] ?? 0;
   const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
@@ -25,20 +41,54 @@ function runAct(t) {
   for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n));
   return { bt, def };
 }
+// Natural motion (Mads 2026-12-10): blend each character's joints with where they were a moment ago, so pose switches ease in,
+// the head leads a turn and the arms follow through. Samples are clamped to the start of the shot (no slides across cuts, and the
+// same weights on every frame: dropping samples near a cut made motion that starts there stutter).
+// Smoothing window per joint kind (frames back). Hann-shaped weights (tiny weight on the current frame) turn any hard pose switch
+// into a smooth S-curve over the window instead of a pop. v2 used exponential weights: the current frame kept ~36 % so snaps still popped.
+const N_LAG = 10, LAG = Object.fromEntries(Object.entries({ head: 7, body: 10, arm: 10, leg: 8 }).map(([k, n]) => [k, Array.from({ length: N_LAG + 1 }, (_, i) => i > n ? 0 : Math.sin(Math.PI * (i + 1) / (n + 2)) ** 2)]));   // samples 1 frame apart (no aliasing)
+function runActSmooth(t, t0) {
+  if (episode.smooth === false || window.NOSMOOTH) return runAct(t);
+  const dt = 1 / fps, snaps = [];
+  for (let k = N_LAG; k >= 1; k--) { const ts = Math.max(t0, t - k * dt); if (t - t0 < 0.5 / fps) break; runAct(ts); const sn = {}; for (const [n, c] of Object.entries(stage.chars)) sn[n] = c.snapshot(); snaps.push({ k, sn }); }
+  const out = runAct(t);
+  if (!snaps.length) return out;
+  const q = new THREE.Quaternion();
+  for (const [n, c] of Object.entries(stage.chars)) {
+    if (!c.group.visible) continue;
+    const now = c.snapshot(), use = snaps.filter(s => s.sn[n].vis && s.sn[n].pos.distanceTo(now.pos) < 0.35);
+    if (!use.length) continue;
+    c.joints().forEach(([o, kind], i) => {
+      const W = LAG[kind]; let wsum = W[0]; q.copy(now.q[i]);
+      for (const s of use) { const w = W[s.k]; if (!w) continue; wsum += w; const sq = s.sn[n].q[i]; if (q.dot(sq) < 0) sq.set(-sq.x, -sq.y, -sq.z, -sq.w); q.slerp(sq, w / wsum); }
+      o.quaternion.copy(q);
+    });
+    const W = LAG.body; let wsum = W[0]; const p = now.pos.clone();
+    for (const s of use) { const w = W[s.k]; wsum += w; p.lerp(s.sn[n].pos, w / wsum); }
+    c.group.position.copy(p);
+  }
+  return out;
+}
 function setFrame(f) {
   const t = (f + 0.5) / fps;
-  const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat];
+  const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat] || {};
+  if (CAM) {                                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
+    runActSmooth(t, shot.start);
+    const fr = CAM.at(t); applyFraming(stage.camera, fr, t, fr.seg.i);
+    const fp = new V(...fr.focus);
+    return { shot, focusDist: fp.distanceTo(stage.camera.position), focus: fp, res: { look: new V(...fr.look) }, cam: fr };
+  }
   const spec = def.shots[shot.setup];
   let res;
-  if (spec.track) { runAct(t); res = resolveShot(spec, stage); }
-  else { runAct((spec.anchor != null ? beatTimes[shot.beat].start + spec.anchor : shot.start) + 0.5 / fps); res = resolveShot(spec, stage); runAct(t); }
+  if (spec.track) { runActSmooth(t, shot.start); res = resolveShot(spec, stage); }
+  else { runAct((spec.anchor != null ? beatTimes[shot.beat].start + spec.anchor : shot.start) + 0.5 / fps); res = resolveShot(spec, stage); runActSmooth(t, shot.start); }
   applyShot(stage.camera, res, (t - shot.start) / (shot.end - shot.start), t, shot.i, shot.rep);
   let focusName = res.focus ?? def.focus ?? def.speaker ?? beatTimes[shot.beat].speaker, fp;
   if (Array.isArray(focusName)) fp = new V(...focusName); else if (stage.chars[focusName]) fp = stage.chars[focusName].headPos(new V()); else fp = res.look;
   const focusDist = typeof focusName === 'number' ? focusName : fp.distanceTo(stage.camera.position);
   return { shot, focusDist, focus: fp, res };
 }
-function renderFrame(f) { const info = setFrame(f); stage.render(info.focusDist, info.focus); return info; }
+function renderFrame(f) { const info = setFrame(f); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
 
 // automatic framing lint used by the contact sheet: camera inside the room / not inside objects, speaker's head in frame and not occluded
 function lint(f) {
@@ -49,8 +99,8 @@ function lint(f) {
   const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } });
   const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep)/;
   for (const o of solids) { box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
-  const def = beatDefs[shot.beat], spec = def.shots[shot.setup];
-  const names = (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
+  const def = beatDefs[shot.beat] || {}, spec = CAM ? {} : def.shots[shot.setup];
+  const names = CAM ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
   for (const n of names) {
     const c = stage.chars[n]; if (!c.group.visible) continue;
     const h = c.headPos(new V()), ndc = h.clone().project(cam), r = c.headR * c.scale, d = h.distanceTo(p);
@@ -108,7 +158,7 @@ function overlaps(solids) {
   return issues;
 }
 
-window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint,
+window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, cam: CAM, tracks: TRACKS,
   overlapCheck: f => { setFrame(f); stage.scene.updateMatrixWorld(true); const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible) { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } }); return overlaps(solids); },
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };

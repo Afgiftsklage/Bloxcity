@@ -41,10 +41,10 @@ export class Face {
     this.mesh = new THREE.Mesh(geo, this.mat); this.mesh.position.y = y0 + height / 2; this.mesh.renderOrder = 2; this.mesh.name = 'FaceDecal';
     this.key = ''; this.state = {};
   }
-  // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, choc, blink }
+  // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, choc, sauce, blink }
   set(st) {
-    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, blink: false, ...st };
-    s.open = Math.round(clamp(s.open, 0, 1) * 6) / 6;
+    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, sauce: 0, blink: false, ...st };
+    s.open = Math.round(clamp(s.open, 0, 1) * 10) / 10; s.vis = Math.round(clamp(s.vis ?? 0.5, 0, 1) * 4) / 4;   // vis: mouth shape 0 = round (oo) .. 1 = wide (ee), varies per syllable (lip-sync, Mads 2026-12-10)
     s.look = [Math.round(s.look[0] * 8) / 8, Math.round(s.look[1] * 8) / 8];
     const key = JSON.stringify(s);
     if (key === this.key) return;
@@ -110,6 +110,11 @@ export class Face {
       c.fillStyle = '#5a2f17'; for (const [x, y, r] of blobs.slice(0, Math.ceil(blobs.length * Math.min(1, s.choc)))) { c.beginPath(); c.ellipse(cx + x, y, r * 1.15, r * 0.9, x * 0.01, 0, Math.PI * 2); c.fill(); }
       c.fillStyle = '#8a5230'; for (const [x, y, r] of [[-122, 384, 11], [112, 380, 10], [-56, 444, 8]].slice(0, s.choc >= 1 ? 3 : 1)) { c.beginPath(); c.arc(cx + x, y, r, 0, Math.PI * 2); c.fill(); }
     }
+    if (s.sauce > 0) {                                       // tomato sauce round the mouth (dec11 pizza); sauce < 1 = just a dab at the corner
+      const blobs = [[-96, 410, 30], [92, 406, 28], [-40, 446, 22], [44, 448, 20], [-128, 384, 16], [128, 380, 14]];
+      c.fillStyle = '#c8321e'; for (const [x, y, r] of blobs.slice(0, Math.ceil(blobs.length * Math.min(1, s.sauce)))) { c.beginPath(); c.ellipse(cx + x, y, r * 1.2, r * 0.85, x * 0.01, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#ffd25a'; for (const [x, y, r] of [[-104, 402, 7], [86, 412, 6]].slice(0, s.sauce >= 1 ? 2 : 0)) { c.beginPath(); c.arc(cx + x, y, r, 0, Math.PI * 2); c.fill(); }
+    }
   }
   mouth(c, s, cx, y) {
     const o = s.open, m = s.mouth;
@@ -122,9 +127,22 @@ export class Face {
     };
     if (m === 'scream') return openShape(58 + 14 * o, 62 + 26 * o);
     if (m === 'o') return openShape(26 + 8 * o, 30 + 14 * o, false, false);
-    if (o > 0.08 && m !== 'teeth' && m !== 'wobble') {                // talking: openness follows the voice envelope
-      const wide = m === 'grin' || m === 'smile' ? 1.15 : m === 'frown' || m === 'whisper' ? 0.8 : 1;
-      return openShape((34 + 26 * o) * wide, 8 + 46 * o * (m === 'whisper' ? 0.7 : 1), o > 0.3);
+    if (m === 'chew') {                                               // chewing (eating, Mads 2026-12-10): closed lips that squash and stretch with the jaw, cheeks bulge
+      const w = 40 + 14 * o, h = 6 + 16 * o;
+      for (const sx of [-1, 1]) { c.fillStyle = 'rgba(255,120,110,0.22)'; c.beginPath(); c.arc(cx + sx * 120, y - 6, 44 + 12 * (1 - o), 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#6b1f2a'; c.beginPath(); c.ellipse(cx + 8 * (s.vis - 0.5), y, w, h, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = INK; c.lineWidth = 11; c.stroke();
+      return;
+    }
+    if (o > 0.08 && m === 'teeth') {                                  // nervous clenched teeth, still talking: the rows part with the voice
+      const w = 70 + 10 * o * s.vis, h = 14 + 30 * o;
+      c.save(); c.beginPath(); c.ellipse(cx, y + 10, w, h, 0, 0, Math.PI * 2); c.fillStyle = '#6b1f2a'; c.fill(); c.clip();
+      c.fillStyle = '#fff'; c.fillRect(cx - w, y + 10 - h, w * 2, Math.min(h * 0.45, 18)); c.fillRect(cx - w, y + 10 + h - Math.min(h * 0.4, 15), w * 2, 15);
+      c.restore(); c.strokeStyle = INK; c.lineWidth = 11; c.beginPath(); c.ellipse(cx, y + 10, w, h, 0, 0, Math.PI * 2); c.stroke();
+      return;
+    }
+    if (o > 0.08 && m !== 'wobble' && m !== 'puff') {                // talking: openness follows the voice envelope; the shape varies per syllable (oo / ah / ee)
+      const wide = (m === 'grin' || m === 'smile' ? 1.15 : m === 'frown' || m === 'whisper' ? 0.8 : 1) * (0.72 + 0.5 * s.vis);
+      return openShape((34 + 26 * o) * wide, (8 + 46 * o * (m === 'whisper' ? 0.7 : 1)) * (1.18 - 0.3 * s.vis), o > 0.3);
     }
     c.beginPath();
     if (m === 'smile') { c.arc(cx, y - 36, 62, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }
@@ -137,6 +155,16 @@ export class Face {
       c.beginPath(); c.moveTo(cx - w, y - 18); c.quadraticCurveTo(cx, y - 2, cx + w, y - 18); c.quadraticCurveTo(cx + w * 0.72, y + h, cx, y + h); c.quadraticCurveTo(cx - w * 0.72, y + h, cx - w, y - 18); c.closePath();
       c.fillStyle = '#fff'; c.fill(); c.stroke();
       if (m === 'teeth') { c.lineWidth = 6; c.beginPath(); c.moveTo(cx - w * 0.8, y + 12); c.lineTo(cx + w * 0.8, y + 12); for (const t of [-0.5, -0.17, 0.17, 0.5]) { c.moveTo(cx + w * t, y - 6); c.lineTo(cx + w * t, y + 34); } c.stroke(); }
+    }
+    else if (m === 'puff') {                                          // cheeks full of air, lips pressed (holding breath, dec02c); open = how hard
+      const r = 66 + 10 * o;
+      for (const sx of [-1, 1]) {
+        const x = cx + sx * 150, g = c.createRadialGradient(x, y - 14, 6, x, y - 14, r);
+        g.addColorStop(0, 'rgba(255,110,110,0.32)'); g.addColorStop(1, 'rgba(255,110,110,0.04)');
+        c.fillStyle = g; c.beginPath(); c.arc(x, y - 14, r, 0, Math.PI * 2); c.fill();
+        c.lineWidth = 8; c.beginPath(); c.arc(x, y - 14, r, sx > 0 ? -0.4 * Math.PI : 0.6 * Math.PI, sx > 0 ? 0.4 * Math.PI : 1.4 * Math.PI); c.stroke();
+      }
+      c.lineWidth = 12; c.beginPath(); c.moveTo(cx - 22, y + 10); c.quadraticCurveTo(cx, y - 8, cx + 22, y + 10); c.stroke();
     }
     else { c.arc(cx, y - 36, 62, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }
   }

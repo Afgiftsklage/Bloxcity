@@ -120,6 +120,25 @@ export class Stage {
     if (!this.day) { this.setLights(0); this.setDoor(0); this.practical.intensity = Q.practical.intensity; this.key.intensity = Q.key.intensity; }
     this.renderer.toneMappingExposure = this.exposure;
   }
+  // Eating (Mads 2026-12-10: "the food disappears and they dont even chew"). Food shrinks bite by bite instead of vanishing:
+  //   const e = s.eat(c.t, [0.4, 1.3, 2.2]);  -> { bites: done so far, k: 0..1 inside the current bite, chewing: true while chewing }
+  //   s.bite(foodMesh, e.bites / 3, 'x', +1)   -> food is that much eaten along its local axis (from the +1 or -1 end), plus crumbs if you add them
+  //   char.expr({ mouth: e.chewing ? 'chew' : 'o' })  and bring the hand to the mouth on each bite (e.k near 0.5)
+  eat(t, times, chew = 0.9) {
+    let bites = 0, k = 0, chewing = false;
+    for (const b of times) { if (t >= b) { bites++; if (t < b + chew) chewing = true; } else { const d = b - t; if (d < 0.35) k = 1 - d / 0.35; } }
+    return { bites, k, chewing };
+  }
+  bite(mesh, frac, axis = 'x', end = 1) {
+    const r = this.rest.get(mesh); if (!r) return;
+    frac = Math.max(0, Math.min(1, frac)); mesh.visible = frac < 0.999;
+    if (!mesh.visible) return;
+    if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+    const bb = mesh.geometry.boundingBox, len = (bb.max[axis] - bb.min[axis]) * r.s[axis];
+    mesh.scale[axis] = r.s[axis] * (1 - frac);
+    const off = new THREE.Vector3(); off[axis] = -end * len * frac / 2; off.applyQuaternion(mesh.quaternion);   // keep the far end in place: the eaten end shrinks back
+    mesh.position.copy(r.p).add(off);
+  }
   setClock(text) {
     if (text === this.clockText) return; this.clockText = text;
     const c = this.clockCanvas.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, 512, 200);

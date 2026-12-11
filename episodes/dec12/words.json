@@ -1,0 +1,409 @@
+{
+ "L01": [
+  {
+   "text": "Jade!",
+   "start": 0.03,
+   "end": 0.73
+  },
+  {
+   "text": "WATCH",
+   "start": 0.74,
+   "end": 1.12
+  },
+  {
+   "text": "OUT!",
+   "start": 1.13,
+   "end": 1.64
+  },
+  {
+   "text": "Mom's",
+   "start": 1.65,
+   "end": 2.06
+  },
+  {
+   "text": "MIRROR!",
+   "start": 2.07,
+   "end": 2.67
+  }
+ ],
+ "L02": [
+  {
+   "text": "You",
+   "start": 0.54,
+   "end": 0.84
+  },
+  {
+   "text": "BROKE",
+   "start": 0.85,
+   "end": 1.44
+  },
+  {
+   "text": "it!",
+   "start": 1.45,
+   "end": 1.97
+  }
+ ],
+ "L03": [
+  {
+   "text": "Relax.",
+   "start": 0,
+   "end": 0.88
+  },
+  {
+   "text": "YOU'RE",
+   "start": 1.22,
+   "end": 1.4
+  },
+  {
+   "text": "getting",
+   "start": 1.41,
+   "end": 1.7
+  },
+  {
+   "text": "blamed",
+   "start": 1.71,
+   "end": 2.06
+  },
+  {
+   "text": "for",
+   "start": 2.07,
+   "end": 2.23
+  },
+  {
+   "text": "this.",
+   "start": 2.24,
+   "end": 2.85
+  }
+ ],
+ "L04": [
+  {
+   "text": "What",
+   "start": 0,
+   "end": 0.29
+  },
+  {
+   "text": "was",
+   "start": 0.3,
+   "end": 0.42
+  },
+  {
+   "text": "that",
+   "start": 0.43,
+   "end": 0.55
+  },
+  {
+   "text": "NOISE?!",
+   "start": 0.56,
+   "end": 1.32
+  }
+ ],
+ "L05": [
+  {
+   "text": "Mom!",
+   "start": 0,
+   "end": 0.7
+  },
+  {
+   "text": "Bean",
+   "start": 1.04,
+   "end": 1.33
+  },
+  {
+   "text": "SMASHED",
+   "start": 1.34,
+   "end": 1.83
+  },
+  {
+   "text": "your",
+   "start": 1.84,
+   "end": 1.94
+  },
+  {
+   "text": "mirror!",
+   "start": 1.95,
+   "end": 2.7
+  }
+ ],
+ "L06": [
+  {
+   "text": "WHAT?",
+   "start": 0,
+   "end": 0.95
+  },
+  {
+   "text": "I",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "text": "was",
+   "start": 1.04,
+   "end": 1.23
+  },
+  {
+   "text": "on",
+   "start": 1.24,
+   "end": 1.34
+  },
+  {
+   "text": "the",
+   "start": 1.35,
+   "end": 1.43
+  },
+  {
+   "text": "FLOOR!",
+   "start": 1.43,
+   "end": 2.17
+  }
+ ],
+ "L07": [
+  {
+   "text": "Bean.",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "No",
+   "start": 0.09,
+   "end": 0.44
+  },
+  {
+   "text": "TABLET",
+   "start": 0.75,
+   "end": 1.19
+  },
+  {
+   "text": "for",
+   "start": 1.2,
+   "end": 1.43
+  },
+  {
+   "text": "a",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "week.",
+   "start": 1.47,
+   "end": 2.03
+  }
+ ],
+ "L08": [
+  {
+   "text": "Sorry,",
+   "start": 0.01,
+   "end": 0.65
+  },
+  {
+   "text": "little",
+   "start": 0.66,
+   "end": 0.91
+  },
+  {
+   "text": "bro.",
+   "start": 0.92,
+   "end": 1.55
+  }
+ ],
+ "L09": [
+  {
+   "text": "Hmm.",
+   "start": 0,
+   "end": 0.6
+  },
+  {
+   "text": "Why",
+   "start": 1.03,
+   "end": 1.5
+  },
+  {
+   "text": "is",
+   "start": 1.51,
+   "end": 1.75
+  },
+  {
+   "text": "your",
+   "start": 1.76,
+   "end": 1.87
+  },
+  {
+   "text": "PHONE",
+   "start": 1.88,
+   "end": 2.37
+  },
+  {
+   "text": "on",
+   "start": 2.38,
+   "end": 2.47
+  },
+  {
+   "text": "the",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "text": "shelf?",
+   "start": 2.56,
+   "end": 3.42
+  }
+ ],
+ "L10": [
+  {
+   "text": "Uh...",
+   "start": 0,
+   "end": 0.3
+  },
+  {
+   "text": "no",
+   "start": 0.87,
+   "end": 1.07
+  },
+  {
+   "text": "REASON.",
+   "start": 1.08,
+   "end": 1.44
+  }
+ ],
+ "L11": [
+  {
+   "text": "Filming",
+   "start": 0,
+   "end": 0.45
+  },
+  {
+   "text": "a",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "text": "DANCE?",
+   "start": 0.51,
+   "end": 1.36
+  },
+  {
+   "text": "I'd",
+   "start": 1.6,
+   "end": 1.77
+  },
+  {
+   "text": "LOVE",
+   "start": 1.78,
+   "end": 2.22
+  },
+  {
+   "text": "to",
+   "start": 2.23,
+   "end": 2.37
+  },
+  {
+   "text": "see",
+   "start": 2.38,
+   "end": 2.69
+  },
+  {
+   "text": "it.",
+   "start": 2.7,
+   "end": 3.16
+  }
+ ],
+ "L12": [
+  {
+   "text": "Okay!",
+   "start": 0,
+   "end": 1.0
+  },
+  {
+   "text": "It's",
+   "start": 1.01,
+   "end": 1.17
+  },
+  {
+   "text": "my",
+   "start": 1.18,
+   "end": 1.33
+  },
+  {
+   "text": "BEST",
+   "start": 1.34,
+   "end": 1.81
+  },
+  {
+   "text": "one",
+   "start": 1.82,
+   "end": 2.03
+  },
+  {
+   "text": "EVER!",
+   "start": 2.25,
+   "end": 2.7
+  },
+  {
+   "text": "Watch!",
+   "start": 2.99,
+   "end": 3.58
+  }
+ ],
+ "L13": [
+  {
+   "text": "...Oops.",
+   "start": 0.03,
+   "end": 0.53
+  }
+ ],
+ "L14": [
+  {
+   "text": "BUSTED!",
+   "start": 0,
+   "end": 1.0
+  }
+ ],
+ "L15": [
+  {
+   "text": "Jade.",
+   "start": 0,
+   "end": 0.71
+  },
+  {
+   "text": "PHONE.",
+   "start": 0.97,
+   "end": 1.49
+  },
+  {
+   "text": "Now.",
+   "start": 1.73,
+   "end": 2.24
+  },
+  {
+   "text": "For",
+   "start": 2.65,
+   "end": 2.85
+  },
+  {
+   "text": "a",
+   "start": 2.86,
+   "end": 2.94
+  },
+  {
+   "text": "WEEK.",
+   "start": 2.89,
+   "end": 3.63
+  }
+ ],
+ "L16": [
+  {
+   "text": "Follow",
+   "start": 0,
+   "end": 0.3
+  },
+  {
+   "text": "for",
+   "start": 0.31,
+   "end": 0.43
+  },
+  {
+   "text": "more!",
+   "start": 0.44,
+   "end": 1.05
+  }
+ ]
+}

@@ -5,7 +5,7 @@
 // usage: node tools/retime.mjs ep01
 import fs from 'node:fs';
 const ep = process.argv[2] || 'ep01', dir = `episodes/${ep}`;
-const { beats } = await import(`../${dir}/shots.js`);
+const mod = await import(`../${dir}/shots.js`), { beats } = mod, SCENE = mod.scene?.camera ? mod.scene : null;   // one-scene episode: camera takes replace the per-beat cuts
 const json = (f, d) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : d;
 const script = json(`${dir}/script.json`), voices = json(`${dir}/voices.json`, {}), words = json(`${dir}/words.json`, {});
 const FPS = script.fps, K = 1 / (script.speed ?? 1);      // a 1.5x episode keeps the 1–2 s cut rhythm of the un-sped story: 0.67–1.33 s on screen
@@ -31,7 +31,8 @@ for (const b of beats) {
   } else dur = b.dur;
   const end = q(start + dur); dur = end - start;
   tl.beats.push({ id: b.id, start, end, line: b.line, speaker, vo, vdur, words: bw });
-  // cuts: every 1–2 s, cycle through the authored camera setups (a repeated setup punches in)
+  // cuts: every 1–2 s, cycle through the authored camera setups (a repeated setup punches in). One-scene episodes skip this: the camera timeline makes the shots.
+  if (!SCENE) {
   let n = Math.max(1, Math.min(Math.max(1, Math.floor(dur / MIN_SHOT)), Math.max(Math.ceil(dur / MAX_SHOT), Math.round(dur / TARGET))));
   if (b.cuts) n = b.cuts;
   const cuts = [0]; const wordStarts = bw.map(w => w.start);
@@ -41,12 +42,13 @@ for (const b of beats) {
     cuts.push(q(snap ?? c));
   }
   cuts.push(dur);
-  if (b.cutAt) { cuts.length = 0; cuts.push(0, ...b.cutAt.map(q), dur); n = cuts.length - 1; }   // explicit beat-local cut times (dec02)
+  if (b.cutAt) { const ca = x => { if (typeof x !== 'string') return q(x); const m = x.match(/^w:([a-z0-9]+)([+-][\d.]+)?$/i); const w = bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === m[1].toLowerCase()); return q((w ? w.start : 0) + (m[2] ? +m[2] : 0)); }; cuts.length = 0; cuts.push(0, ...b.cutAt.map(ca), dur); n = cuts.length - 1; }   // explicit beat-local cut times: seconds or 'w:word+0.1'   // explicit beat-local cut times (dec02)
   for (let i = 0; i < n; i++) {
     const setup = i % b.shots.length, rep = Math.floor(i / b.shots.length);
     tl.shots.push({ i: shotIndex++, beat: b.id, setup, rep, start: q(start + cuts[i]), end: q(start + cuts[i + 1]) });
   }
-  const at = a => typeof a === 'string' ? (bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === a.slice(2))?.start ?? 0) : a < 0 ? dur + a : a;
+  }
+  const at = a => { if (typeof a !== 'string') return a < 0 ? dur + a : a; const m = a.match(/^w:([a-z0-9]+)([+-][\d.]+)?$/i) || [0, a.slice(2)]; return (bw.find(w => w.text.toLowerCase().replace(/[^a-z0-9]/g, '') === m[1].toLowerCase())?.start ?? 0) + (m[2] ? +m[2] : 0); };   // 'w:word+0.25' (dec02c)
   for (const s of b.sfx || []) tl.cues.push({ ...s, t: +(start + at(s.at)).toFixed(3), beat: b.id });
   if (b.music) tl.music.push({ t: start, name: b.music });
   for (const c of b.cards || []) {                  // on-screen text: at = seconds into the beat | negative = before its end | 'w:word'; dur defaults to the rest of the beat
@@ -56,6 +58,16 @@ for (const b of beats) {
   t = end;
 }
 tl.duration = t; tl.frames = Math.round(t * FPS);
+let camReport = null;
+if (SCENE) {                                         // shots = camera segs (a seg boundary is the only cut); then the camera rules
+  const { makeWhen } = await import('../web/src/engine/when.js'), { compileTracks } = await import('../web/src/engine/tracks.js'), { compileCamera } = await import('../web/src/engine/cam.js');
+  const when = makeWhen(tl), tracks = SCENE.tracks ? compileTracks(SCENE.tracks, when, mod.characters) : null;
+  const cam = compileCamera(SCENE.camera, when, tracks, { duration: t });
+  tl.shots = cam.segs.map((sg, i) => ({ i, beat: (tl.beats.find(b => sg.a + 1e-6 < b.end) || tl.beats.at(-1)).id, setup: 0, rep: 0, seg: i, place: sg.place, start: q(Math.max(0, sg.a)), end: q(Math.min(t, sg.b)) }));
+  tl.shots[0].start = 0; tl.shots.at(-1).end = t;
+  camReport = cam.check({ fps: FPS, bounds: mod.set?.bounds ?? (mod.set?.model ? null : { x: [-2.33, 2.33], y: [0.08, 2.62], z: [-2.33, 2.33] }) });
+  for (const w of tracks?.warnings ?? []) console.log('WARN track:', w);
+}
 if (tl.hook && (tl.hook.seconds === 'all' || tl.hook.seconds > t)) tl.hook.seconds = t;      // "seconds": "all" keeps the premise card up for the whole video
 tl.cards.sort((a, b) => a.start - b.start);
 for (const k in tl.mouth) tl.mouth[k] = Array.from({ length: tl.frames }, (_, i) => tl.mouth[k][i] || 0);
@@ -64,7 +76,8 @@ tl.cues.sort((a, b) => a.t - b.t);
 fs.writeFileSync(`${dir}/timeline.json`, JSON.stringify(tl));
 console.log(`duration ${t.toFixed(2)}s  frames ${tl.frames}  beats ${tl.beats.length}  shots ${tl.shots.length}`);
 const lens = tl.shots.map(s => s.end - s.start);
-for (const s of tl.shots) { const d = s.end - s.start; console.log(String(s.i).padStart(2), s.beat.padEnd(10), `setup ${s.setup}${s.rep ? ' (punch-in x' + s.rep + ')' : ''}`.padEnd(22), `${s.start.toFixed(2)} → ${s.end.toFixed(2)}`, `${d.toFixed(2)}s`, d < MIN_SHOT - 0.01 || d > MAX_SHOT + 0.01 ? '  <-- outside the cut range' : ''); }
+if (camReport) console.log(camReport);
+else for (const s of tl.shots) { const d = s.end - s.start; console.log(String(s.i).padStart(2), s.beat.padEnd(10), `setup ${s.setup}${s.rep ? ' (punch-in x' + s.rep + ')' : ''}`.padEnd(22), `${s.start.toFixed(2)} → ${s.end.toFixed(2)}`, `${d.toFixed(2)}s`, d < MIN_SHOT - 0.01 || d > MAX_SHOT + 0.01 ? '  <-- outside the cut range' : ''); }
 // text cards must stay up long enough to read: 0.45 s + 0.22 s per word (a pop word alone: 0.5 s)
 for (const c of tl.cards) { const n = c.text.trim().split(/\s+/).length, need = c.style === 'pop' && n === 1 ? 0.5 : 0.45 + 0.22 * n, d = c.end - c.start;
   console.log('card', c.style.padEnd(7), `${c.start.toFixed(2)} → ${c.end.toFixed(2)}`, JSON.stringify(c.text), d < need - 0.01 ? `  <-- only ${d.toFixed(2)} s on screen, needs ${need.toFixed(2)} s to read` : ''); }

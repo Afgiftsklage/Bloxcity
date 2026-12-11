@@ -289,3 +289,57 @@ Built for the December quick gags (15–30 s, no dialogue). Proven with `episode
   Sections were picked from loudness and spectrum per bar; the owner approved the sound of the test clip on 2026-12-01, so both cues are cleared for reuse.
 - New synthesised effects: `alarm`, `freeze`, `clink`, `shiver`, `glide`, `slip`, `slurp`.
 - A character can lie on a bed: `ch.at(x, zFeet, yaw, y)` then `ch.group.rotation.x = -Math.PI / 2` (head toward −z). Scale the `Duvet` / `DuvetFold` props in y to cover the body.
+
+## Natural motion, lip-sync and eating (Mads, 10 Dec 2026)
+- "Animate them more, arms can bend": use the bendy rig (`characters.x.bend = true`; `pose()` takes `elbowL/R`, `kneeL/R` in degrees).
+- "Quite stiff, turn and bend more naturally": main.js blends every character's joints with where they were up to ~0.2 s earlier in the same shot
+  (head leads, arms follow through), and idle characters shift their weight between legs. Pose switches no longer snap. `episode.smooth = false` opts out.
+- "Mouths must move with the speech": every mouth talks (also `teeth`), closes between syllables and changes shape per syllable. Don't give a speaking
+  character `mouth: 'wobble'` or `'puff'` (those stay still).
+- "Food disappears and they don't chew": never hide food in one frame. Use `s.eat(t, biteTimes)` + `s.bite(mesh, bites / total, axis, end)` so it shrinks
+  bite by bite, bring the hand to the mouth on each bite, and set `mouth: 'chew'` while chewing (jaw + cheeks + head bob are automatic).
+- Voices: check a new voice's raw take for energy above 3 kHz before using it (Penelope had almost none and sounded "like through a microwave").
+
+## One-scene episodes: character tracks + camera takes (Mads, 10 Dec 2026)
+Mads: "Currently, not two characters move at the same time. They move scene by scene, which is kinda weird... If you build everything in one
+scene, it's easier to make them move without so many cuts, instead we just move the camera." So a Short can now be **one continuous scene**:
+every character runs on its own track on the video's clock, and the camera makes eased moves in long takes instead of cutting every 1-2 s.
+The camera presets and rules are ported from Afgiftsklage's `pipeline3d/blender/cam.py` + `CAMERA.md` (10 Dec 2026) and the
+blender-pro-look camera notes. Demo: `episodes/onescene` (16 s, three characters, one take, 0 cuts).
+
+**How to write one.** In `shots.js`, keep `beats` for timing, voices, sfx, music and cards (an `act` is optional and still runs on top), and add:
+```js
+import * as cam from '../../web/src/engine/cam.js';
+import { POSES } from '../../web/src/engine/tracks.js';
+export const scene = {
+  tracks: {                                  // keys on the VIDEO clock: 3.2 | 'b:beat+0.2' | 'e:beat' | 'w:beat:word+0.1'
+    mom:  [ { t: 0, at: [-2.05, 1.05], face: 95, hide: true }, { t: 'b:enter', hide: false },
+            { t: 'w:enter:noise', at: [0.05, -0.12], via: [[-1.05, 0.95]], face: 'jade', look: 'jade', pose: POSES.hips, expr: { brows: 'angry' } } ],
+    jade: [ { t: 0, at: [0.4, 0.45], pose: POSES.dance }, { t: 'b:enter+0.3', pose: {}, face: 'mom', look: 'mom' } ] },
+  camera: [ cam.seg('room', 0, 'end', cam.take(cam.F([0.1, 0.95, 2.2], [0.1, 0.6, 0.5], { fov: 56 }), [
+    { move: 'push', to: cam.F([0.16, 0.85, 1.65], [0.16, 0.6, 0.5], { fov: 54 }), at: 0, dur: 3, ease: 'out' },
+    { move: 'pan', to: cam.F([1.55, 1.35, 2.2], { on: 'mom', up: -0.12 }, { fov: 54 }), at: 'b:enter', dur: 2.2, subject: 'mom' },
+    { move: 'handover', to: THREE_SHOT, at: 'b:meet+0.1', dur: 1.6, subject: ['mom', 'jade'] } ])) ] };
+```
+- **Tracks** (`web/src/engine/tracks.js`). A key with a new `at` is a walk that ARRIVES at `t` (it leaves as late as the gait allows, or at `leave`),
+  along `via` waypoints, with a speed ramp, a walk cycle locked to the distance walked (no foot sliding) and the body turning into the walk.
+  `face` (degrees, a character's name or a point) and `look` (head only, max 60°) follow moving characters. `pose` (object or function) blends from
+  the last pose over `blend` s; `expr` and `hide` switch at `t`. Ready poses: `POSES.relaxed / hips / point / shrug / think / phone / wave / dance / build`.
+- **Camera takes** (`web/src/engine/cam.js`). A framing is `cam.F(pos, look, { fov, focus })`; `look` can be a point, a name or `{ on, up, side }`,
+  so a hold on a walking character pans with them. Moves: `push / pull / pan / truck / crane / move / handover` (to a framing), `rack` (focus only),
+  `orbit` (max 25°), `follow` (spring on a walker, for town walks), `path` (smooth curve through points), `whip` (0.22 s, one per video),
+  `crash` (lens punch). A `cam.seg` is one take; a new seg is a cut.
+- `npm run retime -- <ep>` writes the takes as the shots and prints the **camera check**. It must say OK:
+  FAIL = two moves at once, more than one whip, a cut inside one place, a one-frame pop, gaps between takes, the camera outside the room;
+  WARN = less than 0.5 s hold between moves, a pan faster than 60°/s, the move's `subject` out of frame or behind the captions after the move lands.
+
+**Rules for one-scene Shorts** (the calm-camera rule above, adapted to long takes):
+- Cut only for a change of place or time. In one place, hand over to the next subject with one eased camera move (Afgiftsklage, 8 Dec).
+- One camera move at a time, then hold at least 0.5 s (1-2 s after a reveal). Start the first move on frame 1 (`ease: 'out'`), never frozen.
+- The camera lags the action a little (aims 0.1 s behind the tracks): it reacts, it doesn't predict.
+- While the camera holds, the characters carry the energy: overlap their actions (one turns while another walks) instead of cutting.
+- 9:16 is narrow: at fov 56 a frame is ~1 m wide at 1.7 m. Keep the cast within ~0.8 m across for a group shot, use fov 56-66 for group
+  shots and 38-46 for close-ups. Mom (scale 1.65) fills the frame under ~2 m: pan with her from a corner instead of following close.
+- Block on the open floor in front of the coffee table (z 0 to 1.2); the door is on the left wall at z ~1.05. The kids can face away from the camera
+  in a three-shot as long as the one speaking or reacting faces it.
+- Old episodes (per-beat `shots`) render exactly as before; `scene` is opt-in.

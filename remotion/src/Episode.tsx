@@ -72,6 +72,17 @@ const Card: React.FC<{ card: any; frames: number }> = ({ card, frames }) => {
   const box: React.CSSProperties = { position: 'absolute', left: `${card.x ?? 50}%`, top: `${card.y ?? d.y}%`, opacity: out,
     transform: `translate(-50%, -50%) rotate(${card.rot ?? 0}deg) scale(${0.55 + 0.45 * pop})`, fontFamily: FONT, fontWeight: 700, fontSize: size, lineHeight: 1.08, textAlign: 'center', whiteSpace: 'pre' };
   const body = lines.map((l, i) => <div key={i}>{l}</div>);
+  if ((card.style as string) === 'rec') {           // dec12: the picture is a phone recording playing back: corner brackets, blinking red REC dot, running timer, play bar
+    const sec = (card.t0 ?? 0) + frame / fps, mm = String(Math.floor(sec / 60)).padStart(2, '0'), ss = String(Math.floor(sec % 60)).padStart(2, '0');
+    const on = Math.floor(frame / (fps * 0.5)) % 2 === 0, br = (pos: React.CSSProperties): React.CSSProperties => ({ position: 'absolute', width: 120, height: 120, borderColor: 'rgba(255,255,255,0.92)', borderStyle: 'solid', borderWidth: 0, ...pos });
+    const txt: React.CSSProperties = { position: 'absolute', top: 340, fontFamily: FONT, fontWeight: 700, fontSize: 58, color: '#fff', textShadow: '0 4px 10px rgba(0,0,0,0.6)', letterSpacing: 2 };
+    return <AbsoluteFill style={{ opacity: Math.min(1, frame / 2) }}>
+      <div style={br({ left: 60, top: 300, borderLeftWidth: 10, borderTopWidth: 10, borderTopLeftRadius: 28 })} /><div style={br({ right: 60, top: 300, borderRightWidth: 10, borderTopWidth: 10, borderTopRightRadius: 28 })} />
+      <div style={br({ left: 60, bottom: 220, borderLeftWidth: 10, borderBottomWidth: 10, borderBottomLeftRadius: 28 })} /><div style={br({ right: 60, bottom: 220, borderRightWidth: 10, borderBottomWidth: 10, borderBottomRightRadius: 28 })} />
+      <div style={{ ...txt, left: 110, display: 'flex', alignItems: 'center', gap: 18 }}><div style={{ width: 40, height: 40, borderRadius: 99, background: '#ff2a2a', opacity: on ? 1 : 0.25, boxShadow: '0 0 18px #ff2a2a' }} />{card.text || 'REC'}</div>
+      <div style={{ ...txt, right: 110 }}>{mm}:{ss}</div>
+    </AbsoluteFill>;
+  }
   if (style === 'label') return <AbsoluteFill><div style={{ ...box, background: 'rgba(16,20,34,0.86)', color: '#fff', borderRadius: 999, padding: '16px 38px', border: '5px solid #fff', boxShadow: '0 8px 0 rgba(0,0,0,0.35)' }}>{body}</div></AbsoluteFill>;
   if (style === 'bubble') {
     const t = card.tail ?? 'left', tail: React.CSSProperties = { position: 'absolute', width: 44, height: 44, background: '#fff', borderRight: '6px solid #111', borderBottom: '6px solid #111',
