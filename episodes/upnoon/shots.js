@@ -415,11 +415,11 @@ export const beats = [
     sfx: [{ at: 0.1, name: 'boing', gain: 0.4 }],
     act(s, c) { const p = putH(s, 'girl', -0.4, 4.0, 170); life.react(p, c.t, 0.05, 'jump', { amount: 1.2 }); p.pose({ armL: [0, 165, 0], armR: [0, 165, 0], head: [16, 0, 0] }).expr({ eyes: 'happy', brows: 'raised', mouth: 'open' }); } },
   // 14 ─ she tried a ladder, a trampoline, mailing herself
-  { id: 'tries', line: 'L14', pad: NP, home: true, cutAt: [0.72, 1.7],
+  { id: 'tries', line: 'L14', pad: NP, home: true, cutAt: [0.82, 1.88],
     shots: [{ pos: H(5.4, 2.4, 6.2), look: H(3.0, 3.3, 3.2), fov: 50 }, { pos: H(-1.2, 1.1, 8.4), look: H(-3.4, 1.4, 4.4), fov: 48 }, { pos: H(-0.4, 1.1, 8.0), look: H(1.3, 0.7, 6.6), fov: 44 }],
     sfx: [{ at: 0.2, name: 'creak', gain: 0.4 }, { at: 'w:trampoline', name: 'boing', gain: 0.6 }, { at: 'w:trampoline+0.5', name: 'boing', gain: 0.5 }, { at: 'w:mail', name: 'thud', gain: 0.4 }],
     act(s, c) {
-      const t = c.t, t2 = 0.72, t3 = 1.7;
+      const t = c.t, t2 = 0.82, t3 = 1.88;
       if (t < t2) { show(s.ladder, H(3.0, 0, 3.2)); const p = putH(s, 'girl', 3.0, 3.4, 180, 3.4); p.pose({ armL: [175, 0, 0], armR: [165, 10, 0], legL: 20, legR: -10, head: [30, 0, 0] }).expr({ eyes: 'squint', brows: 'worried', mouth: 'teeth' }); }
       else if (t < t3) { show(s.tramp, H(-3.4, 0, 4.4)); const u = t - t2, j = Math.abs(sin(u * 4.2)); const p = putH(s, 'girl', -3.4, 4.4, 160, 0.55 + 1.3 * j); p.pose({ armL: [0, 160, 0], armR: [0, 160, 0], legL: 10 * j, legR: -10 * j, head: [20, 0, 0] }).expr({ eyes: 'happy', mouth: 'open' }); }
       else { show(s.box, H(0.9, 0, 6.5)); const p = putH(s, 'girl', 0.9, 6.45, 10, -0.6); p.pose({ armL: [0, 120, 0], armR: [0, 120, 0] }).expr({ eyes: 'happy', brows: 'raised', mouth: 'grin' });
@@ -434,13 +434,13 @@ export const beats = [
       else { carUp(s, c); sky(s, c, 4.5); square(s, c, 1); }
     } },
   // 16 ─ Grandma ties on her rope belt every morning.  A really, really long rope belt.
-  { id: 'belt', line: 'L16', pad: NP, home: true, cutAt: [1.0, 2.95],
+  { id: 'belt', line: 'L16', pad: NP, home: true, cutAt: [1.4, 3.37],
     shots: [{ pos: H(2.4, 1.3, 3.6), look: H(1.6, 1.0, 1.2), fov: 44 }, { pos: H(1.9, 1.0, 2.4), look: H(1.6, 0.85, 1.2), fov: 38 }, { pos: H(4.6, 2.6, 7.4), look: H(1.4, 0.4, 2.4), fov: 50 }],
     sfx: [{ at: 'w:ties', name: 'squeak', gain: 0.35 }, { at: 'w:long', name: 'slide', gain: 0.4 }],
     act(s, c) {
       yard(s, c, { gran: { x: 1.6, z: 1.2, f: 10, ex: { eyes: 'happy', mouth: 'smile' }, pose: { armL: [40, -30, 0], armR: [40, -30, 0], head: [-10, 0, 0] } } });
       show(s.coil, H(1.25, FY, 0.75)); belt(s, s.grandma, H(1.25, 0.15, 0.75));
-      if (c.t > 2.9) { s.coil.scale.setScalar(1.8); for (let i = 0; i < 5; i++) rope(s, H(1.25 + 0.5 * i, 0.03, 0.75 + 0.9 * i), H(1.75 + 0.5 * i, 0.03, 1.65 + 0.9 * i)); }
+      if (c.t > 3.32) { s.coil.scale.setScalar(1.8); for (let i = 0; i < 5; i++) rope(s, H(1.25 + 0.5 * i, 0.03, 0.75 + 0.9 * i), H(1.75 + 0.5 * i, 0.03, 1.65 + 0.9 * i)); }
     } },
   // 17 ─ her kite is tied to our fence: the only kite in town that never flew away
   { id: 'kite', line: 'L17', pad: NP, home: true, cutAt: ['w:the-0.05'],
@@ -497,7 +497,7 @@ export const beats = [
       else { const u = c.t - W(c, 'w:today-0.05'), ch = s.kid; ch.group.visible = true; life.walk(ch, [[FX + 0.1, 0.6], [FX + 1.0, 6.5]], life.travel(u, 0, 4.5), c.T, { gait: 'run', y: FY }); ch.expr({ eyes: 'angry', brows: 'angry', mouth: 'teeth' }); }
     } },
   // 24 ─ Grandma at the door, untying her rope belt: one end stays on the porch, the other end she gives to me
-  { id: 'handoff', line: 'L24', pad: NP, home: true, hall: 3, cutAt: [2.6, 3.9],
+  { id: 'handoff', line: 'L24', pad: NP, home: true, hall: 3, cutAt: [2.2, 3.5],
     shots: [PORCHCU, { pos: H(1.05, 0.95, 2.0), look: H(1.35, 0.7, 0.45), fov: 40 }, { pos: H(3.3, 1.25, 2.6), look: H(1.0, 1.0, 1.7), fov: 42 }],
     sfx: [{ at: 'w:untying', name: 'squeak', gain: 0.4 }, { at: 'w:gave', name: 'thud', gain: 0.4 }],
     act(s, c) {
@@ -596,7 +596,7 @@ export const beats = [
       const p = putH(s, 'girl', 1.05, 2.4, 0); life.idle(p, c.T, { mood: 'happy' }); p.pose({ armL: [20, 30, 0] }).expr({ eyes: 'happy', brows: 'raised', mouth: 'grin' });
     } },
   // 37 ─ at noon, the whole town falls up.  For once, I was right on time.  (loops to the hook)
-  { id: 'end', line: 'L37', pad: [0.04, 0.6], clock: [[0, '12:00']], wide: true, cutAt: ['w:for-0.05'],
+  { id: 'end', line: 'L37', pad: [0.04, 0.7], clock: [[0, '12:00']], wide: true, cutAt: ['w:for-0.05'],
     shots: [SQUP, { pos: [0.6, 1.1, -3.6], look: [0, 1.6, -7.2], fov: 48 }],
     cards: [{ text: 'Follow for more!', at: 'w:time', style: 'pop', y: 40 }],
     sfx: [{ at: 0, name: 'ding', gain: 0.6 }, { at: 'w:time', name: 'shimmer', gain: 0.5 }],

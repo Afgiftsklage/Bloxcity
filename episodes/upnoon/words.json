@@ -3,185 +3,185 @@
   {
    "text": "In",
    "start": 0,
-   "end": 0.09
+   "end": 0.11
   },
   {
    "text": "my",
-   "start": 0.1,
-   "end": 0.21
+   "start": 0.12,
+   "end": 0.3
   },
   {
    "text": "town",
-   "start": 0.22,
-   "end": 0.51
+   "start": 0.31,
+   "end": 0.75
   },
   {
    "text": "at",
-   "start": 0.52,
-   "end": 0.61
+   "start": 0.76,
+   "end": 0.92
   },
   {
    "text": "NOON",
-   "start": 0.62,
-   "end": 0.9
+   "start": 0.93,
+   "end": 1.2
   },
   {
    "text": "gravity",
-   "start": 0.91,
-   "end": 1.23
+   "start": 1.36,
+   "end": 1.67
   },
   {
    "text": "flips",
-   "start": 1.24,
-   "end": 1.63
+   "start": 1.68,
+   "end": 2.05
   },
   {
    "text": "For",
-   "start": 1.92,
-   "end": 2.0
+   "start": 2.27,
+   "end": 2.35
   },
   {
    "text": "one",
-   "start": 2.01,
-   "end": 2.18
+   "start": 2.36,
+   "end": 2.55
   },
   {
    "text": "minute",
-   "start": 2.19,
-   "end": 2.49
-  },
-  {
-   "text": "everything",
-   "start": 2.5,
+   "start": 2.56,
    "end": 2.88
   },
   {
-   "text": "that",
+   "text": "everything",
    "start": 2.89,
-   "end": 3.0
+   "end": 3.29
+  },
+  {
+   "text": "that",
+   "start": 3.3,
+   "end": 3.44
   },
   {
    "text": "isn't",
-   "start": 3.01,
-   "end": 3.22
+   "start": 3.45,
+   "end": 3.66
   },
   {
    "text": "tied",
-   "start": 3.23,
-   "end": 3.49
+   "start": 3.67,
+   "end": 3.94
   },
   {
    "text": "down",
-   "start": 3.5,
-   "end": 3.75
+   "start": 3.95,
+   "end": 4.16
   },
   {
    "text": "falls",
-   "start": 3.76,
-   "end": 4.01
+   "start": 4.17,
+   "end": 4.47
   },
   {
    "text": "UP",
-   "start": 4.02,
-   "end": 4.28
+   "start": 4.48,
+   "end": 4.79
   },
   {
    "text": "And",
-   "start": 4.57,
-   "end": 4.68
+   "start": 4.8,
+   "end": 4.9
   },
   {
    "text": "it",
-   "start": 4.69,
-   "end": 4.77
+   "start": 4.91,
+   "end": 4.99
   },
   {
    "text": "never",
-   "start": 4.75,
-   "end": 4.96
+   "start": 4.98,
+   "end": 5.24
   },
   {
    "text": "comes",
-   "start": 4.97,
-   "end": 5.19
+   "start": 5.25,
+   "end": 5.48
   },
   {
    "text": "back",
-   "start": 5.2,
-   "end": 5.47
+   "start": 5.49,
+   "end": 5.835
   }
  ],
  "L02": [
   {
    "text": "So",
-   "start": 0.02,
-   "end": 0.16
+   "start": 0.005,
+   "end": 0.165
   },
   {
    "text": "at",
-   "start": 0.17,
-   "end": 0.25
+   "start": 0.175,
+   "end": 0.255
   },
   {
    "text": "eleven",
-   "start": 0.23,
-   "end": 0.48
+   "start": 0.235,
+   "end": 0.475
   },
   {
    "text": "fifty-nine",
-   "start": 0.49,
-   "end": 1.0
+   "start": 0.485,
+   "end": 1.135
   },
   {
    "text": "the",
-   "start": 1.01,
-   "end": 1.1
+   "start": 1.145,
+   "end": 1.225
   },
   {
    "text": "whole",
-   "start": 1.11,
-   "end": 1.29
+   "start": 1.215,
+   "end": 1.465
   },
   {
    "text": "town",
-   "start": 1.3,
-   "end": 1.58
+   "start": 1.475,
+   "end": 1.725
   },
   {
    "text": "gets",
-   "start": 1.59,
-   "end": 1.76
+   "start": 1.735,
+   "end": 1.905
   },
   {
    "text": "ready",
-   "start": 1.77,
-   "end": 2.06
+   "start": 1.915,
+   "end": 2.205
   }
  ],
  "L03": [
   {
    "text": "Bakers",
    "start": 0,
-   "end": 0.37
+   "end": 0.33
   },
   {
    "text": "GLUE",
-   "start": 0.38,
+   "start": 0.34,
    "end": 0.56
   },
   {
    "text": "their",
    "start": 0.57,
-   "end": 0.69
+   "end": 0.7
   },
   {
    "text": "cakes",
-   "start": 0.7,
-   "end": 1.0
+   "start": 0.71,
+   "end": 0.98
   },
   {
    "text": "to",
-   "start": 1.01,
+   "start": 0.99,
    "end": 1.09
   },
   {
@@ -191,310 +191,310 @@
   },
   {
    "text": "plates",
-   "start": 1.17,
-   "end": 1.635
+   "start": 1.18,
+   "end": 1.68
   }
  ],
  "L04": [
   {
    "text": "Our",
-   "start": 0.16,
-   "end": 0.28
+   "start": 0.03,
+   "end": 0.12
   },
   {
    "text": "mailboxes",
-   "start": 0.29,
-   "end": 0.89
+   "start": 0.13,
+   "end": 0.72
   },
   {
    "text": "are",
-   "start": 0.9,
-   "end": 1.01
+   "start": 0.73,
+   "end": 0.83
   },
   {
    "text": "on",
-   "start": 1.02,
-   "end": 1.12
+   "start": 0.84,
+   "end": 0.95
   },
   {
    "text": "the",
-   "start": 1.13,
-   "end": 1.21
+   "start": 0.96,
+   "end": 1.04
   },
   {
    "text": "ROOFS",
-   "start": 1.19,
-   "end": 1.61
+   "start": 1.03,
+   "end": 1.41
   },
   {
    "text": "The",
-   "start": 1.71,
-   "end": 1.79
+   "start": 1.63,
+   "end": 1.71
   },
   {
    "text": "mailman",
-   "start": 1.79,
-   "end": 2.21
+   "start": 1.72,
+   "end": 2.08
   },
   {
    "text": "just",
-   "start": 2.22,
-   "end": 2.46
+   "start": 2.09,
+   "end": 2.26
   },
   {
    "text": "lets",
-   "start": 2.47,
-   "end": 2.65
+   "start": 2.27,
+   "end": 2.42
   },
   {
    "text": "go",
-   "start": 2.66,
-   "end": 2.98
+   "start": 2.43,
+   "end": 2.62
   }
  ],
  "L05": [
   {
    "text": "Dogs",
    "start": 0,
-   "end": 0.34
+   "end": 0.4
   },
   {
    "text": "wear",
-   "start": 0.35,
-   "end": 0.5
+   "start": 0.41,
+   "end": 0.54
   },
   {
    "text": "SEATBELTS",
-   "start": 0.51,
-   "end": 1.08
+   "start": 0.55,
+   "end": 1.01
   }
  ],
  "L06": [
   {
    "text": "The",
    "start": 0,
-   "end": 0.06
+   "end": 0.07
   },
   {
    "text": "fountain",
-   "start": 0.07,
-   "end": 0.36
+   "start": 0.08,
+   "end": 0.39
   },
   {
    "text": "gets",
-   "start": 0.37,
-   "end": 0.52
+   "start": 0.4,
+   "end": 0.55
   },
   {
    "text": "a",
-   "start": 0.53,
-   "end": 0.61
+   "start": 0.56,
+   "end": 0.64
   },
   {
    "text": "LID",
-   "start": 0.57,
-   "end": 1.025
+   "start": 0.59,
+   "end": 0.95
   }
  ],
  "L07": [
   {
    "text": "And",
-   "start": 0,
-   "end": 0.12
+   "start": 0.02,
+   "end": 0.1
   },
   {
    "text": "Mister",
-   "start": 0.13,
-   "end": 0.33
+   "start": 0.11,
+   "end": 0.3
   },
   {
    "text": "Pickle",
-   "start": 0.34,
-   "end": 0.59
+   "start": 0.31,
+   "end": 0.57
   },
   {
    "text": "still",
-   "start": 0.6,
-   "end": 0.81
+   "start": 0.58,
+   "end": 0.79
   },
   {
    "text": "looks",
-   "start": 0.82,
-   "end": 0.99
+   "start": 0.8,
+   "end": 0.97
   },
   {
    "text": "up",
-   "start": 1.0,
-   "end": 1.11
+   "start": 0.98,
+   "end": 1.07
   },
   {
    "text": "every",
-   "start": 1.12,
-   "end": 1.3
+   "start": 1.08,
+   "end": 1.35
   },
   {
    "text": "day",
-   "start": 1.31,
-   "end": 1.46
+   "start": 1.36,
+   "end": 1.5
   },
   {
    "text": "at",
-   "start": 1.47,
-   "end": 1.55
+   "start": 1.51,
+   "end": 1.59
   },
   {
    "text": "noon",
-   "start": 1.55,
-   "end": 1.96
+   "start": 1.58,
+   "end": 1.83
   },
   {
    "text": "His",
-   "start": 1.97,
-   "end": 2.08
+   "start": 2.05,
+   "end": 2.16
   },
   {
    "text": "CAR",
-   "start": 2.09,
-   "end": 2.29
+   "start": 2.17,
+   "end": 2.37
   },
   {
    "text": "is",
-   "start": 2.3,
-   "end": 2.39
+   "start": 2.38,
+   "end": 2.46
   },
   {
    "text": "up",
-   "start": 2.4,
-   "end": 2.49
+   "start": 2.47,
+   "end": 2.58
   },
   {
    "text": "there",
-   "start": 2.5,
-   "end": 2.77
+   "start": 2.59,
+   "end": 2.8
   },
   {
    "text": "Somewhere",
-   "start": 2.94,
-   "end": 3.35
+   "start": 2.9,
+   "end": 3.43
   }
  ],
  "L08": [
   {
    "text": "Me",
-   "start": 0.02,
+   "start": 0.01,
    "end": 0.25
   },
   {
    "text": "I'm",
-   "start": 0.55,
-   "end": 0.65
+   "start": 0.5,
+   "end": 0.58
   },
   {
    "text": "always",
-   "start": 0.66,
-   "end": 0.86
+   "start": 0.59,
+   "end": 0.83
   },
   {
    "text": "LATE",
-   "start": 0.87,
+   "start": 0.84,
    "end": 1.11
   },
   {
    "text": "LATE",
-   "start": 1.28,
-   "end": 1.45
+   "start": 1.12,
+   "end": 1.27
   },
   {
    "text": "for",
-   "start": 1.46,
-   "end": 1.58
+   "start": 1.28,
+   "end": 1.37
   },
   {
    "text": "school",
-   "start": 1.59,
-   "end": 2.01
+   "start": 1.38,
+   "end": 1.85
   },
   {
    "text": "LATE",
-   "start": 2.02,
-   "end": 2.16
+   "start": 1.86,
+   "end": 1.99
   },
   {
    "text": "for",
-   "start": 2.17,
-   "end": 2.29
+   "start": 2.0,
+   "end": 2.1
   },
   {
    "text": "dinner",
-   "start": 2.3,
-   "end": 2.59
+   "start": 2.11,
+   "end": 2.45
   },
   {
    "text": "Every",
-   "start": 2.89,
-   "end": 3.06
+   "start": 2.68,
+   "end": 2.86
   },
   {
    "text": "clock",
-   "start": 3.07,
-   "end": 3.33
+   "start": 2.87,
+   "end": 3.12
   },
   {
    "text": "in",
-   "start": 3.34,
-   "end": 3.42
+   "start": 3.13,
+   "end": 3.21
   },
   {
    "text": "our",
-   "start": 3.41,
-   "end": 3.51
+   "start": 3.19,
+   "end": 3.29
   },
   {
    "text": "house",
-   "start": 3.52,
-   "end": 3.75
+   "start": 3.3,
+   "end": 3.52
   },
   {
    "text": "says",
-   "start": 3.76,
-   "end": 3.96
+   "start": 3.53,
+   "end": 3.76
   },
   {
    "text": "I'm",
-   "start": 3.97,
-   "end": 4.09
+   "start": 3.77,
+   "end": 3.95
   },
   {
    "text": "LATE",
-   "start": 4.1,
-   "end": 4.47
+   "start": 3.96,
+   "end": 4.23
   }
  ],
  "L09": [
   {
    "text": "So",
-   "start": 0.02,
-   "end": 0.13
+   "start": 0,
+   "end": 0.14
   },
   {
    "text": "Mum",
-   "start": 0.14,
-   "end": 0.32
+   "start": 0.15,
+   "end": 0.36
   },
   {
    "text": "has",
-   "start": 0.33,
-   "end": 0.46
+   "start": 0.37,
+   "end": 0.57
   },
   {
    "text": "one",
-   "start": 0.47,
-   "end": 0.63
+   "start": 0.58,
+   "end": 0.86
   },
   {
    "text": "rule",
-   "start": 0.64,
-   "end": 0.95
+   "start": 0.87,
+   "end": 1.12
   }
  ],
  "L10": [
@@ -547,68 +547,68 @@
  "L11": [
   {
    "text": "I",
-   "start": 0.03,
-   "end": 0.11
+   "start": 0,
+   "end": 0.1
   },
   {
    "text": "have",
-   "start": 0.08,
-   "end": 0.17
+   "start": 0.11,
+   "end": 0.2
   },
   {
    "text": "NEVER",
-   "start": 0.18,
-   "end": 0.38
+   "start": 0.21,
+   "end": 0.42
   },
   {
    "text": "been",
-   "start": 0.39,
-   "end": 0.52
+   "start": 0.43,
+   "end": 0.59
   },
   {
    "text": "outside",
-   "start": 0.53,
-   "end": 0.84
+   "start": 0.6,
+   "end": 0.94
   },
   {
    "text": "at",
-   "start": 0.85,
-   "end": 0.93
+   "start": 0.95,
+   "end": 1.03
   },
   {
    "text": "noon",
-   "start": 0.93,
-   "end": 1.3
+   "start": 1.04,
+   "end": 1.41
   },
   {
    "text": "Not",
-   "start": 1.31,
-   "end": 1.44
+   "start": 1.42,
+   "end": 1.58
   },
   {
    "text": "once",
-   "start": 1.45,
-   "end": 1.64
+   "start": 1.59,
+   "end": 1.81
   },
   {
    "text": "in",
-   "start": 1.65,
-   "end": 1.73
+   "start": 1.82,
+   "end": 1.9
   },
   {
    "text": "my",
-   "start": 1.71,
-   "end": 1.8
+   "start": 1.89,
+   "end": 2.05
   },
   {
    "text": "whole",
-   "start": 1.81,
-   "end": 1.99
+   "start": 2.06,
+   "end": 2.27
   },
   {
    "text": "life",
-   "start": 2.0,
-   "end": 2.37
+   "start": 2.28,
+   "end": 2.61
   }
  ],
  "L12": [
@@ -620,32 +620,32 @@
   {
    "text": "little",
    "start": 0.09,
-   "end": 0.31
+   "end": 0.28
   },
   {
    "text": "sister",
-   "start": 0.32,
-   "end": 0.58
+   "start": 0.29,
+   "end": 0.54
   },
   {
    "text": "Poppy",
-   "start": 0.59,
-   "end": 0.89
+   "start": 0.55,
+   "end": 0.84
   },
   {
    "text": "has",
-   "start": 0.9,
-   "end": 1.05
+   "start": 0.85,
+   "end": 0.97
   },
   {
    "text": "one",
-   "start": 1.06,
-   "end": 1.2
+   "start": 0.98,
+   "end": 1.14
   },
   {
    "text": "wish",
-   "start": 1.21,
-   "end": 1.56
+   "start": 1.15,
+   "end": 1.44
   }
  ],
  "L13": [
@@ -679,487 +679,487 @@
   {
    "text": "She",
    "start": 0,
-   "end": 0.12
+   "end": 0.13
   },
   {
    "text": "tried",
-   "start": 0.13,
-   "end": 0.29
+   "start": 0.14,
+   "end": 0.34
   },
   {
    "text": "a",
-   "start": 0.3,
-   "end": 0.38
+   "start": 0.35,
+   "end": 0.43
   },
   {
    "text": "ladder",
-   "start": 0.33,
-   "end": 0.7
+   "start": 0.38,
+   "end": 0.78
   },
   {
    "text": "She",
-   "start": 0.71,
-   "end": 0.83
+   "start": 0.87,
+   "end": 0.95
   },
   {
    "text": "tried",
-   "start": 0.84,
-   "end": 1.02
+   "start": 0.95,
+   "end": 1.12
   },
   {
    "text": "a",
-   "start": 1.03,
-   "end": 1.11
+   "start": 1.13,
+   "end": 1.21
   },
   {
    "text": "trampoline",
-   "start": 1.07,
-   "end": 1.67
+   "start": 1.17,
+   "end": 1.69
   },
   {
    "text": "She",
-   "start": 1.68,
-   "end": 1.78
+   "start": 1.93,
+   "end": 2.03
   },
   {
    "text": "once",
-   "start": 1.79,
-   "end": 1.96
+   "start": 2.04,
+   "end": 2.22
   },
   {
    "text": "tried",
-   "start": 1.97,
-   "end": 2.16
+   "start": 2.23,
+   "end": 2.41
   },
   {
    "text": "to",
-   "start": 2.17,
-   "end": 2.25
+   "start": 2.42,
+   "end": 2.5
   },
   {
    "text": "MAIL",
-   "start": 2.23,
-   "end": 2.42
+   "start": 2.48,
+   "end": 2.71
   },
   {
    "text": "herself",
-   "start": 2.43,
-   "end": 2.87
+   "start": 2.72,
+   "end": 3.26
   }
  ],
  "L15": [
   {
    "text": "Mum",
-   "start": 0.025,
-   "end": 0.145
+   "start": 0.02,
+   "end": 0.16
   },
   {
    "text": "says",
-   "start": 0.155,
-   "end": 0.355
+   "start": 0.17,
+   "end": 0.35
   },
   {
    "text": "there's",
-   "start": 0.365,
-   "end": 0.555
+   "start": 0.36,
+   "end": 0.54
   },
   {
    "text": "only",
-   "start": 0.565,
-   "end": 0.685
+   "start": 0.55,
+   "end": 0.7
   },
   {
    "text": "one",
-   "start": 0.695,
-   "end": 0.865
+   "start": 0.71,
+   "end": 0.92
   },
   {
    "text": "way",
-   "start": 0.875,
-   "end": 1.035
+   "start": 0.93,
+   "end": 1.08
   },
   {
    "text": "up",
-   "start": 1.045,
-   "end": 1.145
+   "start": 1.09,
+   "end": 1.2
   },
   {
    "text": "there",
-   "start": 1.155,
-   "end": 1.515
+   "start": 1.21,
+   "end": 1.43
   },
   {
    "text": "and",
-   "start": 1.525,
-   "end": 1.655
+   "start": 1.44,
+   "end": 1.54
   },
   {
    "text": "it's",
-   "start": 1.665,
-   "end": 1.765
+   "start": 1.55,
+   "end": 1.65
   },
   {
    "text": "a",
-   "start": 1.775,
-   "end": 1.855
+   "start": 1.66,
+   "end": 1.74
   },
   {
    "text": "ONE-WAY",
-   "start": 1.805,
-   "end": 2.105
+   "start": 1.69,
+   "end": 2.1
   },
   {
    "text": "trip",
-   "start": 2.115,
-   "end": 2.57
+   "start": 2.11,
+   "end": 2.425
   }
  ],
  "L16": [
   {
    "text": "Grandma",
    "start": 0,
-   "end": 0.21
+   "end": 0.39
   },
   {
    "text": "never",
-   "start": 0.22,
-   "end": 0.46
+   "start": 0.4,
+   "end": 0.72
   },
   {
    "text": "says",
-   "start": 0.47,
-   "end": 0.64
+   "start": 0.73,
+   "end": 0.9
   },
   {
    "text": "a",
-   "start": 0.65,
-   "end": 0.73
+   "start": 0.91,
+   "end": 0.99
   },
   {
    "text": "word",
-   "start": 0.69,
-   "end": 1.01
+   "start": 0.94,
+   "end": 1.21
   },
   {
    "text": "She",
-   "start": 1.02,
-   "end": 1.13
+   "start": 1.46,
+   "end": 1.55
   },
   {
    "text": "just",
-   "start": 1.14,
-   "end": 1.3
-  },
-  {
-   "text": "ties",
-   "start": 1.31,
-   "end": 1.54
-  },
-  {
-   "text": "on",
-   "start": 1.55,
-   "end": 1.63
-  },
-  {
-   "text": "her",
-   "start": 1.64,
+   "start": 1.56,
    "end": 1.72
   },
   {
+   "text": "ties",
+   "start": 1.73,
+   "end": 2.05
+  },
+  {
+   "text": "on",
+   "start": 2.06,
+   "end": 2.14
+  },
+  {
+   "text": "her",
+   "start": 2.14,
+   "end": 2.22
+  },
+  {
    "text": "rope",
-   "start": 1.72,
-   "end": 1.9
+   "start": 2.23,
+   "end": 2.43
   },
   {
    "text": "belt",
-   "start": 1.91,
-   "end": 2.17
+   "start": 2.44,
+   "end": 2.63
   },
   {
    "text": "every",
-   "start": 2.18,
-   "end": 2.34
+   "start": 2.64,
+   "end": 2.82
   },
   {
    "text": "morning",
-   "start": 2.35,
-   "end": 2.69
+   "start": 2.83,
+   "end": 3.18
   },
   {
    "text": "A",
-   "start": 2.95,
-   "end": 3.03
+   "start": 3.42,
+   "end": 3.5
   },
   {
    "text": "really",
-   "start": 3.04,
-   "end": 3.31
+   "start": 3.47,
+   "end": 3.91
   },
   {
    "text": "really",
-   "start": 3.32,
-   "end": 3.57
+   "start": 3.92,
+   "end": 4.23
   },
   {
    "text": "LONG",
-   "start": 3.58,
-   "end": 3.83
+   "start": 4.24,
+   "end": 4.55
   },
   {
    "text": "rope",
-   "start": 3.84,
-   "end": 4.02
+   "start": 4.56,
+   "end": 4.72
   },
   {
    "text": "belt",
-   "start": 4.03,
-   "end": 4.32
+   "start": 4.73,
+   "end": 5.04
   }
  ],
  "L17": [
   {
    "text": "And",
-   "start": 0,
-   "end": 0.08
+   "start": 0.03,
+   "end": 0.12
   },
   {
    "text": "her",
-   "start": 0.36,
-   "end": 0.48
+   "start": 0.13,
+   "end": 0.21
   },
   {
    "text": "kite",
-   "start": 0.49,
-   "end": 0.68
+   "start": 0.22,
+   "end": 0.46
   },
   {
    "text": "is",
-   "start": 0.69,
-   "end": 0.78
+   "start": 0.47,
+   "end": 0.57
   },
   {
    "text": "tied",
-   "start": 0.79,
-   "end": 0.97
+   "start": 0.58,
+   "end": 0.77
   },
   {
    "text": "to",
-   "start": 0.98,
-   "end": 1.06
+   "start": 0.78,
+   "end": 0.86
   },
   {
    "text": "our",
-   "start": 1.06,
-   "end": 1.14
+   "start": 0.87,
+   "end": 0.96
   },
   {
    "text": "fence",
-   "start": 1.14,
-   "end": 1.45
+   "start": 0.97,
+   "end": 1.31
   },
   {
    "text": "The",
-   "start": 1.46,
-   "end": 1.57
+   "start": 1.52,
+   "end": 1.63
   },
   {
    "text": "only",
-   "start": 1.58,
-   "end": 1.7
+   "start": 1.64,
+   "end": 1.81
   },
   {
    "text": "kite",
-   "start": 1.71,
-   "end": 1.91
-  },
-  {
-   "text": "in",
-   "start": 1.92,
+   "start": 1.82,
    "end": 2.0
   },
   {
+   "text": "in",
+   "start": 2.01,
+   "end": 2.1
+  },
+  {
    "text": "town",
-   "start": 2.0,
-   "end": 2.24
+   "start": 2.11,
+   "end": 2.32
   },
   {
    "text": "that",
-   "start": 2.25,
-   "end": 2.35
+   "start": 2.33,
+   "end": 2.43
   },
   {
    "text": "NEVER",
-   "start": 2.36,
-   "end": 2.55
+   "start": 2.44,
+   "end": 2.7
   },
   {
    "text": "flew",
-   "start": 2.56,
-   "end": 2.75
+   "start": 2.71,
+   "end": 2.91
   },
   {
    "text": "away",
-   "start": 2.76,
-   "end": 3.18
+   "start": 2.92,
+   "end": 3.29
   }
  ],
  "L18": [
   {
    "text": "Then",
-   "start": 0.01,
+   "start": 0,
    "end": 0.13
   },
   {
    "text": "one",
    "start": 0.14,
-   "end": 0.31
+   "end": 0.33
   },
   {
    "text": "day",
-   "start": 0.32,
-   "end": 0.52
+   "start": 0.34,
+   "end": 0.57
   },
   {
    "text": "at",
-   "start": 0.53,
-   "end": 0.61
+   "start": 0.71,
+   "end": 0.79
   },
   {
    "text": "twelve",
-   "start": 0.62,
-   "end": 0.86
+   "start": 0.79,
+   "end": 1.01
   },
   {
    "text": "o'clock",
-   "start": 0.87,
-   "end": 1.14
+   "start": 1.02,
+   "end": 1.28
   },
   {
    "text": "exactly",
-   "start": 1.15,
-   "end": 1.65
+   "start": 1.29,
+   "end": 1.73
   },
   {
    "text": "I",
-   "start": 1.66,
-   "end": 1.74
+   "start": 1.96,
+   "end": 2.04
   },
   {
    "text": "looked",
-   "start": 1.75,
-   "end": 1.99
+   "start": 2.02,
+   "end": 2.23
   },
   {
    "text": "out",
-   "start": 2.0,
-   "end": 2.11
+   "start": 2.24,
+   "end": 2.35
   },
   {
    "text": "the",
-   "start": 2.12,
-   "end": 2.2
+   "start": 2.36,
+   "end": 2.44
   },
   {
    "text": "window",
-   "start": 2.18,
-   "end": 2.53
+   "start": 2.43,
+   "end": 2.75
   },
   {
    "text": "And",
-   "start": 2.83,
-   "end": 2.94
+   "start": 2.99,
+   "end": 3.09
   },
   {
    "text": "Grandma",
-   "start": 2.95,
-   "end": 3.19
+   "start": 3.1,
+   "end": 3.4
   },
   {
    "text": "was",
-   "start": 3.2,
-   "end": 3.33
+   "start": 3.41,
+   "end": 3.54
   },
   {
    "text": "OUTSIDE",
-   "start": 3.34,
-   "end": 4.0
+   "start": 3.55,
+   "end": 4.1
   }
  ],
  "L19": [
   {
    "text": "Not",
-   "start": 0.18,
-   "end": 0.29
+   "start": 0.02,
+   "end": 0.16
   },
   {
    "text": "holding",
-   "start": 0.3,
-   "end": 0.54
+   "start": 0.17,
+   "end": 0.41
   },
   {
    "text": "ANYTHING",
-   "start": 0.55,
-   "end": 0.92
+   "start": 0.42,
+   "end": 0.68
   },
   {
    "text": "Just",
-   "start": 0.93,
-   "end": 1.11
+   "start": 0.99,
+   "end": 1.15
   },
   {
    "text": "standing",
-   "start": 1.12,
-   "end": 1.42
+   "start": 1.16,
+   "end": 1.47
   },
   {
    "text": "there",
-   "start": 1.43,
-   "end": 1.58
+   "start": 1.48,
+   "end": 1.67
   },
   {
    "text": "smiling",
-   "start": 1.59,
-   "end": 2.11
+   "start": 1.68,
+   "end": 2.27
   },
   {
    "text": "while",
-   "start": 2.12,
-   "end": 2.29
+   "start": 2.28,
+   "end": 2.41
   },
   {
    "text": "the",
-   "start": 2.3,
-   "end": 2.38
+   "start": 2.42,
+   "end": 2.5
   },
   {
    "text": "whole",
-   "start": 2.37,
-   "end": 2.56
+   "start": 2.5,
+   "end": 2.71
   },
   {
    "text": "town",
-   "start": 2.57,
-   "end": 2.81
+   "start": 2.72,
+   "end": 2.93
   },
   {
    "text": "fell",
-   "start": 2.82,
-   "end": 2.99
+   "start": 2.94,
+   "end": 3.09
   },
   {
    "text": "up",
-   "start": 3.0,
-   "end": 3.08
+   "start": 3.1,
+   "end": 3.18
   },
   {
    "text": "around",
-   "start": 3.09,
-   "end": 3.31
+   "start": 3.18,
+   "end": 3.43
   },
   {
    "text": "her",
-   "start": 3.32,
-   "end": 3.49
+   "start": 3.44,
+   "end": 3.645
   }
  ],
  "L20": [
@@ -1171,11 +1171,11 @@
   {
    "text": "looked",
    "start": 0.13,
-   "end": 0.34
+   "end": 0.33
   },
   {
    "text": "up",
-   "start": 0.35,
+   "start": 0.34,
    "end": 0.45
   },
   {
@@ -1185,161 +1185,300 @@
   },
   {
    "text": "my",
-   "start": 0.52,
+   "start": 0.53,
    "end": 0.62
   },
   {
    "text": "window",
    "start": 0.63,
-   "end": 0.92
+   "end": 1.0
   },
   {
    "text": "And",
-   "start": 1.07,
-   "end": 1.18
+   "start": 1.11,
+   "end": 1.2
   },
   {
    "text": "she",
-   "start": 1.19,
-   "end": 1.28
+   "start": 1.21,
+   "end": 1.35
   },
   {
    "text": "WINKED",
-   "start": 1.29,
+   "start": 1.36,
    "end": 1.74
   }
  ],
  "L21": [
   {
    "text": "The",
-   "start": 0.175,
-   "end": 0.255
+   "start": 0.005,
+   "end": 0.085
   },
   {
    "text": "next",
-   "start": 0.235,
-   "end": 0.415
+   "start": 0.075,
+   "end": 0.265
   },
   {
    "text": "day",
-   "start": 0.425,
-   "end": 0.765
+   "start": 0.275,
+   "end": 0.545
   },
   {
    "text": "at",
-   "start": 0.775,
-   "end": 0.985
+   "start": 0.655,
+   "end": 0.735
   },
   {
    "text": "eleven",
-   "start": 0.995,
-   "end": 1.235
+   "start": 0.715,
+   "end": 1.045
   },
   {
    "text": "fifty-eight",
-   "start": 1.245,
-   "end": 1.685
+   "start": 1.055,
+   "end": 1.575
   },
   {
    "text": "Poppy's",
-   "start": 1.695,
-   "end": 2.015
+   "start": 1.585,
+   "end": 1.905
   },
   {
    "text": "bed",
-   "start": 2.025,
-   "end": 2.205
+   "start": 1.915,
+   "end": 2.045
   },
   {
    "text": "was",
-   "start": 2.215,
-   "end": 2.365
+   "start": 2.055,
+   "end": 2.225
   },
   {
    "text": "EMPTY",
-   "start": 2.375,
-   "end": 2.695
+   "start": 2.235,
+   "end": 2.515
   }
  ],
  "L22": [
   {
    "text": "The",
-   "start": 0,
-   "end": 0.12
+   "start": 0.01,
+   "end": 0.09
   },
   {
    "text": "window",
-   "start": 0.13,
-   "end": 0.36
+   "start": 0.08,
+   "end": 0.33
   },
   {
    "text": "was",
-   "start": 0.37,
+   "start": 0.34,
    "end": 0.5
   },
   {
    "text": "open",
    "start": 0.51,
-   "end": 0.85
+   "end": 0.79
   },
   {
    "text": "She",
-   "start": 0.86,
-   "end": 0.98
+   "start": 0.99,
+   "end": 1.08
   },
   {
    "text": "was",
-   "start": 0.99,
-   "end": 1.12
+   "start": 1.09,
+   "end": 1.22
   },
   {
    "text": "in",
-   "start": 1.13,
-   "end": 1.21
+   "start": 1.23,
+   "end": 1.31
   },
   {
    "text": "the",
-   "start": 1.2,
-   "end": 1.28
+   "start": 1.3,
+   "end": 1.38
   },
   {
    "text": "middle",
-   "start": 1.26,
-   "end": 1.49
+   "start": 1.37,
+   "end": 1.64
   },
   {
    "text": "of",
-   "start": 1.5,
-   "end": 1.58
+   "start": 1.65,
+   "end": 1.73
   },
   {
    "text": "the",
-   "start": 1.59,
-   "end": 1.67
+   "start": 1.74,
+   "end": 1.82
   },
   {
    "text": "square",
-   "start": 1.66,
-   "end": 2.0
+   "start": 1.81,
+   "end": 2.21
   },
   {
    "text": "arms",
-   "start": 2.01,
-   "end": 2.29
+   "start": 2.31,
+   "end": 2.56
   },
   {
    "text": "up",
-   "start": 2.3,
-   "end": 2.47
+   "start": 2.57,
+   "end": 2.77
   },
   {
    "text": "waiting",
-   "start": 2.48,
-   "end": 2.78
+   "start": 2.78,
+   "end": 3.0
   },
   {
    "text": "for",
-   "start": 2.79,
+   "start": 3.01,
+   "end": 3.1
+  },
+  {
+   "text": "the",
+   "start": 3.11,
+   "end": 3.19
+  },
+  {
+   "text": "sky",
+   "start": 3.19,
+   "end": 3.64
+  }
+ ],
+ "L23": [
+  {
+   "text": "One",
+   "start": 0.02,
+   "end": 0.18
+  },
+  {
+   "text": "minute",
+   "start": 0.19,
+   "end": 0.43
+  },
+  {
+   "text": "I'm",
+   "start": 0.66,
+   "end": 0.74
+  },
+  {
+   "text": "always",
+   "start": 0.75,
+   "end": 0.98
+  },
+  {
+   "text": "LATE",
+   "start": 0.99,
+   "end": 1.2
+  },
+  {
+   "text": "Today",
+   "start": 1.38,
+   "end": 1.67
+  },
+  {
+   "text": "I",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "could",
+   "start": 1.76,
+   "end": 1.94
+  },
+  {
+   "text": "not",
+   "start": 1.95,
+   "end": 2.16
+  },
+  {
+   "text": "be",
+   "start": 2.17,
+   "end": 2.25
+  },
+  {
+   "text": "LATE",
+   "start": 2.26,
+   "end": 2.57
+  }
+ ],
+ "L24": [
+  {
+   "text": "Grandma",
+   "start": 0.01,
+   "end": 0.28
+  },
+  {
+   "text": "was",
+   "start": 0.29,
+   "end": 0.45
+  },
+  {
+   "text": "already",
+   "start": 0.46,
+   "end": 0.67
+  },
+  {
+   "text": "at",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "text": "the",
+   "start": 0.76,
+   "end": 0.84
+  },
+  {
+   "text": "door",
+   "start": 0.84,
+   "end": 1.13
+  },
+  {
+   "text": "untying",
+   "start": 1.14,
+   "end": 1.51
+  },
+  {
+   "text": "her",
+   "start": 1.52,
+   "end": 1.62
+  },
+  {
+   "text": "rope",
+   "start": 1.63,
+   "end": 1.81
+  },
+  {
+   "text": "belt",
+   "start": 1.82,
+   "end": 2.06
+  },
+  {
+   "text": "One",
+   "start": 2.27,
+   "end": 2.43
+  },
+  {
+   "text": "end",
+   "start": 2.44,
+   "end": 2.59
+  },
+  {
+   "text": "stayed",
+   "start": 2.6,
+   "end": 2.8
+  },
+  {
+   "text": "on",
+   "start": 2.81,
    "end": 2.9
   },
   {
@@ -1348,183 +1487,44 @@
    "end": 2.99
   },
   {
-   "text": "sky",
-   "start": 3.0,
-   "end": 3.47
-  }
- ],
- "L23": [
-  {
-   "text": "One",
-   "start": 0,
-   "end": 0.2
-  },
-  {
-   "text": "minute",
-   "start": 0.21,
-   "end": 0.55
-  },
-  {
-   "text": "I'm",
-   "start": 0.56,
-   "end": 0.67
-  },
-  {
-   "text": "always",
-   "start": 0.68,
-   "end": 0.93
-  },
-  {
-   "text": "LATE",
-   "start": 0.94,
-   "end": 1.15
-  },
-  {
-   "text": "Today",
-   "start": 1.4,
-   "end": 1.59
-  },
-  {
-   "text": "I",
-   "start": 1.6,
-   "end": 1.68
-  },
-  {
-   "text": "could",
-   "start": 1.65,
-   "end": 1.82
-  },
-  {
-   "text": "not",
-   "start": 1.83,
-   "end": 1.98
-  },
-  {
-   "text": "be",
-   "start": 1.99,
-   "end": 2.08
-  },
-  {
-   "text": "LATE",
-   "start": 2.09,
-   "end": 2.365
-  }
- ],
- "L24": [
-  {
-   "text": "Grandma",
-   "start": 0.005,
-   "end": 0.265
-  },
-  {
-   "text": "was",
-   "start": 0.275,
-   "end": 0.425
-  },
-  {
-   "text": "already",
-   "start": 0.435,
-   "end": 0.695
-  },
-  {
-   "text": "at",
-   "start": 0.705,
-   "end": 0.785
-  },
-  {
-   "text": "the",
-   "start": 0.785,
-   "end": 0.865
-  },
-  {
-   "text": "door",
-   "start": 0.865,
-   "end": 1.195
-  },
-  {
-   "text": "untying",
-   "start": 1.205,
-   "end": 1.605
-  },
-  {
-   "text": "her",
-   "start": 1.615,
-   "end": 1.725
-  },
-  {
-   "text": "rope",
-   "start": 1.735,
-   "end": 1.945
-  },
-  {
-   "text": "belt",
-   "start": 1.955,
-   "end": 2.275
-  },
-  {
-   "text": "One",
-   "start": 2.635,
-   "end": 2.805
-  },
-  {
-   "text": "end",
-   "start": 2.815,
-   "end": 2.955
-  },
-  {
-   "text": "stayed",
-   "start": 2.965,
-   "end": 3.175
-  },
-  {
-   "text": "on",
-   "start": 3.185,
-   "end": 3.295
-  },
-  {
-   "text": "the",
-   "start": 3.305,
-   "end": 3.385
-  },
-  {
    "text": "porch",
-   "start": 3.375,
-   "end": 3.765
+   "start": 2.97,
+   "end": 3.35
   },
   {
    "text": "The",
-   "start": 3.915,
-   "end": 4.025
+   "start": 3.54,
+   "end": 3.62
   },
   {
    "text": "other",
-   "start": 4.035,
-   "end": 4.255
+   "start": 3.62,
+   "end": 3.82
   },
   {
    "text": "end",
-   "start": 4.265,
-   "end": 4.385
+   "start": 3.83,
+   "end": 4.06
   },
   {
    "text": "she",
-   "start": 4.395,
-   "end": 4.535
+   "start": 4.3,
+   "end": 4.39
   },
   {
    "text": "gave",
-   "start": 4.545,
-   "end": 4.725
+   "start": 4.4,
+   "end": 4.56
   },
   {
    "text": "to",
-   "start": 4.735,
-   "end": 4.825
+   "start": 4.57,
+   "end": 4.65
   },
   {
    "text": "me",
-   "start": 4.835,
-   "end": 5.055
+   "start": 4.63,
+   "end": 4.85
   }
  ],
  "L25": [
@@ -1583,223 +1583,223 @@
   {
    "text": "The",
    "start": 0,
-   "end": 0.08
+   "end": 0.07
   },
   {
    "text": "sign",
-   "start": 0.09,
-   "end": 0.34
+   "start": 0.08,
+   "end": 0.36
   },
   {
    "text": "on",
-   "start": 0.35,
-   "end": 0.44
+   "start": 0.37,
+   "end": 0.46
   },
   {
    "text": "the",
-   "start": 0.45,
-   "end": 0.53
+   "start": 0.47,
+   "end": 0.55
   },
   {
    "text": "town",
-   "start": 0.52,
-   "end": 0.75
+   "start": 0.53,
+   "end": 0.79
   },
   {
    "text": "hall",
-   "start": 0.76,
-   "end": 1.11
+   "start": 0.8,
+   "end": 1.17
   },
   {
    "text": "I'd",
-   "start": 1.12,
-   "end": 1.2
+   "start": 1.18,
+   "end": 1.26
   },
   {
    "text": "read",
-   "start": 1.2,
-   "end": 1.37
+   "start": 1.27,
+   "end": 1.42
   },
   {
    "text": "it",
-   "start": 1.38,
-   "end": 1.48
+   "start": 1.43,
+   "end": 1.51
   },
   {
    "text": "a",
-   "start": 1.49,
-   "end": 1.57
+   "start": 1.52,
+   "end": 1.6
   },
   {
    "text": "thousand",
-   "start": 1.52,
-   "end": 1.84
+   "start": 1.57,
+   "end": 2.15
   },
   {
    "text": "times",
-   "start": 1.85,
-   "end": 2.25
+   "start": 2.16,
+   "end": 2.6
   },
   {
    "text": "At",
-   "start": 2.57,
-   "end": 2.67
+   "start": 2.81,
+   "end": 2.92
   },
   {
    "text": "noon",
-   "start": 2.68,
-   "end": 2.95
+   "start": 2.93,
+   "end": 3.38
   },
   {
    "text": "everything",
-   "start": 2.96,
-   "end": 3.34
+   "start": 3.39,
+   "end": 3.77
   },
   {
    "text": "falls",
-   "start": 3.35,
-   "end": 3.62
+   "start": 3.78,
+   "end": 4.06
   },
   {
    "text": "up",
-   "start": 3.63,
-   "end": 3.873
+   "start": 4.07,
+   "end": 4.289
   }
  ],
  "L27": [
   {
    "text": "except",
    "start": 0,
-   "end": 0.34
+   "end": 0.43
   },
   {
    "text": "what",
-   "start": 0.35,
-   "end": 0.47
+   "start": 0.44,
+   "end": 0.6
   },
   {
    "text": "you're",
-   "start": 0.48,
-   "end": 0.62
+   "start": 0.61,
+   "end": 0.79
   },
   {
    "text": "HOLDING",
-   "start": 0.63,
-   "end": 1.06
+   "start": 0.8,
+   "end": 1.24
   }
  ],
  "L28": [
   {
    "text": "Not",
-   "start": 0.03,
-   "end": 0.16
+   "start": 0,
+   "end": 0.17
   },
   {
    "text": "hold",
-   "start": 0.17,
-   "end": 0.32
+   "start": 0.18,
+   "end": 0.34
   },
   {
    "text": "on",
-   "start": 0.33,
-   "end": 0.58
+   "start": 0.35,
+   "end": 0.57
   },
   {
    "text": "HOLDING",
-   "start": 0.92,
-   "end": 1.3
+   "start": 0.8,
+   "end": 1.16
   },
   {
    "text": "Whatever",
-   "start": 1.68,
-   "end": 1.89
+   "start": 1.38,
+   "end": 1.61
   },
   {
    "text": "you're",
-   "start": 1.9,
-   "end": 2.04
+   "start": 1.62,
+   "end": 1.77
   },
   {
    "text": "HOLDING",
-   "start": 2.05,
-   "end": 2.29
+   "start": 1.78,
+   "end": 2.06
   },
   {
    "text": "stays",
-   "start": 2.3,
-   "end": 2.56
+   "start": 2.07,
+   "end": 2.34
   },
   {
    "text": "with",
-   "start": 2.57,
-   "end": 2.72
+   "start": 2.35,
+   "end": 2.5
   },
   {
    "text": "you",
-   "start": 2.73,
-   "end": 2.9
+   "start": 2.51,
+   "end": 2.79
   }
  ],
  "L29": [
   {
    "text": "So",
-   "start": 0.005,
-   "end": 0.165
+   "start": 0.01,
+   "end": 0.18
   },
   {
    "text": "I",
-   "start": 0.175,
-   "end": 0.255
+   "start": 0.19,
+   "end": 0.27
   },
   {
    "text": "ran",
-   "start": 0.265,
-   "end": 0.685
+   "start": 0.24,
+   "end": 0.64
   },
   {
    "text": "Rope",
-   "start": 1.095,
-   "end": 1.245
+   "start": 0.89,
+   "end": 1.06
   },
   {
    "text": "in",
-   "start": 1.255,
-   "end": 1.335
+   "start": 1.07,
+   "end": 1.15
   },
   {
    "text": "one",
-   "start": 1.345,
-   "end": 1.485
+   "start": 1.13,
+   "end": 1.31
   },
   {
    "text": "hand",
-   "start": 1.495,
-   "end": 1.955
+   "start": 1.32,
+   "end": 1.61
   },
   {
    "text": "Eleven",
-   "start": 1.965,
-   "end": 2.225
+   "start": 1.85,
+   "end": 2.14
   },
   {
    "text": "fifty-nine",
-   "start": 2.235,
-   "end": 2.665
+   "start": 2.15,
+   "end": 2.6
   },
   {
    "text": "and",
-   "start": 2.675,
-   "end": 2.785
+   "start": 2.61,
+   "end": 2.72
   },
   {
    "text": "fifty",
-   "start": 2.795,
-   "end": 2.985
+   "start": 2.73,
+   "end": 2.95
   },
   {
    "text": "seconds",
-   "start": 2.995,
-   "end": 3.465
+   "start": 2.96,
+   "end": 3.39
   }
  ],
  "L30": [
@@ -1811,52 +1811,52 @@
   {
    "text": "bell",
    "start": 0.085,
-   "end": 0.235
+   "end": 0.285
   },
   {
    "text": "rang",
-   "start": 0.245,
-   "end": 0.595
+   "start": 0.295,
+   "end": 0.545
   },
   {
    "text": "I",
-   "start": 0.785,
-   "end": 0.865
+   "start": 0.775,
+   "end": 0.855
   },
   {
    "text": "grabbed",
-   "start": 0.835,
-   "end": 1.095
+   "start": 0.855,
+   "end": 1.085
   },
   {
    "text": "Poppy's",
-   "start": 1.105,
-   "end": 1.405
+   "start": 1.095,
+   "end": 1.415
   },
   {
    "text": "hand",
-   "start": 1.415,
+   "start": 1.425,
    "end": 1.735
   },
   {
    "text": "And",
-   "start": 1.745,
-   "end": 1.855
+   "start": 1.975,
+   "end": 2.075
   },
   {
    "text": "we",
-   "start": 1.865,
-   "end": 1.945
+   "start": 2.085,
+   "end": 2.205
   },
   {
    "text": "fell",
-   "start": 1.945,
-   "end": 2.215
+   "start": 2.215,
+   "end": 2.595
   },
   {
    "text": "UP",
-   "start": 2.675,
-   "end": 3.04
+   "start": 2.775,
+   "end": 3.01
   }
  ],
  "L31": [
@@ -1872,43 +1872,43 @@
   },
   {
    "text": "bakery",
-   "start": 0.315,
-   "end": 0.745
+   "start": 0.325,
+   "end": 0.765
   },
   {
    "text": "Past",
-   "start": 0.755,
-   "end": 1.055
+   "start": 0.955,
+   "end": 1.195
   },
   {
    "text": "the",
-   "start": 1.065,
-   "end": 1.145
+   "start": 1.205,
+   "end": 1.285
   },
   {
    "text": "rooftops",
-   "start": 1.135,
-   "end": 1.625
+   "start": 1.265,
+   "end": 1.815
   },
   {
    "text": "Past",
-   "start": 1.635,
-   "end": 2.005
+   "start": 2.015,
+   "end": 2.245
   },
   {
    "text": "Mister",
-   "start": 2.015,
-   "end": 2.215
+   "start": 2.255,
+   "end": 2.465
   },
   {
    "text": "Pickle's",
-   "start": 2.225,
-   "end": 2.525
+   "start": 2.475,
+   "end": 2.795
   },
   {
    "text": "CAR",
-   "start": 2.535,
-   "end": 2.845
+   "start": 2.805,
+   "end": 3.055
   }
  ],
  "L32": [
@@ -1919,53 +1919,53 @@
   },
   {
    "text": "rope",
-   "start": 0.08,
-   "end": 0.3
+   "start": 0.09,
+   "end": 0.29
   },
   {
    "text": "went",
-   "start": 0.31,
-   "end": 0.5
+   "start": 0.3,
+   "end": 0.46
   },
   {
    "text": "tight",
-   "start": 0.51,
-   "end": 0.73
+   "start": 0.47,
+   "end": 0.81
   },
   {
    "text": "like",
-   "start": 0.74,
-   "end": 0.91
+   "start": 0.82,
+   "end": 0.94
   },
   {
    "text": "a",
-   "start": 0.92,
-   "end": 1.0
+   "start": 0.95,
+   "end": 1.03
   },
   {
    "text": "kite",
-   "start": 0.96,
-   "end": 1.31
+   "start": 0.99,
+   "end": 1.3
   },
   {
    "text": "And",
-   "start": 1.63,
-   "end": 1.79
+   "start": 1.5,
+   "end": 1.6
   },
   {
    "text": "Poppy",
-   "start": 1.8,
-   "end": 2.12
+   "start": 1.61,
+   "end": 1.83
   },
   {
    "text": "reached",
-   "start": 2.13,
-   "end": 2.42
+   "start": 1.84,
+   "end": 2.08
   },
   {
    "text": "out",
-   "start": 2.43,
-   "end": 2.59
+   "start": 2.09,
+   "end": 2.29
   }
  ],
  "L33": [
@@ -1999,234 +1999,234 @@
   {
    "text": "At",
    "start": 0,
-   "end": 0.08
+   "end": 0.09
   },
   {
    "text": "twelve-oh-one",
-   "start": 0.09,
-   "end": 0.78
+   "start": 0.1,
+   "end": 0.62
   },
   {
    "text": "gravity",
-   "start": 1.0,
-   "end": 1.26
+   "start": 0.63,
+   "end": 0.99
   },
   {
    "text": "flipped",
-   "start": 1.27,
-   "end": 1.5
+   "start": 1.0,
+   "end": 1.23
   },
   {
    "text": "back",
-   "start": 1.51,
-   "end": 1.76
+   "start": 1.24,
+   "end": 1.53
   },
   {
    "text": "Everything",
-   "start": 2.15,
-   "end": 2.5
+   "start": 1.69,
+   "end": 2.04
   },
   {
    "text": "up",
-   "start": 2.51,
-   "end": 2.61
+   "start": 2.05,
+   "end": 2.13
   },
   {
    "text": "there",
-   "start": 2.62,
-   "end": 2.79
+   "start": 2.14,
+   "end": 2.3
   },
   {
    "text": "stayed",
-   "start": 2.8,
-   "end": 3.02
+   "start": 2.31,
+   "end": 2.51
   },
   {
    "text": "up",
-   "start": 3.03,
-   "end": 3.16
+   "start": 2.52,
+   "end": 2.63
   },
   {
    "text": "there",
-   "start": 3.17,
-   "end": 3.43
+   "start": 2.64,
+   "end": 2.9
   },
   {
    "text": "But",
-   "start": 3.74,
-   "end": 3.83
+   "start": 3.13,
+   "end": 3.24
   },
   {
    "text": "not",
-   "start": 3.84,
-   "end": 4.0
+   "start": 3.25,
+   "end": 3.41
   },
   {
    "text": "us",
-   "start": 4.01,
-   "end": 4.29
+   "start": 3.42,
+   "end": 3.68
   },
   {
    "text": "Grandma",
-   "start": 4.44,
-   "end": 4.69
+   "start": 3.91,
+   "end": 4.18
   },
   {
    "text": "pulled",
-   "start": 4.7,
-   "end": 4.91
+   "start": 4.19,
+   "end": 4.41
   },
   {
    "text": "us",
-   "start": 4.92,
-   "end": 5.04
+   "start": 4.42,
+   "end": 4.56
   },
   {
    "text": "in",
-   "start": 5.05,
-   "end": 5.29
+   "start": 4.57,
+   "end": 4.87
   },
   {
    "text": "hand",
-   "start": 5.42,
-   "end": 5.62
+   "start": 4.88,
+   "end": 5.07
   },
   {
    "text": "over",
-   "start": 5.63,
-   "end": 5.79
+   "start": 5.08,
+   "end": 5.23
   },
   {
    "text": "hand",
-   "start": 5.8,
-   "end": 6.19
+   "start": 5.24,
+   "end": 5.7
   },
   {
    "text": "just",
-   "start": 6.2,
-   "end": 6.35
+   "start": 5.71,
+   "end": 5.86
   },
   {
    "text": "like",
-   "start": 6.36,
-   "end": 6.51
+   "start": 5.87,
+   "end": 5.99
   },
   {
    "text": "her",
-   "start": 6.52,
-   "end": 6.61
+   "start": 6.0,
+   "end": 6.08
   },
   {
    "text": "kite",
-   "start": 6.62,
-   "end": 6.92
+   "start": 6.09,
+   "end": 6.435
   }
  ],
  "L35": [
   {
    "text": "That's",
-   "start": 0.02,
-   "end": 0.19
+   "start": 0,
+   "end": 0.17
   },
   {
    "text": "when",
-   "start": 0.2,
-   "end": 0.34
+   "start": 0.18,
+   "end": 0.28
   },
   {
    "text": "I",
-   "start": 0.35,
-   "end": 0.43
+   "start": 0.29,
+   "end": 0.37
   },
   {
    "text": "got",
-   "start": 0.41,
-   "end": 0.62
+   "start": 0.35,
+   "end": 0.54
   },
   {
    "text": "it",
-   "start": 0.63,
-   "end": 0.74
+   "start": 0.55,
+   "end": 0.81
   },
   {
    "text": "The",
-   "start": 1.21,
-   "end": 1.3
+   "start": 0.82,
+   "end": 0.9
   },
   {
    "text": "kite",
-   "start": 1.31,
-   "end": 1.53
+   "start": 0.89,
+   "end": 1.07
   },
   {
    "text": "on",
-   "start": 1.54,
-   "end": 1.63
+   "start": 1.08,
+   "end": 1.16
   },
   {
    "text": "the",
+   "start": 1.16,
+   "end": 1.24
+  },
+  {
+   "text": "fence",
+   "start": 1.22,
+   "end": 1.63
+  },
+  {
+   "text": "The",
    "start": 1.64,
    "end": 1.72
   },
   {
-   "text": "fence",
-   "start": 1.71,
-   "end": 2.04
-  },
-  {
-   "text": "The",
-   "start": 2.05,
-   "end": 2.24
-  },
-  {
    "text": "rope",
-   "start": 2.25,
-   "end": 2.44
+   "start": 1.72,
+   "end": 1.93
   },
   {
    "text": "belt",
-   "start": 2.45,
-   "end": 2.73
+   "start": 1.94,
+   "end": 2.33
   },
   {
    "text": "Every",
-   "start": 2.95,
-   "end": 3.14
+   "start": 2.34,
+   "end": 2.55
   },
   {
    "text": "clock",
-   "start": 3.15,
-   "end": 3.4
+   "start": 2.56,
+   "end": 2.8
   },
   {
    "text": "in",
-   "start": 3.41,
-   "end": 3.49
+   "start": 2.81,
+   "end": 2.89
   },
   {
    "text": "our",
-   "start": 3.48,
-   "end": 3.59
+   "start": 2.88,
+   "end": 2.99
   },
   {
    "text": "house",
-   "start": 3.6,
-   "end": 3.92
+   "start": 3.0,
+   "end": 3.35
   },
   {
    "text": "ten",
-   "start": 4.05,
-   "end": 4.2
+   "start": 3.36,
+   "end": 3.61
   },
   {
    "text": "minutes",
-   "start": 4.21,
-   "end": 4.47
+   "start": 3.62,
+   "end": 3.88
   },
   {
    "text": "FAST",
-   "start": 4.48,
-   "end": 4.93
+   "start": 3.89,
+   "end": 4.36
   }
  ],
  "L36": [
@@ -2237,93 +2237,93 @@
   },
   {
    "text": "was",
-   "start": 0.06,
-   "end": 0.2
+   "start": 0.1,
+   "end": 0.25
   },
   {
    "text": "NEVER",
-   "start": 0.21,
-   "end": 0.38
+   "start": 0.26,
+   "end": 0.48
   },
   {
    "text": "late",
-   "start": 0.39,
-   "end": 0.63
+   "start": 0.49,
+   "end": 0.77
   },
   {
    "text": "They",
-   "start": 0.8,
-   "end": 0.89
+   "start": 0.96,
+   "end": 1.05
   },
   {
    "text": "were",
-   "start": 0.9,
-   "end": 1.0
+   "start": 1.06,
+   "end": 1.16
   },
   {
    "text": "keeping",
-   "start": 1.01,
-   "end": 1.26
+   "start": 1.17,
+   "end": 1.45
   },
   {
    "text": "me",
-   "start": 1.27,
-   "end": 1.36
+   "start": 1.46,
+   "end": 1.54
   },
   {
    "text": "inside",
-   "start": 1.37,
-   "end": 1.77
+   "start": 1.54,
+   "end": 2.12
   },
   {
    "text": "until",
-   "start": 1.78,
-   "end": 1.96
+   "start": 2.13,
+   "end": 2.31
   },
   {
    "text": "I",
-   "start": 1.97,
-   "end": 2.05
+   "start": 2.32,
+   "end": 2.4
   },
   {
    "text": "was",
-   "start": 2.02,
-   "end": 2.14
+   "start": 2.36,
+   "end": 2.51
   },
   {
    "text": "big",
-   "start": 2.15,
-   "end": 2.28
+   "start": 2.52,
+   "end": 2.65
   },
   {
    "text": "enough",
-   "start": 2.29,
-   "end": 2.47
+   "start": 2.66,
+   "end": 2.83
   },
   {
    "text": "to",
-   "start": 2.48,
-   "end": 2.56
+   "start": 2.84,
+   "end": 2.93
   },
   {
    "text": "hold",
-   "start": 2.57,
-   "end": 2.73
+   "start": 2.94,
+   "end": 3.15
   },
   {
    "text": "on",
-   "start": 2.74,
-   "end": 2.86
+   "start": 3.16,
+   "end": 3.29
   },
   {
    "text": "to",
-   "start": 2.87,
-   "end": 2.95
+   "start": 3.3,
+   "end": 3.38
   },
   {
    "text": "someone",
-   "start": 2.93,
-   "end": 3.464
+   "start": 3.36,
+   "end": 3.7
   }
  ],
  "L37": [
@@ -2335,67 +2335,67 @@
   {
    "text": "noon",
    "start": 0.16,
-   "end": 0.54
+   "end": 0.66
   },
   {
    "text": "the",
-   "start": 0.55,
-   "end": 0.65
+   "start": 0.67,
+   "end": 0.75
   },
   {
    "text": "whole",
-   "start": 0.66,
-   "end": 0.84
+   "start": 0.75,
+   "end": 0.99
   },
   {
    "text": "town",
-   "start": 0.85,
-   "end": 1.14
+   "start": 1.0,
+   "end": 1.29
   },
   {
    "text": "falls",
-   "start": 1.15,
-   "end": 1.45
+   "start": 1.3,
+   "end": 1.6
   },
   {
    "text": "up",
-   "start": 1.46,
-   "end": 1.89
+   "start": 1.61,
+   "end": 2.06
   },
   {
    "text": "For",
-   "start": 1.9,
-   "end": 2.0
+   "start": 2.07,
+   "end": 2.28
   },
   {
    "text": "once",
-   "start": 2.01,
-   "end": 2.29
+   "start": 2.29,
+   "end": 2.73
   },
   {
    "text": "I",
-   "start": 2.3,
-   "end": 2.38
+   "start": 2.74,
+   "end": 2.85
   },
   {
    "text": "was",
-   "start": 2.35,
-   "end": 2.51
+   "start": 2.86,
+   "end": 3.04
   },
   {
    "text": "right",
-   "start": 2.52,
-   "end": 2.72
+   "start": 3.05,
+   "end": 3.32
   },
   {
    "text": "on",
-   "start": 2.73,
-   "end": 2.83
+   "start": 3.33,
+   "end": 3.46
   },
   {
    "text": "TIME",
-   "start": 2.84,
-   "end": 3.22
+   "start": 3.47,
+   "end": 3.85
   }
  ]
 }

@@ -6,9 +6,9 @@
  "style_note": "Narrated-run test 1 of 3 (Mads, 12 Dec 2026): ~4 words/s from a faster ElevenLabs read (speed setting, no time-stretch), no gaps between lines, kid narrator Max in first person (deliberate exception to the external-narrator rule for this test), three other speakers. Study shape: rule line 1, everyday gags, narrator's one trait (always late), Poppy's one wish, win from the rule's exact wording, 3-clue re-read, last line repeats line 1. Narration recorded in 6 long takes and split per line (split_chunks.py).",
  "characters": {
   "narrator": {
-   "voice_id": "FLpz0UhC9a7CIfUSBo6S",
-   "voice_name": "Clancy - Viral Long-Form Storyteller",
-   "pitch_semitones": 3.0
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam - Energetic, Social Media Creator",
+   "pitch_semitones": 0.0
   },
   "mum": {
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
