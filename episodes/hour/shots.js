@@ -14,6 +14,7 @@ import { POSES } from '../../web/src/engine/tracks.js';
 import { animCat } from '../../web/src/engine/quadruped.js';
 import * as life from '../../web/src/town-life.js';
 import { TOWN_CAST } from '../../web/src/town-cast.js';
+import { makeFx } from '../../web/src/engine/fx.js';
 import { seg, smooth, easeOut, easeInOut, lerp, rad, wobble } from '../../web/src/engine/util.js';
 
 const T_ = (id, x = {}) => ({ ...TOWN_CAST[id], bend: true, ...x });
@@ -22,8 +23,12 @@ export const characters = {
   mayor: T_('mayor'), kid_afro: T_('kid_afro'), kid_backpack: T_('kid_backpack'),
   dad: T_('dad'), mum: T_('mum'), teen: T_('teen'), officer: T_('officer'),
   artist: T_('artist'), kid_pigtails: T_('kid_pigtails'), jogger: T_('jogger'), florist: T_('florist'), postie: T_('postie'), baker: T_('baker'),
+  // background crowd (12 Dec, Reel study: every shot packed with people)
+  c1: T_('pickle'), c2: T_('builder'), c3: T_('boss'), c4: T_('fishmonger'), c5: T_('florist'), c6: T_('jogger'), c7: T_('dad'), c8: T_('mum'),
+  c9: T_('kid_afro'), c10: T_('teen'), c11: T_('postie'), c12: T_('kid_pigtails'),
 };
-const EXTRAS = ['mayor', 'kid_afro', 'kid_backpack', 'dad', 'mum', 'teen', 'officer', 'artist', 'kid_pigtails', 'jogger', 'florist', 'postie', 'baker'];
+const CROWD_IDS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12'];
+const EXTRAS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'mayor', 'kid_afro', 'kid_backpack', 'dad', 'mum', 'teen', 'officer', 'artist', 'kid_pigtails', 'jogger', 'florist', 'postie', 'baker'];
 export const set = { model: 'lib/set_livingroom.glb', noCast: /^(Wall_|Ceiling|Skirting|Curtain|LivingWin_|LivingDoor_Stub|CeilingLamp)/ };
 export const props = [{ name: 'pack', file: 'lib/prop_town_pack.glb' }, { name: 'cat', file: 'lib/char_cat.glb' }];
 export const locations = {
@@ -125,6 +130,59 @@ const FISH = (o = {}) => ({ ...SIT, armL: [52, -8, 0], elbowL: 38, armR: [52, 8,
 // home (living room): rods by the door, calendar on the left wall, photo on the back wall, penny jar on the coffee table
 const RODS = [[-2.4, 0.86], [-2.4, 0.97]], CAL = [-2.455, 1.42, 0.15], PHOTO = [-1.7, 1.14, -2.27], JAR = [0.02, 0.39, 0.0];
 const H_GPA_PHOTO = [-2.0, -1.3], H_GPA_DOOR = [-2.0, 1.62], H_GPA_JAR = [-0.55, 0.0];
+
+
+// ---------------------------------------------------------------- inserts: face close-ups (and a few prop/extra close-ups) cut into the takes
+const I = (at, who, o = {}) => cam.insert(at, o.dur ?? 1.0, who, o);
+const IF = (at, dur, pos, look, o = {}) => cam.insert(at, dur, null, { frame: cam.F(pos, look, { fov: o.fov ?? 40 }), to: o.to ? cam.F(o.to[0], o.to[1], { fov: o.fov ?? 40 }) : null });
+const INSERTS = [
+  // street: the frozen postie (letter in the air), the frozen jogger
+  IF('w:rule:hour', 0.85, [1.85, 1.32, -2.55], [2.55, 1.18, -3.35], { to: [[1.95, 1.3, -2.65], [2.55, 1.18, -3.35]] }),
+  IF('w:freeze:freezes', 0.9, [-1.25, 1.32, -2.75], [0.15, 1.12, -3.1], { to: [[-1.1, 1.3, -2.8], [0.15, 1.12, -3.1]] }),
+  // queue
+  I('w:trick:tricked-0.05', 'kid', { dur: 1.1, side: 12 }),
+  I('w:lineup:clock', 'kid', { dur: 1.0, side: -10 }),
+  IF('w:families:mayor', 1.0, [0.65, 1.3, -18.75], [0.75, 1.15, -17.8], { fov: 46 }),
+  I('w:golden:golden', 'kid', { dur: 1.43, side: 18 }),
+  // nap: the dentist dad asleep
+  IF('w:baker:frozen', 0.75, [10.0, 1.32, -3.55], [11.0, 1.3, -3.7], { fov: 46 }),
+  // tower, morning
+  I('b:winds', 'kid', { dur: 1.3, side: -65 }),
+  I('w:turns:every', 'kid', { dur: 1.0, side: -50 }),
+  IF('w:turns:gear', 1.0, [-1.3, 1.6, -0.6], [-2.08, 1.75, -0.95], { fov: 44 }),
+  // home
+  IF('w:fishing:grandma', 1.0, [-1.2, 1.22, -2.0], [-2.0, 1.12, -1.3], { fov: 44 }),
+  // road
+  I('w:hill:help', 'kid', { dur: 1.55, side: 10 }),
+  // pond, past years
+  I('w:bench:frozen', 'kid', { dur: 1.1, side: 15 }),
+  I('w:bench:empty', 'grandpa', { dur: 1.2, side: -15 }),
+  I('w:rules:kiddo', 'kid', { dur: 1.3, side: 20 }),
+  // home 2
+  I('b:weird+0.35', 'kid', { dur: 1.0 }),
+  IF('w:rods:two', 1.0, [-1.55, 1.05, 0.25], [-2.4, 0.85, 0.92], { fov: 40 }),
+  I('w:penny:one', 'grandpa', { dur: 1.0, side: 35 }),
+  I('w:old:old', 'kid', { dur: 0.7 }),
+  // tower, night
+  I('w:sneak:screwdriver', 'kid', { dur: 1.0 }),
+  I('w:read:rule', 'kid', { dur: 1.0, side: 90 }),
+  I('w:house:house', 'kid', { dur: 1.0, side: 50 }),
+  IF('w:swap:next-0.2', 1.2, [-0.3, 1.28, -0.45], [-0.35, 1.28, -1.03], { fov: 40 }),
+  I('w:wind2:harder', 'kid', { dur: 1.0, side: -60 }),
+  // pond, this year
+  I('w:nextday:pond', 'kid', { dur: 0.9, side: 15 }),
+  I('w:froze:froze', 'kid', { dur: 0.9, side: -15 }),
+  I('w:steps:footsteps', 'kid', { dur: 1.0, side: 20 }),
+  I('w:nobody:nobody', 'grandpa', { dur: 1.0, side: -20 }),
+  I('w:saverod:save', 'grandma', { dur: 1.1 }),
+  I('w:hand:word', 'grandpa', { dur: 1.0, side: -15 }),
+  // clues
+  IF('w:clue1:hers', 0.9, [-2.0, 0.86, 1.3], [-2.38, 0.78, 0.98], { fov: 34 }),
+  IF('w:clue3:missed', 1.0, [0.35, 0.62, 0.4], [0.02, 0.47, 0.0], { fov: 36 }),
+  // end
+  I('w:waiting:waiting', 'grandpa', { dur: 1.2, side: 15 }),
+  I('w:rules2:per', 'grandma', { dur: 1.1, side: 15 }),
+];
 
 // ---------------------------------------------------------------- tracks
 const crank = (fast = 1) => ({ T }) => { const a = T * 2 * PI * 0.9 * fast; return { armL: [80 + 18 * sin(a), -6, 0], elbowL: 35 + 20 * cos(a), armR: [80 + 18 * sin(a), 6, 0], elbowR: 35 + 20 * cos(a), torso: [10 + 4 * sin(a), 0, 0] }; };
@@ -315,6 +373,9 @@ export const scene = {
       { move: 'push', to: cam.F([40.55, 1.48, 14.55], [40.55, 0.87, 11.4], { fov: 52, focus: 'grandpa' }), at: 'b:rules2-0.1', dur: 1.6, subject: ['grandpa', 'kid'] },
       { move: 'crane', to: cam.F([46.0, 8.0, 21.0], [20.0, 3.2, -7.0], { fov: 56, focus: [24.0, 3.0, -4.0] }), at: 'b:echo+0.5', dur: 4.6, ease: 'io', subject: [] },
     ]), { subject: ['grandpa', 'grandma'] }),
+
+    // ---- INSERTS (12 Dec, Mads OKed the Reel study: twice the shots, mostly faces). Hard cut-ins on top of the long takes.
+    ...INSERTS,
   ],
 };
 
@@ -502,6 +563,7 @@ export function setup(s) {
   s.blanket = s.prim('box', [0.42, 0.06, 0.34], { color: '#c77d9e', rough: 0.9, parent: TR, pos: [P_GMA[0], 0.56, SITZ - 0.02] });
   buildTower(s);
   buildHome(s);
+  s.fx = makeFx(s, 260);
 }
 
 // ---------------------------------------------------------------- per frame
@@ -527,6 +589,65 @@ export function base(s, c) {
   s.blanket.visible = false; s.torch.visible = false; s.screwdriver.visible = false; s.coinDrop.visible = false;
   if (inTown) { s.aimTownSun?.(FOCUS[place] ?? [0, 0, 0]); const fz = FROZEN[place]?.(tm) ?? null; life.townAmbient(s.locs.town ? { obj: n => s.locs.town.obj(n) } : s, fz ?? T, { wind: fz != null ? 0.0001 : 0.5, hour: 10.2, fountain: 1 }); }
   PLACES[place]?.(s, c, T, tm);
+  crowd(s, place, T, tm);
+  s.fx.update(T, FX(s, place, tm));
+}
+// ---- one effect per action beat (Reel study): gold = the extra hour, frost = the freeze, sparks = the crank
+const wp = o => { if (!o?.visible) return null; o.updateWorldMatrix(true, false); const v = o.getWorldPosition(new o.position.constructor()); return [v.x, v.y, v.z]; };
+const headOf = (s, n, dy = 0) => { const g = s[n]?.group; if (!g?.visible) return null; const p = g.position; return [p.x, p.y + (s[n].height ?? 1.2) * 0.85 + dy, p.z]; };
+function FX(s, place, tm) {
+  const E = (at, pos, kind, o = {}) => ({ at: tm(at), pos, kind, ...o });
+  switch (place) {
+    case 'street': return [E('w:rule:extra', () => wp(s.watches[0]), 'gold', { scale: 1.3 }), E('w:freeze:freezes', [0.15, 1.25, -3.1], 'frost'), E('w:freeze:freezes+0.1', [2.55, 1.3, -3.35], 'frost'),
+      E('w:freeze:together', () => headOf(s, 'kid_pigtails'), 'gold')];
+    case 'queue': return [E('w:golden:bell', [0, 9.0, -21.8], 'glint', { scale: 4 }), E('w:golden:drops', [1.0, 3.2, -15.0], 'gold', { n: 60, spread: 2.2, scale: 1.4 }),
+      E('w:golden:golden', [1.05, 1.9, -13.3], 'gold', { n: 40, spread: 1.4 }), E('w:trick:tricked', () => headOf(s, 'kid', 0.1), 'glint', { scale: 0.8 })];
+    case 'nap': return [E('w:nap:goldfish', BOWL, 'gold', { spread: 0.25, scale: 0.6 })];
+    case 'cat': return [E('w:catsteal:steals', () => wp(s.catWatch), 'gold', { spread: 0.4, scale: 0.8 }), E('w:baker:frozen', [11.0, 1.25, -3.7], 'frost', { spread: 0.6 })];
+    case 'towerAM': return [E('w:winds:winds', [1.5, 0.95, -0.42], 'sparks'), E('w:turns:gear', [-2.0, 1.75, -0.95], 'sparks', { spread: 0.7 }), E('w:wheel:plate', [-0.45, 1.33, -1.0], 'glint', { scale: 0.5 })];
+    case 'wheel': return [E('w:apart:apart', [-0.2, 1.12, -1.0], 'frost', { spread: 0.25, scale: 0.6 })];
+    case 'pondPast': return [E('w:bench:frozen', [40.5, 1.6, 12.6], 'frost', { spread: 1.4 })];
+    case 'home2': return [E('w:penny:jar', [JAR[0], 0.6, JAR[2]], 'gold', { spread: 0.25, scale: 0.5 }), E('w:cal:again#2', CAL, 'glint', { scale: 0.4 })];
+    case 'towerPM': return [E('w:rule2:together', [-0.2, 0.55, -0.98], 'gold', { spread: 0.35, scale: 0.6 }), E('w:swap:next+0.15', () => s.gmaTo, 'gold', { spread: 0.3, scale: 0.6 }),
+      E('w:wind2:harder', [1.5, 0.95, -0.42], 'sparks'), E('w:wind2:201', [1.5, 0.95, -0.42], 'sparks', { n: 40, spread: 1.4 }), E('w:wind2:201+0.1', [0, 1.9, -2.0], 'gold', { spread: 1.2 })];
+    case 'pond': return [E('w:froze:froze', [40.5, 1.8, 13.2], 'frost', { n: 60, spread: 2.0 }), E('w:saverod:rod', () => headOf(s, 'grandma', 0.1), 'gold', { spread: 0.6 }),
+      E('w:hand:second', [39.7, 0.95, 12.2], 'gold', { spread: 0.5 }), E('w:gotit:got', () => headOf(s, 'kid', 0.1), 'gold', { spread: 0.8 })];
+    case 'clues': return [E('w:clue1:hers', [-2.38, 0.8, 0.98], 'glint', { scale: 0.4 }), E('w:clue2:50', PHOTO, 'gold', { spread: 0.3, scale: 0.5 }), E('w:clue3:pennies', [JAR[0], 0.55, JAR[2]], 'gold', { spread: 0.25, scale: 0.5 })];
+    case 'end': return [E('w:echo:together', [40.5, 1.6, 11.6], 'gold', { n: 60, spread: 1.6, scale: 1.3 })];
+  }
+  return [];
+}
+// ---- background crowd per place: [id, x, z, facing, kind] (walk = frozen mid-stride, stand = frozen standing, idle = alive, queueing)
+const CROWD = {
+  street: [['c1', -2.6, -5.2, 80, 'walk'], ['c5', 3.4, -5.6, -100, 'walk'], ['c9', -0.6, -6.6, 160, 'stand'], ['c7', 1.4, -7.4, 200, 'walk'], ['c8', 2.0, -7.6, 170, 'stand'],
+    ['c2', -3.8, -8.6, 20, 'stand'], ['c10', 4.6, -8.8, -60, 'walk'], ['c12', -1.6, -9.6, 90, 'walk']],
+  queue: [['c1', -1.2, -16.9, 180, 'idle'], ['c2', -1.0, -15.6, 180, 'idle'], ['c3', -1.3, -14.3, 175, 'idle'], ['c9', -0.85, -14.4, 185, 'idle'], ['c4', -1.1, -13.0, 180, 'idle'],
+    ['c5', 2.6, -17.0, 185, 'idle'], ['c7', 2.5, -15.7, 175, 'idle'], ['c8', 3.05, -15.8, 180, 'idle'], ['c12', 2.75, -14.6, 190, 'idle'], ['c6', 2.6, -13.3, 180, 'idle'],
+    ['c10', 3.2, -13.2, 170, 'idle'], ['c11', -1.4, -11.6, 175, 'idle']],
+  nap: [['c6', -6.0, 6.2, 90, 'walk'], ['c11', -1.0, 6.6, -80, 'walk'], ['c8', -4.6, 7.4, 150, 'stand'], ['c9', -4.1, 7.3, 170, 'stand']],
+  road: [['c2', -17.5, -6.2, 80, 'stand'], ['c4', -15.2, -1.6, 200, 'walk']],
+  pondPast: [['c1', 37.9, 10.6, 90, 'walk'], ['c5', 43.2, 10.4, -90, 'walk'], ['c9', 38.4, 9.6, 20, 'stand'], ['c12', 42.7, 9.4, -20, 'stand'], ['c3', 44.0, 8.6, 200, 'stand'], ['c6', 36.8, 8.8, 90, 'walk'],
+    ['c7', 40.2, 7.3, 10, 'stand'], ['c8', 41.0, 7.1, -10, 'stand']],
+  pond: [['c1', 37.9, 10.6, 90, 'walk'], ['c5', 43.2, 10.4, -90, 'walk'], ['c9', 38.4, 9.6, 20, 'stand'], ['c12', 42.7, 9.4, -20, 'stand'], ['c3', 44.0, 8.6, 200, 'stand'], ['c6', 36.8, 8.8, 90, 'walk'],
+    ['c7', 40.2, 7.3, 10, 'stand'], ['c8', 41.0, 7.1, -10, 'stand']],
+  end: [['c1', 37.9, 10.6, 90, 'walk'], ['c5', 43.2, 10.4, -90, 'walk'], ['c9', 38.4, 9.6, 20, 'stand'], ['c12', 42.7, 9.4, -20, 'stand'], ['c3', 44.0, 8.6, 200, 'stand'], ['c6', 36.8, 8.8, 90, 'walk'],
+    ['c7', 40.2, 7.3, 10, 'stand'], ['c8', 41.0, 7.1, -10, 'stand']],
+};
+const STAND = [{ armR: [40, 10, 0], elbowR: 70 }, { armL: [-20, -6, 0], armR: [110, 14, 0], elbowR: 30 }, { armL: [30, -10, 0], elbowL: 80, armR: [30, 10, 0], elbowR: 80 }, { head: [-14, 20, 0] }];
+function crowd(s, place, T, tm) {
+  const L = CROWD[place]; if (!L) return;
+  const frozenNow = place !== 'queue' && !(place === 'pond' && T < tm('w:froze:froze'));
+  L.forEach(([id, x, z, f, kind], i) => {
+    const ch = s[id]; ch.group.visible = true;
+    if (kind === 'idle' || !frozenNow) {
+      ch.at(x, z, f); life.idle(ch, T, place === 'queue' ? { look: [0, 9.6, -22.6], attention: 0.4 } : {});
+      if (place === 'queue' && T > tm('w:golden:bell')) life.crowdLook(s, [id], T, tm('w:golden:bell'), [0, 9.6, -22.6]);
+      return;
+    }
+    if (kind === 'walk') frozenWalk(ch, x, z, f, { amp: 18 + (i % 3) * 8, ph: i % 2 ? 1 : -1, lean: 4 });
+    else ch.at(x, z, f).pose({ ...STAND[i % STAND.length], auto: { blink: false } });
+    ch.expr([{ eyes: 'open', brows: 'raised', mouth: 'o' }, { eyes: 'happy', brows: 'raised', mouth: 'smile' }, { eyes: 'open', brows: 'raised', mouth: 'flat' }][i % 3]);
+  });
 }
 const FOCUS = { street: [0.5, 0, -1.5], queue: [1.0, 0, -15.0], nap: [-3.1, 0, 3.8], cat: [10.2, 0, -3.5], road: [-14, 0, -3.7], pondPast: [40.5, 0, 12.4], pond: [39.5, 0, 13.0], end: [40.5, 0, 12.4] };
 const FROZEN = { street: () => 0.5, nap: () => 3.1, cat: () => 7.3, pondPast: () => 4.4, pond: tm => tm('w:froze:froze'), end: () => 6.0 };

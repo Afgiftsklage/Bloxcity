@@ -23,3 +23,10 @@ From the findings: a precise town rule stated with its consequence in line 1, a 
 
 ## Numbers
 153.1 s (4,594 frames), 3 s over the 110-150 s target. Mix check passed (worst margin 7.5 dB). Rendered in the cloud (Mads, 12 Dec: never on his PC).
+
+## Re-cut with the Reel lessons (12 Dec, Mads OKed)
+From two imiguy2 "#inthistown" Reels (143 s / 175 s, 150K+ likes): a new shot every 1-1.5 s, mostly face close-ups, packed backgrounds, and action sold with effects rather than limb animation.
+- **Inserts** (new, `cam.insert()` in web/src/engine/cam.js): hard cut-ins on top of the long takes. The take keeps running underneath, so cutting back lands where the take would be anyway. 74 shots (was 14 takes), avg 2.07 s. A cut into or out of an insert is allowed inside one place; slivers under 0.15 s are merged into the insert. Face inserts frame from the character's facing (`side` = degrees off it), default dist 1.4 m, look 0.17 m below the head centre so the face sits in the upper third, above the captions.
+- **Crowd**: 12 more town rigs (c1-c12) frozen mid-step in street / nap / road / pond / end, idling in two extra lines in the queue (they look up at the bell).
+- **Effects** (new web/src/engine/fx.js): deterministic particle bursts (gold, frost, sparks, glint) on ~30 action words. Points with a size attribute, not Sprites: the GTAO pass draws Sprites as black squares.
+- Gotcha: an insert camera at 1.4 m in the living room or tower ends up in a wall or a prop: check every insert still (`node /tmp/ins.mjs`-style listing of insert midpoints, then tools/stills.mjs) and use a fixed `frame:` for tight rooms.
