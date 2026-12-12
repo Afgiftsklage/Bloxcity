@@ -141,7 +141,7 @@ export const scene = {
       S('b:ran', [-2.0, -14.4], 160, { pose: {}, expr: H.happy, look: null }),
       { t: 'w:ran:card-0.15', at: [-0.15, -17.15], gait: 'run', leave: 'w:ran:we-0.05', face: 'mayor', look: 'mayor', expr: H.grin },
       { t: 'w:ran:hug-0.1', at: [0.05, -17.55], pose: P.hug, expr: { eyes: 'closed', brows: 'raised', mouth: 'smile' } },
-      { t: 'w:ran:waved+0.2', at: [-0.55, -17.0], pose: P.wave, expr: H.grin, look: 'mayor' },
+      { t: 'w:ran:waved+0.2', at: [-0.45, -17.3], pose: P.wave, expr: H.grin, look: 'mayor' },
       { t: 'b:forme', pose: P.rest },
       { t: 'b:welcome', pose: P.cheer, expr: H.grin },
       S('b:friends', [PARK_H[0] + 0.9, PARK_H[1] - 3.6], 190, { pose: P.wave, expr: H.grin, look: [PARK_H[0], 2.5, PARK_H[1]] }),
@@ -168,10 +168,10 @@ export const scene = {
       { t: 'e:pets', hide: true },
       S('b:ran', [-0.3, -14.3], 160, { pose: P.give, expr: H.happy, look: null }),
       { t: 'w:ran:card+0.05', at: [1.45, -17.4], gait: 'run', leave: 'w:ran:we-0.15', face: 'mayor', look: 'mayor', pose: P.give, expr: H.grin },
-      { t: 'w:ran:hug+0.35', at: [2.1, -16.95], speed: 1.2, face: 'mayor', look: 'mayor', pose: P.rest },
+      { t: 'b:forme+0.5', at: [-1.4, -16.2], leave: 'w:ran:hug+0.3', speed: 1.3, face: 'mayor', look: 'mayor', pose: P.rest },
       { t: 'w:ran:waved+0.2', pose: P.wave },
       { t: 'b:forme', pose: P.rest },
-      { t: 'w:sizes:twenty+0.5', at: [0.85, -15.65], leave: 'w:sizes:two+0.1', speed: 1.4, face: 'mayor', look: 'mayor', expr: H.shock },
+      { t: 'w:sizes:two', expr: H.shock },
       { t: 'b:welcome', pose: P.cheer, expr: H.grin },
       S('b:friends', [PARK_H[0] + 1.7, PARK_H[1] - 3.0], 175, { pose: P.cheer, expr: H.grin, look: [PARK_D[0], 2, PARK_D[1]] }),
       { t: 'b:echo', look: null, face: 180, pose: P.rest, expr: H.happy },
@@ -246,9 +246,9 @@ export const scene = {
     // L07-L10 Dottie's house: Nugget in a teacup, then the growth montage (the camera backs off every time he grows)
     cam.seg('house', 'b:dottie', 'b:friday', cam.take(cam.F([HOUSE_X + 0.1, 0.95, HZ - 2.9], [HOUSE_X + 0.05, 0.62, HZ], { fov: 50 }), [
       { move: 'push', to: cam.F([TABLE[0] - 0.05, 0.78, TABLE[1] - 0.85], [TABLE[0], 0.52, TABLE[1]], { fov: 40, focus: [TABLE[0], 0.52, TABLE[1]] }), at: 'w:dottie:size-0.1', dur: 1.05, ease: 'io' },
-      { move: 'handover', to: cam.F([HOUSE_X + 0.3, 1.12, HZ - 2.55], [HOUSE_X + 0.3, 0.98, HZ], { fov: 50 }), at: 'b:wish', dur: 1.2 },
-      { move: 'push', to: cam.F([HOUSE_X + 0.3, 1.02, HZ - 2.0], [HOUSE_X + 0.3, 0.86, HZ], { fov: 46 }), at: 'b:cute', dur: 1.6, ease: 'io' },
-      { move: 'pull', to: cam.F([HOUSE_X + 0.4, 1.08, HZ - 2.45], [HOUSE_X + 0.4, 0.82, HZ], { fov: 50 }), at: 'w:grow:two-0.05', dur: 0.7, ease: 'out' },
+      { move: 'handover', to: cam.F([HOUSE_X + 0.05, 1.15, HZ - 2.7], [HOUSE_X + 0.12, 0.98, HZ], { fov: 52 }), at: 'b:wish', dur: 1.2 },
+      { move: 'push', to: cam.F([HOUSE_X + 0.1, 1.05, HZ - 2.2], [HOUSE_X + 0.15, 0.88, HZ], { fov: 50 }), at: 'b:cute', dur: 1.6, ease: 'io' },
+      { move: 'pull', to: cam.F([HOUSE_X + 0.25, 1.1, HZ - 2.6], [HOUSE_X + 0.25, 0.86, HZ], { fov: 52 }), at: 'w:grow:two-0.05', dur: 0.7, ease: 'out' },
       { move: 'pull', to: cam.F([HOUSE_X + 0.6, 1.2, HZ - 3.3], [HOUSE_X + 0.7, 0.85, HZ + 0.2], { fov: 54 }), at: 'w:grow:seven-0.1', dur: 0.8, ease: 'out' },
       { move: 'pull', to: cam.F([HOUSE_X + 1.0, 1.55, HZ - 5.2], [HOUSE_X + 1.0, 1.0, HZ + 0.4], { fov: 60 }), at: 'w:grow:fifteen-0.1', dur: 0.65, ease: 'out' },
     ])),
@@ -484,7 +484,7 @@ export function base(s, c) {
     const kid = s.kid; kid.group.visible = true; kid.at(10.05, -4.2, -25);
     const pat = (t0) => { const u = T - tm(t0); return u > -0.5 && u < 0.3 ? 1 : 0; };
     const patting = Math.max(pat('w:rule:kind'), pat('w:rule:time#2'), T < 0.6 ? 1 : 0);
-    kid.pose({ armR: [62 + 16 * sin(T * 11) * patting, 8, 0], elbowR: 25, armL: [-6, 20, 0], elbowL: 25, torso: [22 * patting + 6, 0, 0], head: [-16, 0, 0], kneeL: 25 * patting, kneeR: 25 * patting })
+    kid.pose({ armR: [62 + 16 * sin(T * 11) * patting, 8, 0], elbowR: 25, armL: [-6, 20, 0], elbowL: 25, torso: [10 * patting + 4, 0, 0], head: [-10, 0, 0], kneeL: 15 * patting, kneeR: 15 * patting })
       .expr(T > tm('w:rule:grows') ? { eyes: 'wide', brows: 'raised', mouth: 'o' } : { eyes: 'happy', brows: 'raised', mouth: 'smile' });
     life.stroll(s.jogger, T, [[2, -4.3], [20, -4.3]], { speed: 2.2, offset: 0.4 }); s.jogger.group.visible = true;
     s.florist.group.visible = true; s.florist.at(12.4, -4.4, -120); life.idle(s.florist, T, { look: [9.6, 0.5, -3.75], attention: 0.9 });
