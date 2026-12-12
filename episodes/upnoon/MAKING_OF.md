@@ -10,3 +10,9 @@
 - **Listen before posting**: L01 (kid sound of Clancy +3 st at speed 1.15), L10 Mum's shout, L13 and L33 Poppy, L25 Grandma, L27 the slow twist line, L37 the last line.
 - **No spoken follow line**: the last line loops to line 1, "Follow for more!" is on screen only.
 - Render: cloud, 4 workers, 3,640 frames (~0.65 s/frame) + Remotion.
+
+## v2 (12 Dec, Mads: "dont like the voice of the narrator", "lack in details")
+- Narrator re-voiced with **Liam** `TX3LPaxmHKxFdv7VOQHJ` (Mads' pick from 3 samples), natural pitch, eleven_multilingual_v2 speed 1.15, same 6 chunks + L27/L37. Liam reads ~25 % slower, so the pauses inside each chunk were shortened (sentence gaps to 0.26 s, commas to 0.12 s, no time-stretch) before split_chunks.py. Length stays 122.7 s. ~1,150 credits.
+- Numeric cutAt values re-set for the new takes: tries [0.82, 1.88], belt [1.4, 3.37], handoff [2.2, 3.5].
+- Detail pass: ropes/straps/pegs on every bench, bin, planter and postbox, notices on lamp posts and shop walls, tied café tables, full yard dressing (flower bed, window boxes, washing line, gnome, birdhouse, sandbox), 11 pieces of junk in the sky (sofa, bathtub, armchair...) near the pair at 1.4x, background walkers, a bus Max misses.
+- Listen before posting: L01 (new voice), L27 twist line, L37 last line, and any chunk join (L08, L24, L34).

@@ -1,7 +1,7 @@
 # UPNOON: Upside-Down Noon 🙃
 How it was made: [MAKING_OF.md](MAKING_OF.md). Rules behind the choices: [PUBLISHING.md](../../PUBLISHING.md).
 
-Narrated-run test 1 of 3 (Mads, 12 Dec 2026: "fastened speech and longer"). 121 s, one fast kid narrator (~4 words/s), a new place every few lines, re-hook at ~50 % (Grandma outside at noon, holding nothing).
+Narrated-run test 1 of 3 (Mads, 12 Dec 2026: "fastened speech and longer"). **v2** (narrator Liam, more scene detail): upside-down-noon-v2.mp4, 123 s, one fast kid narrator (~4 words/s), a new place every few lines, re-hook at ~50 % (Grandma outside at noon, holding nothing).
 **Slot: not booked.** Needs Mads' OK first. Never on the same day as another format test. Read it at 48 h and 1,000 views on the two Studio gates (stayed to watch 70 %, average viewed 90 %), and write down average seconds watched next to the Dec 5 gravity Short (119 s, 49 % viewed), because the premise is close to that one.
 
 **Don't spoil the ending** in the title, cover or pinned comment: nothing about the sign's small print, the hand, the rope or the clocks.
