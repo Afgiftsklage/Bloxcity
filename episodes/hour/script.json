@@ -1,0 +1,312 @@
+{
+  "id": "hour",
+  "title": "One Extra Hour ⏰",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "In This Town",
+    "no": 1
+  },
+  "ending": "follow-text",
+  "style_note": "Narrated-run test 2 of 3 (12 Dec 2026, from the 100-video study): fast first-person kid narrator (~4 words/s from an ElevenLabs [fast-paced] read, no gaps; only the twist lines are slow), 120-140 s, many town sets, re-hook at ~50 %. Rule: the clock tower gives every family one extra hour a year; the town freezes except your family, and only if you are together. Narrator winds the clock. Grandpa wants one more hour of fishing with Grandma, who moved over the hill (two families on the clock's family wheel). Win from the exact wording 'per family' (not per house): he moves Grandma's name plate next to Grandpa's. 3-clue re-read (two rods, circled date, penny jar). Last line echoes line 1. Ending: on-screen 'Follow for more!' only (spoken echo ends the video).",
+  "characters": {
+    "kid": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "grandpa": {
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "voice_name": "George",
+      "pitch_semitones": 0.5
+    },
+    "grandma": {
+      "voice_id": "vFLqXa8bgbofGarf6fZh",
+      "voice_name": "Grandma Muffins Oxley",
+      "pitch_semitones": 0
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2), new cue for this episode, 12 Dec 2026: clock-tick pizzicato + celesta motif 0-60 s, sneaky night version 60-95 s, near-silence 95-115 s, tender resolution 115-150 s. Copy: /mnt/project-files/music/hour_clocktower_150s.mp3. Not synthesised.",
+    "cues": {
+      "play": 0,
+      "pondday": 38,
+      "night": 60,
+      "hush": 96,
+      "tender": {
+        "endAt": 149.9
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "kid",
+      "tts": "[storytelling] [fast-paced] in my town, every family gets one extra hour a year.",
+      "caption": "In my town, every family gets one EXTRA HOUR a year."
+    },
+    {
+      "id": "L02",
+      "speaker": "kid",
+      "tts": "[fast-paced] the whole town freezes. except your family. but only if you're together.",
+      "caption": "The whole town FREEZES. Except your family. But only if you're TOGETHER."
+    },
+    {
+      "id": "L03",
+      "speaker": "kid",
+      "tts": "[fast-paced] [mischievously] this year, i tricked the clock. for my grandpa.",
+      "caption": "This year, I TRICKED the clock. For my grandpa."
+    },
+    {
+      "id": "L04",
+      "speaker": "kid",
+      "tts": "[fast-paced] on extra hour day, everybody lines up at the clock tower.",
+      "caption": "On Extra Hour Day, everybody lines up at the CLOCK TOWER."
+    },
+    {
+      "id": "L05",
+      "speaker": "kid",
+      "tts": "[fast-paced] big families. tiny families. the mayor and his dog? yep. that counts. the twins who aren't talking? still one family. sorry.",
+      "caption": "Big families. Tiny families. The mayor and his DOG? Yep. That counts. The twins who aren't talking? Still ONE family. Sorry."
+    },
+    {
+      "id": "L06",
+      "speaker": "kid",
+      "tts": "[fast-paced] [excited] when the bell rings, the clock drops every family a golden hour.",
+      "caption": "When the bell rings, the clock drops every family a GOLDEN hour."
+    },
+    {
+      "id": "L07",
+      "speaker": "kid",
+      "tts": "[fast-paced] our dentist spends his on a nap. his whole family naps with him. even the goldfish.",
+      "caption": "Our dentist spends his on a NAP. His whole family naps with him. Even the GOLDFISH."
+    },
+    {
+      "id": "L08",
+      "speaker": "kid",
+      "tts": "[fast-paced] and every single year, one cat steals an hour.",
+      "caption": "And every single year, one CAT steals an hour."
+    },
+    {
+      "id": "L09",
+      "speaker": "kid",
+      "tts": "[fast-paced] [laughs] it naps on the baker's head. he can't stop it. he's frozen.",
+      "caption": "It naps on the BAKER'S head. He can't stop it. He's FROZEN."
+    },
+    {
+      "id": "L10",
+      "speaker": "kid",
+      "tts": "[fast-paced] [proudly] me? i'm the kid who winds the clock tower.",
+      "caption": "Me? I'm the kid who WINDS the clock tower."
+    },
+    {
+      "id": "L11",
+      "speaker": "kid",
+      "tts": "[fast-paced] two hundred turns every morning, before school. i know every gear in there.",
+      "caption": "200 turns every morning, before school. I know EVERY gear in there."
+    },
+    {
+      "id": "L12",
+      "speaker": "kid",
+      "tts": "[fast-paced] even the family wheel. every family has a name plate. same plate, same family.",
+      "caption": "Even the FAMILY WHEEL. Every family has a name plate. Same plate, same family."
+    },
+    {
+      "id": "L13",
+      "speaker": "kid",
+      "tts": "[fast-paced] [softer] my grandpa has one wish.",
+      "caption": "My grandpa has ONE wish."
+    },
+    {
+      "id": "L14",
+      "speaker": "kid",
+      "tts": "[fast-paced] [softer] one more hour of fishing with grandma.",
+      "caption": "One more hour of FISHING with Grandma."
+    },
+    {
+      "id": "L15",
+      "speaker": "kid",
+      "tts": "[fast-paced] but last spring, grandma moved over the hill, to help aunt may with her new baby.",
+      "caption": "But last spring, Grandma moved OVER THE HILL, to help Aunt May with her new baby."
+    },
+    {
+      "id": "L16",
+      "speaker": "kid",
+      "tts": "[fast-paced] [sad] so now the clock says they're two families. two plates. two hours. apart.",
+      "caption": "So now the clock says they're TWO families. Two plates. Two hours. APART."
+    },
+    {
+      "id": "L17",
+      "speaker": "kid",
+      "tts": "[fast-paced] [sad] so every year, it's grandpa and me, fishing in a frozen town. next to one empty spot on the bench.",
+      "caption": "So every year, it's Grandpa and me, fishing in a frozen town. Next to one EMPTY spot on the bench."
+    },
+    {
+      "id": "L18",
+      "speaker": "grandpa",
+      "tts": "[gruff] [sighs] rules are rules, kiddo.",
+      "caption": "Rules are rules, kiddo.",
+      "tighten": false
+    },
+    {
+      "id": "L19",
+      "speaker": "kid",
+      "tts": "[fast-paced] after that, grandpa got weird.",
+      "caption": "After that, Grandpa got WEIRD."
+    },
+    {
+      "id": "L20",
+      "speaker": "kid",
+      "tts": "[fast-paced] he keeps two fishing rods by the door. but he only ever takes one.",
+      "caption": "He keeps TWO fishing rods by the door. But he only ever takes ONE."
+    },
+    {
+      "id": "L21",
+      "speaker": "kid",
+      "tts": "[fast-paced] he circled a date on the calendar. then circled it again. and again.",
+      "caption": "He circled a date on the calendar. Then circled it AGAIN. And AGAIN."
+    },
+    {
+      "id": "L22",
+      "speaker": "kid",
+      "tts": "[fast-paced] and every night, he drops one penny in a jar.",
+      "caption": "And every night, he drops ONE penny in a jar."
+    },
+    {
+      "id": "L23",
+      "speaker": "kid",
+      "tts": "[fast-paced] i thought he was just getting old.",
+      "caption": "I thought he was just getting OLD."
+    },
+    {
+      "id": "L24",
+      "speaker": "kid",
+      "tts": "[fast-paced] [whispers] so the night before extra hour day, i snuck into the clock tower with a screwdriver.",
+      "caption": "So the night before Extra Hour Day, I snuck into the clock tower with a SCREWDRIVER.",
+      "note": "[REHOOK] the night before, he sneaks into the clock tower with a screwdriver (open question, no spoiler)"
+    },
+    {
+      "id": "L25",
+      "speaker": "kid",
+      "tts": "[fast-paced] [whispers] and i read the rule on the family wheel.",
+      "caption": "And I read the RULE on the family wheel."
+    },
+    {
+      "id": "L26",
+      "speaker": "kid",
+      "tts": "[slowly] one hour. per family. spent together.",
+      "caption": "\"One hour. Per FAMILY. Spent TOGETHER.\"",
+      "tighten": false
+    },
+    {
+      "id": "L27",
+      "speaker": "kid",
+      "tts": "[fast-paced] [excited whisper] it doesn't say per house. it doesn't say same street.",
+      "caption": "It doesn't say per HOUSE. It doesn't say same STREET."
+    },
+    {
+      "id": "L28",
+      "speaker": "kid",
+      "tts": "[fast-paced] so i unscrewed grandma's name... and put it right next to grandpa's.",
+      "caption": "So I unscrewed Grandma's name… and put it right NEXT to Grandpa's."
+    },
+    {
+      "id": "L29",
+      "speaker": "kid",
+      "tts": "[fast-paced] then i wound that clock harder than ever. two hundred and one turns.",
+      "caption": "Then I wound that clock HARDER than ever. 201 turns."
+    },
+    {
+      "id": "L30",
+      "speaker": "kid",
+      "tts": "[fast-paced] next day, grandpa and me sat at the pond. one rod in the water.",
+      "caption": "Next day, Grandpa and me sat at the POND. One rod in the water."
+    },
+    {
+      "id": "L31",
+      "speaker": "kid",
+      "tts": "[fast-paced] the bell rang. the whole town froze. birds stuck in the sky. even the ducks.",
+      "caption": "The bell rang. The whole town FROZE. Birds stuck in the sky. Even the DUCKS."
+    },
+    {
+      "id": "L32",
+      "speaker": "kid",
+      "tts": "[fast-paced] [whispers] then... footsteps. coming down the hill.",
+      "caption": "Then… FOOTSTEPS. Coming down the hill.",
+      "tighten": false
+    },
+    {
+      "id": "L33",
+      "speaker": "kid",
+      "tts": "[fast-paced] [whispers] nobody moves in a frozen town. nobody.",
+      "caption": "Nobody moves in a frozen town. NOBODY."
+    },
+    {
+      "id": "L34",
+      "speaker": "grandma",
+      "tts": "[warmly] [teasing] did somebody save me a rod?",
+      "caption": "Did somebody save me a ROD?",
+      "tighten": false
+    },
+    {
+      "id": "L35",
+      "speaker": "kid",
+      "tts": "[fast-paced] [softly] grandpa didn't say a word. he just handed her the second rod.",
+      "caption": "Grandpa didn't say a word. He just handed her the SECOND rod."
+    },
+    {
+      "id": "L36",
+      "speaker": "kid",
+      "tts": "[slowly] and then i got it.",
+      "caption": "And then I GOT it.",
+      "tighten": false
+    },
+    {
+      "id": "L37",
+      "speaker": "kid",
+      "tts": "[softly] the two rods? one was always hers.",
+      "caption": "The two rods? One was always HERS.",
+      "tighten": false
+    },
+    {
+      "id": "L38",
+      "speaker": "kid",
+      "tts": "[softly] the circled date? the day they first went fishing. fifty years ago.",
+      "caption": "The circled date? The day they first went fishing. 50 YEARS ago.",
+      "tighten": false
+    },
+    {
+      "id": "L39",
+      "speaker": "kid",
+      "tts": "[softly] the pennies? one for every day he missed her.",
+      "caption": "The pennies? One for every day he MISSED her.",
+      "tighten": false
+    },
+    {
+      "id": "L40",
+      "speaker": "kid",
+      "tts": "[slowly] [emotional] he wasn't getting old. he was waiting.",
+      "caption": "He wasn't getting old. He was WAITING.",
+      "tighten": false
+    },
+    {
+      "id": "L41",
+      "speaker": "grandpa",
+      "tts": "[chuckles] [warmly] rules are rules, kiddo. per family.",
+      "caption": "Rules are rules, kiddo. Per FAMILY.",
+      "tighten": false
+    },
+    {
+      "id": "L42",
+      "speaker": "kid",
+      "tts": "[warmly] in my town, every family gets one extra hour a year. and we spent ours together.",
+      "caption": "In my town, every family gets one extra hour a year. And we spent ours TOGETHER.",
+      "tighten": false
+    }
+  ],
+  "tighten": {
+    "min": 0.12,
+    "keep": 0.09
+  }
+}

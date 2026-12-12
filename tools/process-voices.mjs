@@ -20,6 +20,21 @@ for (const line of script.lines) {
   while (b - win > a && rms(x, b - win, b) < thr) b -= win;
   a = Math.max(0, a - Math.round(SR * 0.04)); b = Math.min(x.length, b + Math.round(SR * 0.12));
   x = x.slice(a, b);
+  // fast narration (script.tighten = { min: 0.12, keep: 0.07 }): shorten every pause inside a line that is longer than `min` s down to `keep` s.
+  // Cuts silence only (never time-stretches the speech). A line can opt out with "tighten": false (slow twist lines).
+  const TG = line.tighten === false ? null : (line.tighten || script.tighten);
+  if (TG) {
+    const w = Math.round(SR * 0.005), sthr = undb(TG.db ?? -42), minW = Math.round(TG.min / 0.005), keepS = Math.round(SR * TG.keep);
+    const parts = []; let i = 0, run = 0, runStart = 0, last = 0;
+    for (; i + w <= x.length; i += w) {
+      if (rms(x, i, i + w) < sthr) { if (!run) runStart = i; run++; }
+      else { if (run >= minW) { parts.push(x.slice(last, runStart + Math.round(keepS / 2))); last = runStart + run * w - Math.round(keepS / 2); }
+             run = 0; }
+    }
+    parts.push(x.slice(last));
+    const before = x.length; x = Float32Array.from(parts.flatMap(p => Array.from(p)));
+    if (before - x.length > SR * 0.02) console.log(`   ${line.id}: tightened ${((before - x.length) / SR).toFixed(2)} s of pauses`);
+  }
   // normalize speech level to -17 dBFS (gated RMS), then soft-limit peaks to -1 dBFS
   const g = undb(TARGET_DB + (line.gain_db ?? 0)) / gatedRms(x), ceil = undb(PEAK_DB), knee = ceil * 0.7;
   for (let i = 0; i < x.length; i++) {
