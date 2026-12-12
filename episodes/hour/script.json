@@ -3,10 +3,6 @@
   "title": "One Extra Hour ⏰",
   "fps": 30,
   "tts_model": "eleven_v4",
-  "series": {
-    "name": "In This Town",
-    "no": 1
-  },
   "ending": "follow-text",
   "style_note": "Narrated-run test 2 of 3 (12 Dec 2026, from the 100-video study): fast first-person kid narrator (~4 words/s from an ElevenLabs [fast-paced] read, no gaps; only the twist lines are slow), 120-140 s, many town sets, re-hook at ~50 %. Rule: the clock tower gives every family one extra hour a year; the town freezes except your family, and only if you are together. Narrator winds the clock. Grandpa wants one more hour of fishing with Grandma, who moved over the hill (two families on the clock's family wheel). Win from the exact wording 'per family' (not per house): he moves Grandma's name plate next to Grandpa's. 3-clue re-read (two rods, circled date, penny jar). Last line echoes line 1. Ending: on-screen 'Follow for more!' only (spoken echo ends the video).",
   "characters": {
