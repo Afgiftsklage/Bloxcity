@@ -49,11 +49,12 @@ const sin = Math.sin, cos = Math.cos, PI = Math.PI, abs = Math.abs;
 const HOUSE_X = 13, HZ = 3.75;                       // Dottie's house (south side of Main Street), kids stand on the sidewalk in front
 const TABLE = [HOUSE_X + 0.55, HZ - 0.15];          // little garden table with the teacup
 const SHOP_B = [-10.25, -9.55];                     // Bean behind the pet-shop counter (on a crate)
-const JAR = [-10.85, 1.08, -8.72];                  // the treat jar on the counter
+const JAR = [-10.85, 1.08, -8.72];
+const PARROT = [-9.45, -9.05];                      // the Parkers' parrot on its perch (counter)                  // the treat jar on the counter
 const STEPS = [0.35, -18.2];                        // the mayor on the town-hall steps
-const MDOG = [0.95, -17.9];                         // his sock-sized dog
+const MDOG = [1.55, -17.6];                         // his sock-sized dog
 const POOL = [36.2, 9.0], CATP = [-4.75, -10.6], LADDER = [-2.8, -10.6];
-const PARK_H = [33.6, 13.2], PARK_D = [37.3, 11.6];
+const PARK_H = [33.6, 13.2], PARK_D = [37.7, 12.4];
 
 // ---- beats (one per line; sfx and music on the beats)
 const B = (id, o) => ({ id, loc: 'town', ...o });
@@ -98,6 +99,7 @@ const P = {
   hips: { armL: [-20, 30, 0], elbowL: 100, armR: [-20, 30, 0], elbowR: 100 },
   cheer: { armL: [160, 25, 0], elbowL: 10, armR: [160, 25, 0], elbowR: 10 },
   wave: { armL: [-6, 20, 0], elbowL: 25, armR: [150, 25, 0], elbowR: 35 },
+  waveOut: { armL: [-6, 20, 0], elbowL: 25, armR: [135, 55, 0], elbowR: 15 },
   hug: { armL: [75, -32, 0], elbowL: 45, armR: [75, -32, 0], elbowR: 45, torso: [8, 0, 0] },
   cup: { armL: [55, -12, 0], elbowL: 70, armR: [55, -12, 0], elbowR: 70 },
   sob: { armL: [60, -20, 0], elbowL: 130, armR: [60, -20, 0], elbowR: 130, torso: [14, 0, 0], head: [-14, 0, 0] },
@@ -111,7 +113,7 @@ const H = { happy: { eyes: 'happy', brows: 'raised', mouth: 'smile' }, grin: { e
   cry: { eyes: 'closed', brows: 'worried', mouth: 'scream' }, wide: { eyes: 'wide', brows: 'worried', mouth: 'teeth' }, idea: { eyes: 'wide', brows: 'raised', mouth: 'grin' } };
 
 // ---- tracks: bean, dottie, mayor (the camera aims at them by name). Snap keys jump them between places at the cuts.
-const S = (t, at, face, o = {}) => ({ t, at, face, snap: true, hide: false, ...o });
+const S = (t, at, face, o = {}) => ({ t, at, face, snap: true, hide: false, turn: 0.01, blend: 0.05, ...o });
 export const scene = {
   tracks: {
     bean: [
@@ -142,12 +144,12 @@ export const scene = {
       { t: 'w:ran:waved+0.2', at: [-0.55, -17.0], pose: P.wave, expr: H.grin, look: 'mayor' },
       { t: 'b:forme', pose: P.rest },
       { t: 'b:welcome', pose: P.cheer, expr: H.grin },
-      S('b:friends', [PARK_H[0] + 1.6, PARK_H[1] - 3.4], 190, { pose: P.wave, expr: H.grin, look: [PARK_H[0], 2.5, PARK_H[1]] }),
+      S('b:friends', [PARK_H[0] + 0.9, PARK_H[1] - 3.6], 190, { pose: P.wave, expr: H.grin, look: [PARK_H[0], 2.5, PARK_H[1]] }),
       { t: 'b:echo', look: null, face: 180, pose: P.rest, expr: H.happy },
       { t: 'w:echo:mayor', look: 'mayor', pose: P.cheer, expr: H.idea },
     ],
     dottie: [
-      { t: 0, at: [-30, 21], hide: true },
+      { t: 0, at: [-30, 21], face: 200, hide: true },
       S('b:dottie', [HOUSE_X + 0.05, HZ + 0.1], 200, { look: [TABLE[0], 0.55, TABLE[1]], pose: P.rest, expr: H.happy }),
       { t: 'b:wish', look: [TABLE[0], 0.55, TABLE[1]], pose: { armL: [40, -14, 0], elbowL: 35, armR: [40, -14, 0], elbowR: 35, torso: [14, 0, 0] }, expr: { eyes: 'happy', brows: 'raised', mouth: 'smile', blush: 0.6 } },
       { t: 'b:cute', pose: { armL: [45, -14, 0], elbowL: 30, armR: [45, -14, 0], elbowR: 30, torso: [26, 0, 0] }, expr: { eyes: 'happy', brows: 'raised', mouth: 'grin', blush: 0.8 } },
@@ -166,12 +168,12 @@ export const scene = {
       { t: 'e:pets', hide: true },
       S('b:ran', [-0.3, -14.3], 160, { pose: P.give, expr: H.happy, look: null }),
       { t: 'w:ran:card+0.05', at: [1.45, -17.4], gait: 'run', leave: 'w:ran:we-0.15', face: 'mayor', look: 'mayor', pose: P.give, expr: H.grin },
-      { t: 'w:ran:hug+0.2', pose: P.rest },
+      { t: 'w:ran:hug+0.35', at: [2.1, -16.95], speed: 1.2, face: 'mayor', look: 'mayor', pose: P.rest },
       { t: 'w:ran:waved+0.2', pose: P.wave },
       { t: 'b:forme', pose: P.rest },
-      { t: 'b:goodboy', at: [-1.0, -16.2], speed: 0.9, face: 'mayor', look: 'mayor' },
+      { t: 'w:sizes:twenty+0.5', at: [0.85, -15.65], leave: 'w:sizes:two+0.1', speed: 1.4, face: 'mayor', look: 'mayor', expr: H.shock },
       { t: 'b:welcome', pose: P.cheer, expr: H.grin },
-      S('b:friends', [PARK_H[0] + 2.4, PARK_H[1] - 3.0], 170, { pose: P.cheer, expr: H.grin, look: [PARK_D[0], 2, PARK_D[1]] }),
+      S('b:friends', [PARK_H[0] + 1.7, PARK_H[1] - 3.0], 175, { pose: P.cheer, expr: H.grin, look: [PARK_D[0], 2, PARK_D[1]] }),
       { t: 'b:echo', look: null, face: 180, pose: P.rest, expr: H.happy },
       { t: 'w:echo:mayor', look: 'mayor', pose: P.cheer, expr: H.idea },
     ],
@@ -184,7 +186,7 @@ export const scene = {
       { t: 'w:drive:waved-0.25', pose: { ...P.sit, ...P.wave }, expr: H.happy },
       { t: 'w:drive:nobody', pose: { ...P.sit, ...P.rest }, expr: { eyes: 'half', brows: 'worried', mouth: 'flat' } },
       S('b:ban', [HOUSE_X - 0.6, -0.15], 170, { y: 0, pose: P.talkHand, expr: H.shock, look: [HOUSE_X + 0.2, 5.5, 7.7] }),
-      { t: 'w:ban:thats', pose: P.hips, expr: H.angry },
+      { t: 'w:ban:thats', pose: P.hips, expr: H.angry, look: null, face: 175 },
       { t: 'w:ban:five', pose: P.point, expr: { eyes: 'angry', brows: 'angry', mouth: 'scream' } },
       { t: 'e:ban', hide: true },
       S('b:rehook', STEPS, 10, { pose: P.rest, expr: H.half, look: null }),
@@ -200,62 +202,64 @@ export const scene = {
       { t: 'w:ran:hug', look: 'bean', pose: { armL: [25, 55, 0], elbowL: 20, armR: [25, 55, 0], elbowR: 20 }, expr: H.shock },
       { t: 'w:ran:waved', look: [-1, 1.3, -14], expr: { eyes: 'wide', brows: 'raised', mouth: 'o' } },
       { t: 'b:forme', pose: { armL: [-6, 20, 0], elbowL: 25, armR: [60, -10, 0], elbowR: 80, head: [4, 0, 8] }, expr: { eyes: 'wide', brows: 'worried', mouth: 'o', blush: 0.5 } },
-      { t: 'b:patted+0.4', look: [MDOG[0], 0.1, MDOG[1]], face: 40, pose: { armL: [-6, 20, 0], elbowL: 25, armR: [50, 20, 0], elbowR: 20, torso: [40, 0, 0], kneeL: 50, kneeR: 50 }, blend: 0.7, expr: H.happy },
-      { t: 'b:goodboy', pose: t => ({ armL: [-6, 20, 0], elbowL: 25, armR: [48 + 8 * sin(t.t * 9), 20, 0], elbowR: 20, torso: [40, 0, 0], kneeL: 50, kneeR: 50 }), expr: { eyes: 'happy', brows: 'raised', mouth: 'smile', blush: 0.4 } },
-      { t: 'w:sizes:two', pose: { armL: [-6, 20, 0], elbowL: 25, armR: [30, 20, 0], elbowR: 20, torso: [-6, 0, 0] }, expr: H.shock, look: [MDOG[0], 0.6, MDOG[1]] },
+      { t: 'w:patted:patted-0.35', at: [MDOG[0] - 0.55, MDOG[1] + 0.02], leave: 'b:patted+0.1', speed: 0.9, face: 90, look: null, pose: P.rest, expr: { eyes: 'wide', brows: 'raised', mouth: 'smile' } },
+      { t: 'w:patted:patted-0.3', pose: { armL: [62, -18, 0], elbowL: 85, armR: [-6, 20, 0], elbowR: 25, torso: [10, 0, 0], head: [12, 0, 0] }, blend: 0.5, expr: H.happy },
+      { t: 'b:goodboy', pose: t => ({ armL: [62, -18, 0], elbowL: 85, armR: [58 + 9 * sin(t.t * 9), -22, 0], elbowR: 95, torso: [10, 0, 0], head: [12, 0, 0] }), expr: { eyes: 'happy', brows: 'raised', mouth: 'smile', blush: 0.4 } },
+      { t: 'w:sizes:two', y: 0, pose: { armL: [-6, 20, 0], elbowL: 25, armR: [30, 20, 0], elbowR: 20, torso: [-6, 0, 0] }, expr: H.shock, look: [MDOG[0], 0.6, MDOG[1]] },
       { t: 'w:sizes:twenty', at: [-0.55, -18.0], speed: 2.2, face: 60, look: [MDOG[0] + 0.6, 1.5, MDOG[1]], expr: { eyes: 'shock', brows: 'raised', mouth: 'scream' } },
       { t: 'b:welcome', face: 10, look: null, pose: P.cheer, expr: H.grin },
-      S('b:friends', [PARK_H[0] + 3.2, PARK_H[1] - 3.9], 180, { pose: P.wave, expr: H.grin, look: null }),
+      S('b:friends', [PARK_H[0] + 2.6, PARK_H[1] - 3.9], 180, { pose: P.waveOut, expr: H.grin, look: null }),
       { t: 'w:echo:mayor', pose: P.cheer, expr: H.idea },
     ],
   },
 
   camera: [
     // L01 Main Street by the bakery: a kid pats a dog, the dog GROWS
-    cam.seg('rule', 0, 'b:pool', cam.take(cam.F([9.9, 0.85, -1.3], [9.9, 0.55, -3.95], { fov: 50 }), [
-      { move: 'pull', to: cam.F([10.1, 1.15, -0.2], [10.05, 0.75, -3.9], { fov: 54 }), at: 'w:rule:grows-0.1', dur: 1.8, ease: 'out' },
+    cam.seg('rule', 0, 'b:pool', cam.take(cam.F([11.3, 0.95, -1.75], [10.0, 0.65, -4.1], { fov: 50 }), [
+      { move: 'pull', to: cam.F([11.75, 1.3, -0.9], [10.0, 0.85, -4.1], { fov: 54 }), at: 'w:rule:grows-0.1', dur: 1.8, ease: 'out' },
     ])),
     // L02 the park: the goldfish lives in the swimming pool
-    cam.seg('pool', 'b:pool', 'b:vet', cam.take(cam.F([35.6, 1.75, 4.4], [36.2, 0.5, 8.7], { fov: 50 }), [
-      { move: 'pull', to: cam.F([35.4, 2.3, 3.4], [36.2, 0.4, 9.0], { fov: 56 }), at: 'w:pool:now-0.2', dur: 1.3, ease: 'out' },
+    cam.seg('pool', 'b:pool', 'b:vet', cam.take(cam.F([POOL[0] + 0.5, 1.45, POOL[1] + 2.6], [POOL[0] + 0.1, 0.8, POOL[1] - 1.2], { fov: 50 }), [
+      { move: 'pull', to: cam.F([POOL[0] + 0.8, 2.0, POOL[1] + 3.6], [POOL[0] + 0.1, 0.55, POOL[1] - 0.6], { fov: 56 }), at: 'w:pool:now-0.2', dur: 1.3, ease: 'out' },
     ])),
     // L03 the square: the vet on a ladder, checking a giant cat's teeth
     cam.seg('vet', 'b:vet', 'b:sock', cam.take(cam.F([-2.3, 1.1, -6.5], [-3.6, 1.15, -10.6], { fov: 52 }), [
       { move: 'crane', to: cam.F([-2.45, 0.65, -6.9], [-3.5, 1.65, -10.6], { fov: 58 }), at: 'w:vet:so-0.1', dur: 1.5, ease: 'io' },
     ])),
     // L04 the town-hall steps: the mayor's dog, the size of a sock
-    cam.seg('steps', 'b:sock', 'b:shop', cam.take(cam.F([1.6, 1.25, -14.6], [0.55, 0.9, -17.8], { fov: 48 }), [
-      { move: 'push', to: cam.F([1.25, 0.35, -16.5], [0.95, 0.1, -17.9], { fov: 42 }), at: 'w:sock:the-0.1', dur: 1.1, ease: 'io' },
+    cam.seg('steps', 'b:sock', 'b:shop', cam.take(cam.F([1.9, 1.25, -14.4], [0.95, 0.9, -17.8], { fov: 48 }), [
+      { move: 'push', to: cam.F([MDOG[0] + 0.3, 0.35, MDOG[1] + 1.4], [MDOG[0], 0.1, MDOG[1]], { fov: 42 }), at: 'w:sock:the-0.1', dur: 1.1, ease: 'io' },
     ])),
     // L05 the pet shop (Pickle's interior): Bean behind the counter, on a crate
     cam.seg('shop', 'b:shop', 'w:shop:grandpa-0.08', cam.take(cam.F([-9.75, 1.3, -6.7], { on: 'bean', up: -0.1 }, { fov: 44 }), [
-      { move: 'push', to: cam.F([-9.95, 1.28, -7.4], { on: 'bean', up: -0.08 }, { fov: 40 }), at: 'w:shop:know-0.1', dur: 2.0, ease: 'io' },
+      { move: 'push', to: cam.F([-9.95, 1.28, -7.4], { on: 'bean', up: -0.08 }, { fov: 40 }), at: 'w:shop:know-0.1', dur: 1.4, ease: 'io' },
+      { move: 'pan', to: cam.F([-9.95, 1.28, -7.4], [PARROT[0], 1.38, PARROT[1]], { fov: 40 }), at: 'w:shop:parrot-0.25', dur: 0.55, ease: 'io' },
     ])),
     // L05b Grandpa Joe rides his size-twelve turtle down Main Street
     cam.seg('turtle', 'w:shop:grandpa-0.08', 'b:never', cam.take(cam.F([-3.6, 1.0, 3.4], [-4.4, 0.9, -0.9], { fov: 50 }), [
       { move: 'pan', to: cam.F([-3.6, 1.0, 3.4], [-1.9, 0.9, -0.9], { fov: 50 }), at: 'w:shop:turtle', end: 'b:never', ease: 'io' },
     ])),
     // L06 back in the shop: the mayor's treat jar, never opened
-    cam.seg('shop', 'b:never', 'b:dottie', cam.take(cam.F([-10.2, 1.4, -7.2], [-10.5, 1.15, -9.1], { fov: 46 }), [
+    cam.seg('shop', 'b:never', 'b:dottie', cam.take(cam.F([-10.05, 1.5, -6.95], [-10.5, 1.3, -9.2], { fov: 50 }), [
       { move: 'push', to: cam.F([-10.6, 1.3, -7.85], [-10.85, 1.12, -8.72], { fov: 40, focus: JAR }), at: 'w:never:mayors-0.5', dur: 1.0, ease: 'io' },
     ])),
     // L07-L10 Dottie's house: Nugget in a teacup, then the growth montage (the camera backs off every time he grows)
     cam.seg('house', 'b:dottie', 'b:friday', cam.take(cam.F([HOUSE_X + 0.1, 0.95, HZ - 2.9], [HOUSE_X + 0.05, 0.62, HZ], { fov: 50 }), [
       { move: 'push', to: cam.F([TABLE[0] - 0.05, 0.78, TABLE[1] - 0.85], [TABLE[0], 0.52, TABLE[1]], { fov: 40, focus: [TABLE[0], 0.52, TABLE[1]] }), at: 'w:dottie:size-0.1', dur: 1.05, ease: 'io' },
-      { move: 'handover', to: cam.F([HOUSE_X + 0.35, 0.95, HZ - 1.75], { on: 'dottie', up: -0.25, side: 0.15 }, { fov: 46 }), at: 'b:wish', dur: 1.2 },
-      { move: 'push', to: cam.F([HOUSE_X + 0.45, 0.85, HZ - 1.2], [TABLE[0] - 0.15, 0.62, TABLE[1]], { fov: 42 }), at: 'b:cute', dur: 1.6, ease: 'io' },
-      { move: 'pull', to: cam.F([HOUSE_X + 0.4, 0.95, HZ - 2.0], [TABLE[0], 0.6, TABLE[1]], { fov: 46 }), at: 'w:grow:two-0.05', dur: 0.7, ease: 'out' },
-      { move: 'pull', to: cam.F([HOUSE_X + 0.4, 1.05, HZ - 2.9], [TABLE[0] + 0.2, 0.55, TABLE[1]], { fov: 50 }), at: 'w:grow:seven-0.1', dur: 0.8, ease: 'out' },
-      { move: 'pull', to: cam.F([HOUSE_X + 0.6, 1.35, HZ - 4.6], [TABLE[0] + 0.5, 0.8, TABLE[1] + 0.2], { fov: 58 }), at: 'w:grow:fifteen-0.1', dur: 0.65, ease: 'out' },
+      { move: 'handover', to: cam.F([HOUSE_X + 0.3, 1.12, HZ - 2.55], [HOUSE_X + 0.3, 0.98, HZ], { fov: 50 }), at: 'b:wish', dur: 1.2 },
+      { move: 'push', to: cam.F([HOUSE_X + 0.3, 1.02, HZ - 2.0], [HOUSE_X + 0.3, 0.86, HZ], { fov: 46 }), at: 'b:cute', dur: 1.6, ease: 'io' },
+      { move: 'pull', to: cam.F([HOUSE_X + 0.4, 1.08, HZ - 2.45], [HOUSE_X + 0.4, 0.82, HZ], { fov: 50 }), at: 'w:grow:two-0.05', dur: 0.7, ease: 'out' },
+      { move: 'pull', to: cam.F([HOUSE_X + 0.6, 1.2, HZ - 3.3], [HOUSE_X + 0.7, 0.85, HZ + 0.2], { fov: 54 }), at: 'w:grow:seven-0.1', dur: 0.8, ease: 'out' },
+      { move: 'pull', to: cam.F([HOUSE_X + 1.0, 1.55, HZ - 5.2], [HOUSE_X + 1.0, 1.0, HZ + 0.4], { fov: 60 }), at: 'w:grow:fifteen-0.1', dur: 0.65, ease: 'out' },
     ])),
     // L11 By Friday: Nugget sleeps on the roof like a fluffy hat
-    cam.seg('roof', 'b:friday', 'b:drive', cam.take(cam.F([HOUSE_X + 0.6, 1.6, -5.6], [HOUSE_X, 4.6, 6.5], { fov: 60 }), [
-      { move: 'push', to: cam.F([HOUSE_X + 0.5, 1.9, -3.6], [HOUSE_X, 5.2, 6.5], { fov: 58 }), at: 'b:friday+0.2', end: 'b:drive', ease: 'io' },
+    cam.seg('roof', 'b:friday', 'b:drive', cam.take(cam.F([HOUSE_X + 0.6, 1.6, -4.15], [HOUSE_X, 4.8, 6.5], { fov: 60 }), [
+      { move: 'push', to: cam.F([HOUSE_X + 0.5, 1.9, -2.9], [HOUSE_X, 5.3, 6.5], { fov: 58 }), at: 'b:friday+0.2', end: 'b:drive', ease: 'io' },
     ])),
     // L12 the mayor drives by in his convertible and waves; nobody waves back
     cam.seg('drive', 'b:drive', 'b:ban', cam.take(cam.F([HOUSE_X - 2.6, 1.2, -4.0], [HOUSE_X - 6.5, 1.0, -1.15], { fov: 52 }), [
       { move: 'pan', to: cam.F([HOUSE_X - 2.6, 1.2, -4.0], { on: 'mayor', up: -0.25 }, { fov: 52 }), at: 'b:drive+0.05', dur: 0.85, ease: 'io' },
-      { move: 'pan', to: cam.F([HOUSE_X - 2.6, 1.2, -4.0], [HOUSE_X - 0.4, 1.4, -0.4], { fov: 56 }), at: 'w:drive:nobody-0.15', dur: 1.5, ease: 'io' },
+      { move: 'pan', to: cam.F([HOUSE_X - 2.6, 1.2, -4.0], [HOUSE_X - 1.6, 1.15, 3.6], { fov: 56 }), at: 'w:drive:nobody-0.15', dur: 1.5, ease: 'io' },
     ])),
     // L13 he stops and stares at the hamster on the roof: BANNED
     cam.seg('ban', 'b:ban', 'b:cry', cam.take(cam.F([HOUSE_X - 1.6, 1.0, -3.4], [HOUSE_X, 3.4, 4.0], { fov: 64 }), [
@@ -268,7 +272,7 @@ export const scene = {
     ])),
     // L15 [REHOOK] ten years, and the mayor's dog never grew
     cam.seg('steps', 'b:rehook', 'b:hide', cam.take(cam.F([2.3, 1.4, -14.6], [0.55, 0.85, -17.9], { fov: 50 }), [
-      { move: 'push', to: cam.F([1.3, 0.38, -16.5], [0.95, 0.12, -17.9], { fov: 42, focus: [MDOG[0], 0.12, MDOG[1]] }), at: 'w:rehook:not-0.2', dur: 1.8, ease: 'io' },
+      { move: 'push', to: cam.F([MDOG[0] + 0.35, 0.38, MDOG[1] + 1.4], [MDOG[0], 0.12, MDOG[1]], { fov: 42, focus: [MDOG[0], 0.12, MDOG[1]] }), at: 'w:rehook:not-0.2', dur: 1.8, ease: 'io' },
     ])),
     // L16 hiding him behind the town hall: he sticks out on both sides
     cam.seg('hall', 'b:hide', 'b:mean', cam.take(cam.F([0.0, 3.6, -8.0], [0.0, 4.6, -26.0], { fov: 62 }), [
@@ -283,8 +287,8 @@ export const scene = {
     cam.seg('shop', 'w:hit:size-0.12', 'w:hit:socksized-0.12', cam.take(cam.F([-10.0, 1.35, -7.4], [-10.6, 1.3, -10.6], { fov: 46 }), [
       { move: 'push', to: cam.F([-10.1, 1.35, -7.9], [-10.6, 1.3, -10.6], { fov: 42 }), at: 'w:hit:size-0.1', dur: 0.7, ease: 'io' },
     ])),
-    cam.seg('steps', 'w:hit:socksized-0.12', 'w:hit:treats-0.12', cam.take(cam.F([1.4, 0.35, -16.6], [0.95, 0.12, -17.9], { fov: 42 }), [
-      { move: 'push', to: cam.F([1.2, 0.28, -17.0], [0.95, 0.12, -17.9], { fov: 38 }), at: 'w:hit:socksized-0.1', dur: 1.0, ease: 'io' },
+    cam.seg('steps', 'w:hit:socksized-0.12', 'w:hit:treats-0.12', cam.take(cam.F([MDOG[0] + 0.45, 0.35, MDOG[1] + 1.3], [MDOG[0], 0.12, MDOG[1]], { fov: 42 }), [
+      { move: 'push', to: cam.F([MDOG[0] + 0.25, 0.28, MDOG[1] + 0.9], [MDOG[0], 0.12, MDOG[1]], { fov: 38 }), at: 'w:hit:socksized-0.1', dur: 1.0, ease: 'io' },
     ])),
     cam.seg('shop', 'w:hit:treats-0.12', 'w:hit:nobody-0.12', cam.take(cam.F([-10.55, 1.25, -7.95], [-10.85, 1.12, -8.72], { fov: 40, focus: JAR }), [
       { move: 'push', to: cam.F([-10.65, 1.2, -8.2], [-10.85, 1.12, -8.72], { fov: 36, focus: JAR }), at: 'w:hit:treats-0.1', dur: 1.0, ease: 'io' },
@@ -306,8 +310,8 @@ export const scene = {
       { move: 'push', to: cam.F([2.1, 1.25, -14.9], [0.25, 1.0, -17.4], { fov: 46 }), at: 'w:ran:card-0.2', dur: 0.85, ease: 'io' },
       { move: 'pull', to: cam.F([3.2, 2.6, -10.6], [-0.4, 1.0, -16.0], { fov: 62 }), at: 'w:ran:whole-0.1', dur: 1.05, ease: 'out' },
       { move: 'handover', to: cam.F([1.35, 1.35, -15.6], { on: 'mayor', up: -0.12 }, { fov: 40 }), at: 'b:forme-0.05', dur: 0.9 },
-      { move: 'handover', to: cam.F([2.2, 0.8, -16.0], [0.75, 0.45, -17.8], { fov: 48 }), at: 'w:patted:he#2-0.2', dur: 1.0 },
-      { move: 'pull', to: cam.F([3.4, 1.7, -13.4], [1.3, 1.2, -17.9], { fov: 58 }), at: 'w:sizes:two', end: 'w:sizes:twenty+0.2', ease: 'out' },
+      { move: 'handover', to: cam.F([MDOG[0] + 0.75, 1.3, MDOG[1] + 2.0], [MDOG[0] - 0.3, 1.08, MDOG[1]], { fov: 44 }), at: 'w:patted:he#2-0.7', dur: 1.5 },
+      { move: 'pull', to: cam.F([3.9, 1.8, -13.1], [1.9, 1.2, -17.9], { fov: 58 }), at: 'w:sizes:two', end: 'w:sizes:twenty+0.2', ease: 'out' },
       { move: 'crane', to: cam.F([2.9, 3.3, -9.8], [0.9, 1.4, -17.2], { fov: 62 }), at: 'b:welcome+0.35', dur: 1.6, ease: 'io' },
     ])),
     // L27-L28 the park: Nugget and the mayor's dog, best friends; the mayor grows too
@@ -399,11 +403,31 @@ export function setup(s) {
   prim(s, 'cyl', [0.095, 0.095, 0.04], { color: '#e0554f', rough: 0.5, parent: s.jar, pos: [0, 0.22, 0] });
   for (let i = 0; i < 4; i++) prim(s, 'box', [0.09, 0.025, 0.03], { color: '#f3d9a8', rough: 0.8, parent: s.jar, pos: [(i % 2 - 0.5) * 0.06, 0.04 + i * 0.03, (i - 1.5) * 0.02], rot: [0, i, 0] });
   prim(s, 'box', [0.11, 0.06, 0.005], { color: '#ffffff', rough: 0.7, parent: s.jar, pos: [0, 0.11, 0.092] });                 // label
-  prim(s, 'box', [0.05, 0.015, 0.006], { color: '#2b2b2b', rough: 0.7, parent: s.jar, pos: [0, 0.115, 0.096] });               // "MAYOR"
+  { const lb = s.label(s.jar, ["MAYOR'S", 'DOG'], { w: 0.105, h: 0.058, bg: '#ffffff', color: '#c0392b', font: 'bold 150px "DejaVu Sans", sans-serif' }); lb.position.set(0, 0.11, 0.0965); }
+  { const lb = s.label(s.jar, ['0 SOLD'], { w: 0.14, h: 0.04, bg: '#fff3b0', color: '#2b2b2b', font: 'bold 150px "DejaVu Sans", sans-serif' }); lb.position.set(0, 0.035, 0.2); lb.rotation.x = -0.5; }
   for (let i = 0; i < 5; i++) prim(s, 'sphere', [0.004], { color: '#9a9a9a', rough: 1, parent: s.jar, pos: [-0.07 + i * 0.035, 0.245, 0.03 * (i % 2)] });   // dust
   s.chart = group(s, [-10.6, 1.3, -10.68]);                                                                                          // size chart: 1..12 bars
   prim(s, 'box', [1.5, 0.9, 0.02], { color: '#fff7e6', rough: 0.8, parent: s.chart });
+  { const lb = s.label(s.chart, ['PET SIZES'], { w: 1.2, h: 0.16, color: '#5a3a1a', font: 'bold 130px "DejaVu Sans", sans-serif' }); lb.position.set(0, 0.34, 0.013); }
+  { const lb = s.label(s.chart, [''], { w: 1.5, h: 0.08, color: '#5a3a1a', draw: (c, cv) => { c.font = 'bold 60px "DejaVu Sans", sans-serif'; ['1', '2', '4', '7', '12', '15', '30', '41'].forEach((t, i) => c.fillText(t, cv.width * (0.5 + (-0.6 + i * 0.17) / 1.5), cv.height / 2 + 4)); } }); lb.position.set(0, -0.42, 0.013); }
   for (let i = 0; i < 8; i++) prim(s, 'box', [0.12, 0.08 + i * 0.085, 0.02], { color: ['#e0554f', '#f2b134', '#7cc36a', '#3d7ea6', '#a8516e', '#e58fa8', '#2e6f68', '#6b4fb0'][i], rough: 0.7, parent: s.chart, pos: [-0.6 + i * 0.17, -0.38 + (0.08 + i * 0.085) / 2, 0.015] });
+  s.parrot = group(s, [PARROT[0], 1.08, PARROT[1]]);
+  prim(s, 'cyl', [0.015, 0.015, 0.32], { color: '#8a5a32', rough: 0.8, parent: s.parrot, pos: [0, 0.16, 0] });
+  prim(s, 'cyl', [0.012, 0.012, 0.3], { color: '#8a5a32', rough: 0.8, parent: s.parrot, pos: [0, 0.32, 0], rot: [0, 0, PI / 2] });
+  prim(s, 'cyl', [0.09, 0.09, 0.02], { color: '#6b4428', rough: 0.8, parent: s.parrot, pos: [0, 0.01, 0] });
+  s.pBody = group(s, [0, 0.33, 0]); s.parrot.add(s.pBody);
+  { const B = s.pBody, add = (k, d, c, pos, rot = [0, 0, 0], sc = null) => { const m = prim(s, k, d, { color: c, rough: 0.55, parent: B, pos, rot }); if (sc) { m.scale.set(...sc); s.rest.get(m).s.set(...sc); } return m; };
+    add('sphere', [0.1], '#e0302a', [0, 0.11, 0], [0, 0, 0], [1, 1.35, 0.95]);                 // body
+    add('sphere', [0.07], '#f2c14e', [0, 0.06, 0.05], [0, 0, 0], [1, 1.2, 0.7]);                // belly
+    s.pHead = group(s, [0, 0.27, 0.01]); B.add(s.pHead);
+    prim(s, 'sphere', [0.075], { color: '#e0302a', rough: 0.55, parent: s.pHead });
+    for (const x of [-1, 1]) { prim(s, 'sphere', [0.024], { color: '#ffffff', rough: 0.3, parent: s.pHead, pos: [x * 0.042, 0.015, 0.055] }); prim(s, 'sphere', [0.012], { color: '#111111', rough: 0.2, parent: s.pHead, pos: [x * 0.046, 0.016, 0.074] }); }
+    prim(s, 'cyl', [0.001, 0.03, 0.07], { color: '#f2b134', rough: 0.4, parent: s.pHead, pos: [0, -0.015, 0.09], rot: [PI / 2 + 0.5, 0, 0] });   // beak
+    prim(s, 'box', [0.02, 0.06, 0.03], { color: '#3d7ea6', rough: 0.6, parent: s.pHead, pos: [0, 0.08, -0.01], rot: [-0.3, 0, 0] });       // crest
+    s.pWings = [-1, 1].map(x => { const w = group(s, [x * 0.085, 0.2, 0]); B.add(w); prim(s, 'box', [0.03, 0.17, 0.12], { color: '#3d7ea6', rough: 0.6, parent: w, pos: [0, -0.085, 0] }); prim(s, 'box', [0.032, 0.06, 0.12], { color: '#7cc36a', rough: 0.6, parent: w, pos: [0, -0.03, 0] }); return w; });
+    add('box', [0.06, 0.22, 0.025], '#3d7ea6', [0, -0.07, -0.08], [-0.35, 0, 0]);             // tail
+    for (const x of [-1, 1]) add('box', [0.03, 0.02, 0.05], '#555555', [x * 0.035, -0.01, 0.01]); }
+  s.parrot.scale.setScalar(1.25); s.rest.get(s.parrot).s.setScalar(1.25);
   s.apron = prim(s, 'box', [0.2, 0.24, 0.02], { color: '#3f8f86', rough: 0.8, parent: s.bean.torso, pos: [0, -0.02, 0.105] });
   // Dottie's house: garden table + teacup, seeds, bubble bath, bouncy castle, party hat
   s.table = group(s, [TABLE[0], 0, TABLE[1]]);
@@ -416,7 +440,7 @@ export function setup(s) {
   s.seed = prim(s, 'sphere', [0.012], { color: '#3a3226', rough: 0.6 }); s.dottie.hold('seed', s.seed, true, 'R'); s.seed.position.set(0, -0.36, 0.04); s.seed.scale.set(1, 1.6, 0.8);
   s.rest.set(s.seed, { p: s.seed.position.clone(), q: s.seed.quaternion.clone(), s: s.seed.scale.clone(), v: true });
   s.bubbles = []; for (let i = 0; i < 16; i++) s.bubbles.push(prim(s, 'sphere', [0.04 + (i % 4) * 0.02], { color: '#f2fbff', rough: 0.05, pos: [0, 0, 0] }));
-  s.castle = group(s, [HOUSE_X - 2.6, 0, HZ + 0.3]);
+  s.castle = group(s, [HOUSE_X + 2.5, 0, HZ + 0.5]);
   prim(s, 'box', [1.8, 0.35, 1.5], { color: '#3d7ea6', rough: 0.6, parent: s.castle, pos: [0, 0.175, 0] });
   for (const [x, z] of [[-0.8, -0.65], [0.8, -0.65], [-0.8, 0.65], [0.8, 0.65]]) { prim(s, 'cyl', [0.17, 0.2, 1.4], { color: '#e0554f', rough: 0.6, parent: s.castle, pos: [x, 0.7, z] }); prim(s, 'cyl', [0.001, 0.22, 0.35], { color: '#f2b134', rough: 0.6, parent: s.castle, pos: [x, 1.57, z] }); }
   for (const z of [-0.7, 0.7]) prim(s, 'box', [1.4, 0.6, 0.15], { color: '#f2b134', rough: 0.6, parent: s.castle, pos: [0, 0.65, z] });
@@ -442,7 +466,7 @@ export function base(s, c) {
   const T = c.T, tm = x => c.tm(x), id = c.id, pl = PLACE[id];
   const on = (a, b) => T >= tm(a) && T < tm(b);
   // everything off by default; each place switches on what it needs
-  for (const o of [s.hm.root, s.fishR, s.turt, s.lib.cat, s.pupN.root, s.car, s.dog, s.balloons, s.pool, s.ladder, s.sock, s.jar, s.chart, s.table, s.cup, s.castle, s.hat, s.tearPud, s.seed, s.apron, s.torch, s.cardD, s.cardM, ...s.bubbles, ...s.tears, ...s.fishBubbles]) o.visible = false;
+  for (const o of [s.parrot, s.hm.root, s.fishR, s.turt, s.lib.cat, s.pupN.root, s.car, s.dog, s.balloons, s.pool, s.ladder, s.sock, s.jar, s.chart, s.table, s.cup, s.castle, s.hat, s.tearPud, s.seed, s.apron, s.torch, s.cardD, s.cardM, ...s.bubbles, ...s.tears, ...s.fishBubbles]) o.visible = false;
   s.pool.visible = s.ladder.visible = false;
   for (const n of ['lee', 'vet', 'joe', ...CROWD]) s[n].group.visible = false;
   s.mayor.group.scale.setScalar(s.mayorS);
@@ -457,10 +481,10 @@ export function base(s, c) {
     const k = grow(T, tm, [[0, 1], ['w:rule:grows-0.05', 1.45], ['w:rule:time#2', 2.0]]);
     s.dog.visible = true; s.dog.position.set(9.6, 0, -3.85); s.dog.rotation.set(0, rad(25), 0); s.dog.scale.setScalar(k);
     if (s.dogTail) s.dogTail.rotation.y = 0.7 * sin(T * 16);
-    const kid = s.kid; kid.group.visible = true; kid.at(10.15, -4.3, -125);
+    const kid = s.kid; kid.group.visible = true; kid.at(10.05, -4.2, -25);
     const pat = (t0) => { const u = T - tm(t0); return u > -0.5 && u < 0.3 ? 1 : 0; };
     const patting = Math.max(pat('w:rule:kind'), pat('w:rule:time#2'), T < 0.6 ? 1 : 0);
-    kid.pose({ armR: [55 + 18 * sin(T * 13) * patting, 10, 0], elbowR: 20, armL: [-6, 20, 0], elbowL: 25, torso: [12, 0, 0], head: [-14, 0, 0] })
+    kid.pose({ armR: [62 + 16 * sin(T * 11) * patting, 8, 0], elbowR: 25, armL: [-6, 20, 0], elbowL: 25, torso: [22 * patting + 6, 0, 0], head: [-16, 0, 0], kneeL: 25 * patting, kneeR: 25 * patting })
       .expr(T > tm('w:rule:grows') ? { eyes: 'wide', brows: 'raised', mouth: 'o' } : { eyes: 'happy', brows: 'raised', mouth: 'smile' });
     life.stroll(s.jogger, T, [[2, -4.3], [20, -4.3]], { speed: 2.2, offset: 0.4 }); s.jogger.group.visible = true;
     s.florist.group.visible = true; s.florist.at(12.4, -4.4, -120); life.idle(s.florist, T, { look: [9.6, 0.5, -3.75], attention: 0.9 });
@@ -494,12 +518,27 @@ export function base(s, c) {
     const ham = id === 'sizes' || id === 'welcome';
     const sat0 = pl === 'square' && T < tm('w:patted:patted') ? 1 : 0;
     const pet = on('w:patted:patted-0.2', 'w:sizes:two');
-    animPup(s.pupN, T, { at: [MDOG[0] + (dogK - 0.3) * 0.55, 0, MDOG[1] - (dogK - 0.3) * 0.2], f: dogK > 1.5 ? -30 : -15, k: dogK, sit: pet ? 0.3 : sat0 ? 0.6 : 0.85, wag: pet || ham ? 2.2 : 0.15, tongue: pet || ham ? 1 : 0,
+    let dAt = [MDOG[0] + (dogK - 0.3) * 0.55, 0, MDOG[1] - (dogK - 0.3) * 0.2], dF = dogK > 1.5 ? -30 : -15;
+    const up0 = tm('w:patted:patted-0.05'), dn0 = tm('w:sizes:two-0.4'), dn1 = tm('w:sizes:two-0.05');
+    if (T > up0 - 0.3 && T < dn1) {
+      s.scene.updateMatrixWorld(true); const hv = s.mayor.group.getObjectByName('LeftHand').getWorldPosition(new s.THREE.Vector3());
+      const inArm = [hv.x + 0.02, hv.y + 0.035, hv.z + 0.01];
+      const u = T < up0 ? easeInOut((T - (up0 - 0.3)) / 0.3) : T > dn0 ? 1 - easeInOut((T - dn0) / (dn1 - dn0)) : 1;
+      dAt = [lerp(dAt[0], inArm[0], u), lerp(0, inArm[1], u) + (T > dn0 ? 0.12 * sin(PI * (T - dn0) / (dn1 - dn0)) : 0), lerp(dAt[2], inArm[2], u)]; dF = lerp(dF, 180, u);
+    }
+    animPup(s.pupN, T, { at: dAt, f: dF, k: dogK, sit: pet ? 0.3 : sat0 ? 0.6 : 0.85, wag: pet || ham ? 2.2 : 0.15, tongue: pet || ham ? 1 : 0,
       ears: pet || ham ? 0.9 : 0, excite: pet || ham ? 1 : 0, pitch: pet ? 18 : -8, yaw: pet ? 25 : 0, tilt: pet ? 12 : 0, bark: ham ? Math.max(0, sin(T * 9)) * 0.7 : 0, seed: 4 });
   }
   // ---------------- the pet shop
   if (pl === 'shop' || (id === 'hit' && (on('w:hit:size-0.12', 'w:hit:socksized-0.12') || on('w:hit:treats-0.12', 'w:hit:nobody-0.12')))) {
     s.apron.visible = pl === 'shop';
+  }
+  if (pl === 'shop' || id === 'hit') {                            // the Parkers' parrot (size FOUR) on its perch, bobbing; flaps on "FOUR"
+    s.parrot.visible = true;
+    const fl = id === 'shop' && on('w:shop:four-0.15', 'w:shop:four+0.7') ? 1 : 0;
+    s.pBody.position.y = 0.33 + 0.012 * abs(sin(T * 4)) + fl * 0.04 * abs(sin(T * 22));
+    s.pHead.rotation.set(0.25 * sin(T * 2.6) * (1 - fl), 0.5 * sin(T * 0.9), 0.2 * sin(T * 3.3));
+    s.pWings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * (0.1 + fl * (0.6 + 0.5 * sin(T * 26))); });
   }
   if (on('w:hit:nobody-0.12', 'e:kind')) {
     [['baker', [[-6, -14.6], [6, -14.2]], 0.9, 0], ['teen', [[5.5, -15.6], [-6, -15.2]], 1.0, 0.3], ['jogger', [[-6.5, -13.6], [7, -13.4]], 2.0, 0.6]].forEach(([n, path, sp, off]) => {
@@ -526,7 +565,7 @@ export function base(s, c) {
     s.seed.visible = on('w:grow:seed-0.2', 'w:grow:seed+0.15');
     if (T > tm('w:grow:bath-0.25') && T < tm('w:grow:party')) s.bubbles.forEach((b, i) => { b.visible = true; const a = i * 2.4 + T * 0.7, r = 0.2 + (i % 5) * 0.08;
       b.position.set(hx + 0.15 + abs(cos(a)) * r, (onTable ? 0.47 : 0) + 0.05 + (i % 4) * 0.08 + 0.03 * sin(T * 3 + i), hz + sin(a) * r * 0.7); });
-    if (T > tm('w:grow:party-0.1')) { s.castle.visible = true; s.balloons.visible = true; s.balloons.position.set(HOUSE_X - 1.5, 0, HZ + 0.6); s.balloons.scale.setScalar(1.4); s.balloons.rotation.y = 0.2 * sin(T * 1.3); s.hat.visible = true; }
+    if (T > tm('w:grow:party-0.1')) { s.castle.visible = true; s.balloons.visible = true; s.balloons.position.set(HOUSE_X + 1.35, 0, HZ + 0.9); s.balloons.scale.setScalar(1.4); s.balloons.rotation.y = 0.2 * sin(T * 1.3); s.hat.visible = true; }
   }
   // ---------------- L11 By Friday: asleep on the roof
   if (id === 'friday' || id === 'drive' || id === 'ban') {
@@ -541,8 +580,9 @@ export function base(s, c) {
     for (const w of s.carWheels) w.rotation.x = (id === 'drive' ? x : HOUSE_X + 1.6) / 0.28;
     // townspeople on the far sidewalk who turn away when he waves
     const wv = T > tm('w:drive:nobody-0.3') || id === 'ban';
-    [['baker', -2.2, -4.0], ['teen', -0.9, -4.2], ['postie', 1.2, -3.9]].forEach(([n, x0, z0], i) => {
-      const ch = s[n]; ch.group.visible = true; ch.at(HOUSE_X + x0, z0, wv ? 180 + i * 10 : 10 - i * 20); life.idle(ch, T, { mood: wv ? 'bored' : 'calm' });
+    [['baker', -3.6, 4.0], ['teen', -2.0, 4.25], ['postie', -0.9, 3.9]].forEach(([n, x0, z0], i) => {
+      const ch = s[n]; ch.group.visible = true; ch.at(HOUSE_X + x0, z0, wv ? i * 20 - 20 : 180 - i * 15); life.idle(ch, T, { mood: wv ? 'bored' : 'calm' });
+      if (wv) ch.pose({ armL: [-20, 30, 0], elbowL: 100, armR: [-20, 30, 0], elbowR: 100, head: [-6, 0, 0] });
       if (!wv) life.lookAt(ch, [g.x, 1.2, -1.15], 1);
     });
   }
@@ -586,7 +626,7 @@ export function base(s, c) {
     hamster(s.hm, T, { at: [PARK_H[0], 0, PARK_H[1]], f: 160, k: hk, happy: 1, look: [20, 0] });
     animPup(s.pupN, T, { at: [PARK_D[0], 0, PARK_D[1]], f: -150, k: dk, sit: 0.8, wag: 2, tongue: 1, ears: 0.8, excite: 1, yaw: -20, seed: 4 });
     const mk = grow(T, tm, [[0, 1], ['w:echo:mayor-0.05', 1.35]]); s.mayor.group.scale.setScalar(s.mayorS * mk);
-    [['kid2', PARK_H[0] - 0.4, PARK_H[1] - 3.4], ['kid3', PARK_H[0] + 4.6, PARK_H[1] - 3.2], ['florist', PARK_H[0] + 5.6, PARK_H[1] - 2.2], ['jogger', PARK_H[0] - 1.6, PARK_H[1] - 2.0]].forEach(([n, x, z], i) => {
+    [['kid2', PARK_H[0] - 0.5, PARK_H[1] - 3.4], ['kid3', PARK_H[0] + 5.6, PARK_H[1] - 4.2], ['florist', PARK_H[0] + 6.2, PARK_H[1] - 2.6], ['jogger', PARK_H[0] - 1.6, PARK_H[1] - 2.0]].forEach(([n, x, z], i) => {
       const ch = s[n]; ch.group.visible = true; ch.at(x, z, i % 2 ? 160 : 200); life.idle(ch, T + i * 3, { look: [PARK_H[0] + 2, 2.5, PARK_H[1]], attention: 0.8, mood: 'happy' });
       if (T > tm('w:echo:mayor')) ch.pose(P.cheer).expr(H.grin); });
   }
