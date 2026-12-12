@@ -1,0 +1,261 @@
+{
+ "id": "kg",
+ "title": "Kindness Grows 🐹",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "ending": "echo + on-screen Follow for more!",
+ "style_note": "Narrated-run test 3/3 (Mads 12 Dec 2026: narrated, faster speech, longer; topics from the 100-video study). ~120-135 s, ~4 words/s from a [fast-paced] ElevenLabs read with no gaps; twist lines slower. Bean narrates in first person (deliberate exception to the external-narrator rule for this test). Shape: rule+consequence in line 1, 3 gags, narrator skill (pet-shop counter, knows every pet's size), Dottie's one wish, win from the rule's exact wording, 3-clue re-read, last line echoes line 1. Many cheap town sets. VOICES: narrator lines are eleven_multilingual_v2 at voice speed 1.2 (twist lines L18/L19/L28 at 1.0-1.05) because v4 has no speed setting; Dottie and the mayor are eleven_v4 with tags. Pauses inside each take are closed by tools/tighten-voices.py (no time-stretch).",
+ "characters": {
+  "bean": {
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "pitch_semitones": 3.5
+  },
+  "dottie": {
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "pitch_semitones": 3.0
+  },
+  "mayor": {
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "voice_name": "Callum",
+   "pitch_semitones": 0
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] [excited] in this town, every time you are kind to your pet, it grows. one whole size. every single time.",
+   "caption": "In this town, every time you're KIND to your pet, it GROWS. One whole size. Every single time.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L02",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] mrs. lee kissed her goldfish goodnight for a year. now it lives in the swimming pool.",
+   "caption": "Mrs. Lee kissed her goldfish goodnight for a year. Now it lives in the SWIMMING POOL.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L03",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] the vet gives every cat a treat. so now she checks their teeth from a ladder.",
+   "caption": "The vet gives every cat a treat. So now she checks their teeth from a LADDER.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L04",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] and the mayor's dog? ten years old. the size of a sock.",
+   "caption": "And the mayor's dog? Ten years old. The size of a SOCK.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L05",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] [excited] me? i work the counter at the pet shop. i know every pet in town by size. the parkers' parrot? size four. grandpa joe's turtle? size twelve. it drives him to bingo.",
+   "caption": "Me? I work the counter at the PET SHOP. I know every pet in town by SIZE. The Parkers' parrot? Size FOUR. Grandpa Joe's turtle? Size TWELVE. It drives him to BINGO.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L06",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] the only pet in town i have never sold a single treat to... is the mayor's.",
+   "caption": "The only pet in town I've NEVER sold a single treat to… is the mayor's.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L07",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] then there's my big sister dottie, and her hamster, nugget. size one. he fits in a teacup.",
+   "caption": "Then there's my big sister Dottie, and her hamster, Nugget. Size ONE. He fits in a teacup.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L08",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] dottie has one wish: keep nugget forever. problem is, she can't stop being nice to him.",
+   "caption": "Dottie has ONE wish: keep Nugget forever. Problem is, she can't stop being NICE to him.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L09",
+   "speaker": "dottie",
+   "tts": "[high voice] [baby talk] who's my little nugget? you are! yes you are!",
+   "caption": "Who's my little Nugget? YOU are! Yes you are!"
+  },
+  {
+   "id": "L10",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] size two. a sunflower seed: size four. a bubble bath: size seven. a birthday party with a bouncy castle: size fifteen.",
+   "caption": "Size TWO. A sunflower seed: size FOUR. A bubble bath: size SEVEN. A birthday party with a bouncy castle: size FIFTEEN.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L11",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] by friday, nugget was bigger than our house. he slept on the roof, like a fluffy hat.",
+   "caption": "By Friday, Nugget was BIGGER than our house. He slept on the roof, like a fluffy hat.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L12",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] that's when the mayor drove by. he waved. nobody waved back. nobody ever does.",
+   "caption": "That's when the MAYOR drove by. He waved. Nobody waved back. Nobody ever does.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L13",
+   "speaker": "mayor",
+   "tts": "[shouting] [outraged] a hamster the size of a house?! that's it! by five o'clock, giant pets are banned!",
+   "caption": "A hamster the size of a HOUSE?! That's it! By five o'clock, giant pets are BANNED!"
+  },
+  {
+   "id": "L14",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] banned means nugget has to leave town. dottie cried. nugget cried. every tear was a bucket.",
+   "caption": "Banned means Nugget has to LEAVE town. Dottie cried. Nugget cried. Every tear was a BUCKET.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L15",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] [intrigued] but get this. in ten years, the mayor's dog has never grown. not one size. in this town, that's impossible.",
+   "caption": "But get this. In TEN years, the mayor's dog has never grown. Not ONE size. In this town, that's IMPOSSIBLE.",
+   "note": "[REHOOK] the mayor's dog never grew: impossible in this town",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L16",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] we tried hiding him behind town hall. his bottom stuck out on both sides.",
+   "caption": "We tried HIDING him behind town hall. His bottom stuck out on BOTH sides.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L17",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] so i tried being mean to him. i called him a sausage. he loved it. size thirty.",
+   "caption": "So I tried being MEAN to him. I called him a sausage. He LOVED it. Size THIRTY.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L18",
+   "speaker": "bean",
+   "tts": "[storytelling] [slowly] [realizing] then it hit me. i know every pet by size. the sock-sized dog. no treats, ever. nobody waving back.",
+   "caption": "Then it hit me. I know every pet by SIZE. The sock-sized dog. No treats, ever. Nobody waving back.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.0,
+   "keep_pauses": true
+  },
+  {
+   "id": "L19",
+   "speaker": "bean",
+   "tts": "[storytelling] [softly] the mayor wasn't mean. nobody had ever been kind to him. so he never learned how.",
+   "caption": "The mayor wasn't MEAN. Nobody had ever been KIND to him. So he never learned how.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.0,
+   "keep_pauses": true
+  },
+  {
+   "id": "L20",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] [determined] and the rule only says kindness grows pets. it never says what it does to mayors.",
+   "caption": "And the rule only says kindness grows PETS. It never says what it does to MAYORS.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L21",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] four fifty-nine. we ran to town hall. dottie gave him a card. i gave him a hug. and the whole town waved. all at once.",
+   "caption": "Four fifty-nine. We RAN to town hall. Dottie gave him a card. I gave him a HUG. And the whole town WAVED. All at once.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L22",
+   "speaker": "mayor",
+   "tts": "[shaky voice] [touched] for... me?",
+   "caption": "For… ME?",
+   "keep_pauses": true
+  },
+  {
+   "id": "L23",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] then the mayor did something he had never done before. he patted his dog.",
+   "caption": "Then the mayor did something he had NEVER done before. He patted his dog.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L24",
+   "speaker": "mayor",
+   "tts": "[softly] [tender] good boy.",
+   "caption": "Good boy.",
+   "keep_pauses": true
+  },
+  {
+   "id": "L25",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] [excited] size two! size five! size twenty!",
+   "caption": "Size TWO! Size FIVE! Size TWENTY!",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L26",
+   "speaker": "mayor",
+   "tts": "[laughing] [joyful] new rule! giant pets are welcome!",
+   "caption": "NEW RULE! Giant pets are WELCOME!"
+  },
+  {
+   "id": "L27",
+   "speaker": "bean",
+   "tts": "[storytelling] [fast-paced] now nugget and the mayor's dog are best friends. size forty, and size forty-one.",
+   "caption": "Now Nugget and the mayor's dog are best friends. Size FORTY… and size FORTY-ONE.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.2
+  },
+  {
+   "id": "L28",
+   "speaker": "bean",
+   "tts": "[storytelling] [warmly] in this town, every time you are kind, something grows. sometimes it's a pet. sometimes, it's a mayor.",
+   "caption": "In this town, every time you're KIND, something grows. Sometimes it's a pet. Sometimes… it's a MAYOR.",
+   "tts_model": "eleven_multilingual_v2",
+   "voice_speed": 1.0,
+   "keep_pauses": true
+  }
+ ],
+ "music": {
+  "file": "audio/music_src.mp3",
+  "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue (non-Christmas), reused as in dec08, dec11 and dec12. Not synthesised.",
+  "cues": {
+   "a": 0,
+   "h": 44,
+   "b": 25,
+   "c": 44,
+   "c2": "continue",
+   "fin": {
+    "endAt": 66.7
+   }
+  }
+ }
+}
