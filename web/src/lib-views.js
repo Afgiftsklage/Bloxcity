@@ -1,5 +1,6 @@
 import { TOWN_CAST } from './town-cast.js';
 import * as life from './town-life.js';
+import { loadGifts, Gift } from './giftbox.js';
 // Camera setups for the library viewer (web/lib.html?view=<id>). One entry per asset thumbnail / smoke test.
 // Positions are stage metres; v1 Bean (scale 1) is 0.86 m tall.
 const night = (stage, THREE, extra = []) => {
@@ -58,6 +59,22 @@ const crowd = (s) => {
 const townSun = (s, focus) => { s.key.target.position.set(...focus); };
 export const VIEWS = {
   // THE TOWN
+  // the present with no name (giftbox.py): shut it is a present, open it is a monster; next to it the same box as an ordinary present with a name on it
+  ...Object.fromEntries([['gift_shut', 0, 0, -8], ['gift_peek', 24, 0, -8], ['gift_roar', 62, 1, -8], ['gift_side', 62, 1, 40]].map(([id, lid, tongue, yaw]) => [id, { set: TOWN_SET, chars: pick(['kid_cap']),
+    async setup(s, T) { townDusk(s, T); const kit = await loadGifts(T); const g = new Gift(s, T, kit.monster, { tint: '#1E7A4C' }), p = new Gift(s, T, kit.plain, { tint: '#3B6FD9', ribbon: '#F2C14E' });
+      g.place(0, -3.6, yaw).open(lid).eyes(lid > 30 ? 1 : 0).tag('', 1); p.place(1.5, -4.6, -20, 0.8).open(0).tag('LILY', 1); s.kid_cap.at(2.4, -3.3, -60).pose({ arms: [10, 20, 0] }).expr({ eyes: 'wide', brows: 'worried' });
+      if (tongue) g.tongueTo([2.4, 0.55, -3.3], 1, 0); s.fill = s.addLight('point', { color: '#ffe0bd', distance: 9, pos: [0.5, 1.9, -1.2] }); s.fill.intensity = 12; },
+    cam: { pos: [0.35, 0.75, -1.9], look: [0.05, 0.42, -3.6], fov: 44 } }])),
+  // GRAVITY PACK (gravity.py, dec05b): the mayor's net over the square, his iron boots, soup blob, feather, hat
+  gravity_net: { set: TOWN_SET, chars: pick(['mayor', 'kid_cap']), props: [{ file: 'lib/prop_gravity_pack.glb', pos: [0, 0, -16.4] }],
+    setup(s, T) { townDay(s, T, { wide: true }); s.mayor.at(0.8, -12.6, 10); s.kid_cap.at(-0.6, -12.2, 20); for (const n of ['IronBootL', 'IronBootR', 'SoupBowl', 'SoupBlob', 'Feather', 'FloatHat', 'TetherRing']) s.lib[n].visible = false; },
+    cam: { pos: [0.5, 1.3, -5.2], look: [0, 4.6, -16.4], fov: 62 } },
+  gravity_props: { set: TOWN_SET, chars: pick(['mayor']), props: [{ file: 'lib/prop_gravity_pack.glb', pos: [-4.0, 0, -12.0] }],
+    setup(s, T) { townDay(s, T); s.mayor.at(-0.5, -5.9, 25); s.lib.NetRoot.visible = false;
+      for (const [n, leg] of [['IronBootL', s.mayor.legL], ['IronBootR', s.mayor.legR]]) { leg.add(s.lib[n]); s.lib[n].position.set(0, -0.403, 0.0); }
+      const lay = { SoupBowl: [0.0, 0, -5.5], SoupBlob: [0.0, 0.45, -5.5], Feather: [0.3, 0.3, -5.3], FloatHat: [0.38, 0, -5.9], TetherRing: [0.2, 0.04, -5.1] };
+      for (const [n, p] of Object.entries(lay)) { s.scene.attach(s.lib[n]); s.lib[n].position.set(...p); } },
+    cam: { pos: [-0.1, 0.8, -3.3], look: [-0.12, 0.55, -5.8], fov: 52 } },
   town_main: { set: TOWN_SET, setup(s, T) { townDay(s, T); }, cam: { pos: [-2.5, 1.5, 3.6], look: [-9, 2.2, -6], fov: 55 } },
   town_square: { set: TOWN_SET, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [1.6, 2.2, 3.8], look: [0, 4.2, -20], fov: 55 } },
   town_cast_a: { set: TOWN_SET, chars: pick(CAST_IDS.slice(0, 10)), setup(s, T) { townDay(s, T); lineup(s, CAST_IDS.slice(0, 10), -3.4, -6.2); }, cam: { pos: [0, 1.5, 1.2], look: [0, 0.8, -6.2], fov: 46 } },

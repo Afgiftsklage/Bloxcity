@@ -604,6 +604,66 @@
    "thumbs": [
     "lib/thumbs/livingroom.jpg"
    ]
+  },
+  {
+   "id": "char_giftbox",
+   "file": "lib/char_giftbox.glb",
+   "kind": "creature-rig",
+   "needed_for": "12-04 town",
+   "helper": "web/src/giftbox.js (loadGifts, Gift)",
+   "parts": {
+    "GiftBody": "squash / stretch",
+    "GiftLidPivot": "hinge at the back: rotation.x = -angle (60 = roar)",
+    "GiftTeethLower/Upper": "scale.y 0.01 shut, 1 open",
+    "GiftEyeL/R": "slit eyes under the lid; scale.y blinks",
+    "GiftTongueRoot > GiftTongue0..11": "ribbon tongue chain (giftbox.js tongueTo routes it up over the rim to a world point)",
+    "GiftTagPivot > GiftTagFront/Back": "name card: rotation.y = pi flips it; giftbox.js draws TO: + a handwritten name"
+   },
+   "thumbs": [
+    "lib/thumbs/gift_shut.jpg",
+    "lib/thumbs/gift_peek.jpg",
+    "lib/thumbs/gift_roar.jpg",
+    "lib/thumbs/gift_side.jpg"
+   ]
+  },
+  {
+   "id": "prop_giftbox",
+   "file": "lib/prop_giftbox.glb",
+   "kind": "prop-rig",
+   "needed_for": "12-04 town",
+   "helper": "web/src/giftbox.js",
+   "parts": {
+    "GiftLidPivot": "hinge",
+    "GiftTagPivot": "name card"
+   },
+   "note": "the same box as an ordinary present (cream inside, no teeth, eyes or tongue); tint with Gift({ tint, ribbon })",
+   "thumbs": [
+    "lib/thumbs/gift_shut.jpg"
+   ]
+  },
+  {
+   "id": "prop_gravity_pack",
+   "file": "lib/prop_gravity_pack.glb",
+   "kind": "prop-pack",
+   "needed_for": "12-05 gravity town",
+   "parts": {
+    "NetRoot": "net on 4 poles, 8 x 6 m, rim 7.5 m",
+    "NetTipPivot": "rotation.x > 0 tips the net forward",
+    "NetKnotFL/NetKnotFR": "front knots",
+    "NetSignLabel": "label target",
+    "IronBootL/IronBootR": "parent to legL/legR at y -0.403",
+    "IronBuckleL/R": "buckles",
+    "SoupBowl": "",
+    "SoupBlob": "",
+    "Feather": "",
+    "FloatHat": "",
+    "TetherRing": ""
+   },
+   "note": "see the header of blender/library/gravity.py",
+   "thumbs": [
+    "lib/thumbs/gravity_net.jpg",
+    "lib/thumbs/gravity_props.jpg"
+   ]
   }
  ],
  "timings_2026_12_01": {

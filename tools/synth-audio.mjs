@@ -81,6 +81,9 @@ const SFX = {
   glide: () => { const o = bandpass(noise(0.7, 0.05, 0.3), 5200, 3, 3000); for (let i = 0; i < o.length; i++) o[i] *= Math.pow(Math.sin(Math.PI * i / o.length), 0.8); return norm(highpass(o, 1800), 0.3); },          // a skate blade carving the ice
   slip: () => { const o = buf(0.5); [0, 0.11, 0.2, 0.28].forEach((at, i) => mixin(o, tone(0.09, t => 900 + 700 * Math.sin(t / 0.09 * Math.PI) + i * 120, 'sine', 0.008, 0.03), 0.8, at)); return norm(o, 0.32); },      // feet scrabbling on ice (rubbery squeaks)
   slurp: () => { const o = bandpass(noise(0.45, 0.04, 0.08), 500, 5, 2600); for (let i = 0; i < o.length; i++) o[i] *= 0.6 + 0.4 * Math.sin(i / SR * TAU * 31); mixin(o, decay(tone(0.1, t => 300 + 900 * t), 0.04), 0.5, 0.4); return norm(o, 0.4); },   // a smug sip
+  buzz: c => { const f = 148 * Math.pow(1.122, c.note ?? 0), o = lowpass(tone(0.34, f, 'square', 0.004, 0.05), 2400); mixin(o, tone(0.34, f * 0.5, 'saw', 0.004, 0.05), 0.5); mixin(o, decay(tone(0.5, 1480 * Math.pow(1.122, c.note ?? 0)), 0.14), 0.35, 0.02); return norm(o, 0.5); },   // "lie detected" buzzer + a small bell, higher with every lie (EP10)
+  powerdown: () => norm(lowpass(tone(0.75, t => 560 * Math.pow(0.1, t / 0.75), 'saw', 0.01, 0.25), 1700), 0.42),                                             // the nose switches off (EP10)
+  siren: () => { const o = lowpass(tone(1.3, t => 620 + 260 * Math.sin(TAU * 2.6 * t), 'saw', 0.03, 0.25), 2200); return norm(o, 0.4); },                 // nose at full power (EP10)
 };
 
 // ------------------------------------------------------------------ music (sections switch at the timeline's music cues)

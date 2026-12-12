@@ -7,7 +7,12 @@ blender/*.blend1
 test.png
 episodes/*/out/*.mp4
 episodes/*/video.log
+<<<<<<< HEAD
 .playwright-mcp/
 episodes/*/STOP
 episodes/*/overlaps.json
 episodes/*/out/framecheck/
+=======
+tools/_dbg.mjs
+tools/_dbg_shots.mjs
+>>>>>>> origin/claude/project-thread-f450bh

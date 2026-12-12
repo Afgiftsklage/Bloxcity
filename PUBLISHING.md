@@ -3,11 +3,31 @@
 Read this before naming and posting an episode, and **update it after every episode** (channel results table + anything learned).
 Every episode gets a `episodes/<ep>/publish.md` with the ready-to-paste YouTube and Instagram text (template at the bottom).
 
+<<<<<<< HEAD
 ## Channel results (Tales of Bloxcity, YouTube Studio)
 Pulled **2026-12-01 17:20 CET from YouTube Studio** (exported by hand while Windsor.ai catches up). **Views, Likes, Stayed to watch, Subs** are live.
 **Avg viewed, Engaged views, Shares** only run through 2026-11-30 in Studio, so the two 12-01 uploads show "pending".
 Raw export with premise notes and links: `research/2026-12-01-studio-shorts.csv`.
 The earlier Windsor pull covered days only up to 11-28 and undercounted the 11-28 video (85 % watched, 2,343 engaged); once complete, the two sources agree.
+=======
+## Channel results (Tales of Bloxcity, public view counts)
+| Episode | Title as posted | Views | Checked |
+|---|---|---|---|
+| — | When your sister steals your cookies EVERY night 😭🍪 | 29K | 2026-12-01 |
+| — | When your sister blames EVERYTHING on you 😭 | 22K | 2026-12-01 |
+| EP01 | He touched the cake at 3 AM… 😳🍰 | 14K | 2026-12-01 |
+| — | In This Town, a Monster Copies Your MOM'S Voice 😨🚪 | 13K (fastest grower overnight, +2K in 9.5 h) | 2026-12-01 |
+| — | There is a Ghost in Grandma's house! | 2.8K | 2026-12-01 |
+| EP05 | POV: You sneak video games at 3 AM 🎮😭 | 2.3K | 2026-12-01 |
+| — | The ghost came back!!! | 1.6K | 2026-12-01 |
+| — | When your sister eats your hidden cake 😭🍰 | 1.1K (newest) | 2026-12-01 |
+| EP03 | Breaking the window | 1.1K | 2026-12-01 |
+| — | She said "don't open the box"… so the whole city chased me | 763 | 2026-12-01 |
+| EP07 | *(not posted yet: "When your sister finds the HIDDEN presents 😭🎁", see episodes/ep07/publish.md; post before ~22 Dec)* | | |
+| EP08 | *(not posted yet: "When your sister tells Santa EVERYTHING 😭🎅", see episodes/ep08/publish.md; post before ~22 Dec, after EP07)* | | |
+| EP10 | *(not posted yet: "In This Town, Your NOSE Glows When You Lie 🔴😳", town version, see episodes/ep10/publish.md; calendar slot 4 Dec, format test: read at 48 h and 1K views. The room version in episodes/ep10_room was rejected)* | | |
+| DEC04 | *(scheduled, not public yet: "In This Town, Never Open a Present With No Name 🎁", video id AhRI3Qt0Nf4, goes public 4 Dec 2026 16:00 Copenhagen; long-format test, 104 s: read at 48 h and 1K views, also note average seconds watched)* | | |
+>>>>>>> origin/claude/project-thread-f450bh
 
 | Ep | Title as posted | Posted | Length | Views | Likes (rate) | Stayed to watch | Avg viewed | Engaged views | Shares | Subs gained | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|

@@ -272,6 +272,7 @@ Test each line for a 10-year-old: if they would ask "what does that mean?", rewr
 - **Word timings without whisper:** `tools/align-words.py <ep>` (pocketsphinx, offline) writes `words.json`; unknown words fall back to the loudness envelope. Still check first words and long screams by hand.
 - **Network:** downloading generated voices needs the cloud environment "Bloxcity" (it allows the ElevenLabs audio host). The default environment can generate takes but not fetch them.
 
+<<<<<<< HEAD
 
 ## Voice-free videos: text cards and the music library (Dec 2026)
 Built for the December quick gags (15–30 s, no dialogue). Proven with `episodes/cardtest` (8.2 s render test, not an episode).
@@ -351,3 +352,26 @@ export const scene = {
 - Block on the open floor in front of the coffee table (z 0 to 1.2); the door is on the left wall at z ~1.05. The kids can face away from the camera
   in a three-shot as long as the one speaking or reacting faces it.
 - Old episodes (per-beat `shots`) render exactly as before; `scene` is opt-in.
+=======
+## EP10 — "In This Town, Your NOSE Glows When You Lie" (Dec 2026)
+- Calendar slot 4 Dec, evergreen format test. Two versions: the family-room one (`episodes/ep10_room/`, **rejected by the owner**) and the town one (`episodes/ep10/`, 13 lines → 43.1 s, 31 shots). Log: `episodes/ep10/MAKING_OF.md`.
+- **Owner rule: "In this town" episodes happen in an actual town**: several houses, many townspeople, about four speaking roles, a new universe rather than the family cast. Use `TOWN_SET`, `townDusk()` and `TOWN_CAST` (LIBRARY.md).
+- **A rule episode needs a visible meter:** show the rule happening (0–1.5 s) before anyone says it, show it on strangers too, then one step brighter and one buzzer note higher per lie; aim the twist at the whole town.
+- **Never write WHO in capitals in TTS text** (it was read "W-H-O"). New TTS lines: lower case plus direction tags; capitals only in `caption`.
+- **Natural movement:** use `web/src/town-life.js` (LIBRARY.md): `walk()` (planted feet), `idle()`, `chat()`, `react()`. In `townsfolk()` every extra also turns their head to the current speaker with their own delay, reactions ripple outward from the event, and a few people walk into the scene instead of standing there from frame 1. Never slide a character.
+- **Glowing things:** ACES turns strong emissive red into orange and the bloom ignores pure red. Deep red base colour, emissive 0.3–0.7, a point light kept ~0.75 m in front of the head, and the halo painted on the face decal: `expr({ glow: 0..1 })` (`web/src/engine/face.js`). No transparent helper planes in front of faces (the depth passes show them as a box). Hide an indicator until it is on.
+- **Many characters, few lights:** only the characters the story is about carry a light; a crowd shares one or two, and the set's own lamps take the colour.
+- **Town at dusk:** add a soft fill light from the camera side (dark skin goes black otherwise). The day rig is not reset per frame: set exposure, lamp colours and fill in `base()` every frame.
+- **Cameras:** `on:` cameras resolve at the shot start, so use `anchor:` when the character walks in. Adults: 1.5 m for a close-up. To see a crowd's faces, shoot from what they are looking at. Read prop positions from the GLB nodes before blocking.
+- `web/src/main.js` awaits `setup(stage, THREE)`. `tools/retime.mjs`: sfx `at` accepts `'w:word+0.3'`. `tools/synth-audio.mjs`: effects `buzz` (with `note`), `siren`, `powerdown`.
+- The town lint reports "camera inside TownFarMesh/TownHousesMesh" on every shot (merged meshes): ignore.
+
+## DEC05B — "In This Town, Gravity Turns Off at Noon" (Dec 2026)
+Genre test: a rule town without a monster, told by an outside narrator, about 118 s. Details in `episodes/dec05b/MAKING_OF.md`.
+- **Narrator voice-over**: nobody lip-syncs, so every line needs its own picture. Plan one gag or story step per line and cut on the words.
+- **On-screen clock**: `clock: 'hh:mm'` (or `[[at, 'hh:mm'], ...]`) on a beat drives both the tower clock and the clock pill drawn in Remotion (`timeline.hud`). Use it for any countdown story.
+- **Floating bodies**: `fl` (place a body by its middle), `hold` (one hand on something, body trails like a flag; roll above 90 degrees), `tie` (on a rope like a balloon), `rope` in `episodes/dec05b/shots.js`.
+- **Town cameras**: south of Main Street z > 5.5 is inside a house (white frame). Looking up toward the north above about 20 degrees catches the sun. Stay more than 2.4 m from the fountain centre.
+- **Pole huggers**: shoot from the side the body is on, or the pole covers the face.
+- **Thrown away from the camera = tiny at once**: throw across or up the frame.
+>>>>>>> origin/claude/project-thread-f450bh

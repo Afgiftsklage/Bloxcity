@@ -1,0 +1,373 @@
+{
+ "L01": [
+  {
+   "text": "I",
+   "start": 0,
+   "end": 0.19
+  },
+  {
+   "text": "didn't",
+   "start": 0.2,
+   "end": 0.49
+  },
+  {
+   "text": "do",
+   "start": 0.5,
+   "end": 0.82
+  },
+  {
+   "text": "it!",
+   "start": 0.83,
+   "end": 1.27
+  }
+ ],
+ "L02": [
+  {
+   "text": "In",
+   "start": 0.04,
+   "end": 0.21
+  },
+  {
+   "text": "this",
+   "start": 0.23,
+   "end": 0.54
+  },
+  {
+   "text": "town",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "your",
+   "start": 1.14,
+   "end": 1.36
+  },
+  {
+   "text": "nose",
+   "start": 1.38,
+   "end": 1.82
+  },
+  {
+   "text": "GLOWS",
+   "start": 1.84,
+   "end": 2.54
+  },
+  {
+   "text": "when",
+   "start": 2.56,
+   "end": 2.68
+  },
+  {
+   "text": "you",
+   "start": 2.7,
+   "end": 2.82
+  },
+  {
+   "text": "lie",
+   "start": 2.84,
+   "end": 3.54
+  }
+ ],
+ "L03": [
+  {
+   "text": "Then",
+   "start": 0,
+   "end": 0.28
+  },
+  {
+   "text": "who",
+   "start": 0.29,
+   "end": 0.55
+  },
+  {
+   "text": "broke",
+   "start": 0.56,
+   "end": 0.86
+  },
+  {
+   "text": "my",
+   "start": 0.87,
+   "end": 1.03
+  },
+  {
+   "text": "WINDOW?",
+   "start": 1.04,
+   "end": 1.72
+  }
+ ],
+ "L04": [
+  {
+   "text": "It",
+   "start": 0.02,
+   "end": 0.18
+  },
+  {
+   "text": "was",
+   "start": 0.19,
+   "end": 0.41
+  },
+  {
+   "text": "the",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "text": "WIND!",
+   "start": 0.5,
+   "end": 1.26
+  }
+ ],
+ "L05": [
+  {
+   "text": "A",
+   "start": 0.03,
+   "end": 0.12
+  },
+  {
+   "text": "bird!",
+   "start": 0.13,
+   "end": 0.91
+  },
+  {
+   "text": "A",
+   "start": 0.92,
+   "end": 1.11
+  },
+  {
+   "text": "really",
+   "start": 1.12,
+   "end": 1.46
+  },
+  {
+   "text": "BIG",
+   "start": 1.47,
+   "end": 1.79
+  },
+  {
+   "text": "bird!",
+   "start": 1.8,
+   "end": 2.27
+  }
+ ],
+ "L06": [
+  {
+   "text": "Then",
+   "start": 0.04,
+   "end": 0.44
+  },
+  {
+   "text": "whose",
+   "start": 0.46,
+   "end": 1.14
+  },
+  {
+   "text": "BALL",
+   "start": 1.16,
+   "end": 1.48
+  },
+  {
+   "text": "is",
+   "start": 1.5,
+   "end": 1.72
+  },
+  {
+   "text": "this?",
+   "start": 1.74,
+   "end": 2.37
+  }
+ ],
+ "L07": [
+  {
+   "text": "Yours?",
+   "start": 0,
+   "end": 0.8
+  }
+ ],
+ "L08": [
+  {
+   "text": "Did",
+   "start": 0,
+   "end": 0.3
+  },
+  {
+   "text": "you",
+   "start": 0.31,
+   "end": 0.59
+  },
+  {
+   "text": "break",
+   "start": 0.6,
+   "end": 0.93
+  },
+  {
+   "text": "that",
+   "start": 0.94,
+   "end": 1.16
+  },
+  {
+   "text": "window?",
+   "start": 1.17,
+   "end": 1.72
+  }
+ ],
+ "L09": [
+  {
+   "text": "SHE",
+   "start": 0,
+   "end": 0.52
+  },
+  {
+   "text": "did",
+   "start": 0.53,
+   "end": 0.73
+  },
+  {
+   "text": "it!",
+   "start": 0.74,
+   "end": 1.24
+  }
+ ],
+ "L10": [
+  {
+   "text": "Okay!",
+   "start": 0.52,
+   "end": 1.44
+  },
+  {
+   "text": "It",
+   "start": 1.46,
+   "end": 1.58
+  },
+  {
+   "text": "was",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "ME!",
+   "start": 1.94,
+   "end": 2.6
+  },
+  {
+   "text": "I'm",
+   "start": 2.62,
+   "end": 2.76
+  },
+  {
+   "text": "sorry!",
+   "start": 2.78,
+   "end": 3.6
+  }
+ ],
+ "L11": [
+  {
+   "text": "It's",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "okay",
+   "start": 0.41,
+   "end": 1.01
+  },
+  {
+   "text": "I'm",
+   "start": 1.43,
+   "end": 1.57
+  },
+  {
+   "text": "not",
+   "start": 1.58,
+   "end": 1.79
+  },
+  {
+   "text": "mad",
+   "start": 1.8,
+   "end": 2.0
+  },
+  {
+   "text": "at",
+   "start": 2.01,
+   "end": 2.21
+  },
+  {
+   "text": "all",
+   "start": 2.22,
+   "end": 2.7
+  }
+ ],
+ "L12": [
+  {
+   "text": "And",
+   "start": 0.03,
+   "end": 0.31
+  },
+  {
+   "text": "we",
+   "start": 0.32,
+   "end": 0.61
+  },
+  {
+   "text": "are",
+   "start": 0.62,
+   "end": 0.8
+  },
+  {
+   "text": "HAPPY",
+   "start": 0.81,
+   "end": 1.51
+  },
+  {
+   "text": "to",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "pay",
+   "start": 1.69,
+   "end": 2.06
+  },
+  {
+   "text": "for",
+   "start": 2.07,
+   "end": 2.4
+  },
+  {
+   "text": "it",
+   "start": 2.41,
+   "end": 2.9
+  }
+ ],
+ "L13": [
+  {
+   "text": "Does",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "text": "ANYBODY",
+   "start": 0.36,
+   "end": 0.89
+  },
+  {
+   "text": "here",
+   "start": 0.9,
+   "end": 1.14
+  },
+  {
+   "text": "tell",
+   "start": 1.15,
+   "end": 1.37
+  },
+  {
+   "text": "the",
+   "start": 1.38,
+   "end": 1.48
+  },
+  {
+   "text": "truth?",
+   "start": 1.49,
+   "end": 2.24
+  }
+ ]
+}

@@ -9,7 +9,11 @@ import os, sys, time, importlib
 ROOT = os.environ.get('BT_ROOT') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.join(ROOT, 'blender'))
 import kit; importlib.reload(kit)
+<<<<<<< HEAD
 ORDER = ['town', 'townspeople', 'town_props', 'door', 'kitchen', 'bedroom', 'presents', 'frontyard', 'wearables', 'hallway', 'props', 'creatures', 'shadow_monster', 'inflatable_santa', 'puppy', 'bathroom', 'livingroom']
+=======
+ORDER = ['town', 'townspeople', 'town_props', 'door', 'kitchen', 'bedroom', 'presents', 'frontyard', 'wearables', 'hallway', 'props', 'creatures', 'shadow_monster', 'inflatable_santa', 'giftbox', 'giftbox_plain', 'gravity']
+>>>>>>> origin/claude/project-thread-f450bh
 names = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 names = names or [n for n in ORDER if os.path.exists(os.path.join(ROOT, 'blender', 'library', n + '.py'))]
 result = {'built': [], 'seconds': {}}

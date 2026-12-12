@@ -21,7 +21,7 @@ for (const p of view.props ?? []) {
 }
 // cut a doorway into one of the set's walls: { wall: 'Wall_Front', x: 0.7, w: 1.15, h: 2.12 }
 for (const cut of view.cuts ?? []) { cutWall(stage.obj(cut.wall), cut); if (cut.skirting) splitX(stage.obj(cut.skirting), cut.x, cut.w); }
-view.setup?.(stage, THREE);
+await view.setup?.(stage, THREE);
 for (const c of Object.values(stage.chars)) c.finish(view.t ?? 1.3, 0);
 const cam = stage.camera; if (typeof view.cam === 'function') view.cam = Object.assign(view.cam, view.cam(0)); cam.position.set(...view.cam.pos); cam.lookAt(new THREE.Vector3(...view.cam.look)); if (view.cam.fov) { cam.fov = view.cam.fov; cam.updateProjectionMatrix(); }
 const focus = view.cam.focus ? new THREE.Vector3(...view.cam.focus) : new THREE.Vector3(...view.cam.look);

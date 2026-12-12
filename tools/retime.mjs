@@ -11,7 +11,7 @@ const script = json(`${dir}/script.json`), voices = json(`${dir}/voices.json`, {
 const FPS = script.fps, K = 1 / (script.speed ?? 1);      // a 1.5x episode keeps the 1–2 s cut rhythm of the un-sped story: 0.67–1.33 s on screen
 const PAD = [0.1 * K, 0.2 * K], MIN_SHOT = 1.0 * K, MAX_SHOT = 2.0 * K, TARGET = 1.5 * K;
 const q = t => Math.round(t * FPS) / FPS;
-const tl = { ep, title: script.title, hook: script.hook ?? null, series: script.series ?? null, fps: FPS, beats: [], shots: [], voices: [], cues: [], music: [], captions: [], cards: [], mouth: {} };
+const tl = { ep, title: script.title, hook: script.hook ?? null, series: script.series ?? null, fps: FPS, beats: [], shots: [], voices: [], cues: [], music: [], captions: [], cards: [], mouth: {}, hud: [] };
 let t = 0, shotIndex = 0;
 for (const b of beats) {
   const start = t; let dur, vo = 0, vdur = 0, bw = [], speaker = b.speaker;
@@ -55,6 +55,7 @@ for (const b of beats) {
     const a = at(c.at ?? 0), { at: _a, dur: _d, ...rest } = c;
     tl.cards.push({ style: 'pop', ...rest, start: q(start + a), end: q(start + a + (c.dur ?? dur - a)), beat: b.id });
   }
+  if (b.clock !== undefined) for (const [a, text] of (Array.isArray(b.clock) ? b.clock : [[0, b.clock]])) tl.hud.push({ t: +(start + at(a)).toFixed(3), text });      // dec05b: on-screen clock, beat.clock = 'hh:mm' | [[at, 'hh:mm'], ...] ('' hides it); stays until the next entry
   t = end;
 }
 tl.duration = t; tl.frames = Math.round(t * FPS);

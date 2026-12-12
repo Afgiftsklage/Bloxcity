@@ -1,0 +1,256 @@
+{
+ "id": "dec05b",
+ "title": "In This Town, Gravity Turns Off at Noon",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "style_note": "Genre test (owner, 3 Dec 2026): external third-person narrator tells the story (voice-over, no lip sync); three characters have one or two short lines. Town set at noon (daylight). New props are Blender library assets (lib/prop_gravity_pack.glb). No title card. L31 is cut off after 'Because' so the ending loops into line 1.",
+ "characters": {
+  "narrator": {
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "pitch_semitones": 0.5,
+   "tempo": 1.12
+  },
+  "mayor": {
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "voice_name": "Callum",
+   "pitch_semitones": 0,
+   "tempo": 1.1
+  },
+  "grandma": {
+   "voice_id": "vFLqXa8bgbofGarf6fZh",
+   "voice_name": "Grandma Muffins Oxley",
+   "pitch_semitones": 1.0
+  },
+  "girl": {
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "pitch_semitones": 3.0
+  }
+ },
+ "music": {
+  "file": "audio/music_src.mp3",
+  "source": "ElevenLabs music (eleven_music_v2_5), generated for this episode on 2026-12-03",
+  "cues": {
+   "float": 0,
+   "tense": 50,
+   "hero": 86,
+   "tag": 100
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "narrator",
+   "tts": "In this town, gravity turns off at noon. Every day. For five minutes.",
+   "caption": "In this town gravity turns off at NOON Every day For five minutes",
+   "as": "narrator"
+  },
+  {
+   "id": "L02",
+   "speaker": "narrator",
+   "tts": "So at eleven fifty-nine, everybody grabs something.",
+   "caption": "So at eleven fifty-nine everybody GRABS something",
+   "as": "narrator"
+  },
+  {
+   "id": "L03",
+   "speaker": "narrator",
+   "tts": "Moms tie their kids to lamp posts.",
+   "caption": "Moms tie their kids to lamp posts",
+   "as": "narrator"
+  },
+  {
+   "id": "L04",
+   "speaker": "narrator",
+   "tts": "Dogs get walked like balloons.",
+   "caption": "Dogs get walked like BALLOONS",
+   "as": "narrator"
+  },
+  {
+   "id": "L05",
+   "speaker": "narrator",
+   "tts": "Nobody orders soup for lunch.",
+   "caption": "Nobody orders SOUP for lunch",
+   "as": "narrator"
+  },
+  {
+   "id": "L06",
+   "speaker": "narrator",
+   "tts": "And you never, ever sneeze.",
+   "caption": "And you never EVER sneeze",
+   "as": "narrator"
+  },
+  {
+   "id": "L07",
+   "speaker": "narrator",
+   "tts": "The mayor never holds on. The mayor has iron boots.",
+   "caption": "The mayor never holds on The mayor has IRON boots",
+   "as": "narrator"
+  },
+  {
+   "id": "L08",
+   "speaker": "narrator",
+   "tts": "And a giant net, for everything that floats away.",
+   "caption": "And a GIANT net for everything that floats away",
+   "as": "narrator"
+  },
+  {
+   "id": "L09",
+   "speaker": "mayor",
+   "tts": "Whatever lands in my net is mine! That's the rule.",
+   "caption": "Whatever lands in my net is MINE That's the rule"
+  },
+  {
+   "id": "L10",
+   "speaker": "narrator",
+   "tts": "Bikes. Hats. Mister Pickle's car.",
+   "caption": "Bikes Hats Mr Pickle's CAR",
+   "as": "narrator"
+  },
+  {
+   "id": "L11",
+   "speaker": "narrator",
+   "tts": "Because at twelve oh five, gravity comes back. And everything drops.",
+   "caption": "Because at twelve oh five gravity comes back And everything DROPS",
+   "as": "narrator"
+  },
+  {
+   "id": "L12",
+   "speaker": "grandma",
+   "tts": "Wherever you are at five past, dear, that's where you fall from.",
+   "caption": "Wherever you are at five past dear that's where you FALL from"
+  },
+  {
+   "id": "L13",
+   "speaker": "narrator",
+   "tts": "That's why Max has never let go. Not once in his life.",
+   "caption": "That's why Max has NEVER let go Not once in his life",
+   "as": "narrator"
+  },
+  {
+   "id": "L14",
+   "speaker": "narrator",
+   "tts": "His little sister Poppy lets go of everything.",
+   "caption": "His little sister Poppy lets go of EVERYTHING",
+   "as": "narrator"
+  },
+  {
+   "id": "L15",
+   "speaker": "narrator",
+   "tts": "And today, her knot came loose.",
+   "caption": "And today her knot came LOOSE",
+   "as": "narrator"
+  },
+  {
+   "id": "L16",
+   "speaker": "girl",
+   "tts": "Max? Max!",
+   "caption": "Max MAX"
+  },
+  {
+   "id": "L17",
+   "speaker": "narrator",
+   "tts": "She floated past the roofs. Past the clock. With nothing under her but the square.",
+   "caption": "She floated past the roofs Past the clock With NOTHING under her but the square",
+   "as": "narrator"
+  },
+  {
+   "id": "L18",
+   "speaker": "narrator",
+   "tts": "Twelve oh three. Two minutes until she falls.",
+   "caption": "Twelve oh three TWO minutes until she falls",
+   "as": "narrator"
+  },
+  {
+   "id": "L19",
+   "speaker": "narrator",
+   "tts": "The whole town just held on tighter.",
+   "caption": "The whole town just held on TIGHTER",
+   "as": "narrator"
+  },
+  {
+   "id": "L20",
+   "speaker": "narrator",
+   "tts": "So Max did the one thing he had never done. He let go.",
+   "caption": "So Max did the one thing he had never done He LET GO",
+   "as": "narrator"
+  },
+  {
+   "id": "L21",
+   "speaker": "narrator",
+   "tts": "He caught her. But you can't swim in air. They were stuck.",
+   "caption": "He caught her But you can't swim in air They were STUCK",
+   "as": "narrator"
+  },
+  {
+   "id": "L22",
+   "speaker": "narrator",
+   "tts": "Twelve oh four. Then a pigeon feather floated by.",
+   "caption": "Twelve oh four Then a pigeon FEATHER floated by",
+   "as": "narrator"
+  },
+  {
+   "id": "L23",
+   "speaker": "narrator",
+   "tts": "And Max remembered the one thing you never do.",
+   "caption": "And Max remembered the one thing you NEVER do",
+   "as": "narrator"
+  },
+  {
+   "id": "L24",
+   "speaker": "girl",
+   "tts": "Ah... ah... achoo!",
+   "caption": "Ah ah ACHOO"
+  },
+  {
+   "id": "L25",
+   "speaker": "narrator",
+   "tts": "At twelve oh five, they dropped. Right into the mayor's net. With everything else.",
+   "caption": "At twelve oh five they DROPPED Right into the mayor's net With everything else",
+   "as": "narrator"
+  },
+  {
+   "id": "L26",
+   "speaker": "mayor",
+   "tts": "Ha! Whatever lands in my net is mine!",
+   "caption": "Ha Whatever lands in my net is MINE"
+  },
+  {
+   "id": "L27",
+   "speaker": "narrator",
+   "tts": "But Poppy lets go of everything. Even knots.",
+   "caption": "But Poppy lets go of everything Even KNOTS",
+   "as": "narrator"
+  },
+  {
+   "id": "L28",
+   "speaker": "narrator",
+   "tts": "And the whole town got its stuff back.",
+   "caption": "And the whole town got its stuff BACK",
+   "as": "narrator"
+  },
+  {
+   "id": "L29",
+   "speaker": "narrator",
+   "tts": "The next day at noon, somebody unbuckled the mayor's boots.",
+   "caption": "The next day at noon somebody UNBUCKLED the mayor's boots",
+   "as": "narrator"
+  },
+  {
+   "id": "L30",
+   "speaker": "grandma",
+   "tts": "Whatever lands in the net is ours now. That's the rule.",
+   "caption": "Whatever lands in the net is OURS now That's the rule"
+  },
+  {
+   "id": "L31",
+   "speaker": "narrator",
+   "tts": "He can float out tomorrow. Because, in this town, gravity turns off at noon.",
+   "caption": "He can float out tomorrow Because",
+   "as": "narrator",
+   "cut_at": 1.66,
+   "note": "generated as the full sentence \"...Because, in this town, gravity turns off at noon.\" and cut after \"Because\" so the video loops into line 1"
+  }
+ ]
+}
