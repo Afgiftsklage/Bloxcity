@@ -1,0 +1,37 @@
+L01|N|In my town, at noon, gravity flips. For one minute, everything that isn't tied down falls up. And it never comes back.
+L02|N|So at eleven fifty-nine, the whole town gets ready.
+L03|N|Bakers glue their cakes to the plates.
+L04|N|Our mailboxes are on the roofs. The mailman just lets go.
+L05|N|Dogs wear seatbelts.
+L06|N|The fountain gets a lid.
+L07|N|And Mister Pickle still looks up every day at noon. His car is up there. Somewhere.
+L08|N|Me? I'm always late. Late for school. Late for dinner. Every clock in our house says I'm late.
+L09|N|So Mum has one rule.
+L10|M|Inside by eleven fifty-nine, Max! Not twelve. Eleven fifty-nine!
+L11|N|I have never been outside at noon. Not once in my whole life.
+L12|N|My little sister Poppy has one wish.
+L13|P|I wanna touch a cloud!
+L14|N|She tried a ladder. She tried a trampoline. She once tried to mail herself.
+L15|N|Mum says there's only one way up there, and it's a one-way trip.
+L16|N|Grandma never says a word. She just ties on her rope belt every morning. A really, really long rope belt.
+L17|N|And her kite is tied to our fence. The only kite in town that never flew away.
+L18|N|Then one day, at twelve o'clock exactly, I looked out the window. And Grandma was outside.
+L19|N|Not holding anything. Just standing there, smiling, while the whole town fell up around her.
+L20|N|She looked up at my window. And she winked.
+L21|N|The next day, at eleven fifty-eight, Poppy's bed was empty.
+L22|N|The window was open. She was in the middle of the square, arms up, waiting for the sky.
+L23|N|One minute. I'm always late. Today I could not be late.
+L24|N|Grandma was already at the door, untying her rope belt. One end stayed on the porch. The other end, she gave to me.
+L25|G|Read the whole sign, Max. Nobody reads the whole sign.
+L26|N|The sign on the town hall. I'd read it a thousand times. At noon, everything falls up...
+L27|N|except what you're holding.
+L28|N|Not hold on. Holding. Whatever you're holding stays with you.
+L29|N|So I ran. Rope in one hand. Eleven fifty-nine and fifty seconds.
+L30|N|The bell rang. I grabbed Poppy's hand. And we fell. Up.
+L31|N|Past the bakery. Past the rooftops. Past Mister Pickle's car!
+L32|N|The rope went tight, like a kite. And Poppy reached out...
+L33|P|It's cold! It's so cold!
+L34|N|At twelve-oh-one, gravity flipped back. Everything up there stayed up there. But not us. Grandma pulled us in, hand over hand, just like her kite.
+L35|N|That's when I got it. The kite on the fence. The rope belt. Every clock in our house, ten minutes fast.
+L36|N|I was never late. They were keeping me inside, until I was big enough to hold on to someone.
+L37|N|At noon, the whole town falls up. For once, I was right on time.

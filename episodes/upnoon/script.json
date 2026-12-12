@@ -1,0 +1,302 @@
+{
+ "id": "upnoon",
+ "title": "Upside-Down Noon",
+ "fps": 30,
+ "tts_model": "narrator eleven_multilingual_v2 speed 1.15 (twist L27 0.95, last line 1.0); others eleven_v4",
+ "style_note": "Narrated-run test 1 of 3 (Mads, 12 Dec 2026): ~4 words/s from a faster ElevenLabs read (speed setting, no time-stretch), no gaps between lines, kid narrator Max in first person (deliberate exception to the external-narrator rule for this test), three other speakers. Study shape: rule line 1, everyday gags, narrator's one trait (always late), Poppy's one wish, win from the rule's exact wording, 3-clue re-read, last line repeats line 1. Narration recorded in 6 long takes and split per line (split_chunks.py).",
+ "characters": {
+  "narrator": {
+   "voice_id": "FLpz0UhC9a7CIfUSBo6S",
+   "voice_name": "Clancy - Viral Long-Form Storyteller",
+   "pitch_semitones": 3.0
+  },
+  "mum": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "pitch_semitones": 1.5
+  },
+  "girl": {
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "pitch_semitones": 3.0
+  },
+  "grandma": {
+   "voice_id": "vFLqXa8bgbofGarf6fZh",
+   "voice_name": "Grandma Muffins Oxley",
+   "pitch_semitones": 1.0
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "narrator",
+   "tts": "In my town, at noon, gravity flips. For one minute, everything that isn't tied down falls up. And it never comes back.",
+   "caption": "In my town at NOON gravity flips For one minute everything that isn't tied down falls UP And it never comes back",
+   "as": "narrator"
+  },
+  {
+   "id": "L02",
+   "speaker": "narrator",
+   "tts": "So at eleven fifty-nine, the whole town gets ready.",
+   "caption": "So at eleven fifty-nine the whole town gets ready",
+   "as": "narrator"
+  },
+  {
+   "id": "L03",
+   "speaker": "narrator",
+   "tts": "Bakers glue their cakes to the plates.",
+   "caption": "Bakers GLUE their cakes to the plates",
+   "as": "narrator"
+  },
+  {
+   "id": "L04",
+   "speaker": "narrator",
+   "tts": "Our mailboxes are on the roofs. The mailman just lets go.",
+   "caption": "Our mailboxes are on the ROOFS The mailman just lets go",
+   "as": "narrator"
+  },
+  {
+   "id": "L05",
+   "speaker": "narrator",
+   "tts": "Dogs wear seatbelts.",
+   "caption": "Dogs wear SEATBELTS",
+   "as": "narrator"
+  },
+  {
+   "id": "L06",
+   "speaker": "narrator",
+   "tts": "The fountain gets a lid.",
+   "caption": "The fountain gets a LID",
+   "as": "narrator"
+  },
+  {
+   "id": "L07",
+   "speaker": "narrator",
+   "tts": "And Mister Pickle still looks up every day at noon. His car is up there. Somewhere.",
+   "caption": "And Mister Pickle still looks up every day at noon His CAR is up there Somewhere",
+   "as": "narrator"
+  },
+  {
+   "id": "L08",
+   "speaker": "narrator",
+   "tts": "Me? I'm always late. Late for school. Late for dinner. Every clock in our house says I'm late.",
+   "caption": "Me I'm always LATE LATE for school LATE for dinner Every clock in our house says I'm LATE",
+   "as": "narrator"
+  },
+  {
+   "id": "L09",
+   "speaker": "narrator",
+   "tts": "So Mum has one rule.",
+   "caption": "So Mum has one rule",
+   "as": "narrator"
+  },
+  {
+   "id": "L10",
+   "speaker": "mum",
+   "tts": "Inside by eleven fifty-nine, Max! Not twelve. Eleven fifty-nine!",
+   "caption": "Inside by ELEVEN FIFTY-NINE Max Not twelve ELEVEN FIFTY-NINE"
+  },
+  {
+   "id": "L11",
+   "speaker": "narrator",
+   "tts": "I have never been outside at noon. Not once in my whole life.",
+   "caption": "I have NEVER been outside at noon Not once in my whole life",
+   "as": "narrator"
+  },
+  {
+   "id": "L12",
+   "speaker": "narrator",
+   "tts": "My little sister Poppy has one wish.",
+   "caption": "My little sister Poppy has one wish",
+   "as": "narrator"
+  },
+  {
+   "id": "L13",
+   "speaker": "girl",
+   "tts": "I wanna touch a cloud!",
+   "caption": "I wanna touch a CLOUD"
+  },
+  {
+   "id": "L14",
+   "speaker": "narrator",
+   "tts": "She tried a ladder. She tried a trampoline. She once tried to mail herself.",
+   "caption": "She tried a ladder She tried a trampoline She once tried to MAIL herself",
+   "as": "narrator"
+  },
+  {
+   "id": "L15",
+   "speaker": "narrator",
+   "tts": "Mum says there's only one way up there, and it's a one-way trip.",
+   "caption": "Mum says there's only one way up there and it's a ONE-WAY trip",
+   "as": "narrator"
+  },
+  {
+   "id": "L16",
+   "speaker": "narrator",
+   "tts": "Grandma never says a word. She just ties on her rope belt every morning. A really, really long rope belt.",
+   "caption": "Grandma never says a word She just ties on her rope belt every morning A really really LONG rope belt",
+   "as": "narrator"
+  },
+  {
+   "id": "L17",
+   "speaker": "narrator",
+   "tts": "And her kite is tied to our fence. The only kite in town that never flew away.",
+   "caption": "And her kite is tied to our fence The only kite in town that NEVER flew away",
+   "as": "narrator"
+  },
+  {
+   "id": "L18",
+   "speaker": "narrator",
+   "tts": "Then one day, at twelve o'clock exactly, I looked out the window. And Grandma was outside.",
+   "caption": "Then one day at twelve o'clock exactly I looked out the window And Grandma was OUTSIDE",
+   "as": "narrator"
+  },
+  {
+   "id": "L19",
+   "speaker": "narrator",
+   "tts": "Not holding anything. Just standing there, smiling, while the whole town fell up around her.",
+   "caption": "Not holding ANYTHING Just standing there smiling while the whole town fell up around her",
+   "as": "narrator",
+   "note": "[REHOOK] contradiction: Grandma outside at noon, not holding anything"
+  },
+  {
+   "id": "L20",
+   "speaker": "narrator",
+   "tts": "She looked up at my window. And she winked.",
+   "caption": "She looked up at my window And she WINKED",
+   "as": "narrator"
+  },
+  {
+   "id": "L21",
+   "speaker": "narrator",
+   "tts": "The next day, at eleven fifty-eight, Poppy's bed was empty.",
+   "caption": "The next day at eleven fifty-eight Poppy's bed was EMPTY",
+   "as": "narrator"
+  },
+  {
+   "id": "L22",
+   "speaker": "narrator",
+   "tts": "The window was open. She was in the middle of the square, arms up, waiting for the sky.",
+   "caption": "The window was open She was in the middle of the square arms up waiting for the sky",
+   "as": "narrator"
+  },
+  {
+   "id": "L23",
+   "speaker": "narrator",
+   "tts": "One minute. I'm always late. Today I could not be late.",
+   "caption": "One minute I'm always LATE Today I could not be LATE",
+   "as": "narrator"
+  },
+  {
+   "id": "L24",
+   "speaker": "narrator",
+   "tts": "Grandma was already at the door, untying her rope belt. One end stayed on the porch. The other end, she gave to me.",
+   "caption": "Grandma was already at the door untying her rope belt One end stayed on the porch The other end she gave to me",
+   "as": "narrator"
+  },
+  {
+   "id": "L25",
+   "speaker": "grandma",
+   "tts": "Read the whole sign, Max. Nobody reads the whole sign.",
+   "caption": "Read the WHOLE sign Max Nobody reads the WHOLE sign"
+  },
+  {
+   "id": "L26",
+   "speaker": "narrator",
+   "tts": "The sign on the town hall. I'd read it a thousand times. At noon, everything falls up...",
+   "caption": "The sign on the town hall I'd read it a thousand times At noon everything falls up",
+   "as": "narrator"
+  },
+  {
+   "id": "L27",
+   "speaker": "narrator",
+   "tts": "except what you're holding.",
+   "caption": "except what you're HOLDING",
+   "as": "narrator"
+  },
+  {
+   "id": "L28",
+   "speaker": "narrator",
+   "tts": "Not hold on. Holding. Whatever you're holding stays with you.",
+   "caption": "Not hold on HOLDING Whatever you're HOLDING stays with you",
+   "as": "narrator"
+  },
+  {
+   "id": "L29",
+   "speaker": "narrator",
+   "tts": "So I ran. Rope in one hand. Eleven fifty-nine and fifty seconds.",
+   "caption": "So I ran Rope in one hand Eleven fifty-nine and fifty seconds",
+   "as": "narrator"
+  },
+  {
+   "id": "L30",
+   "speaker": "narrator",
+   "tts": "The bell rang. I grabbed Poppy's hand. And we fell. Up.",
+   "caption": "The bell rang I grabbed Poppy's hand And we fell UP",
+   "as": "narrator"
+  },
+  {
+   "id": "L31",
+   "speaker": "narrator",
+   "tts": "Past the bakery. Past the rooftops. Past Mister Pickle's car!",
+   "caption": "Past the bakery Past the rooftops Past Mister Pickle's CAR",
+   "as": "narrator"
+  },
+  {
+   "id": "L32",
+   "speaker": "narrator",
+   "tts": "The rope went tight, like a kite. And Poppy reached out...",
+   "caption": "The rope went tight like a kite And Poppy reached out",
+   "as": "narrator"
+  },
+  {
+   "id": "L33",
+   "speaker": "girl",
+   "tts": "It's cold! It's so cold!",
+   "caption": "It's COLD It's so COLD"
+  },
+  {
+   "id": "L34",
+   "speaker": "narrator",
+   "tts": "At twelve-oh-one, gravity flipped back. Everything up there stayed up there. But not us. Grandma pulled us in, hand over hand, just like her kite.",
+   "caption": "At twelve-oh-one gravity flipped back Everything up there stayed up there But not us Grandma pulled us in hand over hand just like her kite",
+   "as": "narrator"
+  },
+  {
+   "id": "L35",
+   "speaker": "narrator",
+   "tts": "That's when I got it. The kite on the fence. The rope belt. Every clock in our house, ten minutes fast.",
+   "caption": "That's when I got it The kite on the fence The rope belt Every clock in our house ten minutes FAST",
+   "as": "narrator"
+  },
+  {
+   "id": "L36",
+   "speaker": "narrator",
+   "tts": "I was never late. They were keeping me inside, until I was big enough to hold on to someone.",
+   "caption": "I was NEVER late They were keeping me inside until I was big enough to hold on to someone",
+   "as": "narrator"
+  },
+  {
+   "id": "L37",
+   "speaker": "narrator",
+   "tts": "At noon, the whole town falls up. For once, I was right on time.",
+   "caption": "At noon the whole town falls up For once I was right on TIME",
+   "as": "narrator"
+  }
+ ],
+ "hud": {
+  "on": "GRAVITY ON",
+  "off": "UPSIDE DOWN",
+  "from": "12:00",
+  "to": "12:01"
+ },
+ "music": {
+  "file": "audio/music_src.mp3",
+  "source": "Reused from dec05b (ElevenLabs music eleven_music_v2_5, made for the gravity Short on 2026-12-03)",
+  "cues": {
+   "float": 0,
+   "hero": 86,
+   "tag": 100
+  }
+ }
+}
