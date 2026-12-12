@@ -111,6 +111,64 @@ export async function setup(s, THREE) {
   s.box = P('group', [], { pos: H(0.9, 0, 6.5), visible: false }); P('box', [0.7, 0.55, 0.6], { color: '#C9A06B', rough: 0.9, parent: s.box, pos: [0, 0.27, 0] });
   { const lab = s.label(s.box, ['TO: THE SKY'], { w: 0.5, h: 0.14, bg: '#ffffff', color: '#111', font: 'bold 110px "DejaVu Sans", sans-serif' }); lab.position.set(0, 0.32, 0.302); }
   s.stamp = P('box', [0.12, 0.14, 0.01], { color: '#D9372F', parent: s.box, pos: [0.22, 0.45, 0.305] });
+  // ---- DETAIL PASS (Mads 12 Dec: "a distinct lack in details"): a town where everything is tied down, junk that fell up years ago, a lived-in yard
+  const ROPE = '#C9A45C', rp = (a, b, r = 1, parent) => { const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), len = d.length(); const o = P('cyl', [0.018 * r, 0.018 * r, len], { color: ROPE, rough: 0.9, parent }); o.position.copy(A).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return o; };
+  const peg = (x, z, parent) => P('cyl', [0.03, 0.02, 0.16], { color: '#6E4630', parent, pos: [x, 0.06, z] });
+  const strap = (x, z, h, r, parent) => { for (const a of [0.7, -0.7]) rp([x - r * cos(a), 0.05, z - r * sin(a)], [x + r * cos(a), h, z + r * sin(a)], 1, parent); rp([x - r - 0.25, 0.02, z], [x - r, h * 0.6, z], 1, parent); peg(x - r - 0.25, z, parent); rp([x + r + 0.25, 0.02, z], [x + r, h * 0.6, z], 1, parent); peg(x + r + 0.25, z, parent); };
+  const note = (parent, lines, pos, rotY = 0, o = {}) => { const b = P('box', [o.w ?? 0.5, o.h ?? 0.62, 0.015], { color: o.bg ?? '#F6E27A', parent, pos, rot: [0, rotY, o.tilt ?? 0.04] }); s.label(b, lines, { w: (o.w ?? 0.5) - 0.06, h: (o.h ?? 0.62) - 0.08, color: o.color ?? '#2A2A2A', font: o.font ?? 'bold 150px "DejaVu Sans", sans-serif' }).position.set(0, 0, 0.009); return b; };
+  // the town: straps on every bin and planter, ropes on benches and postboxes, notices on the lamp posts and shop walls
+  s.townDress = P('group', []);
+  for (const [x, z] of [[-1.8, 4.2], [6.0, -4.2], [-8.3, -4.3], [-6.9, -12], [6.9, -9], [24.6, 4.2], [-24.6, -4.2]]) strap(x, z, 0.82, 0.27, s.townDress);
+  for (const [x, z] of [[8.6, -4.25], [14.4, -4.25], [-6.9, -15.5], [6.9, -12.3], [-3.0, -19.6], [3.0, -19.6]]) { rp([x - 0.75, 0.44, z + 0.31], [x + 0.75, 0.44, z + 0.31], 1.2, s.townDress); rp([x - 0.75, 0.44, z + 0.31], [x - 1.0, 0.02, z + 0.5], 1, s.townDress); peg(x - 1.0, z + 0.5, s.townDress); rp([x + 0.75, 0.44, z + 0.31], [x + 1.0, 0.02, z + 0.5], 1, s.townDress); peg(x + 1.0, z + 0.5, s.townDress); }
+  for (const [x, z, ry] of [[-3.2, 4.1, PI], [3.4, 4.1, PI], [-3.6, -7.3, PI / 2], [-2.6, -13.2, 0.6], [2.6, -7.0, -0.5]]) { const lx = 0.7 * cos(ry), lz = -0.7 * sin(ry); for (const k of [-1, 1]) { rp([x + k * lx, 0.1, z + k * lz], [x + k * lx * 1.5, 0.02, z + k * lz * 1.5 + 0.3], 1.2, s.townDress); peg(x + k * lx * 1.5, z + k * lz * 1.5 + 0.3, s.townDress); } }
+  for (const [x, z] of [[-7.9, -11.6], [15.9, 3.3]]) { for (const y of [0.35, 0.8]) { const ring = P('cyl', [0.3, 0.3, 0.04], { color: '#8C8F96', metal: 0.7, rough: 0.35, parent: s.townDress, pos: [x, y, z] }); } rp([x + 0.3, 0.5, z], [x + 0.9, 0.02, z + 0.2], 1.4, s.townDress); peg(x + 0.9, z + 0.2, s.townDress); }
+  const NOTES = [['NOON:', 'HOLD ON!'], ['TIE IT', 'DOWN'], ['11:59 =', 'GO INSIDE'], ['NOON:', 'HOLD ON!']];
+  [[-6.6, -6.4], [6.6, -6.4], [-6.6, -18.6], [6.6, -18.6], [-10, 3.0], [0, 3.0], [10, 3.0], [-14, -3.0], [14, -3.0]].forEach(([x, z], i) => note(s.townDress, NOTES[i % 4], [x, 1.85, z + (z > 0 ? -0.09 : 0.09)], z > 0 ? PI : 0, { tilt: 0.05 * (i % 2 ? 1 : -1) }));
+  note(s.townDress, ['LOST: CAR', 'last seen:', 'GOING UP'], [PIK[0] - 2.1, 1.75, -5.13], 0, { w: 0.62, h: 0.78, bg: '#FFFFFF', font: 'bold 120px "DejaVu Sans", sans-serif' });
+  note(s.townDress, ['HAT GONE?', 'LOOK UP'], [BAK[0] - 2.6, 1.9, -5.13], 0, { w: 0.6, h: 0.5, bg: '#FFFFFF' });
+  note(s.townDress, ['GLUE', 'SALE!'], [BAK[0] + 2.3, 1.9, -5.13], 0, { w: 0.5, h: 0.5, bg: '#F2A23A', color: '#fff' });
+  // café tables in front of the bakery: chairs tied to the tables, the tables tied to the ground
+  for (const [x, z] of [[13.9, -3.7], [15.6, -2.4]]) { const t = P('group', [], { parent: s.townDress, pos: [x, 0, z] }); P('cyl', [0.4, 0.4, 0.04], { color: '#FFFFFF', parent: t, pos: [0, 0.74, 0] }); P('cyl', [0.04, 0.04, 0.72], { color: '#555555', parent: t, pos: [0, 0.36, 0] });
+    for (const a of [0.4, 0.4 + PI]) { const c = P('group', [], { parent: t, pos: [0.65 * cos(a), 0, 0.65 * sin(a)], rot: [0, -a + PI / 2, 0] }); P('box', [0.4, 0.04, 0.4], { color: '#E58FA8', parent: c, pos: [0, 0.45, 0] }); P('box', [0.4, 0.42, 0.04], { color: '#E58FA8', parent: c, pos: [0, 0.68, -0.19] }); for (const [lx, lz] of [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]]) P('cyl', [0.02, 0.02, 0.45], { color: '#555555', parent: c, pos: [lx, 0.22, lz] }); rp([0, 0.72, 0].map((v, i) => v), [0.65 * cos(a) * 0.8, 0.5, 0.65 * sin(a) * 0.8], 1, t); }
+    rp([0, 0.1, 0], [0.5, 0.02, 0.5], 1.3, t); peg(0.5, 0.5, t); }
+  // junk that fell up years ago and never came back: it drifts over the square in every sky shot
+  s.junk = [];
+  const J = (pos, build) => { const g = P('group', [], { pos }); build(g); g.base = pos; g.scale.setScalar(1.4); s.rest.get(g).s.setScalar(1.4); s.junk.push(g); return g; };
+  J([-2.6, 18.6, -5.2], g => { P('box', [0.9, 0.35, 0.8], { color: '#7A4B8C', parent: g }); P('box', [0.9, 0.7, 0.2], { color: '#7A4B8C', parent: g, pos: [0, 0.45, -0.3] }); for (const x of [-0.5, 0.5]) P('box', [0.15, 0.45, 0.8], { color: '#6A3B7C', parent: g, pos: [x, 0.25, 0] }); });
+  J([3.0, 19.6, -8.5], g => { P('cyl', [0.02, 1.2, 0.5], { color: '#D9372F', parent: g, pos: [0, 0.6, 0] }); P('cyl', [0.02, 0.02, 1.4], { color: '#333333', parent: g, pos: [0, 0.1, 0] }); });
+  J([-2.2, 16.4, -9.8], g => { P('box', [1.5, 0.5, 0.7], { color: '#FFFFFF', rough: 0.25, parent: g }); P('box', [1.3, 0.06, 0.5], { color: '#8FD3F4', parent: g, pos: [0, 0.23, 0] }); P('sphere', [0.12], { color: '#F2D06B', parent: g, pos: [0.3, 0.32, 0] }); });
+  J([2.8, 21.5, -10.5], g => { P('box', [1.9, 0.45, 0.8], { color: '#3F8F86', parent: g }); P('box', [1.9, 0.6, 0.22], { color: '#3F8F86', parent: g, pos: [0, 0.45, -0.3] }); });
+  J([2.4, 15.4, -6.0], g => { P('cyl', [0.25, 0.18, 0.4], { color: '#2F6FD6', metal: 0.3, parent: g }); });
+  J([-1.8, 15.0, -4.5], g => { P('sphere', [0.35], { color: '#FFD23F', parent: g }); P('sphere', [0.22], { color: '#FFD23F', parent: g, pos: [0.25, 0.32, 0] }); P('box', [0.16, 0.06, 0.12], { color: '#F28C28', parent: g, pos: [0.47, 0.3, 0] }); });
+  J([-3.6, 21, -8], g => { P('cyl', [0.05, 0.05, 0.8], { color: '#B8A070', parent: g }); P('cyl', [0.18, 0.35, 0.35], { color: '#FFF1C9', parent: g, pos: [0, 0.5, 0] }); });
+  J([1.2, 14, -11.5], g => { P('box', [0.5, 0.05, 0.5], { color: '#F2B134', parent: g }); P('box', [0.5, 0.5, 0.05], { color: '#F2B134', parent: g, pos: [0, 0.25, -0.23] }); });
+  J([-0.9, 20.2, -4.2], g => { P('box', [0.6, 0.06, 0.6], { color: '#E8D7B5', parent: g }); s.label(P('box', [0.01, 0.01, 0.01], { parent: g, pos: [0, 0.04, 0], rot: [-PI / 2, 0, 0] }), ['PIZZA'], { w: 0.5, h: 0.2, color: '#D9372F' }); });
+  J([4.2, 18.4, -6.5], g => { P('sphere', [0.3], { color: '#BFE0F0', rough: 0.1, parent: g }); P('sphere', [0.08], { color: '#F28C28', parent: g, pos: [0.05, -0.05, 0.1] }); });
+  J([-4.5, 14, -6.5], g => { P('box', [0.5, 0.7, 0.35], { color: '#8A5A3B', parent: g }); P('box', [0.5, 0.05, 0.35], { color: '#5A3A2B', parent: g, pos: [0, 0.36, 0] }); });
+  // the family yard: flower bed, window boxes, curtains, a tied-down washing line, garden chairs, a gnome, a birdhouse, a bike roped to the fence
+  s.yardDress = P('group', [], { pos: [FX, FY, 0] });
+  const Y = (k, d, o = {}) => P(k, d, { ...o, parent: s.yardDress });
+  Y('box', [2.6, 0.18, 0.5], { color: '#6B4A33', pos: [-2.6, 0.09, 0.4] }); for (let i = 0; i < 11; i++) Y('sphere', [0.12 + 0.04 * hash(i)], { color: ['#E8577A', '#F2B134', '#FFFFFF', '#9C6ADE', '#E8577A'][i % 5], pos: [-3.8 + i * 0.24, 0.3 + 0.08 * hash(i + 3), 0.32 + 0.16 * hash(i + 7)] });
+  for (const x of [-2.2, 2.2]) { Y('box', [1.1, 0.2, 0.25], { color: '#B98552', pos: [x, 3.33, 0.16] }); for (let i = 0; i < 5; i++) Y('sphere', [0.1], { color: ['#E8577A', '#FFFFFF', '#F2B134'][i % 3], pos: [x - 0.4 + i * 0.2, 3.5, 0.16] }); }
+  for (const x of [0, 2.2]) for (const k of [-1, 1]) Y('box', [0.28, 1.05, 0.03], { color: x ? '#E58FA8' : '#8FD3F4', pos: [x + k * 0.36, 4.02, -0.06] });
+  for (const x of [-2.6, 2.6]) for (const k of [-1, 1]) Y('box', [0.26, 1.0, 0.03], { color: '#F2D06B', pos: [x + k * 0.34, 1.52, -0.06] });
+  Y('cyl', [0.22, 0.17, 0.4], { color: '#C0653A', pos: [-0.95, 0.2, 0.35] }); Y('sphere', [0.3], { color: '#4F8A45', pos: [-0.95, 0.55, 0.35] }); rp([-1.17, 0.3, 0.35], [-1.35, 0.02, 0.7], 1, s.yardDress); peg(-1.35, 0.7, s.yardDress);
+  // washing line (every sock pegged AND tied)
+  for (const x of [-6.6, -3.4]) Y('cyl', [0.04, 0.04, 2.0], { color: '#9AA0A8', pos: [x, 1.0, 3.0] }); rp([-6.6, 1.9, 3.0], [-3.4, 1.9, 3.0], 0.8, s.yardDress);
+  [['#E8577A', 0.5, 0.6], ['#FFFFFF', 0.3, 0.4], ['#2F6FD6', 0.55, 0.65], ['#F2B134', 0.18, 0.35], ['#9C6ADE', 0.18, 0.35], ['#3F8F86', 0.45, 0.5]].forEach(([c, w, h], i) => { const x = -6.2 + i * 0.52; Y('box', [w, h, 0.03], { color: c, pos: [x, 1.88 - h / 2, 3.0], rot: [0, 0, 0.04 * (i % 2 ? 1 : -1)] }); rp([x, 1.88 - h, 3.0], [x + 0.1, 0.02, 3.35], 0.6, s.yardDress); });
+  // garden chairs + table, roped to pegs
+  for (const [x, z, r] of [[-5.6, 6.2, 0.5], [-4.4, 6.6, -0.6]]) { Y('box', [0.5, 0.05, 0.5], { color: '#FFFFFF', pos: [x, 0.45, z], rot: [0, r, 0] }); Y('box', [0.5, 0.5, 0.05], { color: '#FFFFFF', pos: [x - 0.22 * sin(r), 0.7, z - 0.22 * cos(r)], rot: [0, r, 0] }); for (const [a, b] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) Y('cyl', [0.02, 0.02, 0.45], { color: '#DDDDDD', pos: [x + a, 0.22, z + b] }); rp([x, 0.45, z], [x + 0.4, 0.02, z + 0.5], 1, s.yardDress); peg(x + 0.4, z + 0.5, s.yardDress); }
+  Y('cyl', [0.45, 0.45, 0.04], { color: '#FFFFFF', pos: [-5.0, 0.72, 7.2] }); Y('cyl', [0.04, 0.04, 0.7], { color: '#DDDDDD', pos: [-5.0, 0.36, 7.2] }); rp([-5.0, 0.1, 7.2], [-4.4, 0.02, 7.6], 1, s.yardDress); peg(-4.4, 7.6, s.yardDress);
+  // gnome (tied), birdhouse, bird bath
+  Y('cyl', [0.1, 0.14, 0.3], { color: '#2F6FD6', pos: [2.2, 0.15, 5.2] }); Y('sphere', [0.09], { color: '#F5D3B5', pos: [2.2, 0.36, 5.2] }); Y('sphere', [0.08], { color: '#FFFFFF', pos: [2.2, 0.3, 5.27] }); Y('cyl', [0.0, 0.11, 0.28], { color: '#D9372F', pos: [2.2, 0.56, 5.2] }); rp([2.2, 0.2, 5.2], [2.6, 0.02, 5.5], 0.8, s.yardDress); peg(2.6, 5.5, s.yardDress);
+  Y('cyl', [0.04, 0.04, 1.8], { color: '#8A5A3B', pos: [5.6, 0.9, 4.0] }); Y('box', [0.35, 0.35, 0.35], { color: '#E58FA8', pos: [5.6, 1.95, 4.0] }); Y('cyl', [0.0, 0.32, 0.25], { color: '#3F8F86', pos: [5.6, 2.25, 4.0] }); Y('cyl', [0.06, 0.06, 0.02], { color: '#222222', pos: [5.6, 1.98, 4.18], rot: [PI / 2, 0, 0] });
+  Y('cyl', [0.08, 0.12, 0.7], { color: '#C8C2B5', pos: [-1.8, 0.35, 5.4] }); Y('cyl', [0.42, 0.3, 0.12], { color: '#C8C2B5', pos: [-1.8, 0.76, 5.4] }); Y('cyl', [0.36, 0.36, 0.02], { color: '#8FD3F4', pos: [-1.8, 0.82, 5.4] });
+  // a sandbox with a bucket and spade, the spade tied to the bucket
+  Y('box', [1.3, 0.16, 1.3], { color: '#B98552', pos: [4.2, 0.08, 6.6] }); Y('box', [1.15, 0.12, 1.15], { color: '#F2DFA6', pos: [4.2, 0.1, 6.6] }); Y('cyl', [0.12, 0.09, 0.18], { color: '#D9372F', pos: [4.0, 0.25, 6.5] }); Y('box', [0.05, 0.35, 0.03], { color: '#2F6FD6', pos: [4.35, 0.3, 6.7], rot: [0, 0, 0.5] });
+  // the neighbour's things over the fence: the yard is not the only one tied down
+  rp([6.5, 0.4, 8.36], [6.5, 3.4, 9.6], 0.8, s.yardDress);
+
+  s.townDress.visible = true;
   s.fill = s.addLight('point', { color: '#fff4e0', distance: 14, pos: H(0, 3, 6) });
 }
 
@@ -132,6 +190,7 @@ export function base(s, c) {
   s.fill.intensity = b.home ? 18 : 0;
   for (const o of [...s.ropes, ...s.letters, ...s.apples, s.table, s.glue, s.tramp, s.ladder, s.box, s.coil, s.belt, s.buckle]) o.visible = false;
   s.coil.scale.setScalar(1); s.clouds[0].position.set(...CLOUD); s.post.visible = !!b.home;
+  s.junk.forEach((g, i) => { const T = c.T + i * 7; g.position.set(g.base[0] + 0.3 * sin(T * 0.21), g.base[1] + 0.25 * sin(T * 0.37), g.base[2] + 0.3 * cos(T * 0.17)); g.rotation.set(0.4 * sin(T * 0.13 + i), T * 0.12 + i, 0.3 * sin(T * 0.19)); });
 }
 
 // ---- helpers
@@ -184,6 +243,9 @@ function dogAt(s, c, p, heading, o = {}) {
   d.visible = true; d.rotation.x = o.rx ?? 0; d.rotation.z = o.rz ?? 0; d.scale.setScalar(o.sc ?? 1.15); return d;
 }
 
+// background townspeople strolling (the town is never empty): [name, path [[x,z]...], speed, offset]
+function extras(s, c, list) { for (const [n, path, sp, off] of list) { const ch = s[n]; ch.group.visible = true; life.stroll(ch, c.T, path, { speed: sp ?? 1.1, offset: off ?? 0 }); } }
+const SIDEN = [[-22, -3.4], [22, -3.4]], SIDES = [[22, 3.4], [-22, 3.4]];
 // ---- the town at noon: who holds on to what (from dec05b's square, re-used)
 const SQ = {
   builder: { k: 'hold', P: [-1.75, 0.62, -8.35], side: 1, R: 150, yaw: 10 }, jogger: { k: 'hold', P: [1.75, 0.62, -8.35], side: -1, R: 118, yaw: -10 },
@@ -274,6 +336,8 @@ export const beats = [
       b.pose({ armR: [70, -18, 0], armL: [55, -8, 0], head: [22, 0, 0] }).expr({ eyes: 'squint', brows: 'raised', mouth: 'teeth' });
       const h = handPos(s, b, 'R'); show(s.glue, [h.x, h.y - 0.02, h.z + 0.05], [PI * 0.85, 0, 0], 1.3);
       put(s, 'florist', BAK[0] - 3.2, BAK[1] + 2.6, 60).expr({ eyes: 'open', mouth: 'smile' }); life.idle(s.florist, c.T, {});
+      extras(s, c, [['teen', SIDEN, 1.1, 0.3], ['dad', SIDES, 1.0, 0.6], ['kid_afro', [[6, -2.2], [18, -2.2]], 1.4, 0.1]]);
+      const cu = put(s, 'artist', BAK[0] + 1.3, BAK[1] + 1.9, -30); life.idle(cu, c.T, {}); cu.pose({ head: [18, 0, 0] }).expr({ eyes: 'happy', mouth: 'smile' });
     } },
   // 4 ─ the mailboxes are on the roofs; the mailman just lets go
   { id: 'mail', line: 'L04', pad: NP, cutAt: ['w:the-0.05'], clock: [['w:the', '12:00']],
@@ -282,6 +346,7 @@ export const beats = [
     act(s, c) {
       const tg = W(c, 'w:go-0.15'), u = c.t - tg, p = put(s, 'postie', PIK[0] + 1.75, PIK[1] + 1.4, 20); life.idle(p, c.T, {});
       const op = smooth(seg(c.t, tg - 0.2, tg + 0.15)); p.pose({ armR: [lerp(60, 150, op), 10, 0], head: [-24, 0, 0] }).expr({ eyes: u > 0 ? 'happy' : 'open', mouth: 'smile' });
+      extras(s, c, [['jogger', [[-24, -2.6], [4, -2.6]], 2.6, 0.2], ['fishmonger', SIDES, 1.0, 0.4], ['kid_backpack', [[-20, -3.6], [-2, -3.6]], 1.2, 0.7]]);
       const h = handPos(s, p, 'R');
       s.letters.forEach((o, i) => { const k = sat((u - 0.06 * i) / 0.8), P0 = [h.x + 0.04 * i, h.y + 0.05, h.z], P1 = [s.roofBox.position.x, s.roofBox.position.y + 0.3, s.roofBox.position.z + 0.3];
         if (k >= 1) return; show(o, mix3(P0, P1, easeIn(k)), [k * 6 + i, i * 0.6, k * 3]); });
@@ -294,12 +359,14 @@ export const beats = [
       const d = dogAt(s, c, [8.5, 0.49, -3.35], 0, { sit: 1, excited: 1 }); s.belt.visible = s.buckle.visible = true;
       show(s.belt, [8.5, 0.8, -3.12], [0, 0, 0.6]); show(s.buckle, [8.52, 0.76, -3.1], [0, 0, 0.6]);
       const gp = put(s, 'grandpa', 9.7, -2.8, -100); life.idle(gp, c.T, {}); gp.pose({ armR: [40, 10, 0] }).expr({ eyes: 'happy', mouth: 'smile' });
+      extras(s, c, [['florist', [[2, -1.6], [16, -1.6]], 1.0, 0.5], ['boss', SIDEN, 1.2, 0.2]]);
     } },
   // 6 ─ the fountain gets a lid
   { id: 'lid', line: 'L06', pad: NP, lid: true, cutAt: [],
     shots: [{ pos: [2.4, 2.4, -5.8], look: [0, 0.8, -10], fov: 50 }],
     sfx: [{ at: 'w:lid', name: 'thud', gain: 0.7 }],
-    act(s, c) { const k = smooth(seg(c.t, 0, W(c, 'w:lid'))); s.lid.position.y = lerp(2.6, 0.62, easeIn(k)); const b = put(s, 'builder', 2.6, -8.6, -120); b.pose({ armL: [100, 0, 0], armR: [100, 0, 0] }).expr({ eyes: 'squint', mouth: 'teeth' }); } },
+    act(s, c) { const k = smooth(seg(c.t, 0, W(c, 'w:lid'))); s.lid.position.y = lerp(2.6, 0.62, easeIn(k)); const b = put(s, 'builder', 2.6, -8.6, -120); b.pose({ armL: [100, 0, 0], armR: [100, 0, 0] }).expr({ eyes: 'squint', mouth: 'teeth' });
+      extras(s, c, [['officer', [[-6, -4.6], [6, -4.6]], 1.0, 0.3], ['dad', [[-5.5, -16], [5.5, -16]], 1.1, 0.7], ['teen', [[6.2, -6], [6.2, -17]], 1.0, 0.1]]); } },
   // 7 ─ Mr Pickle still looks up every day; his car is up there, somewhere
   { id: 'pickle', line: 'L07', pad: NP, clock: '12:00', cutAt: ['w:his-0.05', 'w:somewhere-0.05'],
     shots: [{ on: 'pickle', dist: 1.5, yaw: 10, pitch: -12, fov: 44 }, { pos: [-6.4, 14, -10.8], look: [-8.4, 22.6, -15.6], fov: 40 }, { pos: [-2.6, 1.0, -9.2], look: [-6.2, 9, -14], fov: 56 }],
@@ -314,7 +381,9 @@ export const beats = [
     sfx: [{ at: 0, name: 'step', gain: 0.5 }, { at: 0.2, name: 'step', gain: 0.5 }, { at: 0.4, name: 'step', gain: 0.5 }, { at: 'w:every', name: 'alarm', gain: 0.5 }],
     act(s, c) {
       const t = c.t, t2 = W(c, 'w:late-0.05');
-      if (t < t2 + 0.05) { const path = [[-12, 0.6], [2, 0.6]], ch = s.kid; ch.group.visible = true; life.walk(ch, path, life.travel(t, -0.3, 4.2), c.T, { gait: 'run' }); ch.expr({ eyes: 'wide', brows: 'worried', mouth: 'teeth', sweat: true }); put(s, 'jogger', -9, 2.4, 90); life.idle(s.jogger, c.T, {}); }
+      if (t < t2 + 0.05) { const path = [[-12, 0.6], [2, 0.6]], ch = s.kid; ch.group.visible = true; life.walk(ch, path, life.travel(t, -0.3, 4.2), c.T, { gait: 'run' }); ch.expr({ eyes: 'wide', brows: 'worried', mouth: 'teeth', sweat: true }); put(s, 'jogger', -9, 2.4, 90); life.idle(s.jogger, c.T, {});
+        const bus = s.lib.Bus; if (bus) { bus.visible = true; life.drive(s.lib, 'Bus', [[-4, -1.4], [40, -1.4]], life.travel(t, 0, 5.5, { accel: 1.2 }), c.T); }
+        extras(s, c, [['teen', [[-20, 3.4], [0, 3.4]], 1.1, 0.2], ['florist', [[-18, -3.4], [2, -3.4]], 1.0, 0.6], ['dad', [[-2, 3.4], [-20, 3.4]], 1.2, 0.1]]); }
       else { const k = putH(s, 'kid', 0.3, 1.2, 160); life.idle(k, c.T, { mood: 'nervous' }); life.lookAt(k, H(1.15, 1.85, 0.08), 1); k.expr({ eyes: 'shock', brows: 'worried', mouth: 'o' }); yard(s, c, { mum: { f: 30, pose: { armL: [60, -40, 0], armR: [60, -40, 0] } } }); }
     }, hall: 0 },
   // 9 ─ so Mum has one rule
