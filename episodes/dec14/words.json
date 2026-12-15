@@ -1,0 +1,457 @@
+{
+ "L01": [
+  {
+   "text": "What's",
+   "start": 0.16,
+   "end": 0.48
+  },
+  {
+   "text": "up,",
+   "start": 0.56,
+   "end": 0.76
+  },
+  {
+   "text": "MILLIONAIRES!",
+   "start": 0.8,
+   "end": 1.68
+  },
+  {
+   "text": "TEN",
+   "start": 1.84,
+   "end": 2.08
+  },
+  {
+   "text": "GRAND",
+   "start": 2.16,
+   "end": 2.4
+  },
+  {
+   "text": "on",
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "text": "crypto",
+   "start": 2.88,
+   "end": 3.12
+  },
+  {
+   "text": "today!",
+   "start": 3.32,
+   "end": 3.68
+  }
+ ],
+ "L02": [
+  {
+   "text": "Chat,",
+   "start": 0.39,
+   "end": 0.7
+  },
+  {
+   "text": "my",
+   "start": 0.78,
+   "end": 0.94
+  },
+  {
+   "text": "brother's",
+   "start": 1.02,
+   "end": 1.42
+  },
+  {
+   "text": "LIVE.",
+   "start": 1.66,
+   "end": 2.22
+  },
+  {
+   "text": "Watch",
+   "start": 2.38,
+   "end": 2.54
+  },
+  {
+   "text": "THIS.",
+   "start": 2.62,
+   "end": 3.16
+  }
+ ],
+ "L03": [
+  {
+   "text": "This",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "text": "chain?",
+   "start": 0.32,
+   "end": 0.88
+  },
+  {
+   "text": "SOLID",
+   "start": 1.12,
+   "end": 1.44
+  },
+  {
+   "text": "GOLD,",
+   "start": 1.52,
+   "end": 1.88
+  },
+  {
+   "text": "baby.",
+   "start": 1.92,
+   "end": 2.41
+  }
+ ],
+ "L04": [
+  {
+   "text": "Aww,",
+   "start": 0.11,
+   "end": 0.75
+  },
+  {
+   "text": "you",
+   "start": 0.83,
+   "end": 0.99
+  },
+  {
+   "text": "left",
+   "start": 1.07,
+   "end": 1.15
+  },
+  {
+   "text": "the",
+   "start": 1.23,
+   "end": 1.31
+  },
+  {
+   "text": "PRICE",
+   "start": 1.39,
+   "end": 1.71
+  },
+  {
+   "text": "TAG",
+   "start": 1.87,
+   "end": 2.03
+  },
+  {
+   "text": "on!",
+   "start": 2.11,
+   "end": 2.6
+  }
+ ],
+ "L05": [
+  {
+   "text": "Jade!",
+   "start": 0.1,
+   "end": 0.66
+  },
+  {
+   "text": "GET",
+   "start": 0.9,
+   "end": 1.06
+  },
+  {
+   "text": "OUT",
+   "start": 1.22,
+   "end": 1.3
+  },
+  {
+   "text": "of",
+   "start": 1.38,
+   "end": 1.46
+  },
+  {
+   "text": "my",
+   "start": 1.58,
+   "end": 1.7
+  },
+  {
+   "text": "stream!",
+   "start": 1.98,
+   "end": 2.45
+  }
+ ],
+ "L06": [
+  {
+   "text": "And",
+   "start": 0.02,
+   "end": 0.18
+  },
+  {
+   "text": "here's",
+   "start": 0.26,
+   "end": 0.5
+  },
+  {
+   "text": "his",
+   "start": 0.58,
+   "end": 0.66
+  },
+  {
+   "text": "PENTHOUSE",
+   "start": 0.74,
+   "end": 1.14
+  },
+  {
+   "text": "view!",
+   "start": 1.22,
+   "end": 1.69
+  }
+ ],
+ "L07": [
+  {
+   "text": "Heh.",
+   "start": 0.27,
+   "end": 0.69
+  },
+  {
+   "text": "That's",
+   "start": 1.01,
+   "end": 1.33
+  },
+  {
+   "text": "my...",
+   "start": 1.49,
+   "end": 2.13
+  },
+  {
+   "text": "OTHER",
+   "start": 2.21,
+   "end": 2.45
+  },
+  {
+   "text": "penthouse.",
+   "start": 2.69,
+   "end": 3.48
+  }
+ ],
+ "L08": [
+  {
+   "text": "Wait...",
+   "start": 0.03,
+   "end": 0.71
+  },
+  {
+   "text": "why",
+   "start": 0.91,
+   "end": 1.07
+  },
+  {
+   "text": "is",
+   "start": 1.15,
+   "end": 1.23
+  },
+  {
+   "text": "my",
+   "start": 1.35,
+   "end": 1.47
+  },
+  {
+   "text": "chat",
+   "start": 1.55,
+   "end": 1.79
+  },
+  {
+   "text": "LAUGHING?",
+   "start": 1.95,
+   "end": 2.54
+  }
+ ],
+ "L09": [
+  {
+   "text": "Show",
+   "start": 0.17,
+   "end": 0.33
+  },
+  {
+   "text": "them",
+   "start": 0.41,
+   "end": 0.49
+  },
+  {
+   "text": "your",
+   "start": 0.57,
+   "end": 0.73
+  },
+  {
+   "text": "crypto",
+   "start": 0.81,
+   "end": 1.21
+  },
+  {
+   "text": "WALLET,",
+   "start": 1.29,
+   "end": 1.85
+  },
+  {
+   "text": "big",
+   "start": 2.01,
+   "end": 2.17
+  },
+  {
+   "text": "shot.",
+   "start": 2.37,
+   "end": 2.76
+  }
+ ],
+ "L10": [
+  {
+   "text": "Gladly!",
+   "start": 0.16,
+   "end": 1.08
+  },
+  {
+   "text": "Look",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "at",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "text": "these",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "text": "GAINS!",
+   "start": 2.0,
+   "end": 2.82
+  }
+ ],
+ "L11": [
+  {
+   "text": "Three",
+   "start": 0.11,
+   "end": 0.43
+  },
+  {
+   "text": "dollars...",
+   "start": 0.51,
+   "end": 1.39
+  },
+  {
+   "text": "and",
+   "start": 1.79,
+   "end": 2.03
+  },
+  {
+   "text": "TWELVE",
+   "start": 2.11,
+   "end": 2.51
+  },
+  {
+   "text": "CENTS.",
+   "start": 2.67,
+   "end": 3.35
+  }
+ ],
+ "L12": [
+  {
+   "text": "...Oops.",
+   "start": 0.01,
+   "end": 0.64
+  }
+ ],
+ "L13": [
+  {
+   "text": "Tyler!",
+   "start": 0.08,
+   "end": 0.72
+  },
+  {
+   "text": "The",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "text": "RENTAL",
+   "start": 1.04,
+   "end": 1.28
+  },
+  {
+   "text": "shop",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "called.",
+   "start": 1.68,
+   "end": 2.16
+  },
+  {
+   "text": "They",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "text": "want",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "text": "the",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "text": "SUNGLASSES",
+   "start": 2.88,
+   "end": 3.52
+  },
+  {
+   "text": "back!",
+   "start": 3.6,
+   "end": 4.05
+  }
+ ],
+ "L14": [
+  {
+   "text": "BUSTED.",
+   "start": 1.04,
+   "end": 1.86
+  }
+ ],
+ "L15": [
+  {
+   "text": "Send",
+   "start": 1.2,
+   "end": 1.23
+  },
+  {
+   "text": "this",
+   "start": 1.31,
+   "end": 1.39
+  },
+  {
+   "text": "to",
+   "start": 1.47,
+   "end": 1.51
+  },
+  {
+   "text": "your",
+   "start": 1.55,
+   "end": 1.71
+  },
+  {
+   "text": "brother",
+   "start": 1.79,
+   "end": 2.11
+  },
+  {
+   "text": "who's",
+   "start": 2.19,
+   "end": 2.35
+  },
+  {
+   "text": "\"into",
+   "start": 2.47,
+   "end": 2.59
+  },
+  {
+   "text": "crypto\".",
+   "start": 2.87,
+   "end": 3.34
+  }
+ ]
+}
