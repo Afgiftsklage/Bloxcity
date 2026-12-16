@@ -46,6 +46,11 @@ export const LOCATION_PRESETS = {
     L.root.traverse(o => { if (o.isMesh && o.material?.name === 'town_glass') { const m = o.material; m.transparent = true; m.opacity = 0.22; m.depthWrite = false; } });
     L.bloom = D.bloom;
   },
+  // family bathroom in the evening (Secret Puppy Ep 4, 2026-12-16): warm ceiling lamp, a cool bounce off the tiles by the tub, door spill
+  bathNight(s, THREE) {
+    s.key.intensity = 8; s.practical.intensity = 0; s.rim.intensity = 0.5;
+    for (const [c, i, p, d] of [['#fff1d6', 4.2, [0.1, 2.25, 0.1], 5.5], ['#d8f0ff', 1.8, [0.7, 1.3, -0.35], 2.6], ['#ffd9a0', 2.2, [1.3, 1.5, 0.9], 3.5], ['#ffe8c8', 1.4, [-0.6, 1.4, 1.2], 3.5]]) point(s, THREE, c, i, p, d);
+  },
   hallNight(s, THREE) {
     s.key.intensity = 0; s.practical.intensity = 0; s.rim.intensity = 0.6;
     for (const [c, i, p, d] of [['#ffd59a', 3.5, [0.9, 0.9, 1.7], 5], ['#ffd9a0', 2.5, [1.6, 1.2, -0.3], 3], ['#9fb4ff', 1.6, [0, 1.6, -3.0], 4], ['#ffc089', 2, [0, 2.2, 2.5], 5]]) point(s, THREE, c, i, p, d);
