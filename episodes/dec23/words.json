@@ -1,0 +1,454 @@
+{
+ "L01": [
+  {
+   "text": "Dottie!",
+   "start": 0.66,
+   "end": 1.38
+  },
+  {
+   "text": "That's",
+   "start": 1.54,
+   "end": 1.78
+  },
+  {
+   "text": "MY",
+   "start": 1.9,
+   "end": 2.02
+  },
+  {
+   "text": "present!",
+   "start": 2.1,
+   "end": 2.81
+  }
+ ],
+ "L02": [
+  {
+   "text": "Not",
+   "start": 0.33,
+   "end": 0.49
+  },
+  {
+   "text": "anymore.",
+   "start": 0.57,
+   "end": 1.49
+  },
+  {
+   "text": "Read",
+   "start": 1.69,
+   "end": 1.85
+  },
+  {
+   "text": "the",
+   "start": 1.93,
+   "end": 2.01
+  },
+  {
+   "text": "TAG.",
+   "start": 2.29,
+   "end": 2.72
+  }
+ ],
+ "L03": [
+  {
+   "text": "You",
+   "start": 0.13,
+   "end": 0.29
+  },
+  {
+   "text": "put",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "text": "MY",
+   "start": 0.53,
+   "end": 0.77
+  },
+  {
+   "text": "name",
+   "start": 0.89,
+   "end": 1.01
+  },
+  {
+   "text": "on",
+   "start": 1.05,
+   "end": 1.13
+  },
+  {
+   "text": "the",
+   "start": 1.17,
+   "end": 1.33
+  },
+  {
+   "text": "TINY",
+   "start": 1.53,
+   "end": 1.73
+  },
+  {
+   "text": "one!",
+   "start": 1.89,
+   "end": 2.28
+  }
+ ],
+ "L04": [
+  {
+   "text": "What",
+   "start": 0.15,
+   "end": 0.31
+  },
+  {
+   "text": "is",
+   "start": 0.39,
+   "end": 0.47
+  },
+  {
+   "text": "all",
+   "start": 0.55,
+   "end": 0.63
+  },
+  {
+   "text": "this",
+   "start": 0.71,
+   "end": 0.87
+  },
+  {
+   "text": "YELLING?",
+   "start": 1.03,
+   "end": 1.79
+  }
+ ],
+ "L05": [
+  {
+   "text": "Bean's",
+   "start": 0.03,
+   "end": 0.35
+  },
+  {
+   "text": "trying",
+   "start": 0.47,
+   "end": 0.59
+  },
+  {
+   "text": "to",
+   "start": 0.67,
+   "end": 0.75
+  },
+  {
+   "text": "STEAL",
+   "start": 0.83,
+   "end": 0.99
+  },
+  {
+   "text": "my",
+   "start": 1.07,
+   "end": 1.23
+  },
+  {
+   "text": "present!",
+   "start": 1.31,
+   "end": 2.19
+  }
+ ],
+ "L06": [
+  {
+   "text": "She",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "text": "SWITCHED",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "text": "the",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "text": "tags!",
+   "start": 0.96,
+   "end": 1.77
+  }
+ ],
+ "L07": [
+  {
+   "text": "He",
+   "start": 1.182,
+   "end": 1.262
+  },
+  {
+   "text": "ALWAYS",
+   "start": 1.31,
+   "end": 1.79
+  },
+  {
+   "text": "does",
+   "start": 1.87,
+   "end": 2.19
+  },
+  {
+   "text": "this!",
+   "start": 2.27,
+   "end": 2.91
+  },
+  {
+   "text": "It's",
+   "start": 2.99,
+   "end": 3.23
+  },
+  {
+   "text": "CHRISTMAS!",
+   "start": 3.43,
+   "end": 4.28
+  }
+ ],
+ "L08": [
+  {
+   "text": "Bean.",
+   "start": 0.16,
+   "end": 0.76
+  },
+  {
+   "text": "Hands",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "text": "OFF",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "your",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "text": "sister's",
+   "start": 1.8,
+   "end": 2.24
+  },
+  {
+   "text": "present.",
+   "start": 2.32,
+   "end": 2.95
+  }
+ ],
+ "L09": [
+  {
+   "text": "Enjoy",
+   "start": 0.021,
+   "end": 0.501
+  },
+  {
+   "text": "your",
+   "start": 0.581,
+   "end": 0.741
+  },
+  {
+   "text": "SOCKS.",
+   "start": 0.821,
+   "end": 1.61
+  }
+ ],
+ "L10": [
+  {
+   "text": "Hmm.",
+   "start": 0.14,
+   "end": 0.91
+  },
+  {
+   "text": "This",
+   "start": 1.19,
+   "end": 1.43
+  },
+  {
+   "text": "tag",
+   "start": 1.59,
+   "end": 1.99
+  },
+  {
+   "text": "is",
+   "start": 2.07,
+   "end": 2.23
+  },
+  {
+   "text": "still",
+   "start": 2.31,
+   "end": 2.63
+  },
+  {
+   "text": "WET.",
+   "start": 2.79,
+   "end": 3.42
+  }
+ ],
+ "L11": [
+  {
+   "text": "Wow.",
+   "start": 0.17,
+   "end": 0.97
+  },
+  {
+   "text": "Whoever",
+   "start": 1.13,
+   "end": 1.53
+  },
+  {
+   "text": "drew",
+   "start": 1.61,
+   "end": 1.85
+  },
+  {
+   "text": "this",
+   "start": 1.93,
+   "end": 2.17
+  },
+  {
+   "text": "HEART",
+   "start": 2.25,
+   "end": 2.49
+  },
+  {
+   "text": "is",
+   "start": 2.57,
+   "end": 2.65
+  },
+  {
+   "text": "an",
+   "start": 2.77,
+   "end": 2.89
+  },
+  {
+   "text": "ARTIST.",
+   "start": 2.97,
+   "end": 3.74
+  }
+ ],
+ "L12": [
+  {
+   "text": "Thanks!",
+   "start": 0.02,
+   "end": 0.82
+  },
+  {
+   "text": "I",
+   "start": 0.98,
+   "end": 1.22
+  },
+  {
+   "text": "ALWAYS",
+   "start": 1.3,
+   "end": 1.62
+  },
+  {
+   "text": "dot",
+   "start": 1.7,
+   "end": 1.86
+  },
+  {
+   "text": "my",
+   "start": 1.94,
+   "end": 2.02
+  },
+  {
+   "text": "i's",
+   "start": 2.1,
+   "end": 2.26
+  },
+  {
+   "text": "with",
+   "start": 2.34,
+   "end": 2.42
+  },
+  {
+   "text": "a",
+   "start": 2.46,
+   "end": 2.54
+  },
+  {
+   "text": "HEART!",
+   "start": 2.58,
+   "end": 3.07
+  }
+ ],
+ "L13": [
+  {
+   "text": "...Oops.",
+   "start": 0.089,
+   "end": 0.86
+  }
+ ],
+ "L14": [
+  {
+   "text": "BUSTED!",
+   "start": 0.04,
+   "end": 1.11
+  }
+ ],
+ "L15": [
+  {
+   "text": "Dottie?",
+   "start": 0.16,
+   "end": 0.8
+  },
+  {
+   "text": "Enjoy",
+   "start": 1.04,
+   "end": 1.44
+  },
+  {
+   "text": "your",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "SOCKS.",
+   "start": 1.92,
+   "end": 2.41
+  }
+ ],
+ "L16": [
+  {
+   "text": "Send",
+   "start": 0.14,
+   "end": 0.3
+  },
+  {
+   "text": "this",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "text": "to",
+   "start": 0.5,
+   "end": 0.58
+  },
+  {
+   "text": "your",
+   "start": 0.62,
+   "end": 0.78
+  },
+  {
+   "text": "sister",
+   "start": 0.82,
+   "end": 1.1
+  },
+  {
+   "text": "who",
+   "start": 1.18,
+   "end": 1.34
+  },
+  {
+   "text": "STEALS",
+   "start": 1.38,
+   "end": 1.66
+  },
+  {
+   "text": "presents!",
+   "start": 1.7,
+   "end": 2.41
+  }
+ ]
+}

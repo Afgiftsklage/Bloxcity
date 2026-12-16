@@ -1,0 +1,144 @@
+{
+  "id": "dec23",
+  "title": "When your sister steals YOUR Christmas present",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 20
+  },
+  "ending": "send",
+  "style_note": "Sister Stories #20. Frame 1: the cozy room at night, tree lit. Dottie kneels by the BIG present under the tree with a blue marker; she has peeled Mom's tag 'BEAN' off and is writing her own tag 'DOTTIE' with a heart dotting the i (her habit = the plant, and the pun: DOTtie dots her i's). Bean: 'That's MY present!' She slaps Bean's old tag on a tiny present (socks). Mom believes Dottie and scolds Bean; fake tears; whispered gloat 'Enjoy your SOCKS.' [REHOOK] Mom: 'This tag is still WET' (blue on her fingertip). Trap = praise the forgery: 'Whoever drew this little HEART is a real ARTIST.' Dottie can't resist the credit: 'I ALWAYS dot my i's with a HEART!' ...Oops. BUSTED. Mom swaps the tags back and hands Dottie the tiny box: 'Dottie? Enjoy your SOCKS.' (her own gloat comes back). Ending B: Bean's send line, 'Follow for more!' on screen; behind him Dottie uncaps the marker again at the big present -> loops to frame 1. One-scene engine + face/prop inserts, bendy rig.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "cues": {
+      "sneak": {
+        "track": "christmas-comedy",
+        "from": "sneak"
+      },
+      "bells": {
+        "track": "christmas-comedy",
+        "from": "bells"
+      },
+      "finale": {
+        "track": "christmas-comedy",
+        "endAt": "end"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie! that's my present!",
+      "caption": "Dottie! That's MY present!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] not anymore. read the tag.",
+      "caption": "Not anymore. Read the TAG."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] you put my name on the tiny one!",
+      "caption": "You put MY name on the TINY one!"
+    },
+    {
+      "id": "L04",
+      "speaker": "mom",
+      "tts": "[calling from the hallway, suspicious] what is all this yelling?",
+      "caption": "What is all this YELLING?"
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[sweet, innocent] [high voice] bean's trying to steal my present!",
+      "caption": "Bean's trying to STEAL my present!"
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] she switched the tags!",
+      "caption": "She SWITCHED the tags!"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[fake sobbing] [high voice] he always does this! it's christmas!",
+      "caption": "He ALWAYS does this! It's CHRISTMAS!"
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[stern] bean. hands off your sister's present.",
+      "caption": "Bean. Hands OFF your sister's present."
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] enjoy your socks.",
+      "caption": "Enjoy your SOCKS."
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[puzzled, slowly] hmm. this tag is still wet.",
+      "caption": "Hmm. This tag is still WET.",
+      "note": "[REHOOK] contradiction: Mom wrote the tags days ago, so a WET tag was written just now. Her fingertip comes away blue; the viewer saw Dottie with the blue marker in frame 1."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[sly, impressed] wow. whoever drew this heart is an artist.",
+      "caption": "Wow. Whoever drew this HEART is an ARTIST."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[proud, gushing] [high voice] thanks! i always dot my eyes with a heart!",
+      "caption": "Thanks! I ALWAYS dot my i's with a HEART!"
+    },
+    {
+      "id": "L13",
+      "speaker": "dottie",
+      "tts": "[realizing, small voice] [high voice] ...oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L14",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!"
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[sweet but stern] dottie? enjoy your socks.",
+      "caption": "Dottie? Enjoy your SOCKS."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] send this to your sister who steals presents!",
+      "caption": "Send this to your sister who STEALS presents!"
+    }
+  ]
+}
