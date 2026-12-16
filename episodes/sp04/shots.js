@@ -79,7 +79,7 @@ export const beats = [
   B('tuna', { line: 'L14', loc: 'hall', pad: [0.05, 0.25], sfx: [{ at: 'w:tuna:tuna', name: 'sting', gain: 0.35 }, { at: 'e:tuna+0.05', name: 'meow', gain: 0.45 }] }),
   // "Now mop it up. That's a star OFF."  (corner tag 2 -> 1)
   B('staroff', { line: 'L15', loc: 'hall', pad: [0.05, 0.35], sfx: [{ at: 'w:staroff:off', name: 'wah', gain: 0.3 }, { at: 'e:staroff+0.1', name: 'squish', gain: 0.35 }, { at: 'e:staroff+0.35', name: 'squish', gain: 0.3 }],
-    cards: [{ at: 'w:staroff:off', text: '⭐ 2 → 1', style: 'label', y: 30, size: 64 }] }),
+    cards: [{ at: 'w:staroff:off', text: '⭐ 2 → 1', style: 'label', y: 19, size: 64 }] }),
   // Duchess stares at Dottie and pushes her mug off the table: plop
   B('war', { dur: 2.0, loc: 'hall', music: 'stop', sfx: [{ at: 0.2, name: 'slide', gain: 0.25 }, { at: 1.15, name: 'whoosh', gain: 0.25 }, { at: 1.45, name: 'gurgle', gain: 0.55 }] }),
   B('declared', { line: 'L16', loc: 'hall', music: 'theme', pad: [0.05, 0.3], sfx: [{ at: 'w:declared:war', name: 'boom', gain: 0.3 }] }),
@@ -214,8 +214,7 @@ export const scene = {
     cam.insert('w:tall:tall-0.25', 1.5, null, { frame: cam.F([-0.4, 1.2, 0.2], [0.92, 1.05, 0.6], { fov: 40, focus: [0.92, 1.0, 0.6] }), to: cam.F([-0.3, 1.2, 0.22], [0.92, 1.1, 0.6], { fov: 38, focus: [0.92, 1.0, 0.6] }) }),
     cam.insert('w:staroff:off-0.1', 1.0, null, { frame: cam.near('dottie', { dist: 1.0, az: 170, h: 0.04, up: -0.03, fov: 40 }) }),
     cam.insert('b:war+0.1', 1.8, null, { frame: cam.F([-0.3, 1.15, 0.2], [0.88, 0.92, 0.68], { fov: 44, focus: [0.86, 0.85, 0.79] }), to: cam.F([-0.25, 1.1, 0.25], [0.8, 0.72, 0.72], { fov: 46, focus: [0.72, 0.55, 0.75] }) }),
-    cam.insert('b:declared+0.05', 1.6, null, { frame: cam.near('bean', { dist: 1.3, az: 120, h: 0.12, up: -0.05, fov: 40 }) }),
-    cam.insert('b:grandma', 4.6, null, { frame: cam.near('bean', { dist: 1.45, az: 165, h: 0.14, up: -0.12, fov: 42 }), to: cam.near('bean', { dist: 1.25, az: 165, h: 0.12, up: -0.12, fov: 42 }) }),
+    cam.insert('b:declared+0.05', 7.55, null, { frame: cam.near('bean', { dist: 1.3, az: 125, h: 0.12, up: -0.05, fov: 40 }), to: cam.near('bean', { dist: 1.2, az: 160, h: 0.12, up: -0.1, fov: 42 }) }),
   ],
 };
 
