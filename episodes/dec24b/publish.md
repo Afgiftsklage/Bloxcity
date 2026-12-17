@@ -9,7 +9,7 @@ Quest chain (four small problem -> payoff loops):
 4. Mom's trap: "Only a CHAMPION drinks that fast." -> "I did it in FIVE seconds!" ...Oops. BUSTED. Payback: Mom gives Bean a cocoa, "Sorry, sweetie. You're ALLERGIC."
 Loop: during the send line Dottie snatches Bean's cocoa and gulps it (cocoa mustache) -> frame 1 (her gulping Santa's milk).
 
-Slot (suggested, not booked): **Thu 24 December 2026, 19:30 Copenhagen** (16:00 is the candy-cane Short; 19:30 was free in Cadence on 17 Dec), YouTube + Instagram (normal Reel). Nothing is posted until Mads says OK.
+Slot (booked 17 Dec): **Thu 24 December 2026, 19:30 Copenhagen** (16:00 is the candy-cane Short; 19:30 was free in Cadence on 17 Dec), YouTube + Instagram (normal Reel). Nothing is posted until Mads says OK.
 ending: send   (Bean: "Send this to the sister who drinks Santa's MILK!", "Follow for more!" on screen; dec24 was follow)
 series: Sister Stories #24 (corner tag)
 Captions stop before the trap.
@@ -47,4 +47,4 @@ Two Studio gates: stayed to watch >= 70 % and average viewed >= 90 %. Second que
 Add the posted title, date, views and `ending: send` to the results table in PUBLISHING.md.
 
 ## Status
-Waiting for Mads' OK (17 Dec 2026).
+OKed by Mads 17 Dec 2026. Booked in Cadence for Thu 24 Dec 2026 19:30 Copenhagen: YouTube (reel_b210ef7234e8 / post_f64e072ea7d6, tags, made for kids No, category 1) and Instagram as a normal Reel (reel_83d47dd04397 / post_ebc8ca2d7750). Still to do by hand once it is live: add it to the "Sister Stories" playlist and set the Related video in Studio.
