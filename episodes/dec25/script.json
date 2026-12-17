@@ -1,0 +1,175 @@
+{
+  "id": "dec25",
+  "title": "When your sister breaks your NEW Christmas toy",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 23
+  },
+  "ending": "follow",
+  "style_note": "Sister Stories #22, Christmas Day, quest chain (QUALITY.md 2026-12-17). Frame 1: Christmas morning in the cozy room, torn wrapping paper on the rug, Dottie playing with Bean's brand-new toy robot; she yanks, an arm snaps off. LOOP 1 'I didn't even TOUCH it' -> covered in her heart stickers -> '...It looked SAD.' LOOP 2 'where is its ARM?' -> 'It came like that.' (arm behind her back) -> while Bean yells MOM she slips the arm into his hand. LOOP 3 fake sobs, Bean 'SHE did it!' pointing with the arm -> 'Bean. You're HOLDING the arm.' [REHOOK]. LOOP 4 trap: 'Only someone REALLY strong could pull it off.' -> 'ME! ONE hand!' ...Oops, BUSTED. Payback: 'Then you can FIX it.' Ending A: Bean 'Follow for more!' while Dottie 'fixes' it and the other arm snaps -> frame 1.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "cues": {
+      "sneak": {
+        "track": "christmas-comedy",
+        "from": "sneak"
+      },
+      "bells": {
+        "track": "christmas-comedy",
+        "from": "bells"
+      },
+      "finale": {
+        "track": "christmas-comedy",
+        "endAt": "end"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie! that's my new robot!",
+      "caption": "Dottie! That's MY new robot!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[innocent, sweet] [high voice] i didn't even touch it.",
+      "caption": "I didn't even TOUCH it."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[suspicious] [high voice] it's covered in your stickers!",
+      "caption": "It's covered in your STICKERS!",
+      "note": "[LOOP 1: the lie -> the robot is covered in Dottie's heart stickers (insert)]"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[pause, flat] [high voice] ...it looked sad.",
+      "caption": "...It looked SAD.",
+      "note": "[LOOP 1 payoff: the lie is visibly ridiculous]",
+      "keep_pauses": true
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[pointing] [high voice] and where is its arm?",
+      "caption": "And where is its ARM?",
+      "note": "[LOOP 2: one arm is missing; Dottie hides it behind her back (the viewer sees it)]"
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] it came like that.",
+      "caption": "It came like that.",
+      "note": "[LOOP 2 flip]"
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "tts": "[shouting, calling out] [high voice] mom!",
+      "caption": "MOM!",
+      "note": "While he turns to shout, Dottie presses the arm into his hand; he grabs it without looking"
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[stern] okay. what is going on?",
+      "caption": "Okay. What is going ON?"
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[fake sobbing] [high voice] bean broke his new robot! on christmas!",
+      "caption": "Bean broke his new robot! On CHRISTMAS!"
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] no! she did it!",
+      "caption": "NO! SHE did it!",
+      "note": "[LOOP 3: Bean points at Dottie... with the arm]"
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[slowly, disappointed] bean. you're holding the arm.",
+      "caption": "Bean. You're HOLDING the arm.",
+      "note": "[REHOOK] [LOOP 3 payoff, reversed: Bean looks down at the arm in his hand]",
+      "keep_pauses": true
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] best christmas ever.",
+      "caption": "Best Christmas EVER."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[thoughtful, sly] hmm. that arm was on super tight.",
+      "caption": "Hmm. That arm was on SUPER tight.",
+      "note": "[LOOP 4: Mom's trap baits Dottie's pride]"
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[sly] only the strongest kid could pull it off.",
+      "caption": "Only the STRONGEST kid could pull it off."
+    },
+    {
+      "id": "L15",
+      "speaker": "dottie",
+      "tts": "[excited, shouting] [high voice] me! i did it with one hand!",
+      "caption": "ME! I did it with ONE hand!"
+    },
+    {
+      "id": "L16",
+      "speaker": "dottie",
+      "tts": "[realizing, small voice] [high voice] ...oops.",
+      "caption": "...Oops.",
+      "keep_pauses": true
+    },
+    {
+      "id": "L17",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!",
+      "note": "[LOOP 4 payoff]"
+    },
+    {
+      "id": "L18",
+      "speaker": "mom",
+      "tts": "[sweet but stern] strong girl. then you can fix it.",
+      "caption": "Strong girl. Then you can FIX it.",
+      "note": "Payback: Mom hands Dottie the broken robot and the arm"
+    },
+    {
+      "id": "L19",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] follow for more!",
+      "caption": "Follow for more!",
+      "note": "Ending A (follow). Behind him Dottie 'fixes' it: twists, and the OTHER arm snaps off -> loops to frame 1"
+    }
+  ]
+}
