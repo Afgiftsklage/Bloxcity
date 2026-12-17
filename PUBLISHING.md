@@ -193,6 +193,10 @@ Most Shorts views come from the feed, so the first 2 seconds and the title matte
 2. Write `episodes/<ep>/publish.md` from the template below: 2–3 title options (best first), YouTube description + tags, Instagram caption + 5 tags.
 3. After posting: add the episode to the results table above with the title as posted. After ~24 hours read its *stayed to watch* in Studio (early swipe check);
    3 days later run the full per-episode analytics check below.
+   **Related video (owner rule, 2026-12-17):** right after upload, set the Short's *Related video* in Studio (Shorts → Details → Related video) so every viewer has a next video to tap.
+   Pick, in this order: the next episode of the same series (Secret Puppy: see its section) → the newest compilation that holds this format → the best-performing Short of the same format.
+   Write the pick in publish.md under `## YouTube` as `Related video: <url>`. Cadence and Windsor can't set it, so it is done in YouTube Studio (Claude app's built-in browser or Mads).
+   Why: YouTube rewards videos that lead viewers to another video (session time), and 99.7 % of our views are non-subscribers who don't know the channel.
 4. Every few episodes: re-run the research (`python3 -I tools/research-titles.py research/queries.txt research/out.json`) and refresh the tables.
 
 ## Per-episode analytics check (run 3 days after posting)
