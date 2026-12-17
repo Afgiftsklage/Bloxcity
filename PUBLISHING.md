@@ -155,6 +155,10 @@ Shorts are found in the feed; long videos are found in **search** and suggested 
 3. **One search-targeted long video a week, every Wednesday 16:00** (the weekly compilation slot from the monetization plan: Dec 9, 16, 23, then Dec 26 Christmas special).
    Each week picks one search phrase and builds the compilation around it (only Shorts that fit the phrase, opener first). Planned topics are in `research/dec-calendar/CALENDAR.md` ("Weekly long video").
 4. Every long video goes in a playlist and becomes the Related video on its Shorts (see the monetization notes).
+5. **Numbered parts that open on a question** (Mads, 2026-12-17). Every long video (compilations, Secret Puppy recut movies) is split into
+   "Part 1 / Part 2 / Part 3…" with a short on-screen part card, also used as the YouTube chapter names. Each part ends on, or its card opens with,
+   a question the next part answers ("But what did she do with the OTHER half?"). This is a built-in re-hook every 1-3 minutes, on top of the
+   one-line hook before each clip. No twist spoilers in the card. Source: George Alexander's "If nobody watches your videos" (1.7M), built in 3 parts this way.
 The owner's YouTube metadata rule (tags in the title, empty description) still applies; the search words therefore live in the title.
 
 ## Secret Puppy serial: ending and pinned comment (Mads, 2026-12-10)
@@ -190,7 +194,8 @@ Most Shorts views come from the feed, so the first 2 seconds and the title matte
 
 ## Per-episode checklist
 1. Before writing the script: pick the title format first (relatable POV/When-your, or an "In this world" rule) and make sure the story delivers it.
-2. Write `episodes/<ep>/publish.md` from the template below: 2–3 title options (best first), YouTube description + tags, Instagram caption + 5 tags.
+2. Write `episodes/<ep>/publish.md` from the template below: 2–3 title options (best first), YouTube description + tags, Instagram caption + 5 tags,
+   and the **`Testing:` line** (one hypothesis, see below).
 3. After posting: add the episode to the results table above with the title as posted. After ~24 hours read its *stayed to watch* in Studio (early swipe check);
    3 days later run the full per-episode analytics check below.
 4. Every few episodes: re-run the research (`python3 -I tools/research-titles.py research/queries.txt research/out.json`) and refresh the tables.
@@ -236,6 +241,13 @@ per Short (opening type, ending type), and write the decision rule before a test
 Most "boost after posting" tricks (self-likes, planted comments, commenting on other channels) don't touch what ranks a Short; skip them,
 all the more on a kids' channel. Comment replies stay with Cadence.
 
+**Every upload is an experiment** (Mads, 2026-12-17: "create like an artist, study like a scientist"). Each publish.md carries one line
+`Testing: <one question this upload answers> · compare with: <baseline Short or group> · pass if: <number>`, written before posting,
+e.g. `Testing: does a 4-loop quest chain hold % viewed better than a single payoff? · compare with: dec18 blames-dog · pass if: avg % viewed ≥ dec18`.
+One variable per upload; if nothing new is tried, write `Testing: baseline (no change)`. The 72 h analytics check answers the line with
+**yes / no / unclear** plus the numbers, written under the results table and back into the episode's publish.md. A flop that answers its question is
+still a useful result: judge the format by the answers over several uploads, not by one video's views.
+
 **Windsor trial limits** (as of 2026-12-01): only the last 30 days of history, and no forced refresh. Pulls can time out after 60 s;
 repeating the same call picks up the same pull. To keep data older than 30 days, it has to be written into this table before it ages out.
 
@@ -243,6 +255,7 @@ repeating the same call picks up the same pull. To keep data older than 30 days,
 ```
 # EPxx — <working title>
 Test tags: ending: follow | send · series: <name> #<no> (QUALITY.md, "Endings, CTA wording, series tag")
+Testing: <one question> · compare with: <baseline> · pass if: <number>   (answer after 72 h: yes / no / unclear + numbers)
 ## Titles (best first)
 1. …
 2. …
