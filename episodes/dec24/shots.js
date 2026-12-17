@@ -182,7 +182,7 @@ export const scene = {
     ],
     mom: [
       { t: 0, at: MDOOR, face: 100, hide: true },
-      { t: 'b:enter', hide: false },
+      { t: 'b:enter', hide: false, expr: { eyes: 'half', brows: 'angry', mouth: 'frown' } },
       { t: 'b:sob', at: M1, via: [[-1.25, 0.0]], leave: 'b:enter+0.1', speed: 1.1, face: faceTo(M1, D_W), look: 'dottie', pose: POSES.hips, expr: { eyes: 'half', brows: 'angry', mouth: 'frown' } },
       { t: 'b:sob+0.3', look: 'dottie', expr: { eyes: 'open', brows: 'worried', mouth: 'flat' } },
       { t: 'b:check+0.2', look: 'bean', expr: { eyes: 'half', brows: 'skeptic', mouth: 'flat' } },
@@ -211,7 +211,7 @@ export const scene = {
         // the stash: Bean front-left yelling at the door, Dottie behind stuffing the stocking
         { move: 'handover', to: cam.F([1.25, 1.0, 1.55], [0.35, 0.45, -0.6], { fov: 56, focus: 'dottie' }), at: 'b:yell', dur: 1.2, subject: ['dottie', 'bean'] },
         // Mom in the door
-        { move: 'handover', to: cam.F([0.12, 1.2, -1.75], 'mom', { fov: 54 }), at: 'b:enter-0.35', dur: 2.7, subject: 'mom' },
+        { move: 'handover', to: cam.F([0.9, 1.2, -1.0], 'mom', { fov: 54 }), at: 'b:enter-0.35', dur: 2.7, subject: 'mom' },
         // fake tears, Mom listening
         { move: 'handover', to: TWO(M1, D_W, 24, { fov: 48, h: 1.05, lookY: 0.75, pad: 0.25, focus: 'dottie' }), at: 'b:sob-0.2', dur: 1.6, subject: ['dottie', 'mom'] },
         // Bean: check everywhere
@@ -235,6 +235,7 @@ export const scene = {
     cam.insert('w:clip:hair-0.25', 1.0, null, { frame: cam.F([0.12, 0.62, -0.35], [0.0, 0.56, -1.2], { fov: 40, focus: 'dottie' }) }),
     cam.insert('b:reveal+0.55', 0.8, null, { frame: ON([PILE[0], 0.05, PILE[1]], -25, 0.6, { h: 0.55, fov: 40 }), to: ON([PILE[0], 0.05, PILE[1]], -25, 0.52, { h: 0.48, fov: 40 }) }),
     cam.insert('b:stash+0.95', 0.75, null, { frame: ON([STK_B[0] + 0.04, 0.38, STK_B[1]], 50, 0.8, { h: 0.15, fov: 40 }) }),
+    cam.insert('b:enter', 1.05, null, { frame: cam.F([0.9, 1.2, -1.0], [-1.9, 1.05, 1.0], { fov: 50, focus: 'mom' }) }),
     cam.insert('w:enter:who-0.05', 1.0, null, { frame: cam.near('mom', { dist: 1.1, az: 150, h: 0.04, up: -0.03, fov: 40 }) }),
     cam.insert('b:sob', 1.3, null, { frame: TWO(M1, D_W, 24, { fov: 48, h: 1.05, lookY: 0.75, pad: 0.25, focus: 'dottie' }) }),
     cam.insert('w:sob:he', 0.9, null, { frame: cam.near('dottie', { dist: 1.15, az: -25, h: 0.06, up: -0.02, fov: 40 }) }),
@@ -395,7 +396,6 @@ export function base(s, c) {
 
   const dH = s.dottie.headPos(new s.THREE.Vector3());
   s.fx.update(T, [
-    { at: tm('w:hair:hair'), pos: [dH.x + 0.12, dH.y + 0.18, dH.z], kind: 'glint' },
     { at: tm('w:stocking:stocking'), pos: [STK_B[0], 0.5, STK_B[1] + 0.15], kind: 'glint' },
     { at: tm('w:wish:wish'), pos: [dH.x, dH.y + 0.25, dH.z], kind: 'gold' },
   ]);
