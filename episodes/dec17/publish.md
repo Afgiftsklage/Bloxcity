@@ -34,3 +34,6 @@ Best mustache in the house ☕😂
 
 ## Playlist
 Sister Stories.
+
+## Status
+OKed by Mads 17 Dec 2026 15:12. Booked in Cadence for Thu 17 Dec 2026 19:30 Copenhagen: YouTube (reel_2f075527c4cc / post_59eabea718b8, tags, made for kids No, category 1) and Instagram normal Reel (reel_f86736277cd9 / post_0eace1338303). By hand once live: Sister Stories playlist + Related video in Studio.
