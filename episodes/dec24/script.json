@@ -1,0 +1,172 @@
+{
+  "id": "dec24",
+  "title": "When your sister eats ALL the candy canes",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 21
+  },
+  "ending": "follow",
+  "style_note": "Sister Stories #21, first QUEST CHAIN Short (QUALITY.md 2026-12-17): four small problem->payoff loops, each closed on screen. Frame 1: the cozy room at night, the tree with empty candy cane hooks; Dottie on the rug crunching the last candy cane; at Bean's shout she panics and hooks it in her hair. LOOP 1 'I don't even like them' -> cane in her hair -> 'It's a hair clip.' LOOP 2 'what are you SITTING on?' -> a pile of wrappers -> she flips it ('You're SO messy') and, while Bean yells MOM, stuffs them into his stocking. LOOP 3 Bean demands a search -> Mom finds the wrappers in BEAN's stocking [REHOOK]. LOOP 4 trap: 'those were MAGIC, whoever ate all twelve gets a wish' -> 'ME! I ate all TWELVE!' ...Oops, BUSTED. Payback callback to loop 1: Mom plucks the 'hair clip' and gives it to Bean. Ending A: Bean 'Follow for more!' while Dottie snatches his candy cane and crunches it -> frame 1.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "cues": {
+      "sneak": {
+        "track": "christmas-comedy",
+        "from": "sneak"
+      },
+      "bells": {
+        "track": "christmas-comedy",
+        "from": "bells"
+      },
+      "finale": {
+        "track": "christmas-comedy",
+        "endAt": "end"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie! you ate all the candy canes!",
+      "caption": "Dottie! You ate ALL the candy canes!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[innocent, sweet] [high voice] me? i don't even like candy canes.",
+      "caption": "Me? I don't even LIKE candy canes."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[suspicious] [high voice] then why is one in your hair?",
+      "caption": "Then why is one in your HAIR?",
+      "note": "[LOOP 1: lie 1 'I don't even like them' -> the candy cane she hid in a panic is hooked in her hair (insert)]"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[pause, flat] [high voice] ...it's a hair clip.",
+      "caption": "...It's a hair clip.",
+      "note": "[LOOP 1 payoff: the lie is visibly ridiculous]"
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[pointing] [high voice] and what are you sitting on?",
+      "caption": "And what are you SITTING on?",
+      "note": "[LOOP 2: she stands up -> a pile of candy cane wrappers (insert)]"
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] wow, bean. you're so messy.",
+      "caption": "Wow, Bean. You're SO messy.",
+      "note": "[LOOP 2 flip: she blames HIS wrappers]"
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "tts": "[shouting, calling out] [high voice] mom!",
+      "caption": "MOM!",
+      "note": "While he turns to shout, Dottie stuffs the wrappers into the stocking that says BEAN (the viewer sees it)"
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[stern] okay. who ate the candy canes?",
+      "caption": "Okay. Who ate the CANDY CANES?"
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[fake sobbing] [high voice] bean did! he ate them all!",
+      "caption": "Bean did! He ate them ALL!"
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] no! check everywhere!",
+      "caption": "NO! Check EVERYWHERE!",
+      "note": "[LOOP 3: Bean asks for a search, sure it will clear him]"
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[slowly, disappointed] bean. they're in your stocking.",
+      "caption": "Bean. They're in YOUR stocking.",
+      "note": "[REHOOK] [LOOP 3 payoff, reversed: the search finds the wrappers in Bean's stocking; Bean loses]"
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] merry christmas, bean.",
+      "caption": "Merry Christmas, Bean."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[sighs, sly] shame. those were magic candy canes.",
+      "caption": "Shame. Those were MAGIC candy canes.",
+      "note": "[LOOP 4: Mom's trap baits Dottie's greed]"
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[sly] whoever ate all twelve gets a wish.",
+      "caption": "Whoever ate all TWELVE gets a WISH."
+    },
+    {
+      "id": "L15",
+      "speaker": "dottie",
+      "tts": "[excited, shouting] [high voice] me! i ate all twelve! i wish for a pony!",
+      "caption": "ME! I ate all TWELVE! I wish for a PONY!"
+    },
+    {
+      "id": "L16",
+      "speaker": "dottie",
+      "tts": "[realizing, small voice] [high voice] ...oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L17",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!",
+      "note": "[LOOP 4 payoff]"
+    },
+    {
+      "id": "L18",
+      "speaker": "mom",
+      "tts": "[sweet but stern] nice hair clip.",
+      "caption": "Nice hair CLIP.",
+      "note": "Payback: Mom plucks the candy cane out of Dottie's hair and gives it to Bean (LOOP 1 callback)"
+    },
+    {
+      "id": "L19",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] follow for more!",
+      "caption": "Follow for more!",
+      "note": "Ending A (follow). Behind him Dottie snatches the candy cane out of his hand and crunches it -> loops to frame 1"
+    }
+  ]
+}
