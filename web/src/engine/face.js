@@ -110,7 +110,18 @@ export class Face {
       c.fillStyle = '#5a2f17'; for (const [x, y, r] of blobs.slice(0, Math.ceil(blobs.length * Math.min(1, s.choc)))) { c.beginPath(); c.ellipse(cx + x, y, r * 1.15, r * 0.9, x * 0.01, 0, Math.PI * 2); c.fill(); }
       c.fillStyle = '#8a5230'; for (const [x, y, r] of [[-122, 384, 11], [112, 380, 10], [-56, 444, 8]].slice(0, s.choc >= 1 ? 3 : 1)) { c.beginPath(); c.arc(cx + x, y, r, 0, Math.PI * 2); c.fill(); }
     }
-    if (s.sauce > 0) {                                       // tomato sauce round the mouth (dec11 pizza); sauce < 1 = just a dab at the corner
+    if (s.milk > 0) {                                        // milk (or cocoa) mustache on the upper lip (dec24b); milk 0..1 fades it, milkCol picks the colour
+      const col = s.milkCol || '#ffffff', a = Math.min(1, s.milk); c.save(); c.globalAlpha = a;
+      c.fillStyle = col; c.strokeStyle = col === '#ffffff' ? '#c9d6e2' : '#3b1d0c'; c.lineWidth = 6; c.beginPath();
+      const y = 336;
+      c.moveTo(cx - 150, y - 22); c.quadraticCurveTo(cx - 92, y - 4, cx - 30, y - 12); c.quadraticCurveTo(cx, y - 2, cx + 30, y - 12);
+      c.quadraticCurveTo(cx + 92, y - 4, cx + 150, y - 22); c.quadraticCurveTo(cx + 140, y + 22, cx + 92, y + 26);
+      for (const [x, dy] of [[60, 30], [24, 24], [-18, 32], [-56, 24], [-96, 28]]) c.quadraticCurveTo(cx + x + 18, y + dy + 12, cx + x, y + dy - 4);
+      c.quadraticCurveTo(cx - 142, y + 22, cx - 150, y - 22); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = col; for (const [x, yy, r] of [[-60, y + 44, 9], [40, y + 46, 7]]) { c.beginPath(); c.ellipse(cx + x, yy, r * 0.8, r * 1.2, 0, 0, Math.PI * 2); c.fill(); }
+      c.restore();
+    }
+    if (s.sauce > 0) {                                     // tomato sauce round the mouth (dec11 pizza); sauce < 1 = just a dab at the corner
       const blobs = [[-96, 410, 30], [92, 406, 28], [-40, 446, 22], [44, 448, 20], [-128, 384, 16], [128, 380, 14]];
       c.fillStyle = '#c8321e'; for (const [x, y, r] of blobs.slice(0, Math.ceil(blobs.length * Math.min(1, s.sauce)))) { c.beginPath(); c.ellipse(cx + x, y, r * 1.2, r * 0.85, x * 0.01, 0, Math.PI * 2); c.fill(); }
       c.fillStyle = '#ffd25a'; for (const [x, y, r] of [[-104, 402, 7], [86, 412, 6]].slice(0, s.sauce >= 1 ? 2 : 0)) { c.beginPath(); c.arc(cx + x, y, r, 0, Math.PI * 2); c.fill(); }

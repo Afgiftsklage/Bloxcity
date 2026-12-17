@@ -1,0 +1,174 @@
+{
+  "id": "dec24b",
+  "title": "When your sister drinks Santa's MILK",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 24
+  },
+  "ending": "send",
+  "style_note": "Sister Stories #22, Christmas Eve, quest chain (4 loops). Frame 1: the cozy room on Christmas Eve, a little plate by the tree with a carrot and a FOR SANTA sign; Dottie on her knees gulping Santa's glass of milk. LOOP 1 'I'm ALLERGIC to milk' -> milk mustache -> '...It's a Santa BEARD.' LOOP 2 'what's behind your BACK?' -> the empty glass; while Bean yells MOM she wipes her mustache on her sleeve and, as the door opens, pushes the glass into Bean's hands ('Quick, hold this!'). LOOP 3 Mom walks in with two mugs of cocoa (plant): 'Who drank Santa's MILK?' fake sobs 'Bean did!'; Bean: 'Look at her milk MUSTACHE!' -> her face is clean and Bean holds the glass [REHOOK]. Whisper gloat. LOOP 4 trap baits pride: 'Only a CHAMPION drinks that fast.' -> 'Thanks! I did it in FIVE seconds!' ...Oops, BUSTED. Payback, callback to loop 1: Mom hands Bean a cocoa; Dottie: 'Can I have cocoa too?' Mom: 'Sorry, sweetie. You're ALLERGIC.' Ending B: Bean's send line, 'Follow for more!' on screen; behind him Dottie grabs his cocoa and gulps it (new mustache) -> loops to frame 1.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "cues": {
+      "sneak": {
+        "track": "christmas-comedy",
+        "from": "sneak"
+      },
+      "bells": {
+        "track": "christmas-comedy",
+        "from": "bells"
+      },
+      "finale": {
+        "track": "christmas-comedy",
+        "endAt": "end"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie! that's santa's milk!",
+      "caption": "Dottie! That's SANTA'S milk!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[innocent, sweet] [high voice] me? i'm allergic to milk.",
+      "caption": "Me? I'm ALLERGIC to milk.",
+      "note": "[LOOP 1: lie 1, plants the payback]"
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[suspicious] [high voice] then why do you have a milk mustache?",
+      "caption": "Then why do you have a milk MUSTACHE?"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[pause, flat] [high voice] ...it's a santa beard.",
+      "caption": "...It's a Santa BEARD.",
+      "note": "[LOOP 1 payoff: the lie is visibly ridiculous]"
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[pointing] [high voice] and what's behind your back?",
+      "caption": "And what's behind your BACK?",
+      "note": "[LOOP 2: the empty glass]"
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[shouting, calling out] [high voice] mom!",
+      "caption": "MOM!",
+      "note": "While he turns to shout, Dottie wipes the mustache on her sleeve (insert)"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[quick, whispering] [high voice] quick, hold this!",
+      "caption": "Quick, hold this!",
+      "note": "[LOOP 2 flip: she pushes the empty glass into Bean's hands as the door opens]"
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[stern] okay. who drank santa's milk?",
+      "caption": "Okay. Who drank Santa's MILK?",
+      "note": "Mom walks in with two mugs of cocoa (plant)"
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[fake sobbing] [high voice] bean did! he drank it all!",
+      "caption": "Bean did! He drank it ALL!"
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] no! look at her milk mustache!",
+      "caption": "NO! Look at her milk MUSTACHE!",
+      "note": "[LOOP 3: Bean is sure the mustache clears him]"
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[slowly, disappointed] her face is clean. and you have the glass.",
+      "caption": "Her face is CLEAN. And YOU have the glass.",
+      "note": "[REHOOK] [LOOP 3 payoff, reversed: the evidence is gone and Bean holds the glass]"
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] merry christmas eve, bean.",
+      "caption": "Merry Christmas Eve, Bean."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[sly, impressed] wow. only a champion drinks that fast.",
+      "caption": "Wow. Only a CHAMPION drinks that fast.",
+      "note": "[LOOP 4: Mom's trap baits Dottie's pride]"
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[proud, shouting] [high voice] thanks! i did it in five seconds!",
+      "caption": "Thanks! I did it in FIVE seconds!"
+    },
+    {
+      "id": "L15",
+      "speaker": "dottie",
+      "tts": "[realizing, small voice] [high voice] ...oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!",
+      "note": "[LOOP 4 payoff]"
+    },
+    {
+      "id": "L17",
+      "speaker": "dottie",
+      "tts": "[sweet, hopeful] [high voice] can i have cocoa too?",
+      "caption": "Can I have cocoa too?",
+      "note": "Mom has just handed Bean one of her two mugs"
+    },
+    {
+      "id": "L18",
+      "speaker": "mom",
+      "tts": "[sweet but stern] sorry, sweetie. you're allergic.",
+      "caption": "Sorry, sweetie. You're ALLERGIC.",
+      "note": "Payback, callback to loop 1; Mom sips the second mug herself"
+    },
+    {
+      "id": "L19",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] send this to the sister who drinks santa's milk!",
+      "caption": "Send this to the sister who drinks Santa's MILK!",
+      "note": "Ending B (send). 'Follow for more!' on screen. Behind him Dottie grabs his cocoa and gulps it -> loops to frame 1"
+    }
+  ]
+}
