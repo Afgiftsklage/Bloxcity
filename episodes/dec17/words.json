@@ -122,33 +122,33 @@
  "L06": [
   {
    "text": "Bean!",
-   "start": 0,
-   "end": 0.26
+   "start": 0.12,
+   "end": 0.6
   },
   {
    "text": "Is",
-   "start": 0.9,
-   "end": 1.1
+   "start": 1.23,
+   "end": 1.4
   },
   {
    "text": "that",
-   "start": 1.11,
-   "end": 1.36
+   "start": 1.41,
+   "end": 1.68
   },
   {
    "text": "my",
-   "start": 1.37,
-   "end": 1.52
+   "start": 1.69,
+   "end": 1.86
   },
   {
    "text": "SECRET",
-   "start": 1.53,
-   "end": 1.98
+   "start": 1.87,
+   "end": 2.34
   },
   {
    "text": "cocoa?",
-   "start": 1.99,
-   "end": 2.57
+   "start": 2.35,
+   "end": 3.02
   }
  ],
  "L07": [
