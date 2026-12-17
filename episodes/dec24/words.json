@@ -281,29 +281,24 @@
  ],
  "L11": [
   {
-   "text": "Bean.",
-   "start": 0,
-   "end": 0.79
-  },
-  {
    "text": "They're",
-   "start": 1.21,
-   "end": 1.68
+   "start": 0.04,
+   "end": 0.51
   },
   {
    "text": "in",
-   "start": 1.69,
-   "end": 1.82
+   "start": 0.52,
+   "end": 0.65
   },
   {
    "text": "YOUR",
-   "start": 2.17,
-   "end": 2.37
+   "start": 1.0,
+   "end": 1.2
   },
   {
    "text": "stocking.",
-   "start": 2.84,
-   "end": 3.66
+   "start": 1.67,
+   "end": 2.49
   }
  ],
  "L12": [

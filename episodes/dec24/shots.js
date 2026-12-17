@@ -57,7 +57,7 @@ export const beats = [
   B('sob', { line: 'L09', pad: [0.05, 0.1], music: 'bells' }),
   B('check', { line: 'L10', pad: [0.05, 0.2], sfx: [{ at: 'w:check:everywhere', name: 'whoosh', gain: 0.25 }] }),
   // [REHOOK] Mom pulls the wrappers out of BEAN's stocking
-  B('stocking', { line: 'L11', pad: [0.55, 0.25], music: 'stop', sfx: [{ at: 0.1, name: 'step', gain: 0.3 }, { at: 0.55, name: 'step', gain: 0.25 }, { at: 0.85, name: 'rattle', gain: 0.45 }, { at: 'w:stocking:stocking', name: 'sting', gain: 0.45 }] }),
+  B('stocking', { line: 'L11', pad: [1.1, 0.25], music: 'stop', sfx: [{ at: 0.1, name: 'step', gain: 0.3 }, { at: 0.55, name: 'step', gain: 0.25 }, { at: 0.85, name: 'rattle', gain: 0.45 }, { at: 'w:stocking:stocking', name: 'sting', gain: 0.45 }] }),
   B('merry', { line: 'L12', pad: [0.05, 0.25], music: 'sneak' }),
   // [LOOP 4] the trap
   B('magic', { line: 'L13', pad: [0.15, 0.1], music: 'stop', sfx: [{ at: 'w:magic:magic', name: 'shimmer', gain: 0.3 }] }),
@@ -167,7 +167,7 @@ export const scene = {
       { t: 'b:enter+0.4', look: 'mom', expr: { eyes: 'open', brows: 'raised', mouth: 'smile' } },
       { t: 'b:sob+0.2', look: 'dottie', expr: { eyes: 'shock', brows: 'worried', mouth: 'o' } },
       { t: 'b:check', at: B1, leave: 'b:sob+0.6', speed: 1.1, face: faceTo(B1, M1), turn: 0.3, look: 'mom', pose: WIDE, blend: 0.25, expr: { eyes: 'angry', brows: 'angry', mouth: 'scream' } },
-      { t: 'w:stocking:bean', face: faceTo(B1, M_ST), turn: 0.4, look: 'mom', pose: {}, blend: 0.3, expr: { eyes: 'wide', brows: 'raised', mouth: 'o' } },
+      { t: 'b:stocking+0.55', face: faceTo(B1, M_ST), turn: 0.4, look: 'mom', pose: {}, blend: 0.3, expr: { eyes: 'wide', brows: 'raised', mouth: 'o' } },
       { t: 'w:stocking:stocking', expr: { eyes: 'shock', brows: 'worried', mouth: 'o', sweat: true } },
       { t: 'b:merry+0.2', look: 'dottie', pose: { armL: [-20, 30, 0], elbowL: 10, armR: [-20, 30, 0], elbowR: 10 }, expr: { eyes: 'angry', brows: 'angry', mouth: 'frown' } },
       { t: 'b:magic', look: 'mom', pose: {}, blend: 0.3, expr: { eyes: 'open', brows: 'raised', mouth: 'flat' } },
@@ -188,7 +188,7 @@ export const scene = {
       { t: 'b:check+0.2', look: 'bean', expr: { eyes: 'half', brows: 'skeptic', mouth: 'flat' } },
       // searches: straight to the stockings, pulls out the wrappers from BEAN's
       { t: 'b:stocking+0.5', at: M_ST, leave: 'e:check-0.9', speed: 1.1, face: faceTo(M_ST, STK_B), turn: 0.3, look: [STK_B[0], 0.4, STK_B[1]], pose: MOM_BEND, blend: 0.35, expr: { eyes: 'squint', brows: 'skeptic', mouth: 'flat' } },
-      { t: 'w:stocking:bean', face: faceTo(M_ST, B1), turn: 0.5, look: 'bean', pose: MOM_SHOW, blend: 0.4, expr: { eyes: 'half', brows: 'angry', mouth: 'frown' } },
+      { t: 'b:stocking+0.55', face: faceTo(M_ST, B1), turn: 0.5, look: 'bean', pose: MOM_SHOW, blend: 0.4, expr: { eyes: 'half', brows: 'angry', mouth: 'frown' } },
       { t: 'b:magic', face: faceTo(M_ST, [0.45, -0.6]), turn: 0.4, look: 'dottie', pose: { armR: [-6, 30, 0], elbowR: 95, armL: [-6, 34, 0], elbowL: 95 }, blend: 0.35, expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
       { t: 'b:wish', look: 'dottie', expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
       { t: 'b:oops', look: 'dottie', pose: POSES.hips, blend: 0.3, expr: { eyes: 'half', brows: 'skeptic', mouth: 'smirk' } },

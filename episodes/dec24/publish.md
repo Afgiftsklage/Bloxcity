@@ -44,4 +44,4 @@ Two Studio gates: stayed to watch >= 70 % and average viewed >= 90 %. This is th
 Add the posted title, date, views and `ending: follow` to the results table in PUBLISHING.md.
 
 ## Status
-OKed by Mads 17 Dec 2026. Booked in Cadence for Thu 24 Dec 2026 16:00 Copenhagen: YouTube (post_f06f644084f9, tags, made for kids No, category 1) and Instagram as a normal Reel (post_5afc81b3c95d). Still to do by hand once it is live: add it to the "Sister Stories" playlist and set the Related video in Studio.
+OKed by Mads 17 Dec 2026. File replaced the same day (Mom no longer says the name). Booked in Cadence for Thu 24 Dec 2026 16:00 Copenhagen: YouTube (post_f06f644084f9, tags, made for kids No, category 1) and Instagram as a normal Reel (post_5afc81b3c95d). Still to do by hand once it is live: add it to the "Sister Stories" playlist and set the Related video in Studio.

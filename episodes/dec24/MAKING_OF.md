@@ -28,3 +28,6 @@ Suggested slot Thu 24 Dec 16:00 (free in Cadence on 17 Dec).
 - L15 "ME! ... I wish for a PONY!" (shouted, ~1 s gap after "ME!")
 - L16 "...Oops."  L17 "BUSTED!"
 - L01 gasp lead (~0.5 s before "Dottie!")
+
+## Fix 17 Dec: Mom no longer says the name
+Mads reported that Mom says "Ben" instead of "Bean". Only Mom's line 11 used the name, so it was cut from the take (no new voice credits): "They're in YOUR stocking." Mom's turn and Bean's reaction moved to b:stocking+0.55, and the beat pad grew to 1.1 s so she arrives and straightens before the insert. Frames 880-1637 re-rendered; new length 54.66 s. Cadence reels re-pointed to the new file.
