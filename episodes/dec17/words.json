@@ -1,0 +1,401 @@
+{
+ "L01": [
+  {
+   "text": "Dottie!",
+   "start": 0.4,
+   "end": 1.12
+  },
+  {
+   "text": "That's",
+   "start": 1.39,
+   "end": 1.64
+  },
+  {
+   "text": "Mom's",
+   "start": 1.65,
+   "end": 1.97
+  },
+  {
+   "text": "SECRET",
+   "start": 1.98,
+   "end": 2.38
+  },
+  {
+   "text": "hot",
+   "start": 2.39,
+   "end": 2.61
+  },
+  {
+   "text": "cocoa!",
+   "start": 2.62,
+   "end": 3.38
+  }
+ ],
+ "L02": [
+  {
+   "text": "What",
+   "start": 0.02,
+   "end": 0.35
+  },
+  {
+   "text": "cocoa?",
+   "start": 0.36,
+   "end": 0.98
+  },
+  {
+   "text": "I'm",
+   "start": 1.26,
+   "end": 1.36
+  },
+  {
+   "text": "drinking",
+   "start": 1.37,
+   "end": 1.79
+  },
+  {
+   "text": "WATER.",
+   "start": 1.8,
+   "end": 2.39
+  }
+ ],
+ "L03": [
+  {
+   "text": "Then",
+   "start": 0,
+   "end": 0.14
+  },
+  {
+   "text": "why",
+   "start": 0.15,
+   "end": 0.51
+  },
+  {
+   "text": "do",
+   "start": 0.52,
+   "end": 0.6
+  },
+  {
+   "text": "you",
+   "start": 0.6,
+   "end": 0.78
+  },
+  {
+   "text": "have",
+   "start": 0.79,
+   "end": 0.98
+  },
+  {
+   "text": "a",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "text": "MUSTACHE?",
+   "start": 1.05,
+   "end": 1.99
+  }
+ ],
+ "L04": [
+  {
+   "text": "...I'm",
+   "start": 0.03,
+   "end": 0.25
+  },
+  {
+   "text": "growing",
+   "start": 0.26,
+   "end": 0.69
+  },
+  {
+   "text": "it.",
+   "start": 0.7,
+   "end": 1.12
+  }
+ ],
+ "L05": [
+  {
+   "text": "MOM!",
+   "start": 0.02,
+   "end": 0.78
+  }
+ ],
+ "L06": [
+  {
+   "text": "Bean!",
+   "start": 0,
+   "end": 0.26
+  },
+  {
+   "text": "Is",
+   "start": 0.9,
+   "end": 1.1
+  },
+  {
+   "text": "that",
+   "start": 1.11,
+   "end": 1.36
+  },
+  {
+   "text": "my",
+   "start": 1.37,
+   "end": 1.52
+  },
+  {
+   "text": "SECRET",
+   "start": 1.53,
+   "end": 1.98
+  },
+  {
+   "text": "cocoa?",
+   "start": 1.99,
+   "end": 2.57
+  }
+ ],
+ "L07": [
+  {
+   "text": "He",
+   "start": 0.93,
+   "end": 1.23
+  },
+  {
+   "text": "drank",
+   "start": 1.24,
+   "end": 1.6
+  },
+  {
+   "text": "it",
+   "start": 1.61,
+   "end": 1.79
+  },
+  {
+   "text": "ALL,",
+   "start": 1.8,
+   "end": 2.22
+  },
+  {
+   "text": "Mommy!",
+   "start": 2.23,
+   "end": 2.85
+  }
+ ],
+ "L08": [
+  {
+   "text": "NO!",
+   "start": 0,
+   "end": 0.75
+  },
+  {
+   "text": "Look",
+   "start": 0.98,
+   "end": 1.17
+  },
+  {
+   "text": "at",
+   "start": 1.18,
+   "end": 1.26
+  },
+  {
+   "text": "her",
+   "start": 1.27,
+   "end": 1.37
+  },
+  {
+   "text": "MUSTACHE!",
+   "start": 1.38,
+   "end": 2.45
+  }
+ ],
+ "L09": [
+  {
+   "text": "...What",
+   "start": 0,
+   "end": 0.59
+  },
+  {
+   "text": "mustache?",
+   "start": 0.6,
+   "end": 1.48
+  }
+ ],
+ "L10": [
+  {
+   "text": "Yeah,",
+   "start": 0.12,
+   "end": 0.53
+  },
+  {
+   "text": "Bean.",
+   "start": 0.54,
+   "end": 1.2
+  },
+  {
+   "text": "What",
+   "start": 1.59,
+   "end": 1.75
+  },
+  {
+   "text": "mustache?",
+   "start": 1.76,
+   "end": 2.56
+  }
+ ],
+ "L11": [
+  {
+   "text": "Shame.",
+   "start": 0.67,
+   "end": 1.56
+  },
+  {
+   "text": "It",
+   "start": 2.19,
+   "end": 2.27
+  },
+  {
+   "text": "was",
+   "start": 2.28,
+   "end": 2.47
+  },
+  {
+   "text": "my",
+   "start": 2.48,
+   "end": 2.61
+  },
+  {
+   "text": "SECRET",
+   "start": 2.62,
+   "end": 3.21
+  },
+  {
+   "text": "recipe.",
+   "start": 3.22,
+   "end": 4.01
+  }
+ ],
+ "L12": [
+  {
+   "text": "NOBODY",
+   "start": 0,
+   "end": 0.62
+  },
+  {
+   "text": "could",
+   "start": 0.63,
+   "end": 0.86
+  },
+  {
+   "text": "guess",
+   "start": 1.37,
+   "end": 1.74
+  },
+  {
+   "text": "what's",
+   "start": 1.75,
+   "end": 2.02
+  },
+  {
+   "text": "in",
+   "start": 2.03,
+   "end": 2.26
+  },
+  {
+   "text": "it.",
+   "start": 2.27,
+   "end": 2.7
+  }
+ ],
+ "L13": [
+  {
+   "text": "EASY!",
+   "start": 0,
+   "end": 0.64
+  },
+  {
+   "text": "Cinnamon,",
+   "start": 0.89,
+   "end": 1.47
+  },
+  {
+   "text": "THREE",
+   "start": 1.48,
+   "end": 1.76
+  },
+  {
+   "text": "marshmallows",
+   "start": 1.77,
+   "end": 2.44
+  },
+  {
+   "text": "and",
+   "start": 2.45,
+   "end": 2.66
+  },
+  {
+   "text": "whipped",
+   "start": 2.67,
+   "end": 2.97
+  },
+  {
+   "text": "cream!",
+   "start": 2.98,
+   "end": 3.52
+  }
+ ],
+ "L14": [
+  {
+   "text": "...Oops.",
+   "start": 0.02,
+   "end": 0.52
+  }
+ ],
+ "L15": [
+  {
+   "text": "BUSTED!",
+   "start": 0,
+   "end": 0.91
+  }
+ ],
+ "L16": [
+  {
+   "text": "And",
+   "start": 0.08,
+   "end": 0.37
+  },
+  {
+   "text": "you",
+   "start": 0.38,
+   "end": 0.57
+  },
+  {
+   "text": "missed",
+   "start": 0.58,
+   "end": 0.94
+  },
+  {
+   "text": "a",
+   "start": 0.95,
+   "end": 1.03
+  },
+  {
+   "text": "SPOT.",
+   "start": 0.99,
+   "end": 1.78
+  }
+ ],
+ "L17": [
+  {
+   "text": "Follow",
+   "start": 0,
+   "end": 0.3
+  },
+  {
+   "text": "for",
+   "start": 0.31,
+   "end": 0.42
+  },
+  {
+   "text": "more!",
+   "start": 0.43,
+   "end": 0.91
+  }
+ ]
+}

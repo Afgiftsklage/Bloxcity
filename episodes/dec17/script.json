@@ -1,0 +1,159 @@
+{
+  "id": "dec17",
+  "title": "When your sister drinks Mom's SECRET hot cocoa",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 22
+  },
+  "ending": "follow",
+  "style_note": "Sister Stories #22, quest-chain Short (4 loops), made 17 Dec for same-day posting. Back to the winning recipe from the numbers (Mom's SECRET food + blame: chocolate 34K, ice cream 27K; teen/one-off concepts 1.3-1.5K). Frame 1: cozy room at night, Dottie on the rug by the tree slurping from Mom's big mug (label MOM'S). LOOP 1 'I'm drinking WATER' -> cocoa mustache -> 'I'm growing it.' LOOP 2 Bean yells MOM; behind his back she licks the mustache off and pushes the mug into his hands -> Mom finds BEAN holding it. LOOP 3 'Look at her MUSTACHE!' -> clean face -> 'What mustache?' [REHOOK]. LOOP 4 trap baits her pride: 'NOBODY could guess what's in it.' -> 'EASY! Cinnamon, THREE marshmallows and whipped cream!' ...Oops. BUSTED. Payback callback to loop 1: a cocoa dot left on her nose, 'And you missed a SPOT.' Ending A: Bean 'Follow for more!' while Dottie grabs the mug again and slurps -> frame 1.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "cues": {
+      "sneak": {
+        "track": "christmas-comedy",
+        "from": "sneak"
+      },
+      "bells": {
+        "track": "christmas-comedy",
+        "from": "bells"
+      },
+      "finale": {
+        "track": "christmas-comedy",
+        "endAt": "end"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie! that's mom's secret hot cocoa!",
+      "caption": "Dottie! That's Mom's SECRET hot cocoa!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[innocent, sweet] [high voice] what cocoa? i'm drinking water.",
+      "caption": "What cocoa? I'm drinking WATER."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[suspicious] [high voice] then why do you have a mustache?",
+      "caption": "Then why do you have a MUSTACHE?",
+      "note": "[LOOP 1: the lie -> a cocoa mustache (insert)]"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[pause, proud] [high voice] ...i'm growing it.",
+      "caption": "...I'm growing it.",
+      "note": "[LOOP 1 payoff]"
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[shouting, calling out] [high voice] mom!",
+      "caption": "MOM!",
+      "note": "[LOOP 2: he turns to the door; behind his back she licks the mustache off and pushes the mug into his hands]"
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "tts": "[stern] bean! is that my secret cocoa?",
+      "caption": "Bean! Is that my SECRET cocoa?",
+      "note": "[LOOP 2 payoff, reversed: Bean is holding the mug]"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[fake sobbing] [high voice] he drank it all, mommy!",
+      "caption": "He drank it ALL, Mommy!"
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] no! look at her mustache!",
+      "caption": "NO! Look at her MUSTACHE!",
+      "note": "[LOOP 3]"
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "tts": "[flat, puzzled] what mustache?",
+      "caption": "...What mustache?",
+      "note": "[REHOOK] [LOOP 3 payoff, reversed: her face is clean]"
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] yeah, bean. what mustache?",
+      "caption": "Yeah, Bean. What mustache?"
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[sighs, sly] shame. it was my secret recipe.",
+      "caption": "Shame. It was my SECRET recipe.",
+      "note": "[LOOP 4: the trap baits her pride]"
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[sly] nobody could ever guess what's in it.",
+      "caption": "NOBODY could guess what's in it."
+    },
+    {
+      "id": "L13",
+      "speaker": "dottie",
+      "tts": "[show-off, fast, excited] [high voice] easy! cinnamon, three marshmallows and whipped cream!",
+      "caption": "EASY! Cinnamon, THREE marshmallows and whipped cream!"
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[realizing, small voice] [high voice] ...oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!",
+      "note": "[LOOP 4 payoff]"
+    },
+    {
+      "id": "L16",
+      "speaker": "mom",
+      "tts": "[sweet but stern] and you missed a spot.",
+      "caption": "And you missed a SPOT.",
+      "note": "Payback: Mom wipes the cocoa dot off her nose (LOOP 1 callback)"
+    },
+    {
+      "id": "L17",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] follow for more!",
+      "caption": "Follow for more!",
+      "note": "Ending A (follow). Behind him Dottie grabs the mug and slurps -> frame 1"
+    }
+  ]
+}

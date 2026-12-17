@@ -43,7 +43,7 @@ export class Face {
   }
   // state: { eyes, brows, mouth, open (0..1 talk openness), look:[x,y] (-1..1), blush, sweat, frosting, choc, sauce, blink }
   set(st) {
-    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, sauce: 0, blink: false, ...st };
+    const s = { eyes: 'open', brows: 'neutral', mouth: 'smile', open: 0, look: [0, 0], blush: 0, sweat: false, frosting: false, choc: 0, sauce: 0, stache: 0, dot: false, blink: false, ...st };
     s.open = Math.round(clamp(s.open, 0, 1) * 10) / 10; s.vis = Math.round(clamp(s.vis ?? 0.5, 0, 1) * 4) / 4;   // vis: mouth shape 0 = round (oo) .. 1 = wide (ee), varies per syllable (lip-sync, Mads 2026-12-10)
     s.look = [Math.round(s.look[0] * 8) / 8, Math.round(s.look[1] * 8) / 8];
     const key = JSON.stringify(s);
@@ -110,6 +110,15 @@ export class Face {
       c.fillStyle = '#5a2f17'; for (const [x, y, r] of blobs.slice(0, Math.ceil(blobs.length * Math.min(1, s.choc)))) { c.beginPath(); c.ellipse(cx + x, y, r * 1.15, r * 0.9, x * 0.01, 0, Math.PI * 2); c.fill(); }
       c.fillStyle = '#8a5230'; for (const [x, y, r] of [[-122, 384, 11], [112, 380, 10], [-56, 444, 8]].slice(0, s.choc >= 1 ? 3 : 1)) { c.beginPath(); c.arc(cx + x, y, r, 0, Math.PI * 2); c.fill(); }
     }
+    if (s.stache > 0) {                                      // hot cocoa mustache above the lip (dec17); stache < 1 = partly licked off (shrinks toward the middle)
+      const k = Math.min(1, s.stache), w = 185 * k, y = 326;
+      c.fillStyle = '#5a2f17'; c.beginPath();
+      c.moveTo(cx - w, y + 10); c.quadraticCurveTo(cx - w * 0.55, y - 44 * k, cx, y - 14); c.quadraticCurveTo(cx + w * 0.55, y - 44 * k, cx + w, y + 10);
+      c.quadraticCurveTo(cx + w * 0.5, y + 34, cx, y + 22); c.quadraticCurveTo(cx - w * 0.5, y + 34, cx - w, y + 10); c.fill();
+      for (const [x, dy, r] of [[-0.7, 20, 13], [-0.25, 26, 10], [0.35, 24, 12], [0.8, 18, 9]]) { c.beginPath(); c.ellipse(cx + x * w, y + dy, r * k, r * 1.3 * k, 0, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#fff6ea'; for (const [x, dy, r] of [[-0.45, -6, 9], [0.15, -8, 7], [0.6, -2, 8]]) { c.beginPath(); c.arc(cx + x * w, y + dy, r * k, 0, Math.PI * 2); c.fill(); }
+    }
+    if (s.dot) { c.fillStyle = '#5a2f17'; c.beginPath(); c.ellipse(cx + 150, 400, 17, 14, 0.3, 0, Math.PI * 2); c.fill(); }   // the one spot she missed (dec17)
     if (s.sauce > 0) {                                       // tomato sauce round the mouth (dec11 pizza); sauce < 1 = just a dab at the corner
       const blobs = [[-96, 410, 30], [92, 406, 28], [-40, 446, 22], [44, 448, 20], [-128, 384, 16], [128, 380, 14]];
       c.fillStyle = '#c8321e'; for (const [x, y, r] of blobs.slice(0, Math.ceil(blobs.length * Math.min(1, s.sauce)))) { c.beginPath(); c.ellipse(cx + x, y, r * 1.2, r * 0.85, x * 0.01, 0, Math.PI * 2); c.fill(); }
