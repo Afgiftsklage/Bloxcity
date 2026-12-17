@@ -87,6 +87,16 @@ Rules: it must come from the story (no "wait for it", no on-screen "PART 2"), it
 It is on top of "something new every 8-10 s", not instead of it. Mark it in the script as `[REHOOK]` and check it on the contact sheet.
 Wordless 10-15 s gag loops are exempt. Source: owner OK on 2026-12-04 after the razvanpb "hook script" prompt (second hook at 40-60 s of a long video, scaled down to Shorts).
 
+## Quest chain: several small payoffs, not one (owner rule, 2026-12-17)
+One promise paid off at the very end is not enough. Every Short over ~20 s carries **at least 3 small problem → payoff loops**
+that each close on screen before the next opens, with the main twist as the last one:
+- sister Short (40-55 s): e.g. lie 1 caught → lie 2 caught → the twist that turns it on her;
+- "In this town" / narrated run (100-150 s): one loop every ~25-35 s (the rule causes a problem → someone solves or fails it), on top of the opening list of jokes;
+- Secret Puppy episode: hide the puppy → near-miss 1 solved → near-miss 2 solved → cliffhanger for the next episode.
+"Something new every 8-10 s" is about pace; the quest chain is about payoffs. The `[REHOOK]` usually opens a loop, it doesn't close one.
+Mark each loop in the script as `[LOOP n: problem → payoff]` and check on the contact sheet that every payoff is visible, not just told.
+Wordless 10-15 s gag loops are exempt (one gag = one loop). Source: Danny Why, "The Easiest Way To Get Monetized on YouTube" (QH4A3l6ht_A, watched 2026-12-17: "a video needs several quests, not one").
+
 ## Checks and craft rules from the Afgiftsklage pipeline (2026-12-07)
 Mads' other channel (Afgiftsklage, same PC, same ElevenLabs pool, same Cadence) found these the hard way. Source: its lessons doc
 for Bloxcity (7 Dec) and the public repo `Afgiftsklage/afgiftsklage-media`. Only what fits our rules is here; the open questions are in the PR that added this.
