@@ -12,6 +12,7 @@
 - Mom's give/take poses pushed her hand and the held arm into Dottie's head: lowered MOM_GIVE (armR 36) and turned Mom 30° toward Bean for the take.
 - Removed the "It came like that" insert (top-of-head shot); the wide covers it.
 - The aligner misplaced words in L09, L12, L13: fixed by hand from the ElevenLabs word timings.
+- Mads heard Mom's "Bean" as "Ben" (17 Dec): L11 re-voiced as "beeean." (27 credits), silences trimmed so the line kept its length; only frames 730-960 re-rendered.
 - Retime still warns about a 0.32 s hold at 17.5 s and pans of 60-62°/s at 17.97 and 22.52 s (minor).
 
 ## Lines to listen to before posting
