@@ -1,0 +1,158 @@
+{
+  "id": "dec18b",
+  "title": "When your sister SELLS you online",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 25
+  },
+  "ending": "question",
+  "style_note": "Sister Stories #25, same-day #roblox title test (18 Dec). 30K-study fixes: bigger premise (she sells Bean online), end ~2 s after BUSTED, comment question ending + pinned comment. Frame 1: Dottie holds up the tablet with Bean's photo and a red FOR SALE $5 banner. Loops: price $5 -> $4; listing 'barely used, snores'; SOLD ding -> MOM!; Mom has the ad on her phone [REHOOK]; blame flip 'he wants a NEW family'; pride trap 'whoever took this picture... really good' -> 'I used the SPARKLE filter' ...Oops. BUSTED. Payback: Mom puts Dottie's tablet for sale. Bean asks viewers 'How much would YOU sell your sibling for?' while Dottie snaps his picture again -> frame 1.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "cues": {
+      "sneak": {
+        "track": "christmas-comedy",
+        "from": "sneak"
+      },
+      "bells": {
+        "track": "christmas-comedy",
+        "from": "bells"
+      },
+      "finale": {
+        "track": "christmas-comedy",
+        "endAt": "end"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie! why does my picture say for sale?",
+      "caption": "Dottie! Why does my picture say FOR SALE?!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] because you're for sale. five dollars.",
+      "caption": "Because you're for sale. FIVE dollars."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] five dollars?",
+      "caption": "FIVE DOLLARS?!",
+      "note": "[LOOP 1: the price]"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[pause, shrugs] [high voice] ...fine. four.",
+      "caption": "...Fine. FOUR.",
+      "note": "[LOOP 1 payoff: she lowers it]"
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[reading, sweet] [high voice] little brother. barely used. snores.",
+      "caption": "Little brother. Barely used. SNORES."
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] i do not snore!",
+      "caption": "I do NOT snore!"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[gasps, excited] [high voice] ooh! someone bought you!",
+      "caption": "Ooh! Someone BOUGHT you!",
+      "note": "[LOOP 2: ding ding, SOLD on the tablet]"
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "tts": "[shouting, calling out] [high voice] mom!",
+      "caption": "MOM!"
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "tts": "[shocked] beeeen... why are you for sale online?",
+      "caption": "Bean... why are you FOR SALE online?!",
+      "note": "Mom found the ad on her phone"
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[fake sobbing] [high voice] he did it! he wants a new family!",
+      "caption": "He did it! He wants a NEW family!",
+      "note": "[REHOOK] [LOOP 3: the blame flip; Mom believes her]"
+    },
+    {
+      "id": "L11",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] what? she took my photo!",
+      "caption": "WHAT?! SHE took my photo!"
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[sly, impressed] whoever took this photo... it's really good.",
+      "caption": "Whoever took this photo... it's REALLY good.",
+      "note": "[LOOP 4: the trap baits her pride]"
+    },
+    {
+      "id": "L13",
+      "speaker": "dottie",
+      "tts": "[show-off, fast, excited] [high voice] thanks! i used the sparkle filter!",
+      "caption": "THANKS! I used the SPARKLE filter!"
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[realizing, small voice] [high voice] ...oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!",
+      "note": "[LOOP 4 payoff]"
+    },
+    {
+      "id": "L16",
+      "speaker": "mom",
+      "tts": "[sweet but stern] now your tablet is for sale.",
+      "caption": "Now YOUR tablet is for sale.",
+      "note": "Payback: Mom takes the tablet"
+    },
+    {
+      "id": "L17",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] how much would you sell your sibling for?",
+      "caption": "How much would YOU sell your sibling for?",
+      "note": "Ending: comment question (30K study fix 2). On-screen 'Follow for more!'. Dottie snaps a photo of Bean behind him -> frame 1"
+    }
+  ]
+}
