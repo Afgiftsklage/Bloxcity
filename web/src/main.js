@@ -5,7 +5,7 @@ import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
 import { makeWhen } from './engine/when.js';
 import { compileTracks } from './engine/tracks.js';
 import { compileCamera } from './engine/cam.js';
-import { QUALITY as Q } from './quality.js';
+import { QUALITY as Q, WIDE } from './quality.js';
 
 const params = new URLSearchParams(location.search), ep = params.get('ep') || 'ep01';
 const shotMods = import.meta.glob('../../episodes/*/shots.js'), tlMods = import.meta.glob('../../episodes/*/timeline.json');
@@ -73,7 +73,7 @@ function runActSmooth(t, t0) {
   }
   return out;
 }
-function setFrame(f) {
+function setFrameBase(f) {
   const t = (f + 0.5) / fps;
   const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat] || {};
   if (CAM && !shot.legacy) {                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
@@ -91,6 +91,16 @@ function setFrame(f) {
   if (Array.isArray(focusName)) fp = new V(...focusName); else if (stage.chars[focusName]) fp = stage.chars[focusName].headPos(new V()); else fp = res.look;
   const focusDist = typeof focusName === 'number' ? focusName : fp.distanceTo(stage.camera.position);
   return { shot, focusDist, focus: fp, res };
+}
+const setFrame = f => setFrameWide(f);
+// 16:9 version: keep the camera's aim and turn the vertical frame's field of view into the wide one (see quality.js `wide`)
+const WIDE_TAN = episode.wide?.tan ?? Q.wide.tan, WIDE_LIFT = episode.wide?.lift ?? Q.wide.lift;
+function setFrameWide(f) {
+  const info = setFrameBase(f); if (!WIDE) return info;
+  const c = stage.camera, T = Math.tan(c.fov * Math.PI / 360), k = WIDE_TAN, mid = (1 - k) * WIDE_LIFT;   // mid = centre of the wide frame, in vertical-frame half-heights
+  c.fov = 2 * Math.atan(k * T) * 180 / Math.PI; c.updateProjectionMatrix();
+  c.projectionMatrix.elements[9] = mid / k; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();   // off-axis: the same picture as a crop of the vertical frame, shifted up by `lift`
+  return info;
 }
 function renderFrame(f) { const info = setFrame(f); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
 
@@ -110,7 +120,7 @@ function lint(f) {
     const h = c.headPos(new V()), ndc = h.clone().project(cam), r = c.headR * c.scale, d = h.distanceTo(p);
     const rn = r / (d * Math.tan(rad(cam.fov / 2)));           // head radius in NDC (vertical)
     if (ndc.z > 1 || Math.abs(ndc.x) + rn / cam.aspect > 1.0 || Math.abs(ndc.y) + rn > 1.0) issues.push(`${n} head cut off`);
-    if (ndc.y - rn < -0.42 + 0.0) { /* overlaps caption band (68% height = ndc -0.36) */ if (ndc.y < -0.2) issues.push(`${n} head behind captions`); }
+    if (ndc.y - rn < -0.42 + 0.0) { /* overlaps caption band (68% height = ndc -0.36; 16:9: 86% = ndc -0.72) */ if (ndc.y < (WIDE ? -0.6 : -0.2)) issues.push(`${n} head behind captions`); }
     const ray = new THREE.Raycaster(p, h.clone().sub(p).normalize(), 0.01, d - r * 1.2);
     const hit = ray.intersectObjects(solids, false).find(x => { let own = false; x.object.traverseAncestors(a => { if (a === c.group) own = true; }); return !own || /Arm|Hand/.test(x.object.name); });
     if (hit) issues.push(`${n} face blocked by ${hit.object.name}`);

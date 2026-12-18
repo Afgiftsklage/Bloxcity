@@ -166,6 +166,16 @@ The owner's YouTube metadata rule (tags in the title, empty description) still a
 - publish.md of every episode carries a **pinned comment**: "Missed an episode? Watch the whole story in order 👉 <Secret Puppy playlist link>". Pin it as soon as the Short is live (YouTube; on Instagram as the first comment).
 - Playlist name: **"Secret Puppy"**. Related video: Ep 1, later the newest movie.
 
+## Secret Puppy movie: horizontal, and it flows as one story (Mads, 2026-12-18)
+- The movie is **16:9**, built from each episode's horizontal version (`<slot>-wide.mp4`, QUALITY.md "Horizontal 16:9 version"), never from the vertical Shorts.
+  Make it only when all its episodes exist.
+- **No recap between episodes.** From Ep 2 on, cut each episode's recap (everything before `RECAP_END`, Ep 1's first scene) and its
+  "Ep N+1 tomorrow!" card, so every cut goes further into the story instead of replaying the first clip. Ep 1 plays whole.
+- Joins should feel like scene changes in one film: the last tease line ("Tomorrow... Grandma moves in") leads straight into the next episode's
+  first new scene; let the theme music run across the join (crossfade ~0.5 s), and no flash or title between episodes.
+- If a line after the recap still says "yesterday…" or re-explains the secret, trim it in the movie cut.
+- Part cards (item 5 above) go only at chapter breaks, not between every episode.
+
 ## Title rules
 1. **Lead with a relatable situation**, in this order of preference: `POV: you …` → `When your sister/brother/mom …` → `In this world/town, <one rule>` → `He/She …` story line.
 2. Keep it short: ≤ 8 words before the emoji is the sweet spot (≤ 6 words: median 25K vs 15K for longer titles).

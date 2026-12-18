@@ -11,3 +11,6 @@ episodes/*/video.log
 episodes/*/STOP
 episodes/*/overlaps.json
 episodes/*/out/framecheck/
+episodes/*/frames_wide/
+episodes/*/contact_wide/
+episodes/*/contact_sheet_wide.jpg

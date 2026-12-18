@@ -70,6 +70,7 @@ Dates assume one a day at 16:00, starting Tue 15 Dec. The spine has no Christmas
 | 30 | Jan 13 | Square | When the puppy CHOOSES 🐶 | "It's the end of the dog show, and my sister's puppy has to walk to her or to the rich girl." | Bianca blows the magic whistle: every dog in town runs to her and knocks her into the fountain, while our puppy does "stay" (ep 17) and then walks to Dottie | Mom gives the 20th star; the puppy stays; cat and puppy call a truce | Ends on Dottie in the yard: "Mom… I found a kitten." (Season 2 hook, loops to ep 1) |
 
 ## Shorts into long-form
+- **Horizontal from the start (Mads, 18 Dec):** every episode is rendered twice, vertical for the Short and 16:9 for the movie, where the 3D set fills the sides (QUALITY.md "Horizontal 16:9 version"). The movies use only the 16:9 versions, drop the recaps and "Ep N+1 tomorrow!" cards, and join episodes as scene changes so the story keeps moving (PUBLISHING.md "Secret Puppy movie"). Eps 1-4 were made before this rule: render their 16:9 versions from their branches with `--wide` when the movie is cut.
 - **Movie 1 (Wed Dec 30, 16:00):** eps 1-10 recut to 16:9, with a new cold open, the stake explained once, the per-episode "Ep N+1 tomorrow!" end text and the repeated recaps cut, and one end screen to the playlist. Searchable title, e.g. "Funny Sister Stories 😭 | My Sister Hid a PUPPY From Mom (Full Story, Animated)".
 - **Movie 2 (Wed Jan 6):** eps 11-20.
 - **Movie 3 (Wed Jan 20):** eps 21-30, plus a "full season" cut later if Movies 1-2 earn watch hours.
