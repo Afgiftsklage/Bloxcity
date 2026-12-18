@@ -87,6 +87,16 @@ Rules: it must come from the story (no "wait for it", no on-screen "PART 2"), it
 It is on top of "something new every 8-10 s", not instead of it. Mark it in the script as `[REHOOK]` and check it on the contact sheet.
 Wordless 10-15 s gag loops are exempt. Source: owner OK on 2026-12-04 after the razvanpb "hook script" prompt (second hook at 40-60 s of a long video, scaled down to Shorts).
 
+## Quest chain: several small payoffs, not one (owner rule, 2026-12-17)
+One promise paid off at the very end is not enough. Every Short over ~20 s carries **at least 3 small problem → payoff loops**
+that each close on screen before the next opens, with the main twist as the last one:
+- sister Short (40-55 s): e.g. lie 1 caught → lie 2 caught → the twist that turns it on her;
+- "In this town" / narrated run (100-150 s): one loop every ~25-35 s (the rule causes a problem → someone solves or fails it), on top of the opening list of jokes;
+- Secret Puppy episode: hide the puppy → near-miss 1 solved → near-miss 2 solved → cliffhanger for the next episode.
+"Something new every 8-10 s" is about pace; the quest chain is about payoffs. The `[REHOOK]` usually opens a loop, it doesn't close one.
+Mark each loop in the script as `[LOOP n: problem → payoff]` and check on the contact sheet that every payoff is visible, not just told.
+Wordless 10-15 s gag loops are exempt (one gag = one loop). Source: Danny Why, "The Easiest Way To Get Monetized on YouTube" (QH4A3l6ht_A, watched 2026-12-17: "a video needs several quests, not one").
+
 ## Checks and craft rules from the Afgiftsklage pipeline (2026-12-07)
 Mads' other channel (Afgiftsklage, same PC, same ElevenLabs pool, same Cadence) found these the hard way. Source: its lessons doc
 for Bloxcity (7 Dec) and the public repo `Afgiftsklage/afgiftsklage-media`. Only what fits our rules is here; the open questions are in the PR that added this.
@@ -139,6 +149,14 @@ silhouettes pop in the dark room. If colours look off under ACES, test Khronos P
   text under it in the last 1.5 s (still a follow CTA on every Short, so the owner rule holds). Never two spoken asks in a row. Tag each Short
   `ending: follow` or `ending: send` in its publish.md and the results table; compare shares per 1,000 views and subs gained per 1,000 views at +72 h;
   decide after 6-8 Shorts per version, not before. Don't change the premise type at the same time (a Christmas Short and a new ending in one Short can't be separated).
+- **Secret Puppy exception (Mads, 2026-12-10):** the daily serial "The Secret Puppy" has NO spoken "Follow for more!" and no send line.
+  It ends on the one-line tease of tomorrow, then on-screen end text **"Ep N+1 tomorrow!"** (Fredoka Bold, white, black outline ~10 px,
+  ~110 px, centred at y≈1560 below the caption band, fades in over 0.2 s once the last caption is gone, held to the last frame; Ep 30:
+  "Movie: Jan 20"). Every episode also gets a **pinned first comment linking the "Secret Puppy" playlist**. Why: 99.7 % of 335K views in
+  28 days came from non-subscribers. If the end text was not rendered in, add it afterwards without a re-render:
+  `ffmpeg -i in.mp4 -vf "drawtext=fontfile=Fredoka-Bold.ttf:text='Ep 2 tomorrow!':fontsize=110:fontcolor=white:borderw=10:bordercolor=black:x=(w-tw)/2:y=1560:alpha='if(lt(t,T),0,min(1,(t-T)/0.2))'" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart -c:a copy out.mp4`
+  (T = the second the last caption disappears; convert `remotion/public/fonts/Fredoka-Bold.woff2` to .ttf with fontTools first).
+  Season rules: `research/series/secret-puppy-season-1.md`.
 - **Series tag (approved, opt-in per episode):** `script.json` → `"series": { "name": "Sister Stories", "no": 14 }` draws a small pill at the top left
   (yellow `#14` + the series name) for the whole video, like an episode number. It's a corner marker, not a title card: no premise text in it.
   Number = the Short's place in its series in posting order; note it in the results table so the next thread continues the count.
