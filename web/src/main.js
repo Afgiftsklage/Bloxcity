@@ -5,7 +5,7 @@ import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
 import { makeWhen } from './engine/when.js';
 import { compileTracks } from './engine/tracks.js';
 import { compileCamera } from './engine/cam.js';
-import { QUALITY as Q } from './quality.js';
+import { QUALITY as Q, WIDE } from './quality.js';
 
 const params = new URLSearchParams(location.search), ep = params.get('ep') || 'ep01';
 const shotMods = import.meta.glob('../../episodes/*/shots.js'), tlMods = import.meta.glob('../../episodes/*/timeline.json');
@@ -18,6 +18,7 @@ if (episode.props) {                               // extra library GLBs (props/
   for (const p of episode.props) { const g = (await gl.loadAsync('/models/' + p.file)).scene; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); stage.lib[p.name] = g; stage.scene.add(g); }
 }
 stage.THREE = THREE;
+if (episode.locations) { const { initLocations } = await import('./locations.js'); await initLocations(stage, episode, THREE, Q); }   // several sets in one episode (locations.js)
 episode.setup?.(stage);
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
@@ -25,17 +26,20 @@ const fps = timeline.fps, V = THREE.Vector3;
 // video's clock (several move at once, walks run across line changes) and the camera makes eased moves in long takes instead of cutting.
 const when = makeWhen(timeline), SC = episode.scene;
 const headYs = Object.fromEntries(Object.entries(stage.chars).map(([n, c]) => [n, { ...episode.characters[n], headY: episode.characters[n]?.headY ?? c.reset().headPos(new V()).y }]));
+Object.assign(headYs, episode.trackOnly ?? {});     // tracks for non-rig actors (sp02: Waffles, Duchess): { name: { scale, headY } }; shots.js poses them from stage.tracks
 const TRACKS = SC?.tracks ? compileTracks(SC.tracks, when, headYs) : null;
+stage.tracks = TRACKS;
 const CAM = SC?.camera ? compileCamera(SC.camera, when, TRACKS, { duration: timeline.duration }) : null;
 for (const w of TRACKS?.warnings ?? []) console.warn('track:', w);
 
 function runAct(t) {
   stage.reset();
   const bt = timeline.beats.find(b => t < b.end) || timeline.beats.at(-1), def = beatDefs[bt.id] || {};
+  if (stage.setLocation) stage.setLocation(def.loc ?? episode.defaultLoc ?? Object.keys(stage.locs)[0]);
   TRACKS?.apply(stage, t);                          // one-scene episodes: everyone's track first, then base/act add on top
   const tl = t - bt.start, dur = bt.end - bt.start, f = Math.min(timeline.frames - 1, Math.max(0, Math.round(t * fps)));
   const level = n => timeline.mouth[n]?.[f] ?? 0;
-  const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
+  const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, tm: when, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
     w: (word, nth = 0) => { const ws = (bt.words || []).filter(x => x.text.toLowerCase().replace(/[^a-z0-9]/g, '') === word.toLowerCase()); return ws[nth] ? ws[nth].start : 0; } };
   episode.base?.(stage, ctx); def.act?.(stage, ctx);
   for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n));
@@ -69,10 +73,10 @@ function runActSmooth(t, t0) {
   }
   return out;
 }
-function setFrame(f) {
+function setFrameBase(f) {
   const t = (f + 0.5) / fps;
   const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat] || {};
-  if (CAM) {                                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
+  if (CAM && !shot.legacy) {                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
     runActSmooth(t, shot.start);
     const fr = CAM.at(t); applyFraming(stage.camera, fr, t, fr.seg.i);
     const fp = new V(...fr.focus);
@@ -88,25 +92,35 @@ function setFrame(f) {
   const focusDist = typeof focusName === 'number' ? focusName : fp.distanceTo(stage.camera.position);
   return { shot, focusDist, focus: fp, res };
 }
+const setFrame = f => setFrameWide(f);
+// 16:9 version: keep the camera's aim and turn the vertical frame's field of view into the wide one (see quality.js `wide`)
+const WIDE_TAN = episode.wide?.tan ?? Q.wide.tan, WIDE_LIFT = episode.wide?.lift ?? Q.wide.lift;
+function setFrameWide(f) {
+  const info = setFrameBase(f); if (!WIDE) return info;
+  const c = stage.camera, T = Math.tan(c.fov * Math.PI / 360), k = WIDE_TAN, mid = (1 - k) * WIDE_LIFT;   // mid = centre of the wide frame, in vertical-frame half-heights
+  c.fov = 2 * Math.atan(k * T) * 180 / Math.PI; c.updateProjectionMatrix();
+  c.projectionMatrix.elements[9] = mid / k; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();   // off-axis: the same picture as a crop of the vertical frame, shifted up by `lift`
+  return info;
+}
 function renderFrame(f) { const info = setFrame(f); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
 
 // automatic framing lint used by the contact sheet: camera inside the room / not inside objects, speaker's head in frame and not occluded
 function lint(f) {
   const { shot, focus } = setFrame(f), cam = stage.camera, issues = [];
-  const p = cam.position, B = episode.set?.bounds ?? { x: [-2.33, 2.33], y: [0.08, 2.62], z: [-2.33, 2.33] };
+  const p = cam.position, B = stage.loc?.bounds ?? episode.set?.bounds ?? { x: [-2.33, 2.33], y: [0.08, 2.62], z: [-2.33, 2.33] };
   if (p.x < B.x[0] || p.x > B.x[1] || p.z < B.z[0] || p.z > B.z[1] || p.y < B.y[0] || p.y > B.y[1]) issues.push('camera outside the set');
   stage.scene.updateMatrixWorld(true);
   const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } });
   const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep)/;
   for (const o of solids) { box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
-  const def = beatDefs[shot.beat] || {}, spec = CAM ? {} : def.shots[shot.setup];
-  const names = CAM ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
+  const def = beatDefs[shot.beat] || {}, sc = CAM && !shot.legacy, spec = sc ? {} : def.shots[shot.setup];
+  const names = sc ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
   for (const n of names) {
     const c = stage.chars[n]; if (!c.group.visible) continue;
     const h = c.headPos(new V()), ndc = h.clone().project(cam), r = c.headR * c.scale, d = h.distanceTo(p);
     const rn = r / (d * Math.tan(rad(cam.fov / 2)));           // head radius in NDC (vertical)
     if (ndc.z > 1 || Math.abs(ndc.x) + rn / cam.aspect > 1.0 || Math.abs(ndc.y) + rn > 1.0) issues.push(`${n} head cut off`);
-    if (ndc.y - rn < -0.42 + 0.0) { /* overlaps caption band (68% height = ndc -0.36) */ if (ndc.y < -0.2) issues.push(`${n} head behind captions`); }
+    if (ndc.y - rn < -0.42 + 0.0) { /* overlaps caption band (68% height = ndc -0.36; 16:9: 86% = ndc -0.72) */ if (ndc.y < (WIDE ? -0.6 : -0.2)) issues.push(`${n} head behind captions`); }
     const ray = new THREE.Raycaster(p, h.clone().sub(p).normalize(), 0.01, d - r * 1.2);
     const hit = ray.intersectObjects(solids, false).find(x => { let own = false; x.object.traverseAncestors(a => { if (a === c.group) own = true; }); return !own || /Arm|Hand/.test(x.object.name); });
     if (hit) issues.push(`${n} face blocked by ${hit.object.name}`);

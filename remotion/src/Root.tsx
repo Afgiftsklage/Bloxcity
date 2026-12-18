@@ -9,7 +9,7 @@ export const Root: React.FC = () => (
     defaultProps={{ base: 'http://localhost:4599', timeline: null } as EpisodeProps}
     calculateMetadata={async ({ props }) => {
       const timeline = props.timeline ?? (await (await fetch(`${props.base}/timeline.json`)).json());
-      return { durationInFrames: timeline.frames, fps: timeline.fps, props: { ...props, timeline } };
+      return { durationInFrames: timeline.frames, fps: timeline.fps, props: { ...props, timeline }, ...(props.wide ? { width: 1920, height: 1080 } : {}) };   // --wide: 16:9 version
     }}
   />
 );

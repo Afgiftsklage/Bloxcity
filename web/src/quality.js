@@ -1,6 +1,14 @@
 // Single source of truth for the render look. Mirrors QUALITY.md — change both together.
+// Horizontal 16:9 version (Mads 2026-12-18): every Secret Puppy episode is also rendered 1920x1080 for the long-form movie.
+// Turned on by ?wide in the page URL (tools/render-frames.mjs --wide). Same shots and camera; the camera keeps its aim and the
+// frame opens up sideways, so the 3D set fills the sides. `wide.tan` = how much of the vertical frame's height stays in view
+// (0.8 = 80 %: faces a bit bigger, ~2.5x the width). `lift` keeps more of the top than the bottom (vertical shots put heads high and
+// captions low; 0 = centred, 1 = tops line up). Episodes can override both with `export const wide = { tan, lift }`.
+const wideParam = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('wide') : null;
+export const WIDE = wideParam !== null;
 export const QUALITY = {
-  width: 1080, height: 1920, fps: 30,
+  width: WIDE ? 1920 : 1080, height: WIDE ? 1080 : 1920, fps: 30,
+  wide: { tan: wideParam && +wideParam > 0 ? +wideParam : 0.8, lift: 0.6 },
   toneMapping: 'ACESFilmic', exposure: 1.05,
   msaa: 4,
   shadows: { type: 'PCFSoft', mapSize: 2048, bias: -0.0012, normalBias: 0.003 },

@@ -1,0 +1,144 @@
+{
+  "id": "sp04",
+  "title": "When your sister floods the house giving a puppy a bath",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Secret Puppy ⭐ 2/20",
+    "no": 4
+  },
+  "ending": "none",
+  "style_note": "Secret Puppy season, Ep 4. Recap = Ep 1's first scene (L01-L03 reused), then a match-move OUT of the bubbles: Waffles' head pokes up over the tub rim (matches the closet push). BATHROOM, one take: Dottie scrubs Waffles in the clawfoot tub, tap running; Bean holds a big towel in the doorway. Waffles shakes and soaks Bean, leaps out, skids out the door. The tub overflows [REHOOK]. HALLWAY, one take: the floor is a lake; Dottie stuffs Waffles into Bean's towel; Duchess sits dry on the hall table. Mom steps out in her socks. Dottie blames Duchess ('a very TALL cat'); Duchess loses her tuna; the kids mop and Dottie loses a star (2 -> 1/20). Duchess glares and knocks Dottie's cup into the water: war. Tease: Grandma comes to stay for a week. No spoken follow; on-screen 'Ep 5 tomorrow!'.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music: new Secret Puppy series theme (playful tiptoe pizzicato), reused by every episode of the season. Not synthesised.",
+    "cues": {
+      "theme": 0,
+      "finale": {
+        "endAt": 84.99
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] my sister found a puppy in our yard.",
+      "caption": "My sister found a PUPPY in our yard."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[high voice] but mom says we can never have pets.",
+      "caption": "But Mom says we can NEVER have pets."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[high voice] so she hid it... in her closet.",
+      "caption": "So she hid it… in her CLOSET."
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] so today she gave it a bath... and flooded the house.",
+      "caption": "So today she gave it a BATH… and flooded the HOUSE."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[whispering] [high voice] five minutes. mom's on the phone.",
+      "caption": "Five minutes. Mom's on the PHONE."
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[flat, unimpressed] [high voice] i'm soaked.",
+      "caption": "I'm SOAKED."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[urgent] [high voice] towel! quick, before he-",
+      "caption": "Towel! Quick, before he—"
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "tts": "[panicked] [high voice] dottie... the tap!",
+      "caption": "Dottie… the TAP!",
+      "note": "[REHOOK] the tub overflows and the water runs out the door"
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "tts": "[confused, slowly] why are my socks... wet?",
+      "caption": "Why are my socks… WET?"
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[furious] who did this?",
+      "caption": "WHO did this?"
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[quickly, pointing] [high voice] duchess! she turned on the tap!",
+      "caption": "DUCHESS! She turned on the tap!"
+    },
+    {
+      "id": "L12",
+      "speaker": "bean",
+      "tts": "[deadpan] [high voice] duchess can't even reach the tap.",
+      "caption": "Duchess can't even REACH the tap."
+    },
+    {
+      "id": "L13",
+      "speaker": "dottie",
+      "tts": "[confidently] [high voice] she's a very tall cat.",
+      "caption": "She's a very TALL cat."
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[stern] duchess. no tuna for a week.",
+      "caption": "Duchess. No TUNA for a week."
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[stern] now mop it up. that's a star off.",
+      "caption": "Now mop it up. That's a star OFF."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] duchess? she just declared war.",
+      "caption": "Duchess? She just declared WAR."
+    },
+    {
+      "id": "L17",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] tomorrow... grandma moves in for a week.",
+      "caption": "Tomorrow… GRANDMA moves in for a week."
+    }
+  ]
+}

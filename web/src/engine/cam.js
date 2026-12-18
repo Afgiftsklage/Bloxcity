@@ -33,6 +33,13 @@ export function F(pos, look, { fov = 38, focus = null, shake = 0 } = {}) { retur
 export function near(who, { dist = 1.2, az = 0, h = 0.12, up = -0.05, fov = 38 } = {}) { return { near: who, dist, az, h, up, fov, focus: who, shake: 0 }; }
 export function take(start, steps = []) { return { start, steps }; }
 export function seg(place, a, b, body, { subject = null, name = null } = {}) { return { place, a, b, body, subject, name }; }
+// an INSERT: a short hard cut-in on top of the takes (Reel study 12 Dec 2026: a new shot every 1-1.5 s, mostly faces). The take under it
+// keeps running on the video clock, so cutting back lands where the long take would be anyway. A cut into or out of an insert is allowed
+// inside one place. who: a face close-up, from the front of the character (side = degrees off their facing, dist m, push = fraction the
+// camera creeps in over the insert). Or frame: cam.F(...) (+ to: cam.F(...) for a slow drift).
+export function insert(at, dur, who, { dist = 1.4, side = 0, h = 0.1, up = -0.17, fov = 40, push = 0.1, frame = null, to = null, shake = 0 } = {}) {
+  return { insert: true, at, dur, who, dist, side, h, up, fov, push, frame, to, shake };
+}
 
 // blend two RESOLVED framings: position lerps, the aim turns as a direction (slerp) so a pan turns at an even speed
 export function blend(A, B, k) {
@@ -56,7 +63,8 @@ export function compileCamera(segsRaw, when, tracks, { lag = 0.1, duration = nul
     const look = point(spec.look, t);
     return { pos: point(spec.pos, t), look, fov: spec.fov ?? 38, focus: spec.focus != null ? point(spec.focus, t) : look, shake: spec.shake || 0 };
   };
-  const segs = segsRaw.map((s, i) => {
+  const insRaw = segsRaw.filter(s => s.insert); segsRaw = segsRaw.filter(s => !s.insert);
+  const segs0 = segsRaw.map((s, i) => {
     const a = when(s.a), b = s.b === 'end' ? duration : when(s.b);
     const steps = s.body.steps.map(st => {
       const s0 = when(st.at), s1 = st.end != null ? when(st.end) : s0 + (st.dur ?? (st.move === 'whip' ? 0.22 : st.move === 'crash' ? 0.28 : 1.5));
@@ -66,6 +74,29 @@ export function compileCamera(segsRaw, when, tracks, { lag = 0.1, duration = nul
     });
     return { ...s, i, a, b, steps, name: s.name ?? `${s.place} ${a.toFixed(2)}` };
   });
+  // inserts: cut the takes around them (a piece of a take keeps the take's body and moves)
+  const ins = insRaw.map(x => { const a = when(x.at); return { ...x, a, b: a + x.dur }; }).sort((p, q) => p.a - q.a);
+  for (let k = 1; k < ins.length; k++) if (ins[k].a < ins[k - 1].b - 1e-6) throw new Error(`camera: inserts overlap at ${ins[k].a.toFixed(2)} s`);
+  const segs = [];
+  for (const sg of segs0) {
+    let t0 = sg.a; let first = true;
+    for (const x of ins) {
+      if (x.a < sg.a - 1e-6 || x.a >= sg.b - 1e-6) continue;
+      const MIN = 0.15, xa = x.a - t0 < MIN ? t0 : x.a, xb = sg.b - x.b < MIN ? sg.b : Math.min(x.b, sg.b);      // no sliver shots
+      if (xa - t0 > 1e-6) { segs.push({ ...sg, a: t0, b: xa, piece: true, later: !first, cut: !first }); first = false; }
+      const face = x.who && tracks?.state ? tracks.state(x.who, Math.min(x.a + 0.4, x.b)).face : 0;
+      segs.push({ place: sg.place, a: xa, b: xb, insert: x, face, steps: [], body: null, subject: x.who ?? [], cut: true, name: `insert ${x.who ?? 'frame'} ${x.a.toFixed(2)}` });
+      t0 = xb; first = false;
+    }
+    if (sg.b - t0 > 1e-6) segs.push({ ...sg, a: t0, piece: !first, later: !first, cut: !first });
+  }
+  segs.forEach((sg, i) => { sg.i = i; });
+  function evalInsert(sg, t) {
+    const x = sg.insert, u = EASE.io(sat((t - sg.a) / Math.max(0.01, sg.b - sg.a)));
+    if (x.frame) { const A = resolve(x.frame, t); return x.to ? blend(A, resolve(x.to, t), u) : A; }
+    const hd = tracks.head(x.who, t), az = (sg.face + x.side) / DEG, d = x.dist * (1 - x.push * u), look = add(hd, [0, x.up, 0]);
+    return { pos: add(hd, [Math.sin(az) * d, x.h, Math.cos(az) * d]), look, fov: x.fov, focus: hd, shake: x.shake };
+  }
 
   function spring(who, from, t, l = 0.35) {      // critically damped spring on the subject's head: lags a little, never jerks
     const n = Math.max(1, Math.round((t - from) * 60)), dt = (t - from) / n, w = 2 * Math.PI / Math.max(0.05, l * 2.2);
@@ -112,9 +143,9 @@ export function compileCamera(segsRaw, when, tracks, { lag = 0.1, duration = nul
     return { fr: cur(t), moving: null };
   }
   const segAt = t => segs.find(s => t >= s.a && t < s.b) ?? (t < segs[0].a ? segs[0] : segs.at(-1));
-  const at = t => { const sg = segAt(t), { fr, moving } = evalTake(sg, t); return { ...fr, seg: sg, moving }; };
+  const at = t => { const sg = segAt(t); if (sg.insert) return { ...evalInsert(sg, t), seg: sg, moving: null }; const { fr, moving } = evalTake(sg, t); return { ...fr, seg: sg, moving }; };
   // who the viewer should be looking at, at time t: the latest finished move's `subject` (or the character it aims at / follows), else the seg's
-  const subjectAt = t => { const sg = segAt(t); let s = sg.subject ?? (typeof sg.body.start.look === 'string' ? sg.body.start.look : sg.body.start.near ?? null);
+  const subjectAt = t => { const sg = segAt(t); if (sg.insert) return [].concat(sg.subject ?? []); let s = sg.subject ?? (typeof sg.body.start.look === 'string' ? sg.body.start.look : sg.body.start.near ?? null);
     for (const st of sg.steps) { if (t < st.s1) break; s = st.subject ?? st.who ?? (typeof st.to?.look === 'string' ? st.to.look : st.to?.near) ?? (typeof st.focus === 'string' ? st.focus : null) ?? s; }
     return [].concat(s ?? []).filter(n => typeof n !== 'string' || !tracks?.state || !tracks.names.includes(n) || !tracks.state(n, t).hide); };
   return { segs, at, segAt, resolve, point, subjectAt, check: (opts) => check(segs, at, point, { subjects: subjectAt, ...opts }) };
@@ -144,7 +175,7 @@ export function check(segs, at, point, { fps = 30, bounds = null, holdMin = 0.5,
   const out = []; let fails = 0, whips = 0;
   const F_ = m => { out.push('  FAIL: ' + m); fails++; }, W_ = m => out.push('  WARN: ' + m);
   for (const sg of segs) {
-    const kinds = sg.steps.map(s => s.move);
+    const kinds = sg.insert ? ['insert'] : sg.steps.map(s => s.move);
     out.push(`  ${String(sg.i + 1).padStart(2)} ${sg.place.padEnd(12)} ${sg.a.toFixed(2)}-${sg.b.toFixed(2)} s  ${kinds.length} move(s): ${kinds.join(', ') || 'hold'}`);
     const ws = sg.steps.map(s => [s.s0, s.until ?? s.s1, s]).sort((a, b) => a[0] - b[0]);
     for (let i = 1; i < ws.length; i++) {
@@ -152,10 +183,10 @@ export function check(segs, at, point, { fps = 30, bounds = null, holdMin = 0.5,
       if (gap < -1e-3) F_(`two moves at once at ${ws[i][0].toFixed(2)} s (${ws[i - 1][2].move} still running when ${ws[i][2].move} starts)`);
       else if (gap < holdMin) W_(`only ${gap.toFixed(2)} s hold between ${ws[i - 1][2].move} and ${ws[i][2].move} at ${ws[i][0].toFixed(2)} s (calm camera: hold >= ${holdMin} s)`);
     }
-    for (const [s0, s1, st] of ws) if (s0 < sg.a - 1e-3 || s1 > sg.b + 1e-3) W_(`${st.move} at ${s0.toFixed(2)} s runs outside its seg (${sg.a.toFixed(2)}-${sg.b.toFixed(2)})`);
-    whips += sg.steps.filter(s => s.move === 'whip').length;
+    if (!sg.piece) for (const [s0, s1, st] of ws) if (s0 < sg.a - 1e-3 || s1 > sg.b + 1e-3) W_(`${st.move} at ${s0.toFixed(2)} s runs outside its seg (${sg.a.toFixed(2)}-${sg.b.toFixed(2)})`);
+    if (!sg.later) whips += sg.steps.filter(s => s.move === 'whip').length;
     // sample every frame: speeds, pops, subject in frame, bounds
-    const n = Math.max(2, Math.round((sg.b - sg.a) * fps)), fr = [], ts = [];
+    const n = Math.max(2, Math.floor((sg.b - sg.a) * fps)), fr = [], ts = [];
     for (let k = 0; k < n; k++) { const t = sg.a + (k + 0.5) / fps; ts.push(t); fr.push(at(t)); }
     const ang = [0], trav = [0];
     for (let k = 1; k < n; k++) {
@@ -188,7 +219,8 @@ export function check(segs, at, point, { fps = 30, bounds = null, holdMin = 0.5,
   for (let i = 1; i < segs.length; i++) {
     const A = segs[i - 1], B = segs[i];
     if (Math.abs(A.b - B.a) > 1e-3) F_(`gap or overlap between seg ${i} and ${i + 1} (${A.b.toFixed(2)} vs ${B.a.toFixed(2)})`);
-    if (A.place === B.place) F_(`cut at ${B.a.toFixed(2)} s inside one place (${A.place}): hand over with a camera move instead`);
+    if (A.place === B.place && (A.cut || B.cut)) out.push(`  note: cut-in at ${B.a.toFixed(2)} s (${A.place})`);
+    else if (A.place === B.place) F_(`cut at ${B.a.toFixed(2)} s inside one place (${A.place}): hand over with a camera move instead`);
     else out.push(`  note: cut at ${B.a.toFixed(2)} s (${A.place} -> ${B.place})`);
   }
   return `camera check: ${segs.length} take(s), ${segs.length - 1} cut(s), ${whips} whip(s): ${fails ? fails + ' FAIL' : 'OK'}\n` + out.join('\n');

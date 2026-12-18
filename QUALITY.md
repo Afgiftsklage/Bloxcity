@@ -157,6 +157,16 @@ silhouettes pop in the dark room. If colours look off under ACES, test Khronos P
   `ffmpeg -i in.mp4 -vf "drawtext=fontfile=Fredoka-Bold.ttf:text='Ep 2 tomorrow!':fontsize=110:fontcolor=white:borderw=10:bordercolor=black:x=(w-tw)/2:y=1560:alpha='if(lt(t,T),0,min(1,(t-T)/0.2))'" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart -c:a copy out.mp4`
   (T = the second the last caption disappears; convert `remotion/public/fonts/Fredoka-Bold.woff2` to .ttf with fontTools first).
   Season rules: `research/series/secret-puppy-season-1.md`.
+- **Horizontal 16:9 version of every Secret Puppy episode (Mads, 2026-12-18).** Each new episode is rendered twice: the vertical Short
+  and a 1920x1080 version for the long-form Secret Puppy movie. Same shots, same audio; the camera keeps its aim and the frame opens up
+  sideways, so the 3D set (more room, more of the town) fills the sides. Nothing is pillarboxed or blurred.
+  `node tools/render-frames.mjs <ep> --contact --wide` (check `contact_sheet_wide.jpg`: set edges, half-heads at the sides, empty walls),
+  then `node tools/render-frames.mjs <ep> --wide --workers 4` → `frames_wide/`, then `node tools/render-video.mjs <ep> --wide` → `out/<ep>_wide.mp4`.
+  The wide version drops the corner series tag and the "Ep N+1 tomorrow!" card (any card with `wide: false` is left out too); captions sit as a
+  lower third (86 %, 92 px). Framing knobs in `quality.js` `wide`: `tan` 0.8 (share of the vertical frame's height kept) and `lift` 0.6 (keep the
+  top, crop the floor); per episode `export const wide = { tan, lift }` in shots.js. If a side shows the edge of a set or a character standing
+  idle, fix it in the shot (or add set dressing), not by going back to vertical. Save `<slot>-wide.mp4` next to the vertical MP4 in project files.
+  The movie itself is cut later from these files (PUBLISHING.md, "Secret Puppy movie").
 - **Series tag (approved, opt-in per episode):** `script.json` → `"series": { "name": "Sister Stories", "no": 14 }` draws a small pill at the top left
   (yellow `#14` + the series name) for the whole video, like an episode number. It's a corner marker, not a title card: no premise text in it.
   Number = the Short's place in its series in posting order; note it in the results table so the next thread continues the count.

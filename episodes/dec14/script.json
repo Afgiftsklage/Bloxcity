@@ -1,0 +1,137 @@
+{
+  "id": "dec14",
+  "title": "When your sister EXPOSES the crypto bro",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 18
+  },
+  "ending": "send",
+  "style_note": "Older-audience test #2 (after dec12). Mads 10 Dec: big brother is an online crypto bro flashing his stuff; his sister crashes it on her own livestream and shows none of it is real / it's rented. Cast: Tyler (new teen big brother, lib/char_town_teen, sunglasses at night, cap, gold chain, black hoodie) and Jade (the dec12 teen sister, same look and voice). Mom only as the last word from the door. Night, the cozy room: Tyler streams from a ring light + phone on a tripod in front of a city-skyline backdrop on a stand. Frame 1: Tyler live, Jade in the background raising her own phone. Exposes: chain price tag ($4.99 PARTY SHOP), backdrop falls (penthouse = poster), [REHOOK] his viewer count explodes 3 -> 4,812 laughing (Jade's stream found him), pride trap: 'show them your crypto wallet, big shot' -> $3.12, ...oops, Mom: rental shop wants the sunglasses back. Ending B: Jade's spoken send line, 'Follow for more!' on screen. Loop: Tyler pulls a 2nd pair of sunglasses from his hoodie and goes live again -> frame 1.",
+  "characters": {
+    "tyler": {
+      "voice_id": "QZ1okeFI43NQd6lXAzQ5",
+      "voice_name": "Michael Dalton - Modern Male Lead (pro library, young American)",
+      "pitch_semitones": 1.0
+    },
+    "jade": {
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "voice_name": "Laura (as in dec12)",
+      "pitch_semitones": 1.5
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music (eleven_music_v2_5): the EP05 cue (non-Christmas), reused as in dec08 and dec11. Not synthesised.",
+    "cues": {
+      "sneak": 0,
+      "spooky": 25,
+      "comedy": 44,
+      "panic": {
+        "endAt": 66.7
+      },
+      "finale": {
+        "endAt": 66.7
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "tyler",
+      "tts": "[hyped, loud, streamer voice] what's up, millionaires! ten grand on crypto today!",
+      "caption": "What's up, MILLIONAIRES! TEN GRAND on crypto today!"
+    },
+    {
+      "id": "L02",
+      "speaker": "jade",
+      "tts": "[whispers, mischievous] chat, my brother's live. watch this.",
+      "caption": "Chat, my brother's LIVE. Watch THIS."
+    },
+    {
+      "id": "L03",
+      "speaker": "tyler",
+      "tts": "[smug, showing off] this chain? solid gold, baby.",
+      "caption": "This chain? SOLID GOLD, baby."
+    },
+    {
+      "id": "L04",
+      "speaker": "jade",
+      "tts": "[sweet, fake helpful] aww, you left the price tag on!",
+      "caption": "Aww, you left the PRICE TAG on!"
+    },
+    {
+      "id": "L05",
+      "speaker": "tyler",
+      "tts": "[panicked, through his teeth] jade! get out of my stream!",
+      "caption": "Jade! GET OUT of my stream!"
+    },
+    {
+      "id": "L06",
+      "speaker": "jade",
+      "tts": "[bright, to her phone] and here's his penthouse view!",
+      "caption": "And here's his PENTHOUSE view!"
+    },
+    {
+      "id": "L07",
+      "speaker": "tyler",
+      "tts": "[nervous laugh] heh. that's my... other penthouse.",
+      "caption": "Heh. That's my... OTHER penthouse."
+    },
+    {
+      "id": "L08",
+      "speaker": "tyler",
+      "tts": "[confused] wait... why is my chat laughing?",
+      "caption": "Wait... why is my chat LAUGHING?",
+      "note": "[REHOOK] his viewer count jumps 3 -> 4,812, laughing emojis flood in: Jade's stream found his."
+    },
+    {
+      "id": "L09",
+      "speaker": "jade",
+      "tts": "[sly] show them your crypto wallet, big shot.",
+      "caption": "Show them your crypto WALLET, big shot."
+    },
+    {
+      "id": "L10",
+      "speaker": "tyler",
+      "tts": "[proud, showing off] gladly! look at these gains!",
+      "caption": "Gladly! Look at these GAINS!"
+    },
+    {
+      "id": "L11",
+      "speaker": "jade",
+      "tts": "[deadpan, slow] three dollars... and twelve cents.",
+      "caption": "Three dollars... and TWELVE CENTS."
+    },
+    {
+      "id": "L12",
+      "speaker": "tyler",
+      "tts": "[realizing, small voice] oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[calling out, stern] tyler! the rental shop called. they want the sunglasses back!",
+      "caption": "Tyler! The RENTAL shop called. They want the SUNGLASSES back!"
+    },
+    {
+      "id": "L14",
+      "speaker": "jade",
+      "tts": "[giggles] busted.",
+      "caption": "BUSTED."
+    },
+    {
+      "id": "L15",
+      "speaker": "jade",
+      "tts": "[grinning, to the viewer] send this to your brother who's into crypto.",
+      "caption": "Send this to your brother who's \"into crypto\"."
+    }
+  ]
+}

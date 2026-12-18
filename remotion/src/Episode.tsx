@@ -3,7 +3,7 @@ import { FREDOKA_BOLD } from './font';
 import { AbsoluteFill, Audio, Img, Sequence, spring, useCurrentFrame, useVideoConfig, delayRender, continueRender } from 'remotion';
 import { createTikTokStyleCaptions, Caption } from '@remotion/captions';
 
-export type EpisodeProps = { base: string; timeline: any; v?: string };
+export type EpisodeProps = { base: string; timeline: any; v?: string; wide?: boolean };
 
 // caption font: big white rounded bold (Fredoka 700), thick black outline
 const fontCss = `@font-face { font-family: 'Fredoka'; font-weight: 700; src: url(${FREDOKA_BOLD}) format('woff2'); }`;
@@ -15,16 +15,17 @@ const useCaptionFont = () => {
 
 export const MASTER = 0.89;        // -1 dB safety trim on every audio layer so the encoded true peak stays below 0 dBFS
 export const CAPTION = { top: '68%', fontSize: 136, stroke: 28, maxHoldMs: 250 };
+export const CAPTION_WIDE = { top: '86%', fontSize: 92, stroke: 19 };   // 16:9 version: a lower third, below the faces
 
-const Word: React.FC<{ text: string }> = ({ text }) => {
-  const frame = useCurrentFrame(), { fps } = useVideoConfig();
+const Word: React.FC<{ text: string; wide?: boolean }> = ({ text, wide }) => {
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), C = wide ? { ...CAPTION, ...CAPTION_WIDE } : CAPTION;
   const pop = spring({ frame, fps, config: { damping: 11, stiffness: 320, mass: 0.45 }, durationInFrames: 8 });
-  const size = text.length > 9 ? CAPTION.fontSize * 9.5 / text.length : CAPTION.fontSize;
+  const size = text.length > 14 && wide ? C.fontSize * 14 / text.length : !wide && text.length > 9 ? C.fontSize * 9.5 / text.length : C.fontSize;
   return (
     <AbsoluteFill>
-      <div style={{ position: 'absolute', top: CAPTION.top, left: 0, width: '100%', textAlign: 'center', transform: `translateY(-50%) scale(${0.55 + 0.45 * pop})`,
+      <div style={{ position: 'absolute', top: C.top, left: 0, width: '100%', textAlign: 'center', transform: `translateY(-50%) scale(${0.55 + 0.45 * pop})`,
         fontFamily: 'Fredoka', fontWeight: 700, fontSize: size, lineHeight: 1, color: '#fff', letterSpacing: 1,
-        WebkitTextStroke: `${CAPTION.stroke}px #000`, paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.45)' }}>
+        WebkitTextStroke: `${C.stroke}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${wide ? 7 : 10}px 0 rgba(0,0,0,0.45)` }}>
         {text}
       </div>
     </AbsoluteFill>
@@ -72,6 +73,26 @@ const Card: React.FC<{ card: any; frames: number }> = ({ card, frames }) => {
   const box: React.CSSProperties = { position: 'absolute', left: `${card.x ?? 50}%`, top: `${card.y ?? d.y}%`, opacity: out,
     transform: `translate(-50%, -50%) rotate(${card.rot ?? 0}deg) scale(${0.55 + 0.45 * pop})`, fontFamily: FONT, fontWeight: 700, fontSize: size, lineHeight: 1.08, textAlign: 'center', whiteSpace: 'pre' };
   const body = lines.map((l, i) => <div key={i}>{l}</div>);
+  if ((card.style as string) === 'live') {          // dec14: the picture is someone's livestream: red LIVE pill, viewer count (can count up), @handle, chat lines, optional emoji flood
+    const sec = frame / fps, ui: React.CSSProperties = { fontFamily: FONT, fontWeight: 700, color: '#fff', lineHeight: 1 };
+    const cu = card.count ?? 0, n = typeof cu === 'number' ? cu : Math.round(cu.from + (cu.to - cu.from) * Math.min(1, Math.max(0, (sec - (cu.at ?? 0)) / (cu.dur ?? 1))) ** 2);
+    const jump = typeof cu === 'number' ? 0 : Math.max(0, 1 - Math.abs(sec - (cu.at ?? 0) - (cu.dur ?? 1)) * 4);
+    const chat = (card.chat ?? []).filter((m: any) => sec >= m.at).slice(-4);
+    const flood = card.flood ? Array.from({ length: 26 }, (_, i) => ({ i, t0: card.flood.at + i * (card.flood.dur ?? 1.2) / 26 })).filter(e => sec >= e.t0 && sec < e.t0 + 1.6) : [];
+    return <AbsoluteFill style={{ opacity: Math.min(1, frame / 2) }}>
+      <div style={{ position: 'absolute', top: '16.5%', left: '5%', display: 'flex', gap: 14, alignItems: 'center' }}>
+        <div style={{ ...ui, background: '#ff2a4a', borderRadius: 12, padding: '10px 20px', fontSize: 44, letterSpacing: 2, boxShadow: '0 4px 0 rgba(0,0,0,0.35)' }}>LIVE</div>
+        <div style={{ ...ui, background: 'rgba(16,20,34,0.72)', borderRadius: 12, padding: '10px 20px', fontSize: 44, transform: `scale(${1 + 0.25 * jump})`, transformOrigin: 'left center' }}>👁 {n.toLocaleString('en-US')}</div>
+      </div>
+      {card.handle ? <div style={{ ...ui, position: 'absolute', top: '16.9%', right: '5%', fontSize: 38, textShadow: '0 3px 8px rgba(0,0,0,0.7)' }}>{card.handle}</div> : null}
+      <div style={{ position: 'absolute', left: '5%', top: '44%', width: '62%', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {chat.map((m: any) => <div key={m.at + m.text} style={{ ...ui, fontSize: 36, background: 'rgba(16,20,34,0.55)', borderRadius: 18, padding: '10px 18px', alignSelf: 'flex-start',
+          opacity: Math.min(1, (sec - m.at) * 6), transform: `translateY(${Math.max(0, 1 - (sec - m.at) * 6) * 30}px)` }}><span style={{ color: m.color ?? '#ffcf3f' }}>{m.user ?? 'viewer'}</span> {m.text}</div>)}
+      </div>
+      {flood.map(e => { const k = (sec - e.t0) / 1.6, x = 4 + ((e.i * 37) % 88), s = 60 + (e.i * 13) % 40;
+        return <div key={e.i} style={{ position: 'absolute', left: `${x}%`, top: `${62 - k * 46}%`, fontSize: s, fontFamily: FONT, opacity: Math.min(1, (1 - k) * 3), transform: `translateX(${Math.sin(k * 6 + e.i) * 30}px)` }}>{card.flood.emoji ?? '😂'}</div>; })}
+    </AbsoluteFill>;
+  }
   if ((card.style as string) === 'rec') {           // dec12: the picture is a phone recording playing back: corner brackets, blinking red REC dot, running timer, play bar
     const sec = (card.t0 ?? 0) + frame / fps, mm = String(Math.floor(sec / 60)).padStart(2, '0'), ss = String(Math.floor(sec % 60)).padStart(2, '0');
     const on = Math.floor(frame / (fps * 0.5)) % 2 === 0, br = (pos: React.CSSProperties): React.CSSProperties => ({ position: 'absolute', width: 120, height: 120, borderColor: 'rgba(255,255,255,0.92)', borderStyle: 'solid', borderWidth: 0, ...pos });
@@ -93,7 +114,7 @@ const Card: React.FC<{ card: any; frames: number }> = ({ card, frames }) => {
   return <AbsoluteFill><div style={{ ...box, width: '100%', color: card.color ?? '#fff', letterSpacing: 1, lineHeight: 1, WebkitTextStroke: `${Math.round(CAPTION.stroke * Math.max(0.6, size / CAPTION.fontSize))}px #000`, paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.45)' }}>{body}</div></AbsoluteFill>;
 };
 
-export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
+export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '', wide = false }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig();
   useCaptionFont();
   // word-by-word captions: one word per page
@@ -104,7 +125,7 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <style>{fontCss}</style>
-      <Img src={`${base}/frames/f_${String(frame).padStart(5, '0')}.png`} style={{ width: 1080, height: 1920 }} />
+      <Img src={`${base}/frames${wide ? '_wide' : ''}/f_${String(frame).padStart(5, '0')}.png`} style={wide ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }} />
       <Audio src={`${base}/audio/bed.wav?v=${v}`} volume={MASTER} />
       {timeline.voices.map((c: any) => (
         <Sequence key={c.line} from={Math.round(c.start * fps)} durationInFrames={Math.ceil(c.dur * fps) + 3} layout="none">
@@ -112,15 +133,15 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '' }) => {
         </Sequence>
       ))}
       {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps) >= timeline.frames ? 1e9 : Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
-      {timeline.series?.name ? <SeriesTag name={timeline.series.name} no={timeline.series.no} /> : null}
-      {(timeline.cards ?? []).map((c: any, i: number) => { const from = Math.round(c.start * fps), dur = Math.max(2, Math.round(c.end * fps) - from);
+      {timeline.series?.name && !wide ? <SeriesTag name={timeline.series.name} no={timeline.series.no} /> : null}
+      {(timeline.cards ?? []).filter((c: any) => !(wide && (c.wide === false || /\bep\s*\d+\s+tomorrow/i.test(String(c.text))))).map((c: any, i: number) => { const from = Math.round(c.start * fps), dur = Math.max(2, Math.round(c.end * fps) - from);
         return <Sequence key={'card' + i} from={from} durationInFrames={dur}><Card card={c} frames={dur} /></Sequence>; })}
       {pages.map((p, i) => {
         const from = Math.round(p.startMs / 1000 * fps), next = pages[i + 1]?.startMs ?? Infinity;
         const spokenEnd = timeline.captions[i]?.endMs ?? p.startMs + p.durationMs;      // a word leaves shortly after it was spoken (no captions over silent beats)
         const endMs = Math.min(next, Math.max(spokenEnd, p.startMs + 160) + CAPTION.maxHoldMs);
         const dur = Math.max(2, Math.round(endMs / 1000 * fps) - from);
-        return <Sequence key={i} from={from} durationInFrames={dur}><Word text={p.text.trim()} /></Sequence>;
+        return <Sequence key={i} from={from} durationInFrames={dur}><Word text={p.text.trim()} wide={wide} /></Sequence>;
       })}
     </AbsoluteFill>
   );

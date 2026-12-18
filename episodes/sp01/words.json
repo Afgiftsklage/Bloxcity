@@ -1,0 +1,754 @@
+{
+ "L01": [
+  {
+   "text": "My",
+   "start": 0.07,
+   "end": 0.23
+  },
+  {
+   "text": "sister",
+   "start": 0.31,
+   "end": 0.63
+  },
+  {
+   "text": "found",
+   "start": 0.71,
+   "end": 0.87
+  },
+  {
+   "text": "a",
+   "start": 0.95,
+   "end": 1.11
+  },
+  {
+   "text": "PUPPY",
+   "start": 1.15,
+   "end": 1.51
+  },
+  {
+   "text": "in",
+   "start": 1.55,
+   "end": 1.63
+  },
+  {
+   "text": "our",
+   "start": 1.67,
+   "end": 1.83
+  },
+  {
+   "text": "yard.",
+   "start": 2.07,
+   "end": 2.48
+  }
+ ],
+ "L02": [
+  {
+   "text": "But",
+   "start": 0.02,
+   "end": 0.18
+  },
+  {
+   "text": "Mom",
+   "start": 0.26,
+   "end": 0.5
+  },
+  {
+   "text": "says",
+   "start": 0.58,
+   "end": 0.74
+  },
+  {
+   "text": "we",
+   "start": 0.82,
+   "end": 0.9
+  },
+  {
+   "text": "can",
+   "start": 1.02,
+   "end": 1.14
+  },
+  {
+   "text": "NEVER",
+   "start": 1.22,
+   "end": 1.46
+  },
+  {
+   "text": "have",
+   "start": 1.54,
+   "end": 1.7
+  },
+  {
+   "text": "pets.",
+   "start": 1.78,
+   "end": 2.41
+  }
+ ],
+ "L03": [
+  {
+   "text": "So",
+   "start": 0.11,
+   "end": 0.27
+  },
+  {
+   "text": "she",
+   "start": 0.35,
+   "end": 0.59
+  },
+  {
+   "text": "hid",
+   "start": 0.67,
+   "end": 0.83
+  },
+  {
+   "text": "it\u2026",
+   "start": 0.91,
+   "end": 1.47
+  },
+  {
+   "text": "in",
+   "start": 1.55,
+   "end": 1.63
+  },
+  {
+   "text": "her",
+   "start": 1.75,
+   "end": 1.87
+  },
+  {
+   "text": "CLOSET.",
+   "start": 1.95,
+   "end": 2.7
+  }
+ ],
+ "L04": [
+  {
+   "text": "Shh!",
+   "start": 0.13,
+   "end": 0.73
+  },
+  {
+   "text": "Your",
+   "start": 0.93,
+   "end": 1.09
+  },
+  {
+   "text": "name",
+   "start": 1.17,
+   "end": 1.41
+  },
+  {
+   "text": "is",
+   "start": 1.49,
+   "end": 1.65
+  },
+  {
+   "text": "WAFFLES.",
+   "start": 1.73,
+   "end": 2.61
+  },
+  {
+   "text": "Be",
+   "start": 2.77,
+   "end": 2.93
+  },
+  {
+   "text": "SUPER",
+   "start": 3.09,
+   "end": 3.41
+  },
+  {
+   "text": "quiet.",
+   "start": 3.57,
+   "end": 4.32
+  }
+ ],
+ "L05": [
+  {
+   "text": "No!",
+   "start": 0.07,
+   "end": 0.63
+  },
+  {
+   "text": "NO",
+   "start": 0.87,
+   "end": 1.03
+  },
+  {
+   "text": "barking!",
+   "start": 1.19,
+   "end": 1.93
+  }
+ ],
+ "L06": [
+  {
+   "text": "Dottie\u2026",
+   "start": 0.03,
+   "end": 0.83
+  },
+  {
+   "text": "is",
+   "start": 0.91,
+   "end": 0.99
+  },
+  {
+   "text": "that",
+   "start": 1.07,
+   "end": 1.15
+  },
+  {
+   "text": "a",
+   "start": 1.23,
+   "end": 1.39
+  },
+  {
+   "text": "DOG?!",
+   "start": 1.47,
+   "end": 2.12
+  }
+ ],
+ "L07": [
+  {
+   "text": "Tell",
+   "start": 0.031,
+   "end": 0.271
+  },
+  {
+   "text": "Mom,",
+   "start": 0.431,
+   "end": 0.951
+  },
+  {
+   "text": "and",
+   "start": 1.071,
+   "end": 1.151
+  },
+  {
+   "text": "I'll",
+   "start": 1.311,
+   "end": 1.471
+  },
+  {
+   "text": "say",
+   "start": 1.551,
+   "end": 1.711
+  },
+  {
+   "text": "YOU",
+   "start": 1.831,
+   "end": 1.951
+  },
+  {
+   "text": "broke",
+   "start": 1.991,
+   "end": 2.191
+  },
+  {
+   "text": "the",
+   "start": 2.271,
+   "end": 2.351
+  },
+  {
+   "text": "remote.",
+   "start": 2.351,
+   "end": 3.09
+  }
+ ],
+ "L08": [
+  {
+   "text": "That",
+   "start": 0.11,
+   "end": 0.35
+  },
+  {
+   "text": "was",
+   "start": 0.51,
+   "end": 0.67
+  },
+  {
+   "text": "DUCHESS!",
+   "start": 0.75,
+   "end": 1.65
+  }
+ ],
+ "L09": [
+  {
+   "text": "Mom",
+   "start": 0.21,
+   "end": 0.45
+  },
+  {
+   "text": "doesn't",
+   "start": 0.53,
+   "end": 0.93
+  },
+  {
+   "text": "know",
+   "start": 1.05,
+   "end": 1.17
+  },
+  {
+   "text": "that.",
+   "start": 1.37,
+   "end": 1.79
+  }
+ ],
+ "L10": [
+  {
+   "text": "Kids!",
+   "start": 0.06,
+   "end": 0.82
+  },
+  {
+   "text": "DINNER!",
+   "start": 1.02,
+   "end": 1.71
+  }
+ ],
+ "L11": [
+  {
+   "text": "Remember.",
+   "start": 0.16,
+   "end": 0.88
+  },
+  {
+   "text": "NO",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "text": "pets",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "in",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "this",
+   "start": 1.92,
+   "end": 2.0
+  },
+  {
+   "text": "house.",
+   "start": 2.08,
+   "end": 2.56
+  },
+  {
+   "text": "Not",
+   "start": 2.72,
+   "end": 2.96
+  },
+  {
+   "text": "even",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "text": "a",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "text": "FISH.",
+   "start": 3.44,
+   "end": 4
+  }
+ ],
+ "L12": [
+  {
+   "text": "Of",
+   "start": 0.222,
+   "end": 0.302
+  },
+  {
+   "text": "course,",
+   "start": 0.32,
+   "end": 0.72
+  },
+  {
+   "text": "Mommy.",
+   "start": 0.8,
+   "end": 1.48
+  },
+  {
+   "text": "No",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "text": "pets.",
+   "start": 2.08,
+   "end": 2.76
+  }
+ ],
+ "L13": [
+  {
+   "text": "\u2026What",
+   "start": 0.11,
+   "end": 0.59
+  },
+  {
+   "text": "was",
+   "start": 0.67,
+   "end": 0.83
+  },
+  {
+   "text": "THAT?",
+   "start": 0.99,
+   "end": 1.3
+  }
+ ],
+ "L14": [
+  {
+   "text": "Bean's",
+   "start": 0.03,
+   "end": 0.35
+  },
+  {
+   "text": "TUMMY.",
+   "start": 0.39,
+   "end": 0.99
+  },
+  {
+   "text": "He's",
+   "start": 1.15,
+   "end": 1.47
+  },
+  {
+   "text": "SO",
+   "start": 1.55,
+   "end": 2.03
+  },
+  {
+   "text": "hungry.",
+   "start": 2.19,
+   "end": 3.04
+  }
+ ],
+ "L15": [
+  {
+   "text": "My",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "text": "tummy",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "text": "doesn't",
+   "start": 0.8,
+   "end": 1.2
+  },
+  {
+   "text": "BARK!",
+   "start": 1.24,
+   "end": 1.82
+  }
+ ],
+ "L16": [
+  {
+   "text": "See?",
+   "start": 0.15,
+   "end": 0.67
+  },
+  {
+   "text": "It's",
+   "start": 0.87,
+   "end": 1.11
+  },
+  {
+   "text": "getting",
+   "start": 1.27,
+   "end": 1.43
+  },
+  {
+   "text": "WORSE.",
+   "start": 1.51,
+   "end": 2.27
+  }
+ ],
+ "L17": [
+  {
+   "text": "Hmm.",
+   "start": 0,
+   "end": 0.86
+  },
+  {
+   "text": "It",
+   "start": 1.1,
+   "end": 1.34
+  },
+  {
+   "text": "came",
+   "start": 1.54,
+   "end": 1.74
+  },
+  {
+   "text": "from",
+   "start": 1.86,
+   "end": 1.98
+  },
+  {
+   "text": "UNDER",
+   "start": 2.06,
+   "end": 2.3
+  },
+  {
+   "text": "the",
+   "start": 2.42,
+   "end": 2.54
+  },
+  {
+   "text": "table.",
+   "start": 2.86,
+   "end": 3.35
+  }
+ ],
+ "L18": [
+  {
+   "text": "It's",
+   "start": 0.09,
+   "end": 0.33
+  },
+  {
+   "text": "just",
+   "start": 0.41,
+   "end": 0.65
+  },
+  {
+   "text": "Duchess.",
+   "start": 0.73,
+   "end": 1.54
+  }
+ ],
+ "L19": [
+  {
+   "text": "No!",
+   "start": 0.17,
+   "end": 0.73
+  },
+  {
+   "text": "Dottie",
+   "start": 0.97,
+   "end": 1.29
+  },
+  {
+   "text": "has",
+   "start": 1.37,
+   "end": 1.45
+  },
+  {
+   "text": "a",
+   "start": 1.69,
+   "end": 1.903
+  },
+  {
+   "text": "DOG!",
+   "start": 2.117,
+   "end": 2.37
+  },
+  {
+   "text": "On",
+   "start": 2.41,
+   "end": 2.49
+  },
+  {
+   "text": "her",
+   "start": 2.57,
+   "end": 2.73
+  },
+  {
+   "text": "LAP!",
+   "start": 2.97,
+   "end": 3.35
+  }
+ ],
+ "L20": [
+  {
+   "text": "What",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "text": "dog?",
+   "start": 0.56,
+   "end": 0.86
+  }
+ ],
+ "L21": [
+  {
+   "text": "Blaming",
+   "start": 0.16,
+   "end": 0.48
+  },
+  {
+   "text": "the",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "text": "CAT?",
+   "start": 0.92,
+   "end": 1.52
+  },
+  {
+   "text": "Go",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "text": "to",
+   "start": 1.72,
+   "end": 1.8
+  },
+  {
+   "text": "your",
+   "start": 1.84,
+   "end": 2.0
+  },
+  {
+   "text": "ROOM.",
+   "start": 2.2,
+   "end": 2.54
+  }
+ ],
+ "L22": [
+  {
+   "text": "UGH!",
+   "start": 1.09,
+   "end": 1.65
+  },
+  {
+   "text": "So",
+   "start": 1.81,
+   "end": 1.97
+  },
+  {
+   "text": "UNFAIR!",
+   "start": 2.05,
+   "end": 3.07
+  }
+ ],
+ "L23": [
+  {
+   "text": "Dottie,",
+   "start": 0.08,
+   "end": 0.68
+  },
+  {
+   "text": "sweetie.",
+   "start": 0.8,
+   "end": 1.56
+  },
+  {
+   "text": "20",
+   "start": 1.76,
+   "end": 2.08
+  },
+  {
+   "text": "gold",
+   "start": 2.16,
+   "end": 2.4
+  },
+  {
+   "text": "stars\u2026",
+   "start": 2.48,
+   "end": 3.36
+  },
+  {
+   "text": "and",
+   "start": 3.48,
+   "end": 3.6
+  },
+  {
+   "text": "we'll",
+   "start": 3.68,
+   "end": 3.92
+  },
+  {
+   "text": "TALK",
+   "start": 4.04,
+   "end": 4.16
+  },
+  {
+   "text": "about",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "text": "a",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "text": "pet.",
+   "start": 4.68,
+   "end": 5.03
+  }
+ ],
+ "L24": [
+  {
+   "text": "20",
+   "start": 0.68,
+   "end": 1.0
+  },
+  {
+   "text": "stars?",
+   "start": 1.16,
+   "end": 1.88
+  },
+  {
+   "text": "EASY!",
+   "start": 2.04,
+   "end": 2.72
+  }
+ ],
+ "L25": [
+  {
+   "text": "But",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "the",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "text": "cat\u2026",
+   "start": 0.4,
+   "end": 1.0
+  },
+  {
+   "text": "saw",
+   "start": 1.2,
+   "end": 1.52
+  },
+  {
+   "text": "EVERYTHING.",
+   "start": 1.6,
+   "end": 2.33
+  }
+ ],
+ "L26": [
+  {
+   "text": "Follow",
+   "start": 0.12,
+   "end": 0.36
+  },
+  {
+   "text": "for",
+   "start": 0.44,
+   "end": 0.52
+  },
+  {
+   "text": "more!",
+   "start": 0.6,
+   "end": 1.12
+  }
+ ]
+}

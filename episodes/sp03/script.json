@@ -1,0 +1,190 @@
+{
+  "id": "sp03",
+  "title": "When your sister walks a puppy in a BABY stroller",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Secret Puppy ⭐ 2/20",
+    "no": 3
+  },
+  "ending": "none",
+  "style_note": "Secret Puppy season, Ep 3 (Thu 17 Dec 2026 16:00). Recap = Ep 1's first scene (L01-L03 reused), then a match-move OUT of the stroller canopy (matches the closet push) onto MAIN STREET in daylight: ONE continuous take in the town. Dottie pushes Waffles in Bean's old baby stroller (pink bonnet, blanket), Bean walks beside her, townspeople stroll. A grandpa coos at 'the baby' and gets licked. The postie walks up, Waffles barks [REHOOK]; Dottie says Bean barks in his sleep and makes him woof. Mom steps out of Mr. Pickle's shop and sees Bean barking: Dottie gets a gold star (2/20) for babysitting. The postie leans into the stroller and whispers 'cute baby' (he knows). Tease: Waffles leaps into a mud puddle: tomorrow it needs a bath. No spoken follow line; on-screen 'Ep 4 tomorrow!'.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    },
+    "grandpa": {
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "voice_name": "George",
+      "pitch_semitones": 0.5
+    },
+    "postie": {
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "voice_name": "Charlie",
+      "pitch_semitones": 0
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "ElevenLabs music: new Secret Puppy series theme (playful tiptoe pizzicato), reused by every episode of the season. Not synthesised.",
+    "cues": {
+      "theme": 0,
+      "finale": {
+        "endAt": 84.99
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] my sister found a puppy in our yard.",
+      "caption": "My sister found a PUPPY in our yard."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[high voice] but mom says we can never have pets.",
+      "caption": "But Mom says we can NEVER have pets."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[high voice] so she hid it... in her closet.",
+      "caption": "So she hid it… in her CLOSET."
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] so today, she walked it... in my old baby stroller.",
+      "caption": "So today, she walked it… in my old BABY stroller."
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[nervous whisper] [high voice] everybody's staring at us.",
+      "caption": "Everybody's STARING at us."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[smiling through her teeth] [high voice] smile. it's a baby. act natural.",
+      "caption": "Smile. It's a BABY. Act natural."
+    },
+    {
+      "id": "L07",
+      "speaker": "grandpa",
+      "tts": "[delighted, cooing] ohh, what a sweet little baby!",
+      "caption": "Ohh, what a SWEET little baby!"
+    },
+    {
+      "id": "L08",
+      "speaker": "grandpa",
+      "tts": "[puzzled] very... hairy, isn't he?",
+      "caption": "Very… HAIRY, isn't he?"
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[sweetly] [high voice] he gets it from our dad.",
+      "caption": "He gets it from our DAD."
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[panicked whisper] [high voice] dottie. the mailman.",
+      "caption": "Dottie. The MAILMAN."
+    },
+    {
+      "id": "L11",
+      "speaker": "postie",
+      "tts": "[confused, slowly] did that baby just... bark?",
+      "caption": "Did that baby just… BARK?",
+      "note": "[REHOOK] the postie hears the baby bark"
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[quickly] [high voice] no! that was my brother. he barks in his sleep.",
+      "caption": "No! That was my BROTHER. He barks in his sleep."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] i'm not even asleep!",
+      "caption": "I'm not even ASLEEP!"
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[harsh whisper] [high voice] bark.",
+      "caption": "BARK."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[flat, embarrassed] [high voice] ...woof.",
+      "caption": "…Woof."
+    },
+    {
+      "id": "L16",
+      "speaker": "postie",
+      "tts": "[backing away slowly] okay then.",
+      "caption": "O-kay then."
+    },
+    {
+      "id": "L17",
+      "speaker": "mom",
+      "tts": "[shocked] bean?! why are you barking at the mailman?",
+      "caption": "BEAN?! Why are you barking at the MAILMAN?"
+    },
+    {
+      "id": "L18",
+      "speaker": "dottie",
+      "tts": "[sweet, innocent] [high voice] he does it all the time. i'm babysitting him.",
+      "caption": "He does it ALL the time. I'm babysitting him."
+    },
+    {
+      "id": "L19",
+      "speaker": "mom",
+      "tts": "[warmly, proud] so responsible. that's a gold star.",
+      "caption": "So responsible. That's a GOLD star."
+    },
+    {
+      "id": "L20",
+      "speaker": "mom",
+      "tts": "[stern] and bean? no more barking.",
+      "caption": "And Bean? No more BARKING."
+    },
+    {
+      "id": "L21",
+      "speaker": "bean",
+      "tts": "[tiny, defeated] [high voice] woof.",
+      "caption": "Woof."
+    },
+    {
+      "id": "L22",
+      "speaker": "postie",
+      "tts": "[whispers, amused] cute baby.",
+      "caption": "Cute baby."
+    },
+    {
+      "id": "L23",
+      "speaker": "bean",
+      "tts": "[storytelling] [high voice] and tomorrow... it needs a bath.",
+      "caption": "And tomorrow… it needs a BATH."
+    }
+  ]
+}
