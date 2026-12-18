@@ -38,3 +38,4 @@ L01 Bean's opening gasp (trimmed), L04 "...Fine. Four." (long pause), L05 the li
 
 ## Status
 OKed by Mads 18 Dec 2026 10:00 ("Go"). Booked in Cadence for Fri 18 Dec 2026 11:00 (moved from 21:00) Copenhagen: YouTube (reel_873af0807912 / post_6ee01b8788cb, tags, made for kids No, category 1, first comment set) and Instagram normal Reel (reel_83b8509c711d / post_f739c56ffa7e, first comment set). By hand once live: Sister Stories playlist + pin the comment + Related video in Studio.
+LIVE 18 Dec 11:00: YT https://youtu.be/dFVv6QUMO4I (dFVv6QUMO4I), IG https://www.instagram.com/reel/DhFfTNvADZy/. Added to Sister Stories playlist via Windsor 11:11. First comment set in Cadence; pin by hand.
