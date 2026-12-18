@@ -35,3 +35,6 @@ Sister Stories.
 
 ## Lines to listen to before posting
 L01 Bean's opening gasp (trimmed), L04 "...Fine. Four." (long pause), L05 the listing read (a hum at the start was cut), L09 Mom "Bean..." (said as "beeeen", check it sounds like Bean), L10 fake sobbing, L14 "...Oops."
+
+## Status
+OKed by Mads 18 Dec 2026 10:00 ("Go"). Booked in Cadence for Fri 18 Dec 2026 21:00 Copenhagen: YouTube (reel_873af0807912 / post_6ee01b8788cb, tags, made for kids No, category 1, first comment set) and Instagram normal Reel (reel_83b8509c711d / post_f739c56ffa7e, first comment set). By hand once live: Sister Stories playlist + pin the comment + Related video in Studio.
