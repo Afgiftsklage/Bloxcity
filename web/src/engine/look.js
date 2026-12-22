@@ -47,17 +47,18 @@ const HERO_OUT = `
     outgoingLight = c + em; }`;
 function patch(m, kind) {
   const calm = kind === 'set' ? L.calm[m.name] : null;     // loud patterns (the plaid rug) are quietened: they pull the eye off the faces and turn to mush in the upload
+  const screen = !!m.emissiveMap && m.emissiveIntensity > 0;      // a glowing phone/tablet/TV: no rim, little room light. (stage.label signs have an emissive map too, at 0: they are lit like paper)
   const prev = m.onBeforeCompile, prevKey = m.customProgramCacheKey;
   m.onBeforeCompile = function (s, r) {
     prev?.call(this, s, r); Object.assign(s.uniforms, U);
     const uni = `uniform float lkFocus, lkCeil, lkVar; uniform vec3 lkDim, lkDimTint, lkRim, lkRim2, lkFill; uniform vec2 lkRimDir, lkShoulder; varying vec3 vLk;`;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLk;').replace('#include <project_vertex>', '#include <project_vertex>' + VERT);
-    let f = s.fragmentShader.replace('#include <common>', '#include <common>\n' + uni + (kind === 'set' ? NOISE : `\n#define LK_RIM ${kind === 'hero' ? '1.0' : m.emissiveMap ? '0.0' : '0.4'}\n#define LK_LIT ${m.emissiveMap ? '0.4' : '1.0'}\n#define LK_BASE ${m.transparent && m.map ? '0.0' : '0.06'}\n`));
+    let f = s.fragmentShader.replace('#include <common>', '#include <common>\n' + uni + (kind === 'set' ? NOISE : `\n#define LK_RIM ${kind === 'hero' ? '1.0' : screen ? '0.0' : '0.4'}\n#define LK_LIT ${screen ? '0.4' : '1.0'}\n#define LK_BASE ${m.transparent && m.map ? '0.0' : '0.06'}\n`));
     if (kind === 'set') f = f.replace('#include <color_fragment>', '#include <color_fragment>' + SET_COLOR + (calm ? `\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${new THREE.Color(calm.color).toArray().map(v => v.toFixed(4)).join(', ')}), ${calm.k.toFixed(2)});` : ''))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + lkVar * (lkA * 1.6 + lkB * 0.8), 0.08, 1.0);');
     s.fragmentShader = f.replace('#include <opaque_fragment>', (kind === 'set' ? SET_OUT : HERO_OUT) + '\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = function () { return 'look2-' + kind + (calm ? m.name : '') + (m.emissiveMap ? 'e' : '') + (m.transparent && m.map ? 'd' : '') + (prevKey ? prevKey.call(this) : ''); };
+  m.customProgramCacheKey = function () { return 'look2-' + kind + (calm ? m.name : '') + (screen ? 'e' : '') + (m.transparent && m.map ? 'd' : '') + (prevKey ? prevKey.call(this) : ''); };
   m.needsUpdate = true;
 }
 const _s = new THREE.Sphere(), _c = new THREE.Vector3(), _p = new THREE.Vector3(), _d = new THREE.Vector3(), _q = new THREE.Vector3();
