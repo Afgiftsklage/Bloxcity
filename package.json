@@ -10,6 +10,7 @@
     "assets": "blender -b --python blender/build_assets.py",
     "dev": "vite --config web/vite.config.js",
     "voices": "node tools/process-voices.mjs",
+    "words": "python3 tools/align-words.py",
     "captions": "python3 tools/transcribe.py",
     "retime": "node tools/retime.mjs",
     "audio": "node tools/synth-audio.mjs",

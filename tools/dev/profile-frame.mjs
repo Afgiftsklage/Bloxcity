@@ -11,7 +11,8 @@ const rows = await page.evaluate(async frames => {
   s.composer.passes.forEach((p, i) => { const f = p.render.bind(p); p.render = (...a) => { flush(); const t = performance.now(); f(...a); flush(); add(`${i} ${p.constructor.name}`, performance.now() - t); }; });
   const sm = r.shadowMap, smr = sm.render.bind(sm); sm.render = (...a) => { const t = performance.now(); smr(...a); add('(shadow submit, inside passes)', performance.now() - t); };
   const cr = s.render.bind(s); s.render = (...a) => { flush(); const t = performance.now(); cr(...a); flush(); add('= stage.render total', performance.now() - t); };
-  const out = []; BT.png(frames[0]);
+  const out = []; for (const f of frames) BT.png(f);      // warm up: shaders compile the first time a set of lamps is seen
+ 
   for (const f of frames) { cur = {}; const t0 = performance.now(); BT.renderFrame(f); const t1 = performance.now(); add('= renderFrame total', t1 - t0); add('pose + smoothing (JS)', t1 - t0 - cur['= stage.render total']);
     const c = document.getElementById('c'); let t = performance.now(); const png = c.toDataURL('image/png'); add('toDataURL png', performance.now() - t); add('png MB', png.length * .75 / 1e6);
     t = performance.now(); const buf = new Uint8Array(1080 * 1920 * 4); r.setRenderTarget(null); gl.readPixels(0, 0, 1080, 1920, gl.RGBA, gl.UNSIGNED_BYTE, buf); add('readPixels raw', performance.now() - t); out.push(cur); }

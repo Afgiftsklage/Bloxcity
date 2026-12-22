@@ -20,7 +20,7 @@ fi
 ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband || echo "WARNING: this ffmpeg has no rubberband filter (needed for the pitched-up voices)."
 npm install
 npx playwright install chromium
-python3 -m pip install --user faster-whisper numpy
+python3 -m pip install --user pocketsphinx faster-whisper numpy   # pocketsphinx: word timings offline (tools/align-words.py)
 node tools/fetch-assets.mjs
 need blender && npm run assets
 echo "Setup done. See README.md."

@@ -12,7 +12,7 @@ const last = t => t.trim().split('\n').at(-1) ?? '';
 export default [
   { name: 'timing', what: 'timeline.json is older than the shots, the script or the voices', cmd: c => ['node', 'tools/check-files.mjs', c.ep, 'timing'] },
   { name: 'words', what: 'captions that miss a word, overlap or run past the voice', needs: 'voices', cmd: c => ['node', 'tools/check-files.mjs', c.ep, 'words'] },
-  { name: 'mix', what: 'words drowned by music, wrong loudness', needs: 'voices', cmd: c => ['node', 'tools/check-mix.mjs', c.ep] },
+  { name: 'mix', what: 'words drowned by music, wrong loudness', cmd: c => ['node', 'tools/check-mix.mjs', c.ep] },
   { name: 'scene', what: 'nobody to look at while someone talks, a caption over a face, a weak first frame', cmd: c => ['node', 'tools/check-scene.mjs', c.ep] },
   { name: 'framing', what: 'camera in an object, head cut off, face blocked', cmd: c => ['node', 'tools/render-frames.mjs', c.ep, '--lint', ...(c.wide ? ['--wide'] : [])],
     read: (t, code) => { const l = t.split('\n').filter(x => /^shot /.test(x)), hard = x => +(x.match(/\((\d) of 5/)?.[1] ?? 0) >= 3 && !/camera (inside|touching) Town/.test(x); const f = l.map(x => ({ level: hard(x) ? 'FAIL' : 'WARN', text: x, frame: +(x.match(/first (\d+)/)?.[1] ?? 0) }));
