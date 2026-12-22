@@ -164,9 +164,9 @@ export function createActing({ stage, timeline, episode, tracks }) {
     if (L) {
       breath = sin(t * (2.0 + 0.5 * hash(sd * 3)) + sd * 40);
       const wt = settle(t, 2.3 + sd % 0.7, sd + 0.1, 0.38) * still * L;
-      hipX = wt * 0.017; drop = -(0.004 + 0.003 * breath + Math.abs(wt) * 0.003) * L * still;
-      put({ torso: [settle(t, 1.9, sd + 0.2, 0.5) * 1.3 + breath * 0.5, settle(t, 2.6, sd + 0.3, 0.35) * 2.6, wt * 2.2],
-        head: [settle(t, 1.25, sd + 0.4, 0.3) * 2.6 - breath * 0.6, settle(t, 1.55, sd + 0.5, 0.26) * 4.2, -wt * 2.0 + settle(t, 2.1, sd + 0.6, 0.3) * 3.0],
+      hipX = wt * 0.022; drop = -(0.004 + 0.003 * breath + Math.abs(wt) * 0.003) * L * still;
+      put({ torso: [settle(t, 1.9, sd + 0.2, 0.5) * 1.3 + breath * 0.5, settle(t, 2.6, sd + 0.3, 0.35) * 3.4, wt * 2.2],
+        head: [settle(t, 1.25, sd + 0.4, 0.3) * 3.4 - breath * 0.6, settle(t, 1.55, sd + 0.5, 0.26) * 6.2, -wt * 2.0 + settle(t, 2.1, sd + 0.6, 0.3) * 4.0],
         armL: [settle(t, 1.7, sd + 0.7, 0.6) * 2.4, breath * 0.8, 0], armR: [settle(t, 1.9, sd + 0.8, 0.6) * 2.4, breath * 0.8, 0], elbowL: settle(t, 1.6, sd + 0.9, 0.5) * 4, elbowR: settle(t, 1.8, sd + 1.0, 0.5) * 4 }, L * (0.35 + 0.65 * still));
     }
     // ---- speech: the body hits the stressed words
@@ -187,8 +187,8 @@ export function createActing({ stage, timeline, episode, tracks }) {
         for (const w of speech[m]) {
           const r = hash(w.t0 * 13.7 + sd * 57), d = 0.13 + 0.15 * r, u = t - w.t0 - d; if (u < -2.2) break;
           if (w.stress >= 0.65 && w.t0 - lastR > 0.8) { lastR = w.t0; if (u > 0 && u < 1.1) {
-            const h = pulse(u, 0.11, 0.08, 0.42), g = w.shout ? 1 : 0.5; put({ head: [4.5 * g, 3 * sg * g, 2.5 * sg], torso: [-3.4 * g, 0, 0], armL: [5 * g, 5 * g, 0], armR: [5 * g, 5 * g, 0], elbowL: 10 * g, elbowR: 10 * g }, h * k);
-            put({ head: [-1.8, 0, 0], torso: [0.9, 0, 0] }, ring(u - 0.3, 12, 6) * g * k); sq += (0.02 * ring(u, 13, 7)) * g * k; brow += 15 * pulse(u, 0.06, 0.22, 0.4) * g * k; if (w.shout && u < 0.17) blink = Math.max(blink, blinkAt(u - 0.01)); } }
+            const h = pulse(u, 0.11, 0.08, 0.42), g = w.shout ? 1 : 0.5; put({ head: [6.5 * g, 4 * sg * g, 3 * sg], torso: [-4.8 * g, 0, 0], armL: [5 * g, 5 * g, 0], armR: [5 * g, 5 * g, 0], elbowL: 10 * g, elbowR: 10 * g }, h * k);
+            put({ head: [-1.8, 0, 0], torso: [0.9, 0, 0] }, ring(u - 0.3, 12, 6) * g * k); sq += (0.02 * ring(u, 13, 7)) * g * k; brow += 18 * pulse(u, 0.06, 0.22, 0.4) * g * k; if (w.shout && u < 0.17) blink = Math.max(blink, blinkAt(u - 0.01)); } }
           if (w.end) { const v = t - w.t1 - 0.12 - 0.2 * r; if (v > 0 && v < 0.95) { if (r < 0.42) put({ head: [-6.5 * pulse(v, 0.12, 0.02, 0.15) - 4 * pulse(v - 0.3, 0.12, 0.02, 0.2), 0, 0] }, k); else if (r < 0.8) put({ head: [0, 0, 7 * sg], torso: [0, 0, 1.5 * sg] }, pulse(v, 0.2, 0.3, 0.4) * k); } }
         }
       }
@@ -311,7 +311,7 @@ export function createActing({ stage, timeline, episode, tracks }) {
     let o = st0.open;
     if (o == null) {
       if (st0.mouth === 'chew') { const ph = (t * 2.6 + c.seed) % 1; o = 0.5 + 0.5 * sin(ph * 2 * PI); P.vis = Math.floor(t * 2.6) % 2 ? 0.25 : 0.75; }
-      else { const e = (lvl(n, t - dt) + 2 * level + lvl(n, t + dt)) / 4; o = e > 0.05 && c.auto.talk ? Math.pow(e, 0.7) : 0; if (o > 0 && cfg.speech) { const v = mouthShape(words, t); const w = words.find(x => t > x.t0 - 0.02 && t < x.t1), big = w && w.stress === 1 ? 1 : 0; P.vh = lerp(1, v[1], big ? 0.45 : 0.8) * (big ? 1.12 : 1); P.vw = lerp(v[0], 1, big ? 0.45 : 0) * (big ? 1.12 : 1); P.round = v[2]; P.word = w ? 1 : 0; if (big) o = Math.pow(o, 0.75); } else { P.vw = 0.72 + 0.5 * (0.5 + 0.32 * sin(t * 5.3 + c.seed * 7)); } P.speaking = !!mine; }
+      else { const e = (lvl(n, t - dt) + 2 * level + lvl(n, t + dt)) / 4; o = e > 0.05 && c.auto.talk ? Math.pow(e, 0.7) : 0; if (o > 0 && cfg.speech) { const v = mouthShape(words, t); const w = words.find(x => t > x.t0 - 0.02 && t < x.t1), big = w && w.stress === 1 ? 1 : 0; P.vh = lerp(1, v[1], big ? 0.45 : 0.8) * (big ? 1.12 : 1); P.vw = lerp(v[0], 1, big ? 0.45 : 0) * (big ? 1.12 : 1); P.round = v[2]; P.word = big ? 2 : w ? 1 : 0; if (big) o = Math.pow(o, 0.75); } else { P.vw = 0.72 + 0.5 * (0.5 + 0.32 * sin(t * 5.3 + c.seed * 7)); } P.speaking = !!mine; }
     } else P.speaking = false;
     P.open = o; P.t = t; c.face.setParams(P);
   }
