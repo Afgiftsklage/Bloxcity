@@ -42,6 +42,7 @@ if (opt('still') !== undefined) {
   await renderMedia({ composition, serveUrl, inputProps, codec: 'h264', crf: 12, pixelFormat: 'yuv420p', colorSpace: 'bt709', imageFormat: 'png', audioCodec: 'aac', audioBitrate: '320k', outputLocation: tmp, ffmpegOverride, concurrency: +opt('concurrency', 1),   // 1: parallel tabs left black fragments in ~1 frame in 400 (found on the kitchen episode)
     frameRange: opt('from') !== undefined ? [+opt('from'), +opt('to')] : null, ...common,
     onProgress: p => { if (p.progress - last > 0.1) { last = p.progress; console.log(`${Math.round(p.progress * 100)}%`); } } });
+  if (timeline.master && opt('from') === undefined && fs.existsSync('tools/mux-audio.mjs')) (await import('./mux-audio.mjs')).muxAudio(ep, { video: tmp });      // the finished master goes in untouched and in sync
   const n = opt('from') !== undefined ? +opt('to') - +opt('from') + 1 : timeline.frames, m = probe(tmp); if (Math.abs(m.frames - n) > 0) { console.error(`STOP: the MP4 has ${m.frames} frames, expected ${n} (kept as ${tmp})`); process.exit(1); }
   keepOld(); fs.renameSync(tmp, out);
   console.log('wrote', out, `in ${((Date.now() - t0) / 60000).toFixed(1)} min`);

@@ -1,11 +1,11 @@
 // Deterministic frame renderer: window.BT.renderFrame(n) poses everything for frame n and draws it.
 import * as THREE from 'three';
+import { fastPost, fixedNoise } from './engine/fastpost.js';
 import { Stage } from './engine/stage.js';
 import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
 import { makeWhen } from './engine/when.js';
 import { compileTracks } from './engine/tracks.js';
 import { compileCamera } from './engine/cam.js';
-import { fastPost, fixedNoise } from './engine/fastpost.js';
 import { QUALITY as Q, WIDE } from './quality.js';
 
 const params = new URLSearchParams(location.search), ep = params.get('ep') || 'ep01';
@@ -174,11 +174,13 @@ function overlaps(solids) {
   return issues;
 }
 
-if (params.has('draft')) { stage.renderer.setSize(Q.width / 2, Q.height / 2, false); stage.composer.setSize(Q.width / 2, Q.height / 2); stage.fx.ao = stage.fx.dof = false; }   // quick look (render-frames --draft)
-window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, pose: f => setFrame(f), cam: CAM, tracks: TRACKS,
+window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, cam: CAM, tracks: TRACKS,
   overlapCheck: f => { setFrame(f); stage.scene.updateMatrixWorld(true); const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible) { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } }); return overlaps(solids); },
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };
+
+window.BT.pose = setFrame;                            // pose a frame without drawing it (tools/check-scene.mjs)
+if (params.has('draft')) { stage.renderer.setSize(Q.width / 2, Q.height / 2, false); stage.composer.setSize(Q.width / 2, Q.height / 2); stage.fx.ao = stage.fx.dof = false; }   // quick look (render-frames --draft)
 
 if (params.has('preview')) {                       // simple scrub/play preview (npm run dev -> http://localhost:5173/?preview)
   document.body.classList.add('preview'); Object.assign(stage.fx, { ao: !params.has('fast'), dof: !params.has('fast') });
