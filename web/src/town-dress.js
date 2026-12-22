@@ -147,13 +147,13 @@ export function dressTown(s, root, U, M, { doors, shops, lamps, opts, patch }) {
   for (const [x, y, z, ry, c] of [[-14.9, 3.35, -5.2, 0, '#2e6b3a'], [14.9, 3.35, -5.2, 0, '#a8516e'], [32.4, 3.35, -5.2, 0, '#2e6f68'], [-7.7, 3.3, -12.4, PI / 2, '#c0392b'], [7.7, 3.3, -18.0, -PI / 2, '#6b4fb0']]) hi('bladesign', x, y, z, ry, { tint: new THREE.Color(c), r: 0.6 });
   lamps.forEach((l, i) => { const ry = Math.abs(l.z) < 4 ? 0 : PI / 2; if (i % 2) hi('basket', l.x, 2.55, l.z, ry, { r: 0.6 }); else hi('banner', l.x, 2.62, l.z, ry + (l.z > 0 ? PI : 0), { tint: new THREE.Color(['#a23b52', '#2f6fa0', '#3f8f6a', '#c98a2e'][(i / 2) % 4]), r: 0.6 }); });
   // string lights: over the square and across Main Street, high enough to stay out of every eye-level shot
-  const wire = new Kit(), runs = [];
-  const run = (a, b, sag, step = 0.5) => { const L = a.distanceTo(b), n = Math.max(4, Math.round(L / step)); let prev = null; for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); if (prev) { const d = p.clone().sub(prev), len = d.length(); wire.add(new THREE.BoxGeometry(0.012, 0.012, len), '#2c2a2a', { pos: p.clone().add(prev).multiplyScalar(0.5).toArray(), rot: new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0, 0, 1), d.normalize())).toArray().slice(0, 3) }); } if (i && i < n) hi('bulb', p.x, p.y - 0.07, p.z, 0, { r: 0.05 }); prev = p; } };
+  const runs = [];
+  const run = (a, b, sag, step = 0.5) => { const L = a.distanceTo(b), n = Math.max(4, Math.round(L / step)), wire = new Kit(), mine = []; let prev = null; for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); if (prev) { const d = p.clone().sub(prev), len = d.length(); wire.add(new THREE.BoxGeometry(0.012, 0.012, len), '#2c2a2a', { pos: p.clone().add(prev).multiplyScalar(0.5).toArray(), rot: new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0, 0, 1), d.normalize())).toArray().slice(0, 3) }); } if (i && i < n) { hi('bulb', p.x, p.y - 0.07, p.z, 0, { r: 0.05 }); mine.push(high.bulb.at(-1)); } prev = p; }
+    const wm = new THREE.Mesh(wire.geo(), mat); wm.geometry.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(wm.geometry.attributes.position.count * 3), 3)); wm.name = 'TownLifeWire'; wm.castShadow = false; G.add(wm); runs.push({ wm, bulbs: mine }); };
   const v = (x, y, z) => new V3(x, y, z);
   for (const [a, b] of [[[-7.6, 3.9, -12.3], [7.6, 3.9, -12.3]], [[-7.6, 3.9, -18.1], [7.6, 3.9, -18.1]], [[-7.6, 3.9, -12.3], [7.6, 3.9, -18.1]], [[-7.6, 3.9, -18.1], [7.6, 3.9, -12.3]], [[-6.6, 4.0, -6.4], [6.6, 4.0, -6.4]], [[-7.0, 3.95, -7.5], [7.6, 3.9, -12.3]], [[7.0, 3.95, -7.5], [-7.6, 3.9, -12.3]]]) run(v(...a), v(...b), 0.55);
   for (const x of [-34, -27.6, -15.4, -5.8, 5.8, 15.4, 28.2, 35]) run(v(x, 4.35, -5.3), v(x + (R(x + 60) - 0.5) * 3, 4.35, 5.3), 0.6);
   for (const x0 of [28, 36]) run(v(x0, 3.1, 7), v(x0 + 7.5, 3.1, 12.2), 0.5);
-  const wm = new THREE.Mesh(wire.geo(), mat); wm.geometry.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(wm.geometry.attributes.position.count * 3), 3)); wm.name = 'TownLifeWire'; wm.castShadow = false; G.add(wm);
   for (const [n, items] of Object.entries(high)) { const k = new Kit(); HIGH[n](k); instanced(n, k.geo(), items, { cast: n !== 'bulb' && n !== 'lantern' }); }
 
   // ---- landmarks and balloons
@@ -229,6 +229,7 @@ export function dressTown(s, root, U, M, { doors, shops, lamps, opts, patch }) {
       if (it.pos) { const p = q.pos.get(it); it.x = p.x; it.z = p.z; }
       const cy = clamp(q.cam.y, it.y0, it.y1); if (Math.hypot(it.x - q.cam.x, cy - q.cam.y, it.z - q.cam.z) < it.r + (it.high ? 0.7 : 1.15)) return true;
       if (!it.high) for (const c of q.chars) if (near(c.x, c.z, 0.5)) return true;
+      if (it.pos && near(q.focus.x, q.focus.z, 1.5)) return true;      // nobody idles right behind the thing the shot is about
       const aims = [q.focus, ...q.chars.filter(c => c.inView)];
       for (const a of aims) { const dx = a.x - q.cam.x, dz = a.z - q.cam.z, L = Math.hypot(dx, dz) || 1, u = ((it.x - q.cam.x) * dx + (it.z - q.cam.z) * dz) / (L * L); if (u <= 0 || u >= 1) continue; const px = q.cam.x + dx * u, pz = q.cam.z + dz * u, py = lerp(q.cam.y, a.y, u); if (Math.hypot(it.x - px, it.z - pz) < it.r + 0.45 * (0.4 + u) && py > it.y0 - 0.45 && py < it.y1 + 0.45) return true; }
     }
@@ -239,6 +240,8 @@ export function dressTown(s, root, U, M, { doors, shops, lamps, opts, patch }) {
     const smp = samples(q => { q.lt = life.ambientClock.t ?? q.t; q.boxes = obstacles(own); }), boxes = smp.flatMap(q => q.boxes ?? []);
     for (const q of smp) q.pos = new Map(movers.map(m => [m, m.pos(q.lt)]));
     for (const S of sets) if (!S.always) for (const it of S.items) it.hidden = blocked(it, smp, boxes);
+    // a string of lights is one thing: near the lens or across a face, the wire goes together with all its bulbs
+    for (const { wm, bulbs } of runs) { const off = bulbs.some(b => b.hidden || smp.some(q => Math.hypot(b.x - q.cam.x, b.y1 - 0.4 - q.cam.y, b.z - q.cam.z) < 2.6)); wm.visible = !off; for (const b of bulbs) b.hidden = off; }
     if (people) { for (const p of people.list) p.hidden = blocked(p, smp, boxes); for (const p of people.list) if (p.lead) p.hidden = p.lead.hidden = p.hidden || p.lead.hidden; }
     // two background people never stand in each other: the later one gives way
     if (people) people.list.forEach((p, i) => { if (!p.hidden) for (let j = 0; j < i; j++) { const o = people.list[j]; if (!o.hidden && o !== p.lead && smp.some(q => { const a = q.pos.get(p), b = q.pos.get(o); return Math.hypot(a.x - b.x, a.z - b.z) < 0.5; })) { p.hidden = true; if (p.lead) p.lead.hidden = true; if (p.mate) p.mate.hidden = true; break; } } });
