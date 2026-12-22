@@ -39,14 +39,14 @@ export const beats = [
   { id: 'shoes', line: 'L14', pad: [0.15, 0.35], min: 1.9, shots: [] },
   { id: 'verdict', line: 'L15', pad: [0.15, 0.45], min: 2.2, shots: [] },
   { id: 'film', dur: 1.15, shots: [] },
-  { id: 'again', line: 'L16', pad: [0.1, 0.03], shots: [], cards: [{ style: 'end', text: 'Follow for more!', at: -1.5 }] },
+  { id: 'again', line: 'L16', pad: [0.1, 0.03], shots: [], cards: [{ style: 'end', text: 'Follow for more!', at: -1.9 }] },
 ];
 
 // ==================================================================== staging (metres)
 const K = 0.46, PIT = (0.30 + 0.185) * K;
-const TOAST = [0.60, -0.28], DOOR = [-0.92, -1.16], HOP = [-0.66, -0.98], S1 = [0.36, -0.22], S2 = [-0.28, -0.14], STOOL = [0.95, -0.72], STOOL2 = [1.30, -0.30];
+const TOAST = [0.60, -0.28], DOOR = [-0.92, -1.16], HOP = [-0.84, -0.84], S1 = [0.36, -0.22], S2 = [-0.28, -0.14], STOOL = [0.95, -0.72], STOOL2 = [1.46, -0.80];
 const W1 = [0.90, -0.24], W2 = [0.165, 0.04], WF = -62, MD = [-0.98, -1.62], MM = [-0.80, 0.00];
-const STRIP = { z: 0.56, x: [0.95, -0.14] }, SEATS = { mom: [-0.36, -0.26], wren: [0.24, -0.26] };
+const STRIP = { z: 0.56, x: [0.34, -0.14] }, SEATS = { mom: [-0.36, -0.26], wren: [0.24, -0.26] };
 const STRUT = { torso: [-7, 0, 0], armL: [-14, 20, 0], armR: [-14, 20, 0], elbowL: 48, elbowR: 48 }, RUN = { torso: [10, 0, 0], armL: [20, 30, 0], armR: [20, 30, 0], elbowL: 80, elbowR: 80 }, SIT = { legL: 80, legR: 76, kneeL: 74, kneeR: 66 };
 const STILL = { torso: [0, 0, 0], armL: [0, 16, 0], armR: [0, 16, 0], elbowL: 20, elbowR: 20 };
 const HUG = { ...SIT, torso: [4, 0, 0], armL: [34, 6, 0], armR: [34, 6, 0], elbowL: 70, elbowR: 70 };
@@ -56,25 +56,25 @@ export const scene = {
   tracks: {
     squint: [
       { t: 0, at: TOAST, face: -90, pose: STRUT, gait: 'scamper', swing: 0.7 },
-      { t: 'w:who:clean+0.15', at: DOOR, via: [[0.25, -0.20], [-0.30, -0.26], [-0.74, -0.70]], leave: -1.25, face: 20 },
-      { t: 'w:proof:wren+0.35', at: HOP, leave: 'b:proof-0.05', speed: 1.0, face: 58, pose: STILL },
-      { t: 'e:rule', at: S1, via: [[-0.42, -0.30], [0.0, -0.17]], leave: 'w:rule:mops+0.1', speed: 0.9, face: 78, pose: STRUT, poseAt: 'w:rule:mops+0.1' },
+      { t: 'w:who:clean+0.15', at: DOOR, via: [[0.25, -0.20], [-0.30, -0.26], [-0.74, -0.70]], leave: -0.72, face: 20 },
+      { t: 'w:proof:wren+0.35', at: HOP, leave: 'b:proof-0.05', speed: 1.0, face: 44, pose: STILL },
+      { t: 'e:rule', at: S1, via: [[-0.46, -0.26], [0.0, -0.17]], leave: 'w:rule:mops+0.1', speed: 0.9, face: 78, pose: STRUT, poseAt: 'w:rule:mops+0.1' },
       { t: 'b:swap', pose: STILL },
       { t: 'b:prints', face: 40, pose: STILL },
       { t: 'b:big', face: 20, pose: STILL },
       { t: 'e:big-0.05', at: S2, via: [[0.10, -0.06]], leave: 'w:big:to', speed: 0.7, pose: STRUT, poseAt: 'w:big:to', face: -88 },
       { t: 'b:helper', face: 60, turn: 0.34, pose: STILL },
-      { t: 'w:hold:hold+0.42', at: [-0.50, 0.26], via: [[-0.82, -0.34], [-0.90, -0.95], [-0.62, -1.36], [0.28, -1.38], [0.57, -1.12], [0.57, -0.45], [0.46, 0.04], [0.15, 0.24], [-0.15, 0.24]], leave: 'w:helper:behind-0.05', gait: 'dash', speed: 1.5, pose: RUN, poseAt: 'w:helper:behind-0.1', swing: 0.5 },
-      { t: 'b:film', at: [STRIP.x[0], STRIP.z], snap: true, face: -90, pose: STILL, gait: 'scamper', swing: 0 },
-      { t: 'b:again-0.05', at: [STRIP.x[1], STRIP.z], leave: 'b:film-0.45', speed: 0.62, face: -90 },
+      { t: 'w:hold:hold+0.42', at: [-0.50, 0.30], via: [[-0.82, -0.34], [-0.90, -0.95], [-0.62, -1.32], [0.28, -1.32], [0.57, -1.12], [0.60, -0.45], [0.62, 0.10], [0.34, 0.37], [-0.04, 0.37]], leave: 'w:helper:behind-0.05', gait: 'dash', speed: 1.5, pose: RUN, poseAt: 'w:helper:behind-0.1', swing: 0.5 },
+      { t: 'b:film', at: [STRIP.x[0], STRIP.z], snap: true, blend: 0.001, turn: 0.001, face: -90, pose: STILL, gait: 'scamper', swing: 0 },
+      { t: 'b:again-0.05', at: [STRIP.x[1], STRIP.z], leave: 'b:film-0.05', speed: 0.62, face: -90 },
       { t: 'b:again', face: 62, turn: 0.30 },
     ],
     wren: [
       { t: 0, at: STOOL, y: seat(0.38, 1.40), face: -42, pose: HUG },
-      { t: 'b:swap', at: W1, y: 0, snap: true, face: -84, pose: {} },
+      { t: 'b:swap', at: W1, y: 0, snap: true, blend: 0.001, turn: 0.001, face: -84, pose: {} },
       { t: 'w:hold:squint', at: W2, leave: 'w:helper:behind+0.45', speed: 0.7, face: WF, swing: 0.3 },
       { t: 'b:caught', face: -92, turn: 0.45 },
-      { t: 'b:film', at: SEATS.wren, y: seat(0.38, 1.40), snap: true, face: -10, pose: { ...SIT, torso: [-3, 0, 0], armL: [10, 14, 0], elbowL: 50, armR: [40, 8, 0], elbowR: 50 } },
+      { t: 'b:film', at: SEATS.wren, y: seat(0.38, 1.40), snap: true, blend: 0.001, turn: 0.001, face: -10, pose: { ...SIT, torso: [-3, 0, 0], armL: [10, 14, 0], elbowL: 50, armR: [40, 8, 0], elbowR: 50 } },
     ],
     mom: [
       { t: 0, at: MD, face: 26, pose: {}, hide: true },
@@ -84,7 +84,7 @@ export const scene = {
       { t: 'b:swap', hide: true },
       { t: 'b:caught+0.02', at: [-0.98, -2.35], snap: true, face: 10, hide: false },
       { t: 'e:where-0.25', at: MM, via: [[-1.0, -1.35], [-1.02, -0.45]], leave: 'b:caught+0.05', speed: 1.0, face: 84 },
-      { t: 'b:film', at: SEATS.mom, y: seat(0.49, 1.62), snap: true, face: 8, pose: { ...SIT, legL: 82, legR: 84, kneeL: 70, kneeR: 78, torso: [-4, 0, 0], armR: [14, 10, 0], elbowR: 40, armL: [40, 6, 0], elbowL: 50 } },
+      { t: 'b:film', at: SEATS.mom, y: seat(0.49, 1.62), snap: true, blend: 0.001, turn: 0.001, face: 8, pose: { ...SIT, legL: 82, legR: 84, kneeL: 70, kneeR: 78, torso: [-4, 0, 0], armR: [14, 10, 0], elbowR: 40, armL: [40, 6, 0], elbowL: 50 } },
     ],
   },
   camera: null,
@@ -93,44 +93,46 @@ export const scene = {
 // ==================================================================== the camera: one line per picture
 const F = (pos, look, fov = 34, focus = null) => cam.F(pos, look, { fov, focus });
 const CUTS = [          // [name, from, first framing, last framing (a slow push, or null), subject]
-  ['strut', 0, F([-0.72, 0.62, 0.92], [0.12, 0.26, -0.42], 40, 'squint'), F([-0.84, 0.60, 0.80], [0.02, 0.27, -0.46], 40, 'squint'), 'squint'],
-  ['doorway', 'w:who:on', F([-0.10, 0.70, 0.95], [-0.90, 0.80, -1.50], 42, [-0.9, 1.2, -1.4]), F([-0.16, 0.72, 0.78], [-0.90, 0.82, -1.50], 42, [-0.9, 1.2, -1.4]), 'mom'],
-  ['whisper', 'b:proof', F([-0.16, 0.44, -0.06], [-0.76, 0.36, -1.10], 36, 'squint'), F([-0.20, 0.44, -0.14], [-0.74, 0.37, -1.06], 36, 'squint'), 'squint'],
-  ['toast', 'w:proof:have', F([0.10, 0.44, 0.42], [0.70, 0.20, -0.42], 34, [0.6, 0.03, -0.28]), F([0.14, 0.42, 0.36], [0.70, 0.20, -0.42], 34, [0.6, 0.03, -0.28]), null],
+  ['strut', 0, F([-0.70, 0.62, 1.06], [0.30, 0.20, -0.40], 41, 'squint'), F([-1.00, 0.60, 1.16], [-0.26, 0.24, -0.44], 41, 'squint'), 'squint'],
+  ['doorway', 'b:who+0.30', F([-0.10, 0.70, 0.95], [-0.90, 0.80, -1.50], 42, [-0.9, 1.2, -1.4]), F([-0.16, 0.72, 0.78], [-0.90, 0.82, -1.50], 42, [-0.9, 1.2, -1.4]), 'mom'],
+  ['whisper', 'b:proof', F([-0.52, 0.42, 0.02], [-0.84, 0.35, -0.92], 36, 'squint'), F([-0.54, 0.42, -0.04], [-0.82, 0.35, -0.90], 36, 'squint'), 'squint'],
+  ['toast', 'w:proof:have', F([0.16, 0.50, 0.46], [0.68, 0.00, -0.36], 36, [0.6, 0.03, -0.28]), F([0.20, 0.47, 0.38], [0.68, 0.01, -0.36], 36, [0.6, 0.03, -0.28]), null],
   ['eyes', 'b:rule', F([-0.62, 1.52, -0.42], [-0.98, 1.36, -1.56], 34, [-0.95, 1.4, -1.5]), F([-0.65, 1.52, -0.52], [-0.98, 1.36, -1.56], 34, [-0.95, 1.4, -1.5]), 'mom'],
-  ['popcorn', 'w:rule:mops', F([0.18, 0.92, 0.62], [0.90, 0.72, -0.66], 36, 'wren'), F([0.24, 0.92, 0.54], [0.90, 0.72, -0.66], 36, 'wren'), 'wren'],
-  ['march', 'w:rule:movie+0.1', F([0.62, 0.58, 0.72], [-0.40, 0.42, -0.86], 42, 'squint'), null, 'squint'],
-  ['yours', 'b:swap', F([0.38, 0.40, 0.92], [0.50, 0.22, -0.24], 38, 'squint'), F([0.40, 0.39, 0.84], [0.50, 0.22, -0.24], 38, 'squint'), 'squint'],
-  ['mop', 'w:swap:your#2', F([0.24, 0.86, 1.62], [0.70, 0.60, -0.26], 38, 'wren'), F([0.28, 0.86, 1.50], [0.70, 0.60, -0.26], 38, 'wren'), 'wren'],
+  ['popcorn', 'w:rule:mops', F([0.12, 0.98, 0.72], [0.98, 0.76, -0.66], 38, 'wren'), F([0.18, 0.98, 0.64], [0.98, 0.76, -0.66], 38, 'wren'), 'wren'],
+  ['march', 'w:rule:movie+0.1', F([0.14, 0.62, 1.35], [-0.60, 0.58, -0.86], 44, 'squint'), F([0.34, 0.56, 1.30], [0.06, 0.36, -0.50], 44, 'squint'), 'squint'],
+  ['yours', 'b:swap', F([0.36, 0.44, 1.24], [0.45, 0.24, -0.24], 38, 'squint'), F([0.38, 0.43, 1.14], [0.45, 0.24, -0.24], 38, 'squint'), 'squint'],
+  ['mop', 'w:swap:your#2', F([0.16, 0.88, 1.96], [0.60, 0.56, -0.26], 38, 'wren'), F([0.20, 0.88, 1.82], [0.60, 0.56, -0.26], 38, 'wren'), 'wren'],
   ['and', 'b:prints', F([0.32, 1.02, 0.66], [0.84, 0.88, -0.26], 36, 'wren'), null, 'wren'],
   ['trail', 'w:prints:footprints', F([1.02, 1.02, 0.66], [0.18, 0.10, -0.30], 40, 'squint'), F([0.98, 0.98, 0.60], [0.18, 0.11, -0.30], 40, 'squint'), 'squint'],
   ['wave', 'b:big', F([0.46, 0.44, 0.62], [0.34, 0.37, -0.22], 36, 'squint'), F([0.46, 0.44, 0.56], [0.33, 0.37, -0.22], 36, 'squint'), 'squint'],
   ['row', 'w:big:clue-0.1', F([-0.62, 0.52, 0.80], [0.06, 0.24, -0.20], 40, 'squint'), null, 'squint'],
-  ['turn', 'b:helper', F([-0.72, 0.36, 0.34], [-0.16, 0.24, -0.14], 40, 'squint'), F([-0.66, 0.36, 0.30], [-0.16, 0.25, -0.14], 40, 'squint'), 'squint'],
-  ['chase', 'w:helper:behind-0.05', F([-0.10, 2.55, 0.62], [-0.14, 0, -0.62], 50, [-0.14, 0.3, -0.6]), null, null],
-  ['low', 'w:helper:me+0.62', F([0.92, 0.34, 0.86], [0.40, 0.30, -0.70], 42, 'squint'), null, 'squint'],
+  ['turn', 'b:helper', F([-0.92, 0.45, 0.72], [-0.20, 0.31, -0.14], 40, 'squint'), F([-0.84, 0.44, 0.62], [-0.20, 0.32, -0.14], 40, 'squint'), 'squint'],
+  ['chase', 'w:helper:behind-0.05', F([-0.14, 2.50, 0.62], [-0.16, 0, -0.62], 60, [-0.14, 0.3, -0.6]), null, null],
+  ['low', 'w:helper:me+0.62', F([-0.02, 0.34, 1.10], [0.0, 0.30, -1.2], 44, [0, 0.3, -1.36]), null, null],
   ['lift', 'b:hold', F([0.16, 0.92, 2.72], [0.10, 0.52, 0.0], 32, 'wren'), F([0.10, 1.00, 2.60], [0.04, 0.62, 0.0], 32, 'wren'), 'wren'],
-  ['still', 'w:hold:still+0.15', F([-0.72, 1.06, 1.60], [-0.02, 0.76, 0.12], 34, [-0.1, 0.9, 0.12]), F([-0.70, 1.06, 1.50], [-0.02, 0.76, 0.12], 34, [-0.1, 0.9, 0.12]), 'wren'],
-  ['gone', 'b:gone+0.2', F([-0.62, 0.92, 0.98], [-0.13, 0.82, 0.18], 34, [-0.12, 1.0, 0.18]), F([-0.60, 0.92, 0.92], [-0.13, 0.83, 0.18], 34, [-0.12, 1.0, 0.18]), 'squint'],
-  ['stamp', 'b:back+0.12', F([-0.62, 0.46, 0.98], [-0.17, 0.20, 0.14], 36, [-0.2, 0.2, 0.2]), null, 'squint'],
-  ['up', 'w:back:back+0.38', F([-0.68, 1.02, 1.62], [-0.04, 0.60, 0.12], 36, [-0.1, 0.8, 0.12]), F([-0.66, 1.01, 1.54], [-0.04, 0.60, 0.12], 36, [-0.1, 0.8, 0.12]), 'wren'],
-  ['call', 'b:caught', F([-0.46, 1.10, 1.12], [0.10, 0.96, 0.05], 36, 'wren'), F([-0.44, 1.10, 1.06], [0.08, 0.96, 0.05], 36, 'wren'), 'wren'],
-  ['where', 'b:where-0.25', F([0.02, 1.12, 1.24], [-0.30, 0.98, -0.10], 38, [-0.2, 1.0, 0.1]), null, 'squint'],
-  ['look', 'b:down', F([-0.12, 1.34, 0.98], [-0.76, 1.30, 0.0], 34, 'mom'), F([-0.14, 1.34, 0.92], [-0.76, 1.30, 0.0], 34, 'mom'), 'mom'],
-  ['soles', 'w:down:down+0.05', F([-0.70, 0.50, 0.62], [-0.20, 0.86, 0.06], 40, [-0.22, 0.75, 0.08]), F([-0.66, 0.52, 0.56], [-0.20, 0.87, 0.06], 40, [-0.22, 0.75, 0.08]), 'squint'],
-  ['mine', 'b:shoes', F([-0.42, 1.02, 1.30], [-0.10, 0.88, 0.06], 36, [-0.2, 0.95, 0.08]), F([-0.42, 1.02, 1.20], [-0.10, 0.88, 0.06], 36, [-0.2, 0.95, 0.08]), 'squint'],
-  ['verdict', 'b:verdict', F([-0.26, 0.98, 2.35], [-0.30, 0.74, 0.0], 38, [-0.3, 1.0, 0.0]), F([-0.26, 0.98, 2.20], [-0.30, 0.74, 0.0], 38, [-0.3, 1.0, 0.0]), 'mom'],
+  ['still', 'w:hold:still+0.15', F([-0.76, 1.06, 1.66], [0.02, 0.78, 0.12], 34, [-0.1, 0.9, 0.12]), F([-0.74, 1.06, 1.56], [0.02, 0.78, 0.12], 34, [-0.1, 0.9, 0.12]), 'wren'],
+  ['gone', 'b:gone+0.2', F([-0.74, 0.96, 1.30], [-0.08, 0.86, 0.16], 34, [-0.12, 1.0, 0.18]), F([-0.72, 0.96, 1.22], [-0.08, 0.86, 0.16], 34, [-0.12, 1.0, 0.18]), 'squint'],
+  ['stamp', 'b:back+0.12', F([-0.66, 0.46, 1.08], [-0.18, 0.24, -0.04], 38, [-0.24, 0.2, -0.06]), null, null],
+  ['up', 'w:back:back+0.38', F([-0.70, 1.04, 1.74], [0.0, 0.68, 0.12], 36, [-0.1, 0.8, 0.12]), F([-0.68, 1.03, 1.64], [0.0, 0.68, 0.12], 36, [-0.1, 0.8, 0.12]), 'wren'],
+  ['call', 'b:caught', F([-0.62, 1.10, 1.62], [-0.04, 0.88, 0.05], 36, 'wren'), F([-0.60, 1.10, 1.54], [-0.04, 0.88, 0.05], 36, 'wren'), 'wren'],
+  ['where', 'b:where-0.25', F([0.02, 1.16, 2.10], [-0.44, 1.00, -0.10], 42, [-0.2, 1.0, 0.1]), null, null],
+  ['look', 'b:down', F([0.00, 1.30, 0.84], [-0.66, 1.29, 0.02], 34, 'mom'), F([-0.03, 1.30, 0.78], [-0.66, 1.29, 0.02], 34, 'mom'), 'mom'],
+  ['soles', 'w:down:down+0.05', F([-1.02, 0.70, 1.34], [-0.18, 0.72, 0.06], 41, [-0.22, 0.75, 0.08]), F([-0.98, 0.70, 1.26], [-0.18, 0.72, 0.06], 41, [-0.22, 0.75, 0.08]), 'squint'],
+  ['mine', 'b:shoes', F([-0.42, 0.98, 1.86], [-0.02, 0.74, 0.06], 38, [-0.2, 0.95, 0.08]), F([-0.42, 0.98, 1.74], [-0.02, 0.74, 0.06], 38, [-0.2, 0.95, 0.08]), 'squint'],
+  ['verdict', 'b:verdict', F([-0.34, 1.06, 3.20], [-0.40, 0.80, 0.0], 38, [-0.3, 1.0, 0.0]), F([-0.34, 1.06, 3.02], [-0.40, 0.80, 0.0], 38, [-0.3, 1.0, 0.0]), 'mom'],
   ['splat', 'w:verdict:can', F([-0.34, 0.50, 1.10], [-0.28, 0.28, 0.06], 36, [-0.28, 0.4, 0.1]), null, 'squint'],
-  ['cinema', 'b:film', F([0.0, 1.00, 3.25], [-0.02, 0.56, 0.0], 32, [0, 0.8, 0]), F([-0.02, 0.96, 3.02], [-0.03, 0.55, 0.0], 32, [0, 0.6, 0.3]), 'wren'],
-  ['again', 'b:again+0.2', F([-0.40, 0.62, 1.86], [0.08, 0.42, 0.20], 36, 'squint'), F([-0.38, 0.61, 1.72], [0.08, 0.42, 0.20], 36, 'squint'), 'squint'],
+  ['cinema', 'b:film', F([0.0, 1.02, 3.30], [-0.02, 0.60, 0.0], 32, [0, 0.8, 0]), F([-0.02, 1.00, 3.14], [-0.03, 0.60, 0.0], 32, [0, 0.6, 0.3]), 'wren'],
+  ['again', 'b:again+0.2', F([-0.44, 0.42, 1.50], [-0.08, 0.38, 0.55], 36, 'squint'), F([-0.43, 0.42, 1.43], [-0.08, 0.38, 0.55], 36, 'squint'), 'squint'],
+  ['loop', 'w:again:my', F([0.0, 1.00, 3.16], [-0.02, 0.60, 0.0], 32, [0, 0.6, 0.3]), F([0.0, 0.98, 3.02], [-0.02, 0.60, 0.0], 32, [0, 0.6, 0.3]), 'squint'],
 ];
 scene.camera = CUTS.map(([name, a, p, q, subject], i) => { const b = CUTS[i + 1]?.[1] ?? 'end'; return cam.seg('kitchen', a, b, cam.take(p, q ? [{ move: 'push', to: q, at: a, end: b === 'end' ? 'e:again' : b, ease: 'out' }] : []), { subject, name, cut: true }); });
 
 // ==================================================================== props, light
 export function setup(s) {
-  dressKitchen(s, { looks: { wren: 'wren3', mom: 'mom3' }, table: [-0.24, 0.25], put: { Toast: [TOAST[0], TOAST[1], 24, 0, 1.42], Stool: [...STOOL, 12], Stool2: [...STOOL2, 40], PopBowl: [...STOOL, 0, 0.503], Bucket: [0.98, -1.24, 0, 0, 0.95], Mop: [0.74, -0.46, 0], JamJar: [0.27, -0.70, 24, 0.66, 1.35], Knife: [0.08, -0.72, 28, 0.66, 1.15] } });
+  dressKitchen(s, { looks: { wren: 'wren3', mom: 'mom3' }, table: [-0.24, 0.25], put: { Toast: [TOAST[0], TOAST[1], 24, 0, 1.42], Stool: [...STOOL, 12], Stool2: [...STOOL2, 40], PopBowl: [...STOOL, 0, 0.503], Bucket: [0.98, -1.24, 0, 0, 0.95], Mop: [1.18, -0.40, 0], JamJar: [0.27, -0.70, 24, 0.66, 1.35], Knife: [0.08, -0.72, 28, 0.66, 1.15] } });
   { const T = s.thing('Toast'); T.scale.y *= 0.70; T.rotation.order = 'XYZ'; T.rotation.x = rad(5); s.toastAt = T.position.clone(); }
   for (const n of ['LeftSole', 'RightSole']) { const m = s.squint.group.getObjectByName(n); m.scale.set(0.98, 0.70, 0.98); s.squint.rest.get(m).s.copy(m.scale); }
+  if (DRAFT) s.sq.bg.setSize(135, 240);          // quick look: the picture inside his glass is small there
   s.basket = s.thing('Basket'); s.basket.visible = false; s.mop = s.thing('Mop'); s.bowl = s.thing('PopBowl'); s.stools = [s.thing('Stool'), s.thing('Stool2')];
   // the strip that is already mopped: wet, brighter, with a soft edge
   const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.filter = 'blur(5px)'; g.fillStyle = '#fff'; g.fillRect(14, 16, 484, 96); g.filter = 'none'; g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(0,0,0,${0.05 + 0.10 * ((i * 0.618) % 1)})`; g.fillRect(0, (i * 37) % 128, 512, 2 + i % 3); }
@@ -157,13 +159,14 @@ export function afterActing(s, t) { s.now = t; const M = s.M; if (!M) return; if
 
 // ---- where the mop, bowl and basket are: [bottom point, top direction]
 function mopAt(s, t, M) {          // foot of the mop head on the floor .. direction of the pole
-  const lean = [[0.72, 0, -0.46], [0.86, 1.12, -0.62]], his = [[0.50, 0.02, -0.18], [0.54, 1.15, -0.20]], hers = [[0.66, 0.02, -0.12], [0.76, 1.15, -0.18]], far = [[1.12, 1.10, -0.16], [-0.08, 0.02, -0.26]], shoe = [[1.10, 1.12, -0.14], [0.46, 0.03, -0.14]], up = [[1.00, 0.02, -0.02], [0.98, 1.15, -0.06]], table = [[0.04, 0, -0.34], [0.02, 1.12, -0.66]], moms = [[-0.40, 0.03, 0.22], [-0.42, 1.18, 0.20]], sq = [[-0.36, 0.02, 0.24], [-0.33, 1.16, 0.22]];
-  const flat = p => [...p[0], ...p[1]], v = key(t, [[M.toast + 0.15, flat(lean)], [M.your - 0.02, flat(his)], [M.your + 0.10, flat(his)], [M.give, flat(hers), { settle: 0.05 }], [M.prints + 0.05, flat(hers)], [M.foot - 0.05, flat(far)], [M.foot + 0.35, flat(shoe)], [M.big, flat(shoe)], [M.big + 0.5, flat(up)], [M.run + 0.35, flat(up)], [M.hold - 0.25, flat(table)], [M.shoes + 0.2, flat(table)], [M.verdict, flat(moms)], [M.set + 0.05, flat(moms)], [M.mop2 + 0.10, flat(sq)], [M.film - 0.01, flat(sq)]]);
+  const lean = [[1.18, 0, -0.40], [1.38, 1.12, -0.74]], his = [[0.465, 0.02, -0.215], [0.465, 1.15, -0.215]], hers = [[0.68, 0.02, -0.06], [0.67, 1.15, -0.04]], far = [[1.12, 1.10, -0.16], [-0.08, 0.02, -0.26]], shoe = [[1.06, 1.08, -0.10], [0.49, 0.04, -0.19]], up = [[1.00, 0.02, -0.02], [0.98, 1.15, -0.06]], table = [[0.42, 0, -0.42], [0.38, 1.12, -0.68]], moms = [[-0.46, 0.03, 0.24], [-0.50, 1.18, 0.20]], sq = [[-0.37, 0.02, -0.17], [-0.37, 1.16, -0.18]];
+  const flat = p => [...p[0], ...p[1]], v = key(t, [[M.your - 0.03, flat(lean)], [M.your - 0.01, flat(his)], [M.your + 0.10, flat(his)], [M.give, flat(hers), { settle: 0.05 }], [M.foot - 0.03, flat(hers)], [M.foot - 0.01, flat(far)], [M.foot + 0.35, flat(shoe)], [M.big - 0.03, flat(shoe)], [M.big - 0.01, flat(up)], [M.run + 0.35, flat(up)], [M.hold - 0.25, flat(table)], [M.shoes + 0.2, flat(table)], [M.verdict, flat(moms)], [M.set + 0.05, flat(moms)], [M.mop2 + 0.10, flat(sq)], [M.film - 0.01, flat(sq)]]);
   return [new V(...v.slice(0, 3)), new V(...v.slice(3))];
 }
 function setMop(s, a, b) { const m = s.mop, d = b.clone().sub(a).normalize(); m.position.copy(a); m.quaternion.setFromUnitVectors(new V(0, 1, 0), d); m.updateWorldMatrix(true, true); return u => a.clone().addScaledVector(d, u); }          // returns the point u metres up the pole
 function things(s, t, M) {
   const film = t >= M.film; s.strip.visible = film; s.thing('Toast').position.copy(s.toastAt); s.thing('Toast').visible = !film; s.thing('Bucket').position.set(...(film ? [0.62, 0, -0.10] : [0.98, 0, -1.24]));
+  s.mop.traverse(o => { if (o.isMesh) o.castShadow = !(t > M.your - 0.1 && t < M.big + 0.6); });          // its thin shadow would fall across Wren's face
   s.stools[0].position.set(...(film ? [SEATS.wren[0], 0, SEATS.wren[1]] : [STOOL[0], 0, STOOL[1]])); s.stools[1].position.set(...(film ? [SEATS.mom[0], 0, SEATS.mom[1]] : [STOOL2[0], 0, STOOL2[1]]));
 }
 
@@ -190,7 +193,7 @@ function wrenAct(s, t, M) {
   else if (!film) {
     const k = sm(M.give + 0.15, M.give + 0.75, t), a = inArms(), p = mix3(a, seatB, k); p[1] += 0.10 * Math.sin(Math.PI * k); B.position.set(...p); B.rotation.set(0, 0, 0);
     if (t < M.give + 0.95) { const back = 1 - sm(M.give + 0.70, M.give + 0.95, t); hugBowl(w, B, ['R'], back); if (t < M.give - 0.08) hugBowl(w, B, ['L']); }
-    if (t >= M.give - 0.08 && t < M.hold - 0.12) { const left = M.foot - 0.1 > t ? 0.78 : 0.62, lk2 = sm(M.give - 0.08, M.give + 0.05, t), two = sm(M.give + 0.95, M.prints + 0.25, t) * (1 - sm(M.big + 0.2, M.big + 0.5, t)); pole(w, 'L', pose, mopHand(t, M, 0), lk2); if (two > 0.02) pole(w, 'R', pose, mopHand(t, M, 1), two); }
+    if (t >= M.give - 0.08 && t < M.hold - 0.12) { const left = M.foot - 0.1 > t ? 0.78 : 0.62, lk2 = sm(M.give - 0.08, M.give + 0.05, t); pole(w, 'L', pose, mopHand(t, M, 0), lk2); }
     if (t > M.off - 0.75) { const letGo = 1 - sm(M.setOff, M.setOff + 0.30, t), hold = key(t, [[M.off - 0.73, 0], [M.grab, 1]]) * letGo; if (t >= M.off) nearer(s, w, q, t); if (hold > 0) under(w, q, hold, { spread: 0.075 * (1 - sm(M.grab - 0.16, M.grab + 0.02, t)) }); }
   } else { const m = s.mom.torso, p = [(SEATS.wren[0] + SEATS.mom[0]) / 2 + 0.03, 0.60, SEATS.wren[1] + 0.24]; B.position.set(...p); B.rotation.set(0, 0, 0); const eat = 0.5 - 0.5 * Math.cos(Math.max(0, t - M.film - 0.1) * 4.2); s.eat = eat;
     grab(w, 'R', [p[0] + 0.105, p[1] + 0.045, p[2] + 0.01], { hand: 'hold', fingers: [-0.5, -0.5, 0.5], palm: [-1, 0, 0], pole: [0.6, -0.6, -0.2] }); const mouth = w.head.localToWorld(new V(0.02, 0.045, 0.115)).toArray(), dip = [p[0] + 0.02, p[1] + 0.17, p[2]]; grab(w, 'L', mix3(dip, mouth, t > M.again + 0.2 ? 0.35 : eat), { hand: 'grip', fingers: [-0.7, 0.2, 0.2], palm: [-0.2, -0.6, -0.6], pole: [0.8, -0.5, 0.2] }); }
@@ -236,10 +239,10 @@ function momAct(s, t, M) {
   if (!first && !film) { const c = key(t, [[M.down - 0.2, 0], [M.downw - 0.1, 1], [M.shoes, 1], [M.shoes + 0.4, 0]]); if (c > 0) { m.torso.quaternion.premultiply(E(9 * c, 0, 0)); } }
   const lens = world(s.squint.group.getObjectByName('Lens')), soles = world(s.squint.shoeR), pts = { floor: [0.05, 0, -0.25], mop: [0.8, 0.6, -0.5], out: [-0.98, 1.4, -4], wren: [0.13, 1.05, -0.15], sq: lens, soles, you: [0.1, 1.45, 2.2], film: [0.2, 0.35, STRIP.z] };
   const lk = u => lookPath(t + u, [[-9, 'floor'], [M.rule0 + 0.1, 'you'], [M.mops - 0.2, 'mop'], [M.movie + 0.45, 'out'], [M.caught, 'wren'], [M.where, 'sq'], [M.downw - 0.15, 'soles'], [M.shoes, 'sq'], [M.my + 0.25, 'wren'], [M.verdict, 'sq'], [M.film, 'film']], pts);
-  aim(m, lk(-0.05).map((x, i) => mix(x, [0, 1.35, 2.2][i], first ? 0.10 : 0.16)), { w: 0.80, yaw: 68, pitch: 34, tilt: key(t, [[M.rule0, 0], [M.rule0 + 0.4, 4], [M.down, 0], [M.down + 0.3, 6], [M.shoes, 6], [M.verdict, 2]]) }); m.group.updateWorldMatrix(true, true);
+  aim(m, lk(-0.05).map((x, i) => mix(x, [0, 1.35, 2.2][i], first ? 0.10 : t > M.down - 0.1 && t < M.shoes + 0.3 ? 0.30 : 0.16)), { w: 0.80, yaw: 68, pitch: 34, tilt: key(t, [[M.rule0, 0], [M.rule0 + 0.4, 4], [M.down, 0], [M.down + 0.3, 6], [M.shoes, 6], [M.verdict, 2]]) }); m.group.updateWorldMatrix(true, true);
   const f = new V(0, 0, 1).applyQuaternion(m.group.quaternion), r = new V(1, 0, 0).applyQuaternion(m.group.quaternion);
   if (first) {          // the basket hides everything below her eyes
-    const sway = 0.006 * Math.sin(t * 5.2), turn = key(t, [[M.mops - 0.35, 0], [M.mops, 20], [M.movie, 16], [M.movie + 0.4, 0]]); const p = m.group.position.clone().addScaledVector(f, 0.315); B.position.set(p.x, 0.985 + sway, p.z); B.quaternion.copy(m.group.quaternion).multiply(E(0, turn, 0)); B.updateWorldMatrix(true, true);
+    const sway = 0.006 * Math.sin(t * 5.2), turn = key(t, [[M.mops - 0.35, 0], [M.mops, 20], [M.movie, 16], [M.movie + 0.4, 0]]); const p = m.group.position.clone().addScaledVector(f, 0.315); B.position.set(p.x, 0.90 + sway, p.z); B.quaternion.copy(m.group.quaternion).multiply(E(0, turn, 0)); B.updateWorldMatrix(true, true);
     for (const [k, q] of [['L', 1], ['R', -1]]) { const h = B.localToWorld(new V(q * 0.262, 0.15, -0.01)); grab(m, k, h.toArray(), { hand: 'hold', fingers: f.clone().addScaledVector(r, -q * 0.2).add(new V(0, -0.15, 0)).toArray(), palm: r.clone().multiplyScalar(-q).toArray(), pole: r.clone().multiplyScalar(q * 0.7).add(new V(0, -0.8, 0)).addScaledVector(f, -0.3).toArray() }); }
   } else if (!film) {
     const hip = sm(M.down - 0.5, M.down - 0.1, t), pt = sm(M.downw - 0.30, M.downw, t) * (1 - sm(M.shoes + 0.1, M.shoes + 0.5, t)); if (hip > 0) armTo(m, 'L', hip, () => grab(m, 'L', m.torso.localToWorld(new V(0.098, 0.055, 0.005)).toArray(), { hand: 'relax', fingers: f.clone().multiplyScalar(0.5).add(new V(0, -0.8, 0)).toArray(), palm: r.clone().multiplyScalar(-1).toArray(), pole: r.clone().multiplyScalar(1).addScaledVector(f, -0.5).toArray() }));
@@ -271,7 +274,7 @@ function carried(s, t, M) {
 }
 function takeoff(s, M) { const n = Math.round(M.off * 30 - 0.5) - 1, st = s.tracks.state('squint', (n + 0.5) / 30); s.phase0 = 0.6; return [st.x, PIT, st.z, st.face]; }
 function holdPole(s, k, lo, hi) { const q = s.squint, at = MOP(s, s.now, s.M); for (const [S, u] of [['L', lo], ['R', hi]]) { const J = [q['arm' + S], q['elbow' + S]], old = J.map(o => o.quaternion.clone()); q.torso.updateWorldMatrix(true, true); reach(q, S, q.torso.worldToLocal(at(u)).toArray()); J.forEach((o, i) => o.quaternion.copy(old[i].slerp(o.quaternion.clone(), k))); } q.group.updateWorldMatrix(true, true); }
-function stripMop(s, t, M) { const q = s.squint, st = s.tracks.state('squint', t), turn = sm(M.again - 0.02, M.again + 0.28, t), wig = 0.05 * Math.sin((t - M.film) * 9) * (1 - turn), a = new V(st.x - 0.27 + 0.10 * turn, 0.012, st.z + 0.02 + wig + 0.10 * turn), b = new V(st.x - 0.02 - 0.12 * turn, 1.05, st.z + 0.05 + 0.06 * turn); return [a, b]; }
+function stripMop(s, t, M) { const q = s.squint, st = s.tracks.state('squint', t), turn = sm(M.again - 0.02, M.again + 0.28, t), wig = 0.05 * Math.sin((t - M.film) * 9) * (1 - turn), a = new V(st.x - 0.15 + 0.04 * turn, 0.012, st.z + 0.03 + wig * 0.7 + 0.02 * turn), b = new V(st.x - 0.10 - 0.17 * turn, 1.05, st.z + 0.03 + 0.02 * turn); return [a, b]; }
 
 // lens: which way in the world it points [yaw, up, tilt]; face numbers: swell lid lidTilt low pupil | look x y | brow y tilt | mouth w curve
 const SQ = {
@@ -288,7 +291,7 @@ function squintHead(s, t, M) {
   // ---- arms on the ground
   const arm = (S, a, k) => { if (k <= 0) return; const m = S === 'L' ? 1 : -1; q['arm' + S].quaternion.slerp(E(-a[0], 0, m * a[1]), k); q['elbow' + S].quaternion.slerp(E(-a[3], 0, 0), k); };
   const on = (a, b, r = 0.14) => sm(a - r, a, t) * (1 - sm(b, b + r, t));
-  arm('L', [84, 10, 0, 4], on(M.point - 0.12, M.mops - 0.1)); arm('R', [30, 34, 0, 96], on(M.proof + 0.1, M.point - 0.1));
+  arm('L', [84, 10, 0, 4], on(M.proof + 0.42, M.mops - 0.1)); arm('R', [30, 34, 0, 96], on(M.proof + 0.05, M.proof + 0.40));
   arm('R', [60, 8, 0, 6], on(M.swap + 0.30, M.your - 0.25)); arm('R', [70 + 18 * Math.sin((t - M.bigw) * 15), 24, 0, 40], on(M.bigw - 0.05, M.walk + 0.1)); arm('L', [-10, 40, 0, 88], on(M.big + 0.05, M.walk));
   for (const S of ['L', 'R']) arm(S, [64, 40, 0, 70], on(M.helper + 0.36, M.run - 0.08, 0.10));
   q.group.updateWorldMatrix(true, true); const mk = on(M.your - 0.04, M.give + 0.02, 0.08); if (mk > 0) holdPole(s, mk, 0.22, 0.40);
@@ -299,13 +302,14 @@ function squintFace(s, t, M) {
   let v = SQ[ks[0][1]]; for (let i = 1; i < ks.length; i++) { const a = ks[i][0], u = t - a, k = sm(0, 0.20, u) * (1 + 0.10 * Math.exp(-6 * Math.max(0, u)) * Math.sin(Math.max(0, u) * 14)); if (u > 0) v = mix3(v, SQ[ks[i][1]], k); }
   const look = key(t, [[0, [-0.36, 0.10]], [M.proof, [-0.1, 0.45]], [M.proof + 0.35, [0.35, 0.1]], [M.point, [0.55, -0.15]], [M.mops, [0.4, 0]], [M.swap + 0.15, [0.35, -0.55]], [M.toast + 0.1, [0.5, 0.1]], [M.your, [0.3, 0.6]], [M.prints, [0.3, 0.5]], [M.big, [0.05, -0.6]], [M.bigw + 0.1, [0.5, 0.35]], [M.walk + 0.3, [-0.2, 0.1]], [M.helper + 0.30, [0.0, -0.65]], [M.helper + 0.7, [0, -0.6]], [M.run - 0.2, [0.3, 0.2]], [M.run + 0.3, [0.5, -0.2]], [M.off + 0.1, [0.1, 0.45]], [M.high + 0.45, [0.3, -0.7]], [M.gone - 0.3, [-0.52, -0.74]], [M.gone - 0.02, [0.55, -0.72]], [M.gone + 0.45, [0.2, -0.5]], [M.stamp + 0.05, [0, -0.6]], [M.free + 0.1, [0, 0]], [M.up, [0.18, -0.80]], [M.caught, [-0.4, -0.4]], [M.caughtw + 0.2, [-0.2, 0.1]], [M.where, [0.6, 0.0]], [M.where + 0.2, [0.6, -0.1]], [M.where + 0.45, [-0.6, 0.0]], [M.down + 0.2, [-0.4, 0.3]], [M.downw + 0.05, [-0.2, 0.2]], [M.downw + 0.3, [0, -0.85]], [M.shoes, [0, -0.85]], [M.my - 0.1, [-0.4, 0.2]], [M.my + 0.25, [0, -0.6]], [M.verdict + 0.1, [-0.4, 0.35]], [M.mop2, [0, 0.2]], [M.film - 0.01, [0, 0.0]], [M.film, [-0.3, 0]], [M.again, [-0.3, 0]], [M.again + 0.2, [0.3, -0.6]], [M.floor, [0.05, 0]]]);
   const lv = speak(s, 'squint', t), rest = key(t, [[M.helper, 0.005], [M.helper + 0.4, 0.016], [M.high, 0.020], [M.high + 0.8, 0.010], [M.stamp, 0.030], [M.free + 0.2, 0.010], [M.down, 0.010], [M.verdict, 0.004]]);
-  s.sq.update({ swell: v[0], lid: v[1], lidTilt: v[2], low: v[3], pupil: v[4], look, gaze: 0, ownBlinks: true, blink: v[0] > 1.55 ? 0 : blinks(t, 0.19, 2.4), brow: { y: v[5] + 0.010 * lv, tilt: v[6], curve: -0.26, thick: 0.0182 }, mouth: { w: v[7] * (1 + 0.10 * Math.sin(t * 19) * lv), open: rest + 0.046 * Math.min(1, lv * 1.35), curve: v[8], tilt: 0.05 * Math.sin(t * 2.1) } });
+  s.sq.update({ swell: v[0], lid: v[1], lidTilt: v[2], low: v[3], pupil: v[4], look, gaze: 0, ownBlinks: true, blink: v[0] > 1.55 || t < 1.3 || t > M.again ? 0 : blinks(t, 0.19, 2.4), brow: { y: v[5] + 0.010 * lv, tilt: v[6], curve: -0.26, thick: 0.0182 }, mouth: { w: v[7] * (1 + 0.10 * Math.sin(t * 19) * lv), open: rest + 0.046 * Math.min(1, lv * 1.35), curve: v[8], tilt: 0.05 * Math.sin(t * 2.1) } });
 }
 
 // ==================================================================== before each picture
 export function beforeRender(s, info) {
   const f = Math.round(s.now * 30 - 0.5), M = s.M;
-  if (!s.jamPrints) { const inFilm = p => p.f / 30 >= M.film - 0.05; s.jamPrints = new Prints(s, { size: 0.20, sc: 0.58, pair: p => Math.abs(p.f / 30 - M.stamp) < 0.2 || Math.abs(p.f / 30 - M.set) < 0.2, keep: p => !(p.f / 30 > M.off - 0.05 && p.f / 30 < M.stamp - 0.2) }); BT.pose(f); }
+  if (!s.jamPrints) {          // the two stamped pairs land on clean floor: older prints under them are left out
+    const inFilm = p => p.f / 30 >= M.film - 0.05; s.jamPrints = new Prints(s, { size: 0.20, sc: 0.58, pair: p => Math.abs(p.f / 30 - M.stamp) < 0.2 || Math.abs(p.f / 30 - M.set) < 0.2, keep: p => { const T = p.f / 30; if (T > M.off - 0.05 && T < M.stamp - 0.2) return false; for (const [t, q] of [[M.stamp, SPOT], [M.set, SETD]]) if (T < t - 0.2 && Math.hypot(p.x - q[0], p.z - q[2]) < 0.15) return false; return true; } }); BT.pose(f); }
   s.jamPrints.show(f); squintFace(s, s.now, M);
   if (globalThis.P1?.hook) globalThis.P1.hook(s, info, THREE);
   kitchenDraw(s, info, { draft: DRAFT && !globalThis.P1?.mirror });
