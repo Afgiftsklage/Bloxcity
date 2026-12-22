@@ -1,0 +1,201 @@
+// Script -> a first shots.js, with no hand staging. The draft that the one-command line (tools/quick.mjs) renders when an episode has no shots.js yet.
+//   node tools/autostage.mjs <ep>            writes episodes/<ep>/shots.js (refuses to overwrite a hand-edited one; --force writes it anyway, the old one goes to shots.prev.js)
+//   node tools/autostage.mjs <ep> --print    prints it instead
+//   node tools/autostage.mjs <ep> --fix      read the framing lint (episodes/<ep>/lint.json from render-frames --lint) and check-scene (scene.json: WALL, NO FACE) and re-pick the camera for every shot that
+//                                            fails on most of its frames (next framing in ALT below), remembered in episodes/<ep>/autostage.json. quick.mjs loops this.
+//
+// What it builds (one continuous scene in the cozy room, edit() camera grammar, acting.js does eyes, blinks, listeners and lip-sync):
+//   - one beat per line (id = line id in lower case, so 'b:l03', 'w:l03:seat'), small pads, a longer pause after a question
+//   - everybody on a mark facing whoever they talk to; the speaker looks at the one they answer, listeners look at the speaker
+//   - a character whose first line comes after line 2 (Mom by default) waits behind the door and walks in to arrive on that line
+//   - mood (eyes, brows, mouth) and one gesture per line from the tts tags: [shouting] furious + stomp, [shocked]/[gasps] shock + gasp, [smug], [nervous],
+//     [whispers], [sobbing], [giggles] laugh, [defensive] shrug, [sigh] sigh, [dry] bored; "YOU" or "did it" in a caption points at the addressee
+//   - camera: frame 1 on the first speaker's face, a cut on every change of speaker (cu / mcu in turn), a two-shot or over-the-shoulder every 4th line,
+//     a lens punch on the stressed word of a shouted line, the walk-in as a medium shot; the grammar adds reaction cut-ins on long lines
+//   - 3 or more 3D effects (graphics v2 needs them): '?' / '!' stickers, speed lines on a shout, an impact on the biggest one
+//   - "Follow for more!" as a text card over the last line when script.ending is follow-text (never spoken)
+//
+// Steer it from script.json without touching code (all optional):
+//   "stage": {
+//     "marks": { "bean": [0.4, -0.95], "mom": [-1.05, -0.6] },          // floor marks [x, z] (x right, z toward the viewer). Keep the cast within ~0.8 m of each other
+//     "enter": { "mom": "L09" },                                       // who walks in from the door, arriving on that line (null = on stage from frame 1)
+//     "lines": { "L04": { "mood": "smug", "do": "laugh", "pose": "point", "to": [0.1, -1.2], "shot": "both", "look": "mom", "fx": "pop:!" } }
+//   }                                                                  // shot: cu | mcu | ms | ws | both | ots | wide;  pose: point | hips | shrug | think | wave;  to: walk there during the line
+// The result is a plain shots.js: edit it by hand like any other episode (then it is no longer regenerated unless --force).
+import fs from 'node:fs';
+
+const args = process.argv.slice(2), ep = args.find(a => !a.startsWith('--')), force = args.includes('--force'), print = args.includes('--print');
+if (!ep || !fs.existsSync(`episodes/${ep}/script.json`)) { console.error('usage: node tools/autostage.mjs <ep> [--force] [--print]'); process.exit(2); }
+const dir = `episodes/${ep}`, script = JSON.parse(fs.readFileSync(`${dir}/script.json`)), lines = script.lines ?? [], stage = script.stage ?? {}, hints = stage.lines ?? {};
+if (!lines.length) { console.error(`${ep}: script.json has no lines`); process.exit(2); }
+
+const FIXF = `${dir}/autostage.json`, FIX = fs.existsSync(FIXF) ? JSON.parse(fs.readFileSync(FIXF)) : { alt: {}, rounds: 0 };
+let fixed = [];
+if (args.includes('--fix')) {
+  const lint = fs.existsSync(`${dir}/lint.json`) ? JSON.parse(fs.readFileSync(`${dir}/lint.json`)) : [];
+  const tl = fs.existsSync(`${dir}/timeline.json`) ? JSON.parse(fs.readFileSync(`${dir}/timeline.json`)) : { beats: [] }, beatAt = t => tl.beats.find(b => t >= b.start && t < b.end)?.id;
+  const scene = fs.existsSync(`${dir}/scene.json`) ? JSON.parse(fs.readFileSync(`${dir}/scene.json`)).flags ?? [] : [];      // check-scene: a body as a foreground wall, no readable face while someone talks
+  const bad = [...new Set([...lint.filter(x => x.frames.length >= 3 && x.beat).map(x => x.beat), ...scene.filter(x => x.level === 'FAIL' && /WALL|NO FACE/.test(x.kind)).map(x => beatAt(x.t))].filter(Boolean))];
+  for (const b of bad) { FIX.alt[b] = (FIX.alt[b] ?? -1) + 1; fixed.push(`${b} -> framing ${FIX.alt[b]}`); }
+  FIX.rounds++; fs.writeFileSync(FIXF, JSON.stringify(FIX, null, 1));
+  if (!bad.length) { console.log('autostage --fix: nothing fails on most of a shot'); process.exit(0); }
+}
+
+// ---- the cast this engine has rigs for (sizes and skins as in every sister episode)
+const CAST = {
+  bean:   { scale: 1.0,  skin: '#F7C59A', bend: true },
+  dottie: { scale: 1.12, skin: '#F2B890', bend: true },
+  mom:    { scale: 1.65, skin: '#EDB48C', bend: true },
+};
+const OFFSCREEN = new Set(['narrator']);
+const speakers = [...new Set(lines.map(l => l.speaker))].filter(s => !OFFSCREEN.has(s));
+const unknown = speakers.filter(s => !CAST[s]); if (unknown.length) { console.error(`${ep}: no rig for ${unknown.join(', ')} (autostage knows ${Object.keys(CAST).join(', ')}); stage this episode by hand`); process.exit(2); }
+const cast = [...new Set([...speakers, ...Object.keys(stage.marks ?? {})])].filter(n => CAST[n]);
+
+// ---- marks: the open floor in front of the couch, kids close together (9:16 at a group lens is only ~1 m wide), grown-ups to the side
+const DEFAULT_MARKS = { dottie: [-0.32, -0.98], bean: [0.4, -0.95], mom: [-1.05, -1.3] };
+const DOOR = [-2.05, 1.05];
+const marks = Object.fromEntries(cast.map((n, i) => [n, stage.marks?.[n] ?? DEFAULT_MARKS[n] ?? [0.9 * (i % 2 ? 1 : -1), -0.6]]));
+
+// ---- facing: toward the partner but opened up to the viewer (stage "cheat"), or every two-shot is two profiles
+const DEG = 180 / Math.PI, CHEAT = stage.cheat ?? 0.45;
+const cheat = (n, other) => { if (!other || !marks[other]) return 0; const a = marks[n], b = marks[other], f = Math.atan2(b[0] - a[0], b[1] - a[1]) * DEG; return Math.round(f * (1 - CHEAT)); };
+
+// ---- who answers whom
+const id = l => l.id.toLowerCase();
+const others = (who, i) => { for (const d of [-1, 1, -2, 2, -3, 3]) { const s = lines[i + d]?.speaker; if (s && s !== who && cast.includes(s)) return s; } return cast.find(n => n !== who) ?? null; };
+const addressee = lines.map((l, i) => hints[l.id]?.look ?? others(l.speaker, i));
+const firstLine = Object.fromEntries(cast.map(n => [n, lines.findIndex(l => l.speaker === n)]));
+const enters = Object.fromEntries(cast.map(n => [n, stage.enter && n in stage.enter ? (stage.enter[n] ? lines.findIndex(l => l.id === stage.enter[n]) : -1) : (firstLine[n] > 2 && n === 'mom' ? firstLine[n] : -1)]));
+
+// ---- mood and gesture from the tts tags
+const tags = l => [...(l.tts ?? '').matchAll(/\[([^\]]+)\]/g)].map(m => m[1].toLowerCase()).join(' ');
+const RULES = [   // first match wins: [tag words, mood, gesture]
+  [/scream|shout|yell|furious|angry/, 'furious', 'stomp'],
+  [/shock|gasp|horrif|stunned/, 'shock', 'gasp'],
+  [/sob|cry|wail/, 'crying', null],
+  [/giggl|laugh/, 'joy', 'laugh'],
+  [/smug|singsong|sing-song|proud|innocent/, 'smug', null],
+  [/defensive|protest/, 'cross', 'shrug'],
+  [/nervous|scared|trembl|panic/, 'scared', null],
+  [/sigh|tired|fed up|exasperat/, 'bored', 'sigh'],
+  [/whisper|sneaky|secret/, 'suspicious', null],
+  [/suspicious|squint/, 'suspicious', null],
+  [/dry|flat|deadpan|calm/, 'bored', null],
+  [/happy|excited|cheer/, 'happy', null],
+];
+const caps = l => (l.caption ?? '').split(/\s+/).filter(w => /[A-Z]{2,}/.test(w.replace(/[^A-Za-z]/g, '')));
+const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+const stressWord = l => { const c = caps(l).map(norm).find(w => w && !/-/.test(w)); return c ?? null; };
+const feel = l => { const t = tags(l), h = hints[l.id] ?? {}; const r = RULES.find(([re]) => re.test(t)); return { mood: h.mood ?? r?.[1] ?? ((l.caption ?? '').includes('?') ? 'suspicious' : 'happy'), do: h.do !== undefined ? h.do : r?.[2] ?? null, tagText: t }; };
+const POSE_NAMES = { point: 'POSES.point', hips: 'POSES.hips', shrug: 'POSES.shrug', think: 'POSES.think', wave: 'POSES.wave', relaxed: '{}' };
+const poseFor = (l, f) => { const h = hints[l.id]?.pose; if (h) return POSE_NAMES[h] ?? JSON.stringify(h);
+  if (/\byou\b.*\b(did|ate|took|broke|stole)\b|\bdid it\b|\bthat was (him|her|you)\b/i.test(l.caption ?? '') || /\bYOU\b/.test(l.caption ?? '')) return 'POSES.point';
+  if (f.mood === 'furious' && l.speaker === 'mom') return 'POSES.hips'; if (f.mood === 'cross') return 'POSES.shrug'; if (f.mood === 'suspicious' && /\?/.test(l.caption ?? '')) return 'POSES.think'; return '{}'; };
+
+// ---- beats
+const music = Object.keys(script.music?.cues ?? {})[0];
+const followText = (script.ending ?? 'follow-text') === 'follow-text';
+const beats = lines.map((l, i) => {
+  const q = /\?\s*$/.test(l.caption ?? ''), last = i === lines.length - 1, p = [i ? 0.05 : 0.0, last ? 0.45 : q ? 0.3 : 0.15];
+  const o = { line: l.id, pad: p }; if (!i && music) o.music = music; if (last && followText) o.cards = [{ style: 'end', text: 'Follow for more!', at: -1.5 }];
+  return `  B('${id(l)}', ${js(o)}),`;
+});
+
+// ---- tracks
+const T = (who, i) => `b:${id(lines[i])}`;
+const tracks = {};
+for (const n of cast) {
+  const keys = [], m = marks[n], e = enters[n];
+  const faceOf = i => addressee[i] && addressee[i] !== n ? String(cheat(n, addressee[i])) : '0';
+  if (e > 0) { keys.push(`{ t: 0, at: ${js(DOOR)}, face: 100, hide: true }`, `{ t: 'b:${id(lines[e])}-2.6', hide: false }`, `{ t: 'b:${id(lines[e])}', at: ${js(m)}, face: ${faceOf(e)}, look: ${addressee[e] && addressee[e] !== n ? `'${addressee[e]}'` : 'null'}, expr: { mood: '${feel(lines[e]).mood}' } }`); }
+  else keys.push(`{ t: 0, at: ${js(m)}, face: ${firstSpeakerFace(n)}, look: ${firstLook(n)}, expr: { mood: '${n === lines[0].speaker ? feel(lines[0]).mood : 'happy'}' } }`);
+  let where = m;
+  lines.forEach((l, i) => {
+    if (i < Math.max(e, 0) || (e > 0 && i === e && l.speaker === n && !hints[l.id]?.to)) { if (i === e && l.speaker === n) keys.push(speakKey(n, l, i, true)); return; }
+    const h = hints[l.id] ?? {};
+    if (l.speaker === n) keys.push(speakKey(n, l, i, false));
+    else if (cast.includes(l.speaker)) keys.push(`{ t: '${T(n, i)}+0.15', look: '${l.speaker}' }`);     // listening (acting.js adds the reactions)
+    if (h.to && (h.who ?? l.speaker) === n) { where = h.to; keys.push(`{ t: 'e:${id(l)}', at: ${js(h.to)}, leave: '${T(n, i)}+0.1' }`); }
+  });
+  tracks[n] = keys;
+}
+function firstLook(n) { const s = lines[0].speaker, a = n === s ? addressee[0] : s; return firstSpeakerFace(n) === '0' || !a ? 'null' : `'${a}'`; }
+function firstSpeakerFace(n) { const s = lines[0].speaker; if (n === s) { const a = addressee[0]; return /viewer|to us|camera/.test(tags(lines[0])) || !a || enters[a] > 0 ? '0' : String(cheat(n, a)); } return cast.includes(s) && enters[n] <= 0 ? String(cheat(n, s)) : '0'; }
+function speakKey(n, l, i, entering) {
+  const f = feel(l), pose = poseFor(l, f), a = addressee[i], toViewer = /viewer|to us|camera/.test(f.tagText), look = toViewer || !a ? 'null' : `'${a}'`;
+  const stress = stressWord(l), dos = f.do ? `, do: { name: '${f.do}', at: '${stress ? `w:${id(l)}:${stress}` : `b:${id(l)}+0.1`}' }` : '';
+  return `{ t: '${T(n, i)}${entering ? '+0.05' : ''}', face: ${toViewer ? 0 : cheat(n, a)}, turn: 0.3, look: ${look}, pose: ${pose}, blend: 0.3, expr: { mood: '${f.mood}' }${dos} }`;
+}
+
+// ---- camera
+const shots = []; let sizeFlip = 0, lastSubject = null;
+lines.forEach((l, i) => {
+  const h = hints[l.id] ?? {}, f = feel(l), who = cast.includes(l.speaker) ? l.speaker : null, a = addressee[i], t = i ? `'b:${id(l)}'` : '0', stress = stressWord(l);
+  if (!who) return;
+  let fr;
+  const k = FIX.alt[id(l)];
+  if (k != null) { const ALT = [`on('${who}', 'mcu')`, `on('${who}', 'cu', { side: 25 })`, `on('${who}', 'mcu', { side: -30 })`, `on('${who}', 'ms')`, ...(a && cast.includes(a) ? [`ots('${a}', '${who}')`] : []), `on('${who}', 'ws')`];
+    shots.push(`  shot(${t}, ${ALT[Math.min(k, ALT.length - 1)]}),   // re-picked by --fix (round ${k + 1})`); lastSubject = who; return; }
+  if (h.shot === 'both' || h.shot === 'wide') fr = `both(${js([who, a].filter(Boolean))})`;
+  else if (h.shot === 'ots' && a) fr = `ots('${a}', '${who}')`;
+  else if (h.shot) fr = `on('${who}', '${h.shot}')`;
+  else if (i === enters[who]) fr = `on('${who}', 'ms')`;
+  else if (i && i % 4 === 3 && a && enters[a] < i) fr = sizeFlip++ % 2 ? `ots('${a}', '${who}')` : `both(${js([who, a])})`;
+  else if (who === lastSubject && i) return;                                         // same speaker again: keep the shot (the grammar cuts in if it runs long)
+  else fr = `on('${who}', '${i === 0 || f.mood === 'furious' || f.mood === 'shock' ? 'cu' : sizeFlip++ % 2 ? 'mcu' : 'cu'}')`;
+  const opt = f.mood === 'furious' && stress ? `, { punch: 'w:${id(l)}:${stress}' }` : '';
+  shots.push(`  shot(${t}, ${fr}${opt}),`); lastSubject = who;
+});
+
+// ---- effects: at least three
+const fx = [];
+lines.forEach((l, i) => { const h = hints[l.id] ?? {}, f = feel(l), stress = stressWord(l), at = stress ? `w:${id(l)}:${stress}` : `b:${id(l)}+0.2`, a = addressee[i];
+  if (!cast.includes(l.speaker)) return;
+  if (h.fx) { const [k, text] = String(h.fx).split(':'); fx.push({ at, do: k, on: l.speaker, ...(text ? { text } : {}) }); return; }
+  if (f.mood === 'furious') fx.push({ at, do: 'speed', on: l.speaker });
+  else if (f.mood === 'shock') fx.push({ at, do: 'pop', text: '!', on: l.speaker });
+  else if (/\?\s*$/.test(l.caption ?? '') && a && cast.includes(a)) fx.push({ at: `e:${id(l)}-0.1`, do: 'pop', text: '?', on: a });
+});
+const spaced = []; for (const e of fx) if (!spaced.length || spaced.at(-1).at.split(':')[1] !== e.at.split(':')[1]) spaced.push(e);
+while (spaced.length < 3) { const l = lines[Math.min(lines.length - 1, Math.round((spaced.length + 1) * lines.length / 4))], who = cast.includes(l.speaker) ? l.speaker : cast[0]; spaced.push({ at: `b:${id(l)}+0.25`, do: spaced.length % 2 ? 'sweat' : 'pop', ...(spaced.length % 2 ? {} : { text: '!' }), on: who }); }
+const big = lines.findIndex(l => feel(l).mood === 'furious'); if (big >= 0 && spaced.length < 6) spaced.push({ at: `b:${id(lines[big])}+0.05`, do: 'impact', on: addressee[big] && cast.includes(addressee[big]) ? addressee[big] : lines[big].speaker });
+
+// ---- write
+function js(v) { return JSON.stringify(v).replace(/"([a-zA-Z_][a-zA-Z0-9_]*)":/g, '$1: ').replace(/,/g, ', ').replace(/"/g, "'"); }
+const out = `// ${ep} — "${script.title ?? ep}"  (AUTOSTAGED by tools/autostage.mjs on ${new Date().toISOString().slice(0, 10)}: a first draft to judge and then edit by hand)
+// Regenerate: node tools/autostage.mjs ${ep} --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
+// Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it.
+import { POSES } from '../../web/src/engine/tracks.js';
+import { edit, shot, on, both, ots } from '../../web/src/engine/grammar.js';
+
+export const characters = ${js(Object.fromEntries(cast.map(n => [n, CAST[n]])))};
+
+const B = (id, o) => ({ id, ...o });
+export const beats = [
+${beats.join('\n')}
+];
+
+export const fx = [
+${spaced.map(e => '  ' + js(e) + ',').join('\n')}
+];
+
+// the room's coffee table, cake, blanket lump and toy blocks stand where the cast stands: off unless script.json stage.keep names them
+const CLUTTER = ${js(['TableTop', 'TableLeg0', 'TableLeg1', 'TableLeg2', 'TableLeg3', 'Cake', 'BlanketLump', 'ToyBlock0', 'ToyBlock1', 'ToyBlock2', 'ToyBlockTop'].filter(n => !(stage.keep ?? []).includes(n)))};
+export function base(s) { for (const n of CLUTTER) { const o = s.obj(n); if (o) o.visible = false; } }
+
+export const scene = {
+  tracks: {
+${Object.entries(tracks).map(([n, k]) => `    ${n}: [\n${k.map(x => '      ' + x + ',').join('\n')}\n    ],`).join('\n')}
+  },
+  camera: edit('room', [
+${shots.join('\n')}
+  ], { react: ${js(cast)} }),
+};
+`;
+if (print) { process.stdout.write(out); process.exit(0); }
+const file = `${dir}/shots.js`;
+if (fs.existsSync(file) && !force && !/AUTOSTAGED/.test(fs.readFileSync(file, 'utf8').split('\n')[0])) { console.error(`${file} was written by hand: not overwritten (--force writes it anyway and keeps the old one as shots.prev.js)`); process.exit(3); }
+if (fs.existsSync(file) && force) fs.copyFileSync(file, `${dir}/shots.prev.js`);
+fs.writeFileSync(file, out);
+console.log(`${fixed.length ? 'fixed ' + fixed.join(', ') + '; ' : ''}wrote ${file}: ${cast.length} characters, ${lines.length} beats, ${shots.length} shots, ${spaced.length} effects${Object.values(enters).some(e => e > 0) ? ', entrance: ' + cast.filter(n => enters[n] > 0).map(n => `${n} on ${lines[enters[n]].id}`).join(', ') : ''}`);

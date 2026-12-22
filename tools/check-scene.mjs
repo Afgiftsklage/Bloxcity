@@ -3,6 +3,7 @@
 //   SPEAKER   the character who says the line is on the set but not once in the picture during the whole line (an off-screen voice is hard to follow with the sound off)
 //   CAPTION   a caption word lies over a visible face
 //   FIRST     frame 1: is a face visible and big enough to read on a phone?
+//   WALL      0.5 s or more where a body standing close to the lens (not the shot's subject) fills a quarter of the picture or more (a leg or a back as a foreground wall; found on the first autostaged draft)
 //   HEAD OUT  the top of a head pops out of the picture for a few frames and comes back inside the same shot (a hop, a big reaction or a wind-up in a tight framing); every frame is looked at
 //   node tools/check-scene.mjs dec18 [--step 6] [--tops]      -> episodes/<ep>/scene.json, exit code 1 on a FAIL (WARN = look at it); --tops also saves every frame's head tops
 import fs from 'node:fs'; import { launchChromium, startVite } from './lib/browser.mjs';
@@ -27,12 +28,17 @@ await page.evaluate(() => {
         open = 1 - hit / tot; }
       out[n] = { on: +on.toFixed(2), face: +face.toFixed(2), open: +open.toFixed(2), x: +x.toFixed(3), y: +y.toFixed(3), rx: +(rx / 2).toFixed(3), ry: +(fy / 2).toFixed(3) }; }
     return out; };
+  window.wall = f => {                                    // share of a 6x10 grid of rays whose first hit is a character other than the subject, closer than 1 m to the lens
+    const sub = new Set([].concat(BT.pose(f).cam?.seg?.subject ?? []).filter(n => typeof n === 'string')); S.scene.updateMatrixWorld(true); if (!sub.size) return null;
+    const meshes = []; for (const [n, c] of Object.entries(S.chars)) if (c.group.visible) c.group.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { o.userData._who = n; meshes.push(o); } });
+    let n = 0, hit = 0, who = {}; for (let i = 0; i < 6; i++) for (let j = 0; j < 10; j++) { n++; ray.setFromCamera(new T.Vector2(-1 + (i + 0.5) / 3, -1 + (j + 0.5) / 5), S.camera); ray.near = 0.01; ray.far = 1.0; const h = ray.intersectObjects(meshes, false)[0]; if (h && !sub.has(h.object.userData._who)) { hit++; who[h.object.userData._who] = 1; } }
+    return { share: +(hit / n).toFixed(2), who: Object.keys(who) }; };
   const segs = new Map(); window.tops = f => {                                      // light version for every frame: where is the top of each head? [x, y of the top, y of the middle], 0..1 from the top left
     const info = BT.pose(f), sg = info.cam?.seg; if (sg && !segs.has(sg)) segs.set(sg, segs.size); S.scene.updateMatrixWorld(true); const cam = S.camera, out = { _cut: sg ? 's' + segs.get(sg) : 'h' + info.shot?.i };      // _cut names the piece of film between two cuts
     for (const [n, c] of Object.entries(S.chars)) { if (!c.group.visible || !c.head) continue; const h = c.headPos(V()), up = V().setFromMatrixColumn(c.head.matrixWorld, 1).normalize(), t = h.clone().addScaledVector(up, (c.headH ?? 0.25) * c.scale / 2).project(cam), q = h.project(cam); if (q.z > 1 || t.z > 1) continue; out[n] = [+((q.x + 1) / 2).toFixed(4), +((1 - t.y) / 2).toFixed(4), +((1 - q.y) / 2).toFixed(4)]; }
     return out; };
 });
-const F = {}, PROP = {}; for (const f of [...want].sort((a, z) => a - z)) [F[f], PROP[f]] = await page.evaluate(f2 => [facts(f2), window.lastProp], f);
+const F = {}, PROP = {}, WALL = {}; for (const f of [...want].sort((a, z) => a - z)) [F[f], PROP[f], WALL[f]] = await page.evaluate(f2 => [facts(f2), window.lastProp, wall(f2)], f);
 const TOPS = await page.evaluate(n => { const o = []; for (let f = 0; f < n; f++) o.push(tops(f)); return o; }, tl.frames);
 await b.close(); await server.close();
 const readable = (q, o = 0.4) => q && q.on >= 0.5 && q.face > 0.15 && q.open >= o, faces = (f, o) => Object.entries(F[f] ?? {}).filter(([, q]) => readable(q, o)).map(([n]) => n), flags = [], add = (level, kind, f, text) => flags.push({ level, kind, f, t: +(f / fps).toFixed(2), text });
@@ -57,6 +63,9 @@ for (const w of words) { const n = [...w.text].length, size = n > 9 ? 136 * 9.5 
     let e = f, worst = q[1]; while (e + 1 < TOPS.length && inside(TOPS[e + 1][n]) && TOPS[e + 1][n][1] < 0.002) worst = Math.min(worst, TOPS[++e][n][1]);
     const back = TOPS[e + 1]?.[n]; if (worst < -0.004 && e - f + 1 <= 8 && inside(back) && shotOf(f - 1) === shotOf(e + 1)) add('WARN', 'HEAD OUT', f, `the top of ${n}'s head leaves the picture for ${e - f + 1} frame${e > f ? 's' : ''} (by ${(-worst * 100).toFixed(1)} % of the height) and comes back: lower the pose's lift or its reaction, or frame a little looser`);
     f = e; } }
+{ const list = Object.keys(WALL).map(Number).sort((a, z) => a - z); let s0 = null;
+  const close = e => { if (s0 != null && e - s0 >= 0.5 * fps) add('FAIL', 'WALL', s0, `${(s0 / fps).toFixed(1)}-${(e / fps).toFixed(1)} s: ${WALL[s0].who.join(', ')} close to the lens covers ${Math.round(WALL[s0].share * 100)} % of the picture: move the camera to the other side, frame tighter on the subject, or step that body out of the way`); s0 = null; };
+  for (const f of list) { const w = WALL[f]; if (w && w.share >= 0.25) { if (s0 == null) s0 = f; } else close(f); } close(list.at(-1)); }
 flags.sort((a, z) => a.f - z.f); fs.writeFileSync(`${dir}/scene.json`, JSON.stringify({ flags, frames: F, ...(args.includes('--tops') ? { tops: TOPS } : {}) }));
 const bad = flags.filter(x => x.level === 'FAIL').length; for (const x of flags) console.log(`${x.level} ${x.kind.padEnd(8)} ${String(x.t).padStart(6)} s  f${x.f}  ${x.text}`);
 console.log(`SCENE CHECK ${bad ? 'FAILED' : 'PASSED'} (${bad} fail, ${flags.length - bad} to look at)`); process.exit(bad ? 1 : 0);
