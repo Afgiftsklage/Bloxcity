@@ -1,0 +1,34 @@
+{
+ "ep": "squint_family",
+ "title": "Inspector Squint family: sheets, poses and a rig test (silent)",
+ "hook": null,
+ "fps": 30,
+ "beats": [
+  {
+   "id": "sheet",
+   "start": 0,
+   "end": 6,
+   "line": null,
+   "speaker": null,
+   "words": []
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "beat": "sheet",
+   "setup": 0,
+   "rep": 0,
+   "start": 0,
+   "end": 6
+  }
+ ],
+ "voices": [],
+ "cues": [],
+ "music": [],
+ "captions": [],
+ "cards": [],
+ "mouth": {},
+ "duration": 6,
+ "frames": 180
+}
