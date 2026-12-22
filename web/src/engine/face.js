@@ -168,7 +168,7 @@ export class Face {
     } else if (o > 0.04 || (s.speaking && h > 12)) {
       // talking: opening = voice, width and height = the sound (letters), corners and teeth = the emotion of the resting mouth
       const k = clamp(o / 0.14, 0, 1), big = clamp((h - 26) / 30, 0, 1), tw = (39 + 27 * o + 12 * big) * wide * s.vw, th = (4 + (50 + 22 * big) * o) * s.vh * s.talk;
-      if (h > 12) { const rest = teeth > 0.5 ? h * 0.75 : s.mw < 40 ? 13 : 9 + 13 * s.word; h = s.speaking ? rest + (th - rest) * k : h * (0.55 + 0.55 * o); w = s.speaking ? w * 0.72 + (tw - w * 0.72) * k : w * (0.9 + 0.15 * o); }   // a scream closes between words too
+      if (h > 12) { const rw = s.mw < 40 ? 0.9 : 0.76, rest = teeth > 0.5 ? h * 0.75 : s.mw < 40 ? 21 : 13 + 11 * s.word; h = s.speaking ? rest + (th - rest) * k : h * (0.55 + 0.55 * o); w = s.speaking ? w * rw + (tw - w * rw) * k : w * (0.9 + 0.15 * o); }   // a scream closes between words too
       else { h = h + (th - h) * k; w = w + (tw - w) * k; }
       cv = clamp(cv, -26, 30) * (1 - 0.25 * k) * (1 - 0.6 * s.round * k); const ang = clamp((s.btL + s.btR) / 2 / 0.42, -1, 1.4); if (ang > 0.3 && cv > -14) cv -= 16 * ang * k;      // an angry shout has its corners down
       teeth = teeth > 0.5 ? teeth * (1 - 0.72 * k) : Math.max(teeth, ang > 0.3 ? 0.3 * k : 0); if (o > 0.12) grid *= 1 - k; sk *= 1 - 0.4 * k;
