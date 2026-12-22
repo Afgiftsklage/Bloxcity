@@ -10,6 +10,8 @@ async function town(s, THREE, L, mood) {
   const forced = new URLSearchParams(location.search).get('mood');       // ?mood=night on any episode page: look at the same shots in another mood
   s.key.intensity = 0; s.practical.intensity = 0; s.rim.intensity = 0;
   const { applyTown } = await import('./town-look.js'), look = applyTown(s, THREE, L.root, forced ?? mood, L.def ?? {}); await look.ready;
+  const pane = n => { let o = null; L.root.traverse(x => { if (x.name === n) o = x; }); return o; }, bad = pane('ShopWindowBroken'), good = pane('ShopWindowGlass');
+  if (bad && good) { bad.visible = !!L.def?.broken; good.visible = !bad.visible; for (const o of [bad, good]) if (s.rest.has(o)) s.rest.get(o).v = o.visible; }          // Pickle's window: the set holds both panes; broken: true on the location shows the cracked one
   L.bloom = look.bloom; L.far = 300; L.ownLight = true;                    // ownLight: the room's shadow-casting key and rim are switched off, not only dimmed (two shadow passes less)
 }
 
