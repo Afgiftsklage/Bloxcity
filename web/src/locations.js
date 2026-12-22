@@ -6,6 +6,13 @@
 // The presets match the library thumbnails (web/src/lib-views.js: bedNight, kitchenLights, yardNight, hallNight).
 const point = (s, THREE, c, i, p, d = 6) => { const l = new THREE.PointLight(c, i, d, 2); l.position.set(...p); s.scene.add(l); return l; };
 
+async function town(s, THREE, L, mood) {
+  const forced = new URLSearchParams(location.search).get('mood');       // ?mood=night on any episode page: look at the same shots in another mood
+  s.key.intensity = 0; s.practical.intensity = 0; s.rim.intensity = 0;
+  const { applyTown } = await import('./town-look.js'), look = applyTown(s, THREE, L.root, forced ?? mood, L.def ?? {}); await look.ready;
+  L.bloom = look.bloom; L.far = 300; L.ownLight = true;                    // ownLight: the room's shadow-casting key and rim are switched off, not only dimmed (two shadow passes less)
+}
+
 export const LOCATION_PRESETS = {
   // kids' bedroom at night: nightlight + warm spill from the door side; the room key is softer than in room.glb
   bedNight(s, THREE) {
@@ -27,25 +34,10 @@ export const LOCATION_PRESETS = {
     point(s, THREE, '#ffcf8a', 4, [0.75, 2.0, 0.9], 6); point(s, THREE, '#ffd9a0', 1.5, [0, 1.3, -0.9], 3);
     point(s, THREE, '#ffe3a6', 14, [-6.5, 3.3, 10.3], 11); point(s, THREE, '#ffe3a6', 14, [6.5, 3.3, 10.3], 11);
   },
-  // the town by day (Secret Puppy Ep 3, 2026-12-11): a night-rigged stage (bedroom main set) can still show the daylight town.
-  // Loads the day HDRI as background + environment, adds its own sun (shadow box follows s.sunFocus, set per frame in base()) and sky rim.
-  async townDay(s, THREE, L) {
-    const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js'), D = s.Qday;
-    const hdr = await new RGBELoader().loadAsync('/' + D.hdri.file), pm = new THREE.PMREMGenerator(s.renderer);
-    s.scene.environment = pm.fromEquirectangular(hdr).texture; pm.dispose();
-    hdr.mapping = THREE.EquirectangularReflectionMapping; s.scene.background = hdr; s.scene.backgroundIntensity = D.hdri.background;
-    s.scene.backgroundRotation.y = s.scene.environmentRotation.y = D.hdri.rotation; s.scene.environmentIntensity = D.hdri.intensity;
-    s.scene.fog = new THREE.Fog('#cfe6f7', 70, 240); s.renderer.toneMappingExposure = D.exposure;
-    s.key.intensity = 0; s.practical.intensity = 0; s.rim.intensity = 0; s.hemi.intensity = D.hemi.intensity; s.hemi.color.set(D.hemi.sky); s.hemi.groundColor.set(D.hemi.ground);
-    const sun = s.townSun = new THREE.DirectionalLight(D.sun.color, D.sun.intensity); sun.castShadow = true; sun.shadow.mapSize.set(D.sun.mapSize, D.sun.mapSize);
-    sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012; const h = 7; Object.assign(sun.shadow.camera, { left: -h, right: h, top: h, bottom: -h, near: 0.5, far: 60 });
-    const rim = s.townRim = new THREE.DirectionalLight(D.rim.color, D.rim.intensity); s.scene.add(sun, sun.target, rim, rim.target);
-    s.aimTownSun = (f) => { sun.target.position.set(...f); sun.position.set(f[0] + D.sun.offset[0], f[1] + D.sun.offset[1], f[2] + D.sun.offset[2]);
-      rim.target.position.set(...f); rim.position.set(f[0] + D.rim.offset[0], f[1] + D.rim.offset[1], f[2] + D.rim.offset[2]); };
-    s.aimTownSun([0, 0, 0]);
-    L.root.traverse(o => { if (o.isMesh && o.material?.name === 'town_glass') { const m = o.material; m.transparent = true; m.opacity = 0.22; m.depthWrite = false; } });
-    L.bloom = D.bloom;
-  },
+  // the town (town-look.js): sky, light, haze, surface detail, props and background people.  One line in an episode picks the mood:
+  //   town: { model: 'lib/set_town.glb', light: 'townDay' | 'townDusk' | 'townNight' | 'townStorm', noCast, bounds, crowd: false, clear: [[x, z, r]], ... }
+  // s.aimTownSun([x, y, z]) moves the sun's shadow box to the place of the action (base() of the episode calls it).
+  townDay: (s, THREE, L) => town(s, THREE, L, 'day'), townDusk: (s, THREE, L) => town(s, THREE, L, 'dusk'), townNight: (s, THREE, L) => town(s, THREE, L, 'night'), townStorm: (s, THREE, L) => town(s, THREE, L, 'storm'),
   // family bathroom in the evening (Secret Puppy Ep 4, 2026-12-16): warm ceiling lamp, a cool bounce off the tiles by the tub, door spill
   bathNight(s, THREE) {
     s.key.intensity = 8; s.practical.intensity = 0; s.rim.intensity = 0.5;
@@ -71,7 +63,7 @@ export async function initLocations(stage, episode, THREE, Q) {
     S.hemi.intensity = e.hemi[0]; S.hemi.color.copy(e.hemi[1]); S.hemi.groundColor.copy(e.hemi[2]);
     if (S.practical) S.practical.intensity = e.prac; if (S.ceiling) S.ceiling.intensity = e.ceil; if (S.doorSpill) S.doorSpill.intensity = e.door;
   };
-  S.locs = {};
+  S.locs = {}; S.charDefs = episode.characters; const far0 = S.camera.far, roomLights = [S.key, S.rim, S.practical, S.ceiling, S.doorSpill].filter(Boolean);
   for (const [name, L] of Object.entries(episode.locations)) {
     let root;
     if (L.main) root = S.room;
@@ -86,7 +78,7 @@ export async function initLocations(stage, episode, THREE, Q) {
       });
     }
     const objs = new Map(); root.traverse(o => { if (o.name && !objs.has(o.name)) objs.set(o.name, o); });
-    const before = new Set(sc.children), base = env(), loc = { name, root, obj: n => objs.get(n), bounds: L.bounds ?? null };
+    const before = new Set(sc.children), base = env(), loc = { name, root, obj: n => objs.get(n), bounds: L.bounds ?? null, def: L };
     S.Qday = Q.day; await LOCATION_PRESETS[L.light]?.(S, THREE, loc);
     if (loc.bloom) { S.bloom.strength = loc.bloom.strength; S.bloom.radius = loc.bloom.radius; S.bloom.threshold = loc.bloom.threshold; }
     loc.lights = sc.children.filter(o => !before.has(o) && o.isLight); loc.lightI = loc.lights.map(l => l.intensity);
@@ -96,7 +88,9 @@ export async function initLocations(stage, episode, THREE, Q) {
   S.setLocation = name => {
     const cur = S.locs[name]; if (!cur) throw new Error('unknown location ' + name);
     for (const l of Object.values(S.locs)) { const on = l === cur; l.root.visible = on; l.lights.forEach((x, i) => { x.visible = on; x.intensity = l.lightI[i]; }); }
-    put(cur.env); S.loc = cur; S.locName = name;
+    put(cur.env); for (const l of roomLights) l.visible = !cur.ownLight;
+    const far = cur.far ?? far0; if (S.camera.far !== far) { S.camera.far = far; S.camera.updateProjectionMatrix(); }
+    S.loc = cur; S.locName = name;
   };
   S.setLocation(episode.defaultLoc ?? Object.keys(S.locs)[0]);
 }

@@ -190,8 +190,8 @@ export class Stage {
   }
   render(focusDist, focus) {
     if (this.day && focus) {                       // the sun's shadow frustum follows the action
-      this.key.target.position.copy(focus); this.key.position.copy(focus).add(new THREE.Vector3(...Q.day.sun.offset));
-      this.rim.target.position.copy(focus); this.rim.position.copy(focus).add(new THREE.Vector3(...Q.day.rim.offset));
+      this.key.target.position.copy(focus); this.key.position.copy(focus).add(new THREE.Vector3(...(this.sunOffset ?? Q.day.sun.offset)));
+      this.rim.target.position.copy(focus); this.rim.position.copy(focus).add(new THREE.Vector3(...(this.rimOffset ?? Q.day.rim.offset)));
     }
     this.gtao.enabled = this.fx.ao; this.bokeh.enabled = this.fx.dof; this.bloom.enabled = this.fx.bloom;
     const u = this.bokeh.uniforms; u.focus.value = focusDist; u.aperture.value = Q.dof.aperture; u.maxblur.value = Q.dof.maxblur; u.aspect.value = this.camera.aspect;
