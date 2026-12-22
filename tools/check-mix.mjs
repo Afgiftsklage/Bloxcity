@@ -39,7 +39,7 @@ if (!EV) {
   if (first < 0 || first > 0.2) fail(`START first audible sound at ${first < 0 ? 'never' : first.toFixed(2) + ' s'} (want within 0.2 s: open on a voice or an action sound)`);
   if (sec < want - 10) fail(`START first second at ${sec.toFixed(1)} LUFS (want ${want - 10} or louder)`); else if (sec < want - 5) note(`quiet first second: ${sec.toFixed(1)} LUFS against ${want} for the whole video`);
   for (const c of tl.cues) if (!EV.events.some(x => !x.auto && Math.abs(x.t - c.t) < 0.002 && x.name === (c.sfx || c.name))) fail(`CUE "${c.name}" at ${c.t.toFixed(2)} s made no sound (unknown effect name)`);
-  for (const q of EV.walks ?? []) if (q.on && !q.riding && !EV.events.some(x => /^(step|paw|splash|slip|squish|slide|whoosh)$/.test(x.name) && x.t >= q.start - 0.1 && x.t <= q.end + 0.15)) fail(`STEPS ${q.name} walks on screen ${q.start}-${q.end} s without a sound`);
+  for (const q of EV.walks ?? []) if (q.on && !q.riding && !EV.events.some(x => (!x.auto || x.auto === q.name) && /^(step|paw|splash|slip|squish|slide|whoosh)$/.test(x.name) && x.t >= q.start - 0.1 && x.t <= q.end + 0.15)) fail(`STEPS ${q.name} walks on screen ${q.start}-${q.end} s without a sound`);
   for (const b of tl.beats) if (!b.line && b.end - b.start > 0.8 && !EV.events.some(x => x.t >= b.start - 0.05 && x.t < b.end)) note(`beat "${b.id}" (${b.start.toFixed(1)} s) has no line and no effect: does something happen there?`);
 }
 console.log(bad ? `MIX CHECK FAILED (${bad})` : 'MIX CHECK PASSED'); process.exit(bad ? 1 : 0);
