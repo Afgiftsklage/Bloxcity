@@ -1,5 +1,6 @@
 import { TOWN_CAST } from './town-cast.js';
 import * as life from './town-life.js';
+import { applyTown } from './town-look.js';
 // Camera setups for the library viewer (web/lib.html?view=<id>). One entry per asset thumbnail / smoke test.
 // Positions are stage metres; v1 Bean (scale 1) is 0.86 m tall.
 const night = (stage, THREE, extra = []) => {
@@ -25,24 +26,18 @@ const HALL_NOCAST = /^(Wall_|Ceiling|Skirting|HallWin_|Hall.*_Stub|FrontDoorIn_S
 const hallNight = (s, THREE) => { s.key.intensity = 0; s.practical.intensity = 0; s.rim.intensity = 0.6; night(s, THREE, [['#ffd59a', 3.5, [0.9, 0.9, 1.7], 5], ['#ffd9a0', 2.5, [1.6, 1.2, -0.3], 3], ['#9fb4ff', 1.6, [0, 1.6, -3.0], 4], ['#ffc089', 2, [0, 2.2, 2.5], 5]]); };
 
 // THE TOWN ("In This Town" universe): daylight preset + fog to the horizon; townDusk turns on windows, lamps and a low orange sun.
-export const TOWN_SET = { model: 'lib/set_town.glb', lighting: 'day', far: 260, noCast: /^(TownGround|TownFar|TownBunting|ShopWindow|ShopLight|FountainWater)/ };
+export const TOWN_SET = { model: 'lib/set_town.glb', lighting: 'day', far: 300, noCast: /^(TownGround|TownFar|TownBunting|ShopWindow|ShopLight|FountainWater)/ };
 export const TOWN_LAMPS = [[-40, 3.72, -3], [-30, 3.72, -3], [-14, 3.72, -3], [14, 3.72, -3], [30, 3.72, -3], [40, 3.72, -3], [-35, 3.72, 3], [-26, 3.72, 3], [-10, 3.72, 3], [0, 3.72, 3], [10, 3.72, 3], [26, 3.72, 3], [35, 3.72, 3],
   [-6.6, 3.72, -6.4], [6.6, 3.72, -6.4], [-6.6, 3.72, -18.6], [6.6, 3.72, -18.6]];
-export const townDay = (s, THREE, { wide = false, broken = false } = {}) => {
-  s.scene.fog = new THREE.Fog('#cfe6f7', 70, 240);
-  const g = n => s.obj(n); g('ShopWindowBroken').visible = broken; g('ShopWindowGlass').visible = !broken;
-  if (s.mats.town_glass) { s.mats.town_glass.transparent = true; s.mats.town_glass.opacity = 0.22; s.mats.town_glass.depthWrite = false; }
-  const h = wide ? 34 : 12; Object.assign(s.key.shadow.camera, { left: -h, right: h, top: h, bottom: -h, far: 90 }); s.key.shadow.camera.updateProjectionMatrix();
-  s.fx.dof = !wide;
+// moods: 'day' | 'dusk' | 'night' | 'storm' (town-look.js).  opts: wide (no depth of field), broken (Pickle's window), crowd / traffic / dress false, clear [[x, z, r]]
+export const townMood = (s, THREE, mood, { wide = false, broken = false, ...opt } = {}) => {
+  s.obj('ShopWindowBroken').visible = broken; s.obj('ShopWindowGlass').visible = !broken;
+  s.fx.dof = !wide; return applyTown(s, THREE, s.room, mood, { shadowHalf: wide ? 34 : 17, ...opt });
 };
-export const townDusk = (s, THREE, opt = {}) => {
-  townDay(s, THREE, opt); s.scene.fog.color.set('#e9a98a');
-  s.key.color.set('#ff9a5a'); s.key.intensity = 2.2; s.rim.color.set('#8fa0ff'); s.rim.intensity = 1.0; s.hemi.intensity = 0.35; s.hemi.color.set('#ffb38a'); s.hemi.groundColor.set('#5a5a8a');
-  s.scene.backgroundIntensity = 0.45; s.scene.environmentIntensity = 0.32; s.renderer.toneMappingExposure = 0.8;
-  const lit = (m, c, i) => { if (s.mats[m]) { s.mats[m].emissive.set(c); s.mats[m].emissiveIntensity = i; } };
-  lit('town_win', '#ffd27a', 1.6); lit('town_shopwin', '#ffe2a8', 1.8); lit('town_lamp', '#ffe9b0', 3.0); lit('town_shoplight', '#fff1cf', 3.0);
-  s.townLamps = TOWN_LAMPS.filter(p => Math.abs(p[0]) < 16).map(p => { const l = new THREE.PointLight(opt.lampColor ?? '#ffd9a0', 9, 11, 2); l.position.set(p[0], p[1] - 0.3, p[2]); s.scene.add(l); return l; });
-};
+export const townDay = (s, THREE, opt) => townMood(s, THREE, 'day', opt);
+export const townDusk = (s, THREE, opt) => townMood(s, THREE, 'dusk', opt);
+export const townNight = (s, THREE, opt) => townMood(s, THREE, 'night', opt);
+export const townStorm = (s, THREE, opt) => townMood(s, THREE, 'storm', opt);
 const CAST_IDS = ['pickle', 'baker', 'postie', 'officer', 'mayor', 'grandma', 'grandpa', 'builder', 'florist', 'teen', 'jogger', 'boss', 'dad', 'mum', 'fishmonger', 'artist', 'kid_cap', 'kid_pigtails', 'kid_backpack', 'kid_afro'];
 const pick = ids => Object.fromEntries(ids.map(i => [i, TOWN_CAST[i]]));
 const lineup = (s, ids, x0, z) => ids.forEach((id, i) => s[id].at(-1.7 + (i % 5) * 0.85 + (i > 4 ? 0.42 : 0), z + (i > 4 ? -1.0 : 0.6), 0).pose({ arms: [0, 6, 0], head: [0, (4.5 - i) * 4, 0] }).expr(i % 3 === 0 ? { mouth: 'smile', eyes: 'happy' } : {}));
@@ -59,7 +54,7 @@ const townSun = (s, focus) => { s.key.target.position.set(...focus); };
 export const VIEWS = {
   // THE TOWN
   town_main: { set: TOWN_SET, setup(s, T) { townDay(s, T); }, cam: { pos: [-2.5, 1.5, 3.6], look: [-9, 2.2, -6], fov: 55 } },
-  town_square: { set: TOWN_SET, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [1.6, 2.2, 3.8], look: [0, 4.2, -20], fov: 55 } },
+  town_square: { set: TOWN_SET, duration: 4, frame() {}, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [1.6, 2.2, 3.8], look: [0, 4.2, -20], fov: 55 } },
   town_cast_a: { set: TOWN_SET, chars: pick(CAST_IDS.slice(0, 10)), setup(s, T) { townDay(s, T); lineup(s, CAST_IDS.slice(0, 10), -3.4, -6.2); }, cam: { pos: [0, 1.5, 1.2], look: [0, 0.8, -6.2], fov: 46 } },
   town_cast_b: { set: TOWN_SET, chars: pick(CAST_IDS.slice(10)), setup(s, T) { townDay(s, T); lineup(s, CAST_IDS.slice(10), -3.4, -6.2); }, cam: { pos: [0, 1.5, 1.2], look: [0, 0.8, -6.2], fov: 46 } },
   town_crowd: { set: TOWN_SET, chars: pick(CAST_IDS), setup(s, T) { townDay(s, T, { broken: true }); crowd(s); }, cam: { pos: [-7.2, 1.35, 1.9], look: [-10.6, 1.25, -4.2], fov: 52, focus: [-9.6, 1.0, -3.2] } },
@@ -68,6 +63,9 @@ export const VIEWS = {
   town_street: { set: TOWN_SET, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [-16.5, 1.6, 0.8], look: [20, 2.6, -1.5], fov: 50 } },
   town_shop_broken: { set: TOWN_SET, setup(s, T) { townDay(s, T, { broken: true }); s.obj('ShopDoor_Pivot').rotation.y = -1.2; }, cam: { pos: [-10.6, 1.3, -1.6], look: [-11.6, 1.6, -5.2], fov: 50 } },
   town_dusk: { set: TOWN_SET, setup(s, T) { townDusk(s, T); }, cam: { pos: [-3.5, 1.5, 3.8], look: [-9, 2.4, -6], fov: 55 } },
+  town_night: { set: TOWN_SET, setup(s, T) { townNight(s, T); }, cam: { pos: [-3.5, 1.5, 3.8], look: [-9, 2.4, -6], fov: 55 } },
+  town_storm: { set: TOWN_SET, setup(s, T) { townStorm(s, T, { wide: true }); }, cam: { pos: [1.6, 2.2, 3.8], look: [0, 4.2, -20], fov: 55 } },
+  town_gather: { set: TOWN_SET, duration: 4, frame() {}, setup(s, T) { townNight(s, T, { wide: true, crowd: { gather: [0, -9], n: 60, r0: 2.6 } }); }, cam: { pos: [0, 3.4, 1.5], look: [0, 1.6, -12], fov: 58 } },
   town_roofs: { set: TOWN_SET, setup(s, T) { townDusk(s, T, { wide: true }); }, cam: { pos: [-6, 22, 26], look: [-4, 1, -6], fov: 50 } },
   town_vehicles: { set: TOWN_SET, chars: pick(['postie', 'kid_cap', 'jogger']), props: [{ file: 'lib/prop_town_vehicles.glb' }],
     setup(s, T) { townDay(s, T, { wide: true }); const put = (n, x, z, r) => { s.lib[n].position.set(x, 0, z); s.lib[n].rotation.y = r; };

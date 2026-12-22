@@ -21,7 +21,7 @@ if (episode.props) {                               // extra library GLBs (props/
 stage.THREE = THREE; if (!params.has('oldnoise')) fixedNoise(stage);
 if (!params.has('nofast')) fastPost(stage);          // same picture, fewer redundant passes (engine/fastpost.js)
 if (episode.locations) { const { initLocations } = await import('./locations.js'); await initLocations(stage, episode, THREE, Q); }   // several sets in one episode (locations.js)
-episode.setup?.(stage);
+episode.setup?.(stage); await stage.townLook?.ready;
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
 // One-scene episodes (Mads 2026-12-10): `export const scene = { tracks, camera }` in shots.js. Every character runs on its own track on the
@@ -104,17 +104,26 @@ function setFrameWide(f) {
   c.projectionMatrix.elements[9] = mid / k; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();   // off-axis: the same picture as a crop of the vertical frame, shifted up by `lift`
   return info;
 }
-function renderFrame(f) { const info = setFrame(f); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
+// town scenes (town-look.js): move the background life, and look at the whole shot first so nothing of it gets in the way of the action
+function townTick(f, info) {
+  if (!stage.townLook || (stage.locs && !stage.townLook.root.visible)) return info;
+  const shot = info.cam ? { i: 'cam' + info.cam.seg.i, start: info.shot.start, end: info.shot.end } : info.shot, a = Math.ceil(shot.start * fps - 0.49), b = Math.max(a, Math.floor(shot.end * fps - 0.51)); let moved = false;
+  const samples = cb => { moved = true; return [0, 0.25, 0.5, 0.75, 1].map(u => { const g = Math.min(timeline.frames - 1, Math.round(a + (b - a) * u)), k = setFrame(g), c = stage.camera; c.updateMatrixWorld();
+    const q = { t: (g + 0.5) / fps, cam: c.position.clone(), focus: k.focus.clone(), chars: Object.values(stage.chars).filter(ch => ch.group.visible).map(ch => { const h = ch.headPos(new V()), n = h.clone().project(c); return { x: h.x, y: h.y, z: h.z, inView: n.z < 1 && Math.abs(n.x) < 1 && Math.abs(n.y) < 1 && h.distanceTo(c.position) < 9 }; }) }; cb(q); return q; }); };
+  stage.townLook.tick({ t: (f + 0.5) / fps, shot, focus: info.focus, samples });
+  if (!moved) return info; const again = setFrame(f); stage.townLook.tick({ t: (f + 0.5) / fps, shot, focus: again.focus }); return again;
+}
+function renderFrame(f) { const info = townTick(f, setFrame(f)); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
 
 // automatic framing lint used by the contact sheet: camera inside the room / not inside objects, speaker's head in frame and not occluded
 function lint(f) {
-  const { shot, focus } = setFrame(f), cam = stage.camera, issues = [];
+  const { shot, focus } = townTick(f, setFrame(f)), cam = stage.camera, issues = [];
   const p = cam.position, B = stage.loc?.bounds ?? episode.set?.bounds ?? { x: [-2.33, 2.33], y: [0.08, 2.62], z: [-2.33, 2.33] };
   if (p.x < B.x[0] || p.x > B.x[1] || p.z < B.z[0] || p.z > B.z[1] || p.y < B.y[0] || p.y > B.y[1]) issues.push('camera outside the set');
   stage.scene.updateMatrixWorld(true);
   const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } });
-  const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep)/;
-  for (const o of solids) { box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
+  const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep|Town(Far|Houses|Street|Trees|LifeWire))/;
+  for (const o of solids) { if (o.isInstancedMesh) continue; box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
   const def = beatDefs[shot.beat] || {}, sc = CAM && !shot.legacy, spec = sc ? {} : def.shots[shot.setup];
   const names = sc ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
   for (const n of names) {
