@@ -3,7 +3,8 @@
 //   SPEAKER   the character who says the line is on the set but not once in the picture during the whole line (an off-screen voice is hard to follow with the sound off)
 //   CAPTION   a caption word lies over a visible face
 //   FIRST     frame 1: is a face visible and big enough to read on a phone?
-//   node tools/check-scene.mjs dec18 [--step 6]      -> episodes/<ep>/scene.json, exit code 1 on a FAIL (WARN = look at it)
+//   HEAD OUT  the top of a head pops out of the picture for a few frames and comes back inside the same shot (a hop, a big reaction or a wind-up in a tight framing); every frame is looked at
+//   node tools/check-scene.mjs dec18 [--step 6] [--tops]      -> episodes/<ep>/scene.json, exit code 1 on a FAIL (WARN = look at it); --tops also saves every frame's head tops
 import fs from 'node:fs'; import { launchChromium, startVite } from './lib/browser.mjs';
 const args = process.argv.slice(2), ep = args.find(a => !a.startsWith('--') && isNaN(+a)), step = +(args[args.indexOf('--step') + 1] || 0) || 6, dir = `episodes/${ep}`;
 const script = JSON.parse(fs.readFileSync(`${dir}/script.json`)), { server, port } = await startVite(5250), b = await launchChromium(), page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -26,8 +27,13 @@ await page.evaluate(() => {
         open = 1 - hit / tot; }
       out[n] = { on: +on.toFixed(2), face: +face.toFixed(2), open: +open.toFixed(2), x: +x.toFixed(3), y: +y.toFixed(3), rx: +(rx / 2).toFixed(3), ry: +(fy / 2).toFixed(3) }; }
     return out; };
+  const segs = new Map(); window.tops = f => {                                      // light version for every frame: where is the top of each head? [x, y of the top, y of the middle], 0..1 from the top left
+    const info = BT.pose(f), sg = info.cam?.seg; if (sg && !segs.has(sg)) segs.set(sg, segs.size); S.scene.updateMatrixWorld(true); const cam = S.camera, out = { _cut: sg ? 's' + segs.get(sg) : 'h' + info.shot?.i };      // _cut names the piece of film between two cuts
+    for (const [n, c] of Object.entries(S.chars)) { if (!c.group.visible || !c.head) continue; const h = c.headPos(V()), up = V().setFromMatrixColumn(c.head.matrixWorld, 1).normalize(), t = h.clone().addScaledVector(up, (c.headH ?? 0.25) * c.scale / 2).project(cam), q = h.project(cam); if (q.z > 1 || t.z > 1) continue; out[n] = [+((q.x + 1) / 2).toFixed(4), +((1 - t.y) / 2).toFixed(4), +((1 - q.y) / 2).toFixed(4)]; }
+    return out; };
 });
 const F = {}, PROP = {}; for (const f of [...want].sort((a, z) => a - z)) [F[f], PROP[f]] = await page.evaluate(f2 => [facts(f2), window.lastProp], f);
+const TOPS = await page.evaluate(n => { const o = []; for (let f = 0; f < n; f++) o.push(tops(f)); return o; }, tl.frames);
 await b.close(); await server.close();
 const readable = (q, o = 0.4) => q && q.on >= 0.5 && q.face > 0.15 && q.open >= o, faces = (f, o) => Object.entries(F[f] ?? {}).filter(([, q]) => readable(q, o)).map(([n]) => n), flags = [], add = (level, kind, f, text) => flags.push({ level, kind, f, t: +(f / fps).toFixed(2), text });
 const lines = (tl.voices ?? []).map(v => ({ ...v, a: Math.round(v.start * fps), z: Math.round((v.start + v.dur) * fps), who: script.lines.find(l => l.id === v.line)?.as ?? script.lines.find(l => l.id === v.line)?.speaker }));
@@ -44,6 +50,13 @@ for (const [i, l] of lines.entries()) { if (l.who === narrator) continue; const 
 for (const w of words) { const n = [...w.text].length, size = n > 9 ? 136 * 9.5 / n : 136, hw = n * size * 0.31 / 1080 + 0.02, hh = (size * 0.4 + 14) / 1920;
   for (const [who, q] of Object.entries(F[w.f])) { if (!readable(q)) continue; const ox = Math.min(0.5 + hw, q.x + q.rx) - Math.max(0.5 - hw, q.x - q.rx), chin = q.y + q.ry, k = (chin - (0.68 - hh)) / (2 * q.ry);      // k = share of the face, from the chin up, that the word reaches over
     if (ox > 0.05 && k > 0.12 && q.ry > 0.03 && q.y - q.ry < 0.68 + hh) add(k > 0.35 ? 'FAIL' : 'WARN', 'CAPTION', w.f, `"${w.text}" covers the lower ${Math.min(100, Math.round(k * 100))} % of ${who}'s face`); } }
-flags.sort((a, z) => a.f - z.f); fs.writeFileSync(`${dir}/scene.json`, JSON.stringify({ flags, frames: F }));
+// a head top that leaves the picture for a moment and comes back in the same shot reads as a glitch (found on the seat prank draft: a hop plus the acting's stretch and overshoot, two frames)
+{ const shotOf = f => TOPS[f]?._cut, inside = q => q && q[0] > 0 && q[0] < 1 && q[2] > 0 && q[2] < 1;
+  for (const n of new Set(TOPS.flatMap(o => Object.keys(o)).filter(k => k !== '_cut'))) for (let f = 1; f < TOPS.length; f++) {
+    const was = TOPS[f - 1][n], q = TOPS[f][n]; if (!(inside(was) && was[1] >= 0.002 && inside(q) && q[1] < 0.002)) continue;      // a run starts where the top reaches the edge
+    let e = f, worst = q[1]; while (e + 1 < TOPS.length && inside(TOPS[e + 1][n]) && TOPS[e + 1][n][1] < 0.002) worst = Math.min(worst, TOPS[++e][n][1]);
+    const back = TOPS[e + 1]?.[n]; if (worst < -0.004 && e - f + 1 <= 8 && inside(back) && shotOf(f - 1) === shotOf(e + 1)) add('WARN', 'HEAD OUT', f, `the top of ${n}'s head leaves the picture for ${e - f + 1} frame${e > f ? 's' : ''} (by ${(-worst * 100).toFixed(1)} % of the height) and comes back: lower the pose's lift or its reaction, or frame a little looser`);
+    f = e; } }
+flags.sort((a, z) => a.f - z.f); fs.writeFileSync(`${dir}/scene.json`, JSON.stringify({ flags, frames: F, ...(args.includes('--tops') ? { tops: TOPS } : {}) }));
 const bad = flags.filter(x => x.level === 'FAIL').length; for (const x of flags) console.log(`${x.level} ${x.kind.padEnd(8)} ${String(x.t).padStart(6)} s  f${x.f}  ${x.text}`);
 console.log(`SCENE CHECK ${bad ? 'FAILED' : 'PASSED'} (${bad} fail, ${flags.length - bad} to look at)`); process.exit(bad ? 1 : 0);
