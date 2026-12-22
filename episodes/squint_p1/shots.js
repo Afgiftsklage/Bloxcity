@@ -22,23 +22,23 @@ export const characters = { squint: SQUINT2, wren: FAMILY.wren3, mom: FAMILY.mom
 
 // ==================================================================== the lines
 export const beats = [
-  { id: 'crime', dur: 0.85, sfx: [{ at: 0.03, name: 'squish', gain: 0.5 }, { at: 0.24, name: 'squish', gain: 0.42 }, { at: 0.46, name: 'squish', gain: 0.38 }, { at: 0.7, name: 'squish', gain: 0.32 }], shots: [] },
+  { id: 'crime', dur: 0.85, music: 'sneak', sfx: [{ at: 0.03, name: 'squish', gain: 0.5 }, { at: 0.24, name: 'squish', gain: 0.42 }, { at: 0.46, name: 'squish', gain: 0.38 }, { at: 0.7, name: 'squish', gain: 0.32 }], shots: [] },
   { id: 'who', line: 'L01', pad: [0.05, 0.15], min: 2.1, shots: [] },
   { id: 'proof', line: 'L02', pad: [0.1, 0.15], min: 2.2, sfx: [{ at: 'w:proof:have', name: 'squish', gain: 0.3 }], shots: [] },
   { id: 'rule', line: 'L03', pad: [0.1, 0.25], min: 2.9, sfx: [{ at: 'w:rule:movie+0.05', name: 'squish', gain: 0.45 }, { at: 'w:rule:movie+0.38', name: 'squish', gain: 0.42 }, { at: 'w:rule:movie+0.72', name: 'squish', gain: 0.42 }], shots: [] },
   { id: 'swap', line: 'L04', pad: [0.25, 0.3], min: 2.8, sfx: [{ at: 'b:swap+0.1', name: 'squish', gain: 0.3 }, { at: 'w:swap:mop', name: 'whoosh', gain: 0.25 }, { at: 'w:swap:mop+0.14', name: 'thud', gain: 0.35 }], shots: [] },
   { id: 'prints', line: 'L05', pad: [0.15, 0.35], min: 1.7, sfx: [{ at: 'w:prints:footprints', name: 'glide', gain: 0.2 }, { at: 'w:prints:footprints+0.35', name: 'tick', gain: 0.4 }], shots: [] },
   { id: 'big', line: 'L06', pad: [0.1, 0.2], min: 2.0, sfx: [{ at: 'w:big:to+0.1', name: 'squish', gain: 0.45 }, { at: 'w:big:to+0.45', name: 'squish', gain: 0.45 }, { at: 'w:big:to+0.8', name: 'squish', gain: 0.45 }], shots: [] },
-  { id: 'helper', line: 'L07', pad: [0.35, 0.9], min: 3.8, sfx: [{ at: 'b:helper', name: 'squeak', gain: 0.25 }, { at: 'b:helper+0.36', name: 'sting', gain: 0.3 }, { at: 'w:helper:behind-0.05', name: 'whoosh', gain: 0.35 }, ...[0, 1, 2, 3, 4, 5, 6].map(i => ({ at: `w:helper:behind+${(0.1 + i * 0.3).toFixed(2)}`, name: 'squish', gain: 0.34 }))], shots: [] },
-  { id: 'hold', line: 'L08', pad: [0.1, 0.3], min: 2.1, sfx: [{ at: 'w:hold:hold+0.1', name: 'cloth', gain: 0.5 }, { at: 'w:hold:hold+0.4', name: 'whoosh', gain: 0.3 }], shots: [] },
+  { id: 'helper', line: 'L07', pad: [0.35, 0.9], min: 3.8, music: 'chase', sfx: [{ at: 'b:helper', name: 'squeak', gain: 0.25 }, { at: 'b:helper+0.36', name: 'sting', gain: 0.3 }, { at: 'w:helper:behind-0.05', name: 'whoosh', gain: 0.35 }, ...[0, 1, 2, 3, 4, 5, 6].map(i => ({ at: `w:helper:behind+${(0.1 + i * 0.3).toFixed(2)}`, name: 'squish', gain: 0.34 }))], shots: [] },
+  { id: 'hold', line: 'L08', pad: [0.1, 0.3], min: 2.1, music: 'stop', sfx: [{ at: 'w:hold:hold+0.1', name: 'cloth', gain: 0.5 }, { at: 'w:hold:hold+0.4', name: 'whoosh', gain: 0.3 }], shots: [] },
   { id: 'gone', line: 'L09', pad: [0.3, 0.4], min: 1.9, sfx: [{ at: 'b:gone+0.1', name: 'cricket', gain: 0.25 }], shots: [] },
   { id: 'back', line: 'L10', pad: [0.75, 0.5], min: 2.2, sfx: [{ at: 'w:back:hes-0.07', name: 'squish', gain: 0.9 }, { at: 'w:back:hes-0.07', name: 'thud', gain: 0.45 }, { at: 'w:back:hes+0.5', name: 'whoosh', gain: 0.3 }], shots: [] },
   { id: 'caught', line: 'L11', pad: [0.15, 0.2], min: 1.9, shots: [] },
   { id: 'where', line: 'L12', pad: [0.1, 0.5], min: 1.3, shots: [] },
   { id: 'down', line: 'L13', pad: [0.1, 1.0], min: 2.4, sfx: [{ at: 'w:down:down+0.3', name: 'drip', gain: 0.4 }], shots: [] },
-  { id: 'shoes', line: 'L14', pad: [0.15, 0.35], min: 1.9, shots: [] },
+  { id: 'shoes', line: 'L14', pad: [0.15, 0.35], min: 1.9, music: 'return', shots: [] },
   { id: 'verdict', line: 'L15', pad: [0.15, 0.45], min: 2.2, sfx: [{ at: 'w:verdict:shoes', name: 'squish', gain: 0.85 }, { at: 'w:verdict:shoes', name: 'thud', gain: 0.4 }, { at: 'w:verdict:mop+0.05', name: 'thud', gain: 0.35 }], shots: [] },
-  { id: 'film', dur: 1.15, sfx: [{ at: 0.1, name: 'chomp', gain: 0.35 }, { at: 'b:film+0.25', name: 'squish', gain: 0.45 }, { at: 'b:film+0.6', name: 'squish', gain: 0.45 }, { at: 'b:film+0.95', name: 'squish', gain: 0.45 }, { at: 0.8, name: 'chomp', gain: 0.3 }], shots: [] },
+  { id: 'film', dur: 1.15, music: 'finale', sfx: [{ at: 0.1, name: 'chomp', gain: 0.35 }, { at: 'b:film+0.25', name: 'squish', gain: 0.45 }, { at: 'b:film+0.6', name: 'squish', gain: 0.45 }, { at: 'b:film+0.95', name: 'squish', gain: 0.45 }, { at: 0.8, name: 'chomp', gain: 0.3 }], shots: [] },
   { id: 'again', line: 'L16', pad: [0.1, 0.62], sfx: [{ at: 'b:again+0.2', name: 'squeak', gain: 0.22 }], shots: [], cards: [{ style: 'end', text: 'Follow for more!', at: -1.2 }] },
 ];
 
@@ -108,7 +108,7 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['row', 'w:big:clue-0.1', F([-0.62, 0.52, 0.80], [0.06, 0.24, -0.20], 40, 'squint'), null, 'squint'],
   ['turn', 'b:helper', F([-0.92, 0.45, 0.72], [-0.20, 0.31, -0.14], 40, 'squint'), F([-0.84, 0.44, 0.62], [-0.20, 0.32, -0.14], 40, 'squint'), 'squint'],
   ['chase', 'w:helper:behind-0.05', F([-0.14, 2.50, 0.62], [-0.16, 0, -0.62], 60, [-0.14, 0.3, -0.6]), null, null],
-  ['low', 'w:helper:me+0.62', F([-0.02, 0.34, 1.10], [0.0, 0.30, -1.2], 44, [0, 0.3, -1.36]), null, null],
+  ['low', 'w:helper:me+1.02', F([-0.02, 0.34, 1.10], [0.0, 0.30, -1.2], 44, [0, 0.3, -1.36]), null, null],
   ['lift', 'b:hold', F([0.16, 0.92, 2.72], [0.10, 0.52, 0.0], 32, 'wren'), F([0.10, 1.00, 2.60], [0.04, 0.62, 0.0], 32, 'wren'), 'wren'],
   ['still', 'w:hold:still+0.15', F([-0.76, 1.06, 1.66], [0.02, 0.78, 0.12], 34, [-0.1, 0.9, 0.12]), F([-0.74, 1.06, 1.56], [0.02, 0.78, 0.12], 34, [-0.1, 0.9, 0.12]), 'wren'],
   ['gone', 'b:gone+0.2', F([-0.74, 0.96, 1.30], [-0.08, 0.86, 0.16], 34, [-0.12, 1.0, 0.18]), F([-0.72, 0.96, 1.22], [-0.08, 0.86, 0.16], 34, [-0.12, 1.0, 0.18]), 'squint'],

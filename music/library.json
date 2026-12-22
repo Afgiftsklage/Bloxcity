@@ -113,6 +113,26 @@
       },
       "end": 59.5,
       "used": "dec07"
+    },
+    "squint-tiptoe": {
+      "file": "squint-tiptoe.mp3",
+      "title": "Inspector Squint tiptoe (pizzicato, bassoon, upright bass; not Christmas)",
+      "generated": "2026-12-22",
+      "model": "eleven_music_v2_5",
+      "prompt": "Sneaky comedic cartoon detective underscore, instrumental only, no vocals, steady 116 bpm in a minor key, crisp and dry modern production. Starts immediately with light staccato pizzicato strings tiptoeing over a plucky upright bass, with a smug little bassoon melody and soft woodblock ticks, sparse and playful. After about 22 seconds it turns into a frantic, scurrying pizzicato and xylophone chase with busier bass. After about 38 seconds the tiptoe theme returns fuller and prouder with bassoon, clarinet and light brushes, and it ends with a clean, short pizzicato button.",
+      "duration": 60.0,
+      "bpm": 115.75,
+      "beat": 0.518,
+      "bar": 2.073,
+      "firstBeat": 0.47,
+      "sections": {
+        "tiptoe": 0,
+        "build": 33,
+        "chase": 39.85,
+        "return": 50.2
+      },
+      "end": 58.97,
+      "notes": "Made for squint_p1 (450 credits). Sections measured, not heard: sparse tiptoe to 33 s, busiest and brightest 40-48 s, tiptoe back from 50 s, button by 58.9 s."
     }
   }
 }
