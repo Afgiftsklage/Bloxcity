@@ -162,7 +162,7 @@ export function dressTown(s, root, U, M, { doors, shops, lamps, opts, patch }) {
   const hot = M.birds && M.fireflies < 0.5 && opts.balloons !== false && M.haze !== '#7d90a0' ? far('balloon', [[-30, 34, -85, 0, 1.2], [38, 44, -110, 1, 1.4], [95, 40, 10, 2, 1.3], [-20, 40, 95, 2, 1.3]]) : null;
 
   // ---- birds: a loose flock circling, two triangles each
-  let flock = null; if (M.birds) { const k = new Kit(), tri = (a, b, c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([...a, ...b, ...c]), 3)); g.computeVertexNormals(); k.add(g, '#2f3440'); }; tri([0, 0, 0.22], [0, 0, -0.2], [0.62, 0.0, -0.1]); tri([0, 0, 0.22], [-0.62, 0.0, -0.1], [0, 0, -0.2]);
+  let flock = null; if (M.birds) { const k = new Kit(), tri = (a, b, c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([...a, ...b, ...c]), 3)); g.computeVertexNormals(); k.add(g, '#6b7482'); }; tri([0, 0, 0.22], [0, 0, -0.2], [0.62, 0.0, -0.1]); tri([0, 0, 0.22], [-0.62, 0.0, -0.1], [0, 0, -0.2]);
     flock = instanced('birds', k.geo(), Array.from({ length: 14 }, () => ({ m: at(0, 30, 0), x: 0, z: 0, r: 0 })), { cast: false, always: true, material: two }); }
   // ---- fireflies (night, dusk): real little glowing beads, so every pass of the renderer draws them correctly
   let flies = null; const nFly = Math.round(70 * M.fireflies); if (nFly) { const k = new Kit(); k.ball(0.017, '#e9ff7a', [0, 0, 0], { det: 0, glow: 1.2 }); flies = instanced('fireflies', k.geo(), Array.from({ length: nFly }, () => ({ m: at(0, 1, 0), x: 0, z: 0, r: 0 })), { cast: false, always: true }); }

@@ -63,6 +63,9 @@ export const VIEWS = {
   town_street: { set: TOWN_SET, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [-16.5, 1.6, 0.8], look: [20, 2.6, -1.5], fov: 50 } },
   town_shop_broken: { set: TOWN_SET, setup(s, T) { townDay(s, T, { broken: true }); s.obj('ShopDoor_Pivot').rotation.y = -1.2; }, cam: { pos: [-10.6, 1.3, -1.6], look: [-11.6, 1.6, -5.2], fov: 50 } },
   town_dusk: { set: TOWN_SET, setup(s, T) { townDusk(s, T); }, cam: { pos: [-3.5, 1.5, 3.8], look: [-9, 2.4, -6], fov: 55 } },
+  town_night: { set: TOWN_SET, setup(s, T) { townNight(s, T); }, cam: { pos: [-3.5, 1.5, 3.8], look: [-9, 2.4, -6], fov: 55 } },
+  town_storm: { set: TOWN_SET, setup(s, T) { townStorm(s, T, { wide: true }); }, cam: { pos: [1.6, 2.2, 3.8], look: [0, 4.2, -20], fov: 55 } },
+  town_gather: { set: TOWN_SET, setup(s, T) { townNight(s, T, { wide: true, crowd: { gather: [0, -9], n: 60, r0: 2.6 } }); }, cam: { pos: [0, 3.4, 1.5], look: [0, 1.6, -12], fov: 58 } },
   town_roofs: { set: TOWN_SET, setup(s, T) { townDusk(s, T, { wide: true }); }, cam: { pos: [-6, 22, 26], look: [-4, 1, -6], fov: 50 } },
   town_vehicles: { set: TOWN_SET, chars: pick(['postie', 'kid_cap', 'jogger']), props: [{ file: 'lib/prop_town_vehicles.glb' }],
     setup(s, T) { townDay(s, T, { wide: true }); const put = (n, x, z, r) => { s.lib[n].position.set(x, 0, z); s.lib[n].rotation.y = r; };

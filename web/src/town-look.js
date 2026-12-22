@@ -150,7 +150,8 @@ const VERT = `#include <worldpos_vertex>
   vTW = (modelMatrix * tw).xyz; vTN = normalize(mat3(modelMatrix) * tn_); }`;
 const GLOWFN = `uniform sampler2D uGlow; uniform float uGlowI, uT, uLit, uWinI, uShopI; uniform vec4 uBox, uMist; uniform vec3 uHaze;
   vec4 townMap(vec3 p){ return texture2D(uGlow, (p.xz - uBox.xy) / uBox.zw); }
-  vec3 townGlow(vec3 p, vec3 n){ vec3 q = p + n * 0.35; float up = max(n.y, 0.0), h = p.y > 2.6 ? exp(-(p.y - 2.6) * 0.75) : 1.0; return townMap(q).rgb * townMap(q).rgb * uGlowI * h * mix(0.85, 0.75, up) * (n.y < -0.5 ? 0.3 : 1.0); }`;
+  vec3 townGlow(vec3 p, vec3 n){ vec3 q = p + n * 0.35; float up = max(n.y, 0.0), h = p.y > 2.6 ? exp(-(p.y - 2.6) * 0.75) : 1.0; return townMap(q).rgb * townMap(q).rgb * uGlowI * h * mix(0.85, 0.75, up) * (n.y < -0.5 ? 0.3 : 1.0)
+      + (p.x > -14.85 && p.x < -8.12 && p.z > -11.1 && p.z < -5.4 && p.y < 3.4 ? vec3(1.0, 0.66, 0.34) * uGlowI * 1.9 : vec3(0.0)); }`;   // Pickle's is a real room behind the glass: its ceiling light
 const MIST = `#include <fog_fragment>
   { float td = distance(vTW, cameraPosition); float mf = 1.0 - exp(-td * uMist.x * exp(-max(vTW.y, 0.0) / uMist.y)); gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, clamp(mf, 0.0, 0.92)); }`;
 
@@ -254,7 +255,7 @@ function peaks(root, U, M) {
   const g = [], R = i => hash(i * 1.37 + 4.2); let k = 0;
   for (const [n, r0, r1, h0, h1, w0, w1] of [[20, 118, 136, 26, 50, 11, 19], [22, 160, 200, 52, 92, 17, 30]]) for (let i = 0; i < n; i++, k++) {
     const a = (i + 0.7 * R(k)) / n * Math.PI * 2, r = lerp(r0, r1, R(k + 50)), h = lerp(h0, h1, R(k + 90) ** 1.3), w = lerp(w0, w1, R(k + 130)), c = new THREE.CylinderGeometry(w * 0.30, w, h, 7, 5), p = c.attributes.position;
-    for (let j = 0; j < p.count; j++) { const an = Math.round(Math.atan2(p.getZ(j), p.getX(j)) * 10), y = p.getY(j) / h + 0.5, s = 1 + (R(k * 7 + an + Math.round(y * 5) * 3) - 0.5) * 0.42; p.setXYZ(j, p.getX(j) * s + w * 0.35 * Math.sin(k + y * 2.4) * y, p.getY(j) + (y > 0.95 ? (R(k + an) - 0.4) * h * 0.13 : 0), p.getZ(j) * s); }
+    for (let j = 0; j < p.count; j++) { const an = Math.round(Math.atan2(p.getZ(j), p.getX(j)) * 10), y = p.getY(j) / h + 0.5, s = (1 + (R(k * 7 + an + Math.round(y * 5) * 3) - 0.5) * 0.42) * (y > 0.95 ? 0.32 : y > 0.75 ? 1.12 : 1); p.setXYZ(j, p.getX(j) * s + w * 0.35 * Math.sin(k + y * 2.4) * y, p.getY(j) + (y > 0.95 ? (R(k + an) - 0.4) * h * 0.05 : 0), p.getZ(j) * s); }
     c.translate(Math.cos(a) * r, h / 2 - 6, Math.sin(a) * r); g.push(c);
   }
   let nv = 0, ni = 0; for (const c of g) { nv += c.attributes.position.count; ni += c.index.count; }
@@ -313,6 +314,8 @@ export function applyTown(s, T, root, moodName = 'day', opts = {}) {
       if (pool.length && focus) { const near = lamps.map(l => ({ l, d: Math.hypot(l.x - focus.x, l.z - focus.z) })).sort((a, b) => a.d - b.d).slice(0, 3);
         pool.forEach((p, i) => { const { l, d } = near[i], k = Math.min(1, 3.4 / d);      // a far lamp is pulled in, so a face is never left black: same direction, softer
           p.position.set(focus.x + (l.x - focus.x) * k, Math.max(1.9, l.y - 0.4), focus.z + (l.z - focus.z) * k); p.intensity = M.pool * (i ? 0.45 : 1) * (0.55 + 0.45 * k); });
+        // a gathered crowd is lit from the thing they look at: warm faces across the ring, dark outlines in front
+        if (opts.crowd?.gather) { const [gx, gz] = opts.crowd.gather; pool[1].position.set(gx, (opts.crowd.y ?? 1.4) + 1.6, gz); pool[1].intensity = M.pool * 3.2; }
         // the third one is the face light: lamp-coloured, always three-quarter from the camera's side, on the side of the nearest lantern
         const c = s.camera.position, dx = c.x - focus.x, dz = c.z - focus.z, L = Math.hypot(dx, dz) || 1, sd = Math.sign(dz * (near[0].l.x - focus.x) - dx * (near[0].l.z - focus.z)) || 1, q = Math.min(2.1, L * 0.95);
         pool[2].position.set(focus.x + (dx / L * 0.72 + sd * dz / L * 0.7) * q, focus.y + 0.75, focus.z + (dz / L * 0.72 - sd * dx / L * 0.7) * q); pool[2].intensity = M.pool * 0.85 * (q / 2.1) ** 2; }
