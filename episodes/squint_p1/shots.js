@@ -46,7 +46,7 @@ export const beats = [
 const K = 0.46, PIT = (0.30 + 0.185) * K;
 const TOAST = [0.60, -0.28], DOOR = [-0.92, -1.16], HOP = [-0.84, -0.84], S1 = [0.36, -0.22], S2 = [-0.28, -0.14], STOOL = [0.95, -0.72], STOOL2 = [1.46, -0.80];
 const W1 = [0.90, -0.24], W2 = [0.165, 0.04], WF = -62, MD = [-0.98, -1.62], MM = [-0.80, 0.00];
-const STRIP = { z: 0.56, x: [0.34, -0.14] }, SEATS = { mom: [-0.36, -0.26], wren: [0.24, -0.26] };
+const STRIP = { z: 0.44, x: [0.34, -0.14] }, SEATS = { mom: [-0.36, -0.26], wren: [0.24, -0.26] };
 const STRUT = { torso: [-7, 0, 0], armL: [-14, 20, 0], armR: [-14, 20, 0], elbowL: 48, elbowR: 48 }, RUN = { torso: [10, 0, 0], armL: [20, 30, 0], armR: [20, 30, 0], elbowL: 80, elbowR: 80 }, SIT = { legL: 80, legR: 76, kneeL: 74, kneeR: 66 };
 const STILL = { torso: [0, 0, 0], armL: [0, 16, 0], armR: [0, 16, 0], elbowL: 20, elbowR: 20 };
 const HUG = { ...SIT, torso: [4, 0, 0], armL: [34, 6, 0], armR: [34, 6, 0], elbowL: 70, elbowR: 70 };
@@ -94,7 +94,7 @@ export const scene = {
 const F = (pos, look, fov = 34, focus = null) => cam.F(pos, look, { fov, focus });
 const CUTS = [          // [name, from, first framing, last framing (a slow push, or null), subject]
   ['strut', 0, F([-0.70, 0.62, 1.06], [0.30, 0.20, -0.40], 41, 'squint'), F([-1.00, 0.60, 1.16], [-0.26, 0.24, -0.44], 41, 'squint'), 'squint'],
-  ['doorway', 'b:who+0.30', F([-0.10, 0.70, 0.95], [-0.90, 0.80, -1.50], 42, [-0.9, 1.2, -1.4]), F([-0.16, 0.72, 0.78], [-0.90, 0.82, -1.50], 42, [-0.9, 1.2, -1.4]), 'mom'],
+  ['doorway', 'b:who+0.30', F([-0.10, 0.70, 0.95], [-0.90, 0.68, -1.50], 46, [-0.9, 1.2, -1.4]), F([-0.16, 0.72, 0.78], [-0.90, 0.69, -1.50], 46, [-0.9, 1.2, -1.4]), 'mom'],
   ['whisper', 'b:proof', F([-0.52, 0.42, 0.02], [-0.84, 0.35, -0.92], 36, 'squint'), F([-0.54, 0.42, -0.04], [-0.82, 0.35, -0.90], 36, 'squint'), 'squint'],
   ['toast', 'w:proof:have', F([0.16, 0.50, 0.46], [0.68, 0.00, -0.36], 36, [0.6, 0.03, -0.28]), F([0.20, 0.47, 0.38], [0.68, 0.01, -0.36], 36, [0.6, 0.03, -0.28]), null],
   ['eyes', 'b:rule', F([-0.62, 1.52, -0.42], [-0.98, 1.36, -1.56], 34, [-0.95, 1.4, -1.5]), F([-0.65, 1.52, -0.52], [-0.98, 1.36, -1.56], 34, [-0.95, 1.4, -1.5]), 'mom'],
@@ -121,9 +121,9 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['mine', 'b:shoes', F([-0.42, 0.98, 1.86], [-0.02, 0.74, 0.06], 38, [-0.2, 0.95, 0.08]), F([-0.42, 0.98, 1.74], [-0.02, 0.74, 0.06], 38, [-0.2, 0.95, 0.08]), 'squint'],
   ['verdict', 'b:verdict', F([-0.34, 1.06, 3.20], [-0.40, 0.80, 0.0], 38, [-0.3, 1.0, 0.0]), F([-0.34, 1.06, 3.02], [-0.40, 0.80, 0.0], 38, [-0.3, 1.0, 0.0]), 'mom'],
   ['splat', 'w:verdict:can', F([-0.34, 0.50, 1.10], [-0.28, 0.28, 0.06], 36, [-0.28, 0.4, 0.1]), null, 'squint'],
-  ['cinema', 'b:film', F([0.0, 1.02, 3.30], [-0.02, 0.60, 0.0], 32, [0, 0.8, 0]), F([-0.02, 1.00, 3.14], [-0.03, 0.60, 0.0], 32, [0, 0.6, 0.3]), 'wren'],
-  ['again', 'b:again+0.2', F([-0.46, 0.44, 1.66], [-0.08, 0.36, 0.55], 36, 'squint'), F([-0.45, 0.44, 1.58], [-0.08, 0.36, 0.55], 36, 'squint'), 'squint'],
-  ['loop', 'w:again:my', F([0.0, 1.00, 3.16], [-0.02, 0.60, 0.0], 32, [0, 0.6, 0.3]), F([0.0, 0.98, 3.02], [-0.02, 0.60, 0.0], 32, [0, 0.6, 0.3]), 'squint'],
+  ['cinema', 'b:film', F([0.0, 1.00, 3.90], [-0.02, 0.58, 0.0], 32, [0, 0.8, 0]), F([-0.02, 1.00, 3.76], [-0.03, 0.58, 0.0], 32, [0, 0.6, 0.3]), 'wren'],
+  ['again', 'b:again+0.2', F([-0.46, 0.44, 1.54], [-0.08, 0.36, 0.43], 36, 'squint'), F([-0.45, 0.44, 1.46], [-0.08, 0.36, 0.43], 36, 'squint'), 'squint'],
+  ['loop', 'w:again:my', F([0.0, 1.00, 3.80], [-0.02, 0.58, 0.0], 32, [0, 0.6, 0.3]), F([0.0, 1.00, 3.68], [-0.02, 0.58, 0.0], 32, [0, 0.6, 0.3]), 'squint'],
 ];
 scene.camera = CUTS.map(([name, a, p, q, subject], i) => { const b = CUTS[i + 1]?.[1] ?? 'end'; return cam.seg('kitchen', a, b, cam.take(p, q ? [{ move: 'push', to: q, at: a, end: b === 'end' ? 'e:again' : b, ease: 'out' }] : []), { subject, name, cut: true }); });
 
@@ -303,7 +303,7 @@ function squintFace(s, t, M) {
   let v = SQ[ks[0][1]]; for (let i = 1; i < ks.length; i++) { const a = ks[i][0], u = t - a, k = sm(0, 0.20, u) * (1 + 0.10 * Math.exp(-6 * Math.max(0, u)) * Math.sin(Math.max(0, u) * 14)); if (u > 0) v = mix3(v, SQ[ks[i][1]], k); }
   const look = key(t, [[0, [-0.36, 0.10]], [M.proof, [-0.1, 0.45]], [M.proof + 0.35, [0.35, 0.1]], [M.point, [0.55, -0.15]], [M.mops, [0.4, 0]], [M.swap + 0.15, [0.35, -0.55]], [M.toast + 0.1, [0.5, 0.1]], [M.your, [0.3, 0.6]], [M.prints, [0.3, 0.5]], [M.big, [0.05, -0.6]], [M.bigw + 0.1, [0.5, 0.35]], [M.walk + 0.3, [-0.2, 0.1]], [M.helper + 0.30, [0.0, -0.65]], [M.helper + 0.7, [0, -0.6]], [M.run - 0.2, [0.3, 0.2]], [M.run + 0.3, [0.5, -0.2]], [M.off + 0.1, [0.1, 0.45]], [M.high + 0.45, [0.3, -0.7]], [M.gone - 0.3, [-0.52, -0.74]], [M.gone - 0.02, [0.55, -0.72]], [M.gone + 0.45, [0.2, -0.5]], [M.stamp + 0.05, [0, -0.6]], [M.free + 0.1, [0, 0]], [M.up, [0.18, -0.80]], [M.caught, [-0.4, -0.4]], [M.caughtw + 0.2, [-0.2, 0.1]], [M.where, [0.6, 0.0]], [M.where + 0.2, [0.6, -0.1]], [M.where + 0.45, [-0.6, 0.0]], [M.down + 0.2, [-0.4, 0.3]], [M.downw + 0.05, [-0.2, 0.2]], [M.downw + 0.3, [0, -0.85]], [M.shoes, [0, -0.85]], [M.my - 0.1, [-0.4, 0.2]], [M.my + 0.25, [0, -0.6]], [M.verdict + 0.1, [-0.4, 0.35]], [M.mop2, [0, 0.2]], [M.film - 0.01, [0, 0.0]], [M.film, [-0.3, 0]], [M.again, [-0.3, 0]], [M.again + 0.2, [0.3, -0.6]], [M.floor, [0.05, 0]]]);
   const lv = speak(s, 'squint', t), rest = key(t, [[M.helper, 0.005], [M.helper + 0.4, 0.016], [M.high, 0.020], [M.high + 0.8, 0.010], [M.stamp, 0.030], [M.free + 0.2, 0.010], [M.down, 0.010], [M.verdict, 0.004]]);
-  s.sq.update({ swell: v[0], lid: v[1], lidTilt: v[2], low: v[3], pupil: v[4], look, gaze: 0, ownBlinks: true, blink: v[0] > 1.55 || t < 1.3 || t > M.again || (t > M.big - 0.1 && t < M.big + 0.5) || (t > M.caught && t < M.whereB) ? 0 : blinks(t, 0.19, 2.4), brow: { y: v[5] + 0.010 * lv, tilt: v[6], curve: -0.26, thick: 0.0182 }, mouth: { w: v[7] * (1 + 0.10 * Math.sin(t * 19) * lv), open: rest + 0.046 * Math.min(1, lv * 1.35), curve: v[8], tilt: 0.05 * Math.sin(t * 2.1) } });
+  s.sq.update({ swell: v[0], lid: v[1], lidTilt: v[2], low: v[3], pupil: v[4], look, gaze: 0, ownBlinks: true, blink: v[0] > 1.55 || t < M.rule0 || t > M.again || (t > M.big - 0.1 && t < M.big + 0.5) || (t > M.caught && t < M.whereB) ? 0 : blinks(t, 0.19, 2.4), brow: { y: v[5] + 0.010 * lv, tilt: v[6], curve: -0.26, thick: 0.0182 }, mouth: { w: v[7] * (1 + 0.10 * Math.sin(t * 19) * lv), open: rest + 0.046 * Math.min(1, lv * 1.35), curve: v[8], tilt: 0.05 * Math.sin(t * 2.1) } });
 }
 
 // ==================================================================== before each picture
