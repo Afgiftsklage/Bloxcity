@@ -1,0 +1,229 @@
+{
+ "id": "squint_p3",
+ "title": "When a Little Kid Won't Stop Asking WHY",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "series": {
+  "name": "Inspector Squint"
+ },
+ "ending": "follow-text",
+ "story": {
+  "format": "squint",
+  "engine": "reversed-interrogation",
+  "game": "the one where Bo keeps asking why, and every answer puts more of Squint in the cake",
+  "question": "Will Bo get his birthday cake back?",
+  "viewer_knows": "Squint put his own face in the cake: the hole is his shape and the jam is on him, never on Bo",
+  "evidence": "the red cake jam: more of it on Squint after each WHY, never any on Bo",
+  "opening": "B",
+  "ending": "F5, the quotable last line: Squint is the one asking why, and Bo answers like a parent",
+  "hero_acts": true,
+  "stand_in": "Bo",
+  "recognition": 2,
+  "level": 3
+ },
+ "cast": [
+  "squint",
+  "bo"
+ ],
+ "characters": {
+  "squint": {
+   "voice_id": "gp2rSbqxEecjPRwvTPCw",
+   "voice_name": "Inspector Squint (designed)",
+   "pitch_semitones": 0
+  },
+  "bo": {
+   "voice_id": null,
+   "voice_name": "not cast yet (young adult actor, see squint-pilot1 notes)",
+   "pitch_semitones": 0
+  }
+ },
+ "room": "kitchen",
+ "style_note": "FRAME 1: Squint is face-first in a birthday cake topped with red jam, coat-tails up and legs kicking on a wobbling tall stool, while Bo, 6, spotless in a yellow paper party hat with a cream napkin tucked under his chin, sits out of reach on a low chair at the other end of the table with an empty plate and fork and stares. SET, never changes: kitchen table seen side-on from slightly above; Bo's LOW chair at one end, chin height to the table; a TALL stool at the other end; one wide tray cake between them, with a strip of bare table in front of it for Squint to walk on; cream fridge; window with a big pale moon behind. Nothing else is red. No lamp, no crumb. High seat = asks the questions, low chair = in trouble; the two swap once. ONE THING TO FOLLOW: the cake and the red jam that comes off it. Three cake states, swapped behind a puff of icing: (A) one round hole; (B) two identical round holes side by side; (C) one hole in the outline of the whole of Squint, which swallows A and B. A clean border of cake survives all round, so Bo still has cake to eat. Jam on Squint grows with it: lens, then whole head, then all of him. 0-3 s POP, he points at Bo. 3-5 s he takes the plate. 5-9 s WHY 1: his view turns red, first over Bo. 9-13 s then over the moon: one view, cut straight back to the clean moon and the dripping lens. 15-22 s [REHOOK] WHY 2: he shows how it was done and SPLATS his own face in again. 22-29 s WHY 3: Bo is up on the tall stool; Squint, on the table, throws his arms wide and topples into the cake whole. 29-35 s Bo wipes his lens; he sees the hole and fits it. 35-40 s Bo takes the plate, Squint slides into Bo's old low chair and asks WHY. About 41 s: out on 'Because I said SO', with 'Follow for more!' as on-screen text over the same picture. No tail.",
+ "music": {
+  "note": "Tiptoe pizzicato that starts and stops with his feet; silence while he is held in the air. One identical SPLAT for every print.",
+  "cues": {
+   "sneak": {
+    "track": "squint-tiptoe",
+    "from": "tiptoe"
+   },
+   "chase": {
+    "track": "squint-tiptoe",
+    "from": "chase"
+   },
+   "return": {
+    "track": "squint-tiptoe",
+    "from": "return"
+   },
+   "finale": {
+    "track": "squint-tiptoe",
+    "endAt": "end"
+   }
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "squint",
+   "tts": "[outraged] bo! you smashed your birthday cake!",
+   "caption": "Bo! You SMASHED your birthday cake!",
+   "note": "0-3 s. Before the line, about 0.8 s: his feet kick on the wobbling tall stool, both his own hands are braced on the cake tray, and he yanks his head out with a POP. Bo is at the far end, both hands on his plate, too far away to have pushed him. One round hole in the cake (state A), red jam all over his lens. Squint, still on the stool, points down at Bo, who is spotless.",
+   "key": {
+    "smashed": "gold"
+   }
+  },
+  {
+   "id": "L02",
+   "speaker": "squint",
+   "tts": "[stern] no cake for you.",
+   "caption": "No cake for YOU.",
+   "note": "By 5 s Bo is in trouble. Squint hops along the table, pulls the plate out of Bo's hands and hugs it to his coat. He keeps it under one arm until L13. PLANT for the ending.",
+   "key": {
+    "you": "gold"
+   }
+  },
+  {
+   "id": "L03",
+   "speaker": "bo",
+   "tts": "[bright, curious] why?",
+   "caption": "WHY?",
+   "note": "WHY 1. Bo in his low chair, chin on the table, looking up at Squint. Not upset, just wants to know. Hold this framing: L14 repeats it with Squint in the chair.",
+   "key": {
+    "why": "gold"
+   }
+  },
+  {
+   "id": "L04",
+   "speaker": "squint",
+   "tts": "[grand] because you are covered in jam!",
+   "caption": "Because you are COVERED in jam!",
+   "note": "[WHY 1 CHANGES: his whole view turns red] Shot through Squint's lens: a red splat right over Bo. Cut straight back: Bo clean, the same splat on Squint's lens, dripping.",
+   "key": {
+    "covered": "gold"
+   }
+  },
+  {
+   "id": "L05",
+   "speaker": "bo",
+   "tts": "[cheerful] i'm not even sticky!",
+   "caption": "I'm not even STICKY!",
+   "note": "He slaps both clean palms on the white tablecloth and lifts them. No marks.",
+   "key": {
+    "i'": "gold",
+    "sticky": "gold"
+   }
+  },
+  {
+   "id": "L06",
+   "speaker": "squint",
+   "tts": "[alarmed, louder] it's on the moon!",
+   "caption": "It's on the MOON!",
+   "note": "He spins round to the window. Through his lens: the same splat, same place in frame, on the moon. Cut: moon clean, lens dripping. One lens view only, no fridge. He backs away to his tall stool and climbs on, safe from the jam.",
+   "key": {
+    "moon": "gold"
+   }
+  },
+  {
+   "id": "L07",
+   "speaker": "bo",
+   "tts": "[loud, curious] why?",
+   "caption": "WHY?",
+   "note": "WHY 2. Bo points at the one round hole in the cake.",
+   "key": {
+    "why": "gold"
+   }
+  },
+  {
+   "id": "L08",
+   "speaker": "squint",
+   "tts": "[lecturing] because you leaned in too close! watch! like this!",
+   "caption": "Because you leaned in too CLOSE! Watch! Like THIS!",
+   "note": "[REHOOK] [WHY 2 WRECKS: his face goes in again] On the stool he leans over the cake exactly as in frame 1, to show Bo's crime. The stool tips on 'THIS' and SPLAT. Coat-tails up, legs kicking: frame 1 again, and now we see he did it himself. POP. Two identical round holes side by side, the new one further from the stool (state B); jam now covers his whole head. Bo still spotless.",
+   "key": {
+    "close": "gold",
+    "this": "gold"
+   }
+  },
+  {
+   "id": "L09",
+   "speaker": "bo",
+   "tts": "[quick] why?",
+   "caption": "WHY?",
+   "note": "WHY 3. Squint staggers off the stool and along the strip of table to the low-chair end, blinded by jam, plate under his arm. Behind him Bo has left his chair and climbs up on the empty tall stool (show the climb). For the first time Bo looks DOWN at Squint.",
+   "key": {
+    "why": "gold"
+   }
+  },
+  {
+   "id": "L10",
+   "speaker": "squint",
+   "tts": "[shouting proudly] because i'm a detective!",
+   "caption": "Because I'M a DETECTIVE!",
+   "note": "[WHY 3 WRECKS: all of him goes in] He turns to face us and Bo's empty chair, his back to the cake, and throws both arms wide. His heel slides on the jam and he is gone in one quick slip, under a second, no slow topple (it must not look like a third go at the same fall): an icing puff, his head at the stool end next to Bo. Hold 0.8 s: only two shoes and the clean plate stick out. He said it, not Bo.",
+   "key": {
+    "i'm": "gold",
+    "detective": "gold"
+   }
+  },
+  {
+   "id": "L11",
+   "speaker": "bo",
+   "tts": "[kind, bossy] hold still.",
+   "caption": "Hold STILL.",
+   "note": "From the tall stool Bo pulls him up by the rim to stand on the table beside him, and scrubs the lens with the napkin from under his own chin, like a parent with a sticky toddler. Through the lens: the red wipes away, and the first clean thing he sees is the cake with one big hole shaped like him, round head, coat, arms and legs (state C).",
+   "key": {
+    "still": "gold"
+   }
+  },
+  {
+   "id": "L12",
+   "speaker": "squint",
+   "tts": "[small, horrified] that hole is my face.",
+   "caption": "That hole is my FACE.",
+   "note": "The confession. He bends and puts his clean lens to the round end of the hole, hovering just above it. A perfect fit. Jam all down the back of his coat.",
+   "key": {
+    "face": "gold"
+   }
+  },
+  {
+   "id": "L13",
+   "speaker": "bo",
+   "tts": "[cheerful, firm] no cake for you.",
+   "caption": "No cake for YOU.",
+   "note": "THE FLIP. Bo, on the tall stool, pulls the plate out of Squint's arms and hugs it, exactly as Squint did. Squint backs away along the strip of table, runs out of table and plops down in Bo's old low chair.",
+   "key": {
+    "you": "gold"
+   }
+  },
+  {
+   "id": "L14",
+   "speaker": "squint",
+   "tts": "[small, pleading] why?",
+   "caption": "WHY?",
+   "note": "Same framing as L03, swapped: Squint in the low chair, chin of his rim on the table, looking up. Bo on the tall stool, looking down, plate in his lap.",
+   "key": {
+    "why": "gold"
+   }
+  },
+  {
+   "id": "L15",
+   "speaker": "bo",
+   "tts": "[cheerful, final] because i said so.",
+   "caption": "Because I said SO.",
+   "note": "LAST LINE, and the end. Bo, on the tall stool with his plate, sticks his fork into the clean border of cake nearest him as he says 'SO'. Squint stays in the low chair with his lens over the table edge, both in one wide shot with the Squint-shaped hole between them. Cut out on the line (about 0.5 s for the on-screen text). Nothing is given to Squint.",
+   "key": {
+    "so": "gold"
+   }
+  }
+ ],
+ "final_edit": "22 Dec 2026, after the second blind panel: the lens gag is now one view (the moon) instead of two (kid got lost there, parent asked to shorten it), and the third fall is one quick slip (editor: three falls too alike). Not re-read by a panel.",
+ "graphics": {
+  "version": 2,
+  "fx": false
+ },
+ "style_note_captions": "Only the evidence is red: shouted words are gold here (key: gold on every line with a shout), never the engine's red.",
+ "sound": {
+  "ambience": {
+   "default": "kitchen"
+  }
+ }
+}
