@@ -23,7 +23,9 @@ export class AccumPass extends Pass {
     const right = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 1), F = this.focus, v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
     const area = this.area().filter(l => l.light.intensity > 0).map(l => ({ ...l, p: l.light.position.clone() })), d = this.dome, dI = d?.light.intensity;
     r.autoClear = true; r.setRenderTarget(this.sum); r.setClearColor(0, 1); r.clear();
+    const TS = this.timeSubs; this.timeSubs = null;                                                       // motion blur (engine/vfx.js): sample i is also posed at its own moment of the shutter
     for (let i = 0; i < N; i++) {
+      if (TS) { c.projectionMatrix.copy(P0); c.position.copy(p0); TS[(i * 7) % TS.length](); c.updateMatrixWorld(true); p0.copy(c.position); P0.copy(c.projectionMatrix); right.setFromMatrixColumn(c.matrixWorld, 0); up.setFromMatrixColumn(c.matrixWorld, 1); r.shadowMap.needsUpdate = true; }
       const n = i + 1, [lx, ly] = disc((i + 0.5) / N, halton(n, 2)), R = this.lens;
       c.position.copy(p0).addScaledVector(right, lx * R).addScaledVector(up, ly * R);
       c.projectionMatrix.copy(P0); const e = c.projectionMatrix.elements;                                     // off-axis: the focus plane stays still while the lens point moves
@@ -39,6 +41,7 @@ export class AccumPass extends Pass {
       this.add.material.uniforms.k.value = 1 / N; r.autoClear = false; r.setRenderTarget(this.sum); this.add.render(r); r.autoClear = true;
     }
     for (const l of area) l.light.position.copy(l.p); if (d) d.light.intensity = dI;
+    if (TS) { this.timeRestore?.(); c.updateMatrixWorld(true); p0.copy(c.position); P0.copy(c.projectionMatrix); r.shadowMap.needsUpdate = false; }
     c.position.copy(p0); c.projectionMatrix.copy(P0); c.projectionMatrixInverse.copy(P0).invert(); c.updateMatrixWorld(true);
     r.setRenderTarget(this.renderToScreen ? null : readBuffer); this.out.render(r); r.autoClear = ac;
   }

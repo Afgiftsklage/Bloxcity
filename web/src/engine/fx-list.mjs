@@ -20,12 +20,14 @@ export const FX = {
   splash:   { dur: 0.8, part: 'feet' },                // water drops + a ring
   speed:    { dur: 0.45, part: 'body' },               // speed lines from the frame edges toward the subject: a shout, a dash, a shock
   flash:    { dur: 0.2, part: 'body' },                // one white frame-flash that dies in 6 frames
+  impactframe: { dur: 0.067, part: 'body' },          // 2 frames: the whole picture inverted, then black ink on white (mode: 'invert' | 'ink' | 'both'). Drawn by engine/vfx.js
+  hitstop:  { dur: 0.13, part: 'body' },               // freeze-on-hit: the pose holds for dur (4 frames) while the camera shakes (size = shake amount). Drawn by engine/vfx.js
 };
-export const FX_KINDS = Object.keys(FX), EMOTES = new Set(['pop']);
+export const FX_KINDS = Object.keys(FX), EMOTES = new Set(['pop']), SCREEN = new Set(['flash', 'impactframe', 'hitstop']);   // SCREEN: whole-frame kinds, no `on:`
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 export function fxList(mod, timeline) {
   const when = makeWhen(timeline), out = [];
-  const add = (e, at, where) => { if (!FX[e.do]) throw new Error(`fx ${where}: unknown effect "${e.do}" (use ${FX_KINDS.join(', ')})`); if (e.on == null && e.do !== 'flash') throw new Error(`fx ${where}: "${e.do}" needs on: (a character, [x, y, z] or a function)`); out.push({ ...FX[e.do], ...e, t: at, i: out.length, where }); };
+  const add = (e, at, where) => { if (!FX[e.do]) throw new Error(`fx ${where}: unknown effect "${e.do}" (use ${FX_KINDS.join(', ')})`); if (e.on == null && !SCREEN.has(e.do)) throw new Error(`fx ${where}: "${e.do}" needs on: (a character, [x, y, z] or a function)`); out.push({ ...FX[e.do], ...e, t: at, i: out.length, where }); };
   for (const e of mod.fx ?? []) add(e, when(e.at ?? 0), `"${e.do}" at ${e.at}`);
   for (const b of mod.beats ?? []) for (const e of b.fx ?? []) {
     const B = timeline.beats.find(x => x.id === b.id), where = `"${e.do}" at ${e.at ?? 0} in beat ${b.id}`; if (!B) continue; let t = e.at ?? 0;
@@ -37,6 +39,8 @@ export function fxList(mod, timeline) {
 export function fxProblems(list, mod, timeline) {
   const bad = [], names = new Set([...Object.keys(mod.characters ?? {}), ...Object.keys(mod.trackOnly ?? {}), ...Object.keys(mod.scene?.tracks ?? {})]), fl = list.filter(e => e.do === 'flash');
   for (const e of list) { if (typeof e.on === 'string' && !names.has(e.on)) bad.push(`fx ${e.where}: no character "${e.on}"`); if (e.t < 0 || e.t >= timeline.duration) bad.push(`fx ${e.where}: outside the video`); }
+  const im = list.filter(e => e.do === 'impactframe' || e.do === 'flash');
+  for (let i = 1; i < im.length; i++) if (im[i].t - im[i - 1].t < 1 && (im[i].do === 'impactframe' || im[i - 1].do === 'impactframe')) bad.push(`fx: an impact frame within a second of another flash or impact frame (${im[i - 1].t.toFixed(1)} s and ${im[i].t.toFixed(1)} s); one per second at most, for photosensitive viewers`);
   for (let i = 1; i < fl.length; i++) if (fl[i].t - fl[i - 1].t < 1) bad.push(`fx: two flashes within a second (${fl[i - 1].t.toFixed(1)} s and ${fl[i].t.toFixed(1)} s); one per second at most, for photosensitive viewers`);
   return bad;
 }
