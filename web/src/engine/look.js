@@ -136,15 +136,17 @@ const DofShader = {
   uniforms: { tDiffuse: { value: null }, tDepth: { value: null }, focus: { value: 2 }, near: { value: 0.05 }, far: { value: 40 }, aperture: { value: 0 }, maxR: { value: 0 }, dead: { value: new THREE.Vector2(0.25, 0.3) }, res: { value: new THREE.Vector2() } },
   vertexShader: quadVert,
   fragmentShader: `uniform sampler2D tDiffuse, tDepth; uniform float focus, near, far, aperture, maxR; uniform vec2 dead, res; varying vec2 vUv;
+    bool bad(float x){ return (floatBitsToUint(x) & 0x7f800000u) == 0x7f800000u; }          // NaN or infinite, read from the bits: a plain comparison gets optimised away
     float Z(vec2 uv){ float d = texture2D(tDepth, uv).x; return near * far / (far - d * (far - near)); }
     float coc(float z){ float e = z > focus ? max(0.0, z - focus - dead.y) : -max(0.0, focus - z - dead.x); return clamp(aperture * e / (z * focus), -maxR * 0.3, maxR); }   // thin lens: closer focus = more blur; a small zone around the subject stays sharp
     void main(){
       float ja = 6.2831853 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), z = Z(vUv), c = coc(z), R = abs(c); vec4 base = texture2D(tDiffuse, vUv);
       if (R * res.y < 0.6) { gl_FragColor = base; return; }
-      vec3 s = base.rgb; float w = 1.0;
+      bool ok = !bad(base.r + base.g + base.b); vec3 s = ok ? clamp(base.rgb, 0.0, 200.0) : vec3(0.0); float w = ok ? 1.0 : 1e-4;
       for (int i = 1; i < 64; i++) { float r = sqrt(float(i) / 63.0), a = float(i) * 2.3999632 + ja; vec2 uv = vUv + r * R * vec2(cos(a) * res.y / res.x, sin(a));
         float zs = Z(uv), cs = abs(coc(zs)); float k = zs < z - 0.12 ? smoothstep(r * R * 0.5, r * R, cs) : 1.0;            // the sharp subject in front never smears into the background
-        s += min(texture2D(tDiffuse, uv).rgb, vec3(6.0)) * k; w += k; }
+        vec3 q = texture2D(tDiffuse, uv).rgb; if (bad(q.r + q.g + q.b)) continue;            // a broken pixel (NaN or infinite highlight) would otherwise be smeared into a white disc for one frame
+        s += clamp(q, 0.0, 6.0) * k; w += k; }
       gl_FragColor = vec4(s / w, 1.0);
     }`,
 };

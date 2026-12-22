@@ -97,7 +97,7 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['doorway', 'b:who+0.30', F([-0.10, 0.50, 0.95], [-0.86, 0.56, -1.50], 52, [-0.9, 1.2, -1.4]), F([-0.16, 0.52, 0.80], [-0.86, 0.56, -1.50], 52, [-0.9, 1.2, -1.4]), 'mom'],
   ['whisper', 'b:proof', F([-0.52, 0.42, 0.02], [-0.84, 0.35, -0.92], 36, 'squint'), F([-0.54, 0.42, -0.04], [-0.82, 0.35, -0.90], 36, 'squint'), 'squint'],
   ['toast', 'w:proof:have', F([0.16, 0.50, 0.46], [0.68, 0.00, -0.36], 36, [0.6, 0.03, -0.28]), F([0.20, 0.47, 0.38], [0.68, 0.01, -0.36], 36, [0.6, 0.03, -0.28]), null],
-  ['eyes', 'b:rule', F([-0.62, 1.52, -0.42], [-0.98, 1.36, -1.56], 34, [-0.95, 1.4, -1.5]), F([-0.65, 1.52, -0.52], [-0.98, 1.36, -1.56], 34, [-0.95, 1.4, -1.5]), 'mom'],
+  ['eyes', 'b:rule', F([-0.62, 1.52, -0.42], [-0.90, 1.37, -1.56], 34, [-0.95, 1.4, -1.5]), F([-0.65, 1.52, -0.52], [-0.90, 1.37, -1.56], 34, [-0.95, 1.4, -1.5]), 'mom'],
   ['popcorn', 'w:rule:mops', F([0.12, 0.98, 0.72], [0.98, 0.76, -0.66], 38, 'wren'), F([0.18, 0.98, 0.64], [0.98, 0.76, -0.66], 38, 'wren'), 'wren'],
   ['march', 'w:rule:movie+0.1', F([0.14, 0.62, 1.35], [-0.60, 0.58, -0.86], 44, 'squint'), F([0.34, 0.56, 1.30], [0.06, 0.36, -0.50], 44, 'squint'), 'squint'],
   ['yours', 'b:swap', F([0.36, 0.44, 1.24], [0.45, 0.24, -0.24], 38, 'squint'), F([0.38, 0.43, 1.14], [0.45, 0.24, -0.24], 38, 'squint'), 'squint'],
@@ -161,7 +161,7 @@ export function afterActing(s, t) { s.now = t; const M = s.M; if (!M) return; if
 // ---- where the mop, bowl and basket are: [bottom point, top direction]
 function mopAt(s, t, M) {          // foot of the mop head on the floor .. direction of the pole
   const lean = [[1.18, 0, -0.40], [1.38, 1.12, -0.74]], his = [[0.465, 0.02, -0.215], [0.465, 1.15, -0.215]], hers = [[0.68, 0.02, -0.06], [0.67, 1.15, -0.04]], far = [[1.12, 1.10, -0.16], [-0.08, 0.02, -0.26]], shoe = [[1.06, 1.08, -0.10], [0.49, 0.04, -0.19]], up = [[1.00, 0.02, -0.02], [0.98, 1.15, -0.06]], table = [[0.42, 0, -0.42], [0.38, 1.12, -0.68]], moms = [[-0.46, 0.03, 0.24], [-0.50, 1.18, 0.20]], sq = [[-0.37, 0.02, -0.17], [-0.37, 1.16, -0.18]];
-  const flat = p => [...p[0], ...p[1]], v = key(t, [[M.your - 0.03, flat(lean)], [M.your - 0.01, flat(his)], [M.your + 0.10, flat(his)], [M.give, flat(hers), { settle: 0.05 }], [M.foot - 0.03, flat(hers)], [M.foot - 0.01, flat(far)], [M.foot + 0.35, flat(shoe)], [M.big - 0.03, flat(shoe)], [M.big - 0.01, flat(up)], [M.run + 0.35, flat(up)], [M.hold - 0.25, flat(table)], [M.verdict - 0.03, flat(table)], [M.verdict - 0.01, flat(moms)], [M.set + 0.05, flat(moms)], [M.mop2 + 0.10, flat(sq)], [M.film - 0.01, flat(sq)]]);
+  const flat = p => [...p[0], ...p[1]], v = key(t, [[M.your - 0.03, flat(lean)], [M.your - 0.01, flat(his)], [M.your + 0.10, flat(his)], [M.give, flat(hers), { settle: 0.05 }], [M.foot - 0.004, flat(hers)], [M.foot + 0.004, flat(far)], [M.foot + 0.35, flat(shoe)], [M.big - 0.03, flat(shoe)], [M.big - 0.01, flat(up)], [M.run + 0.35, flat(up)], [M.hold - 0.25, flat(table)], [M.verdict - 0.03, flat(table)], [M.verdict - 0.01, flat(moms)], [M.set + 0.05, flat(moms)], [M.mop2 + 0.10, flat(sq)], [M.film - 0.01, flat(sq)]]);
   return [new V(...v.slice(0, 3)), new V(...v.slice(3))];
 }
 function setMop(s, a, b) { const m = s.mop, film = s.now >= s.M.film; m.scale.setScalar(film ? 0.8 : 1);          // in the finale it is a little shorter, or the pole crosses their faces

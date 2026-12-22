@@ -1,14 +1,24 @@
 # Inspector Squint, pilot 1: "WHO Walked on Mom's CLEAN Floor?"
-Staged 22 Dec 2026 on ESTIMATED line lengths. No voices, no credits, no final render yet: those wait for Mads' OK on the look and the voice cast.
-Script: `/mnt/project-files/squint/pilots/1-clean-floor/` (this folder holds the working copy). Show bible: `/mnt/project-files/squint/00-show-bible.md`.
+Staged on estimated line lengths in the morning of 22 Dec 2026, voiced, scored and rendered the same day after Mads' "Ok to everything" (11:49 Copenhagen).
+Script: `/mnt/project-files/squint/pilots/1-clean-floor/` (this folder holds the working copy). Show bible: `/mnt/project-files/squint/00-show-bible.md`. Titles and captions: [publish.md](publish.md).
 
 ## State
-16 lines, 38 s, 31 shots (0.7-1.9 s, average 1.2 s). Squint, Wren and Mom in one kitchen. Preview: `/mnt/project-files/squint/pilot-1/`.
+16 lines, 66 words, 41.3 s, 32 shots (average 1.3 s). Final video and cover: `/mnt/project-files/squint/pilot-1/`. Nothing is booked; Mads watches it first and the channel is still open.
+**Nobody has listened to it.** Voices and music were chosen and checked by measuring (pitch, loudness, word timing), never by ear.
 
-## When the voices are approved
-1. Takes into `voices_raw/L01.mp3 ...`, then `npm run voices -- squint_p1`, `python3 tools/align-words.py squint_p1`, `npm run retime -- squint_p1`. This replaces the estimated `voices.json` and `words.json` (made by `tools/estimate-voices.mjs`). Everything on screen is timed on words, so it follows.
-2. `npm run audio`, `npm run draft`, and look at the lift ("Hold STILL"), the stamp ("He's") and the hand-over of the mop ("MOP") first: those three have the tightest timing.
-3. Music: the bible asks for tiptoe pizzicato that starts and stops with his feet, and silence while he is held. No cue for that exists yet (about 900-1,500 credits).
+## Voices (ElevenLabs, eleven_v4, one take per line, none repeated)
+| who | voice | id | pitch in our pipeline |
+|---|---|---|---|
+| Squint | "Inspector Squint", custom-designed for the show | `gp2rSbqxEecjPRwvTPCw` | 0 (L06 +2) |
+| Wren | library "Emma - Wry, Gritty Hero" | `dmWfLQZJq7wNPv9WmtiM` | +3.5 (L08 +5) |
+| Mom | library "Lena - Engaging and Relatable Mom" | `roYauZ4bOLAKvVZTPLre` | 0 |
+
+ElevenLabs refuses to design a child's voice (a safety rule, not something to word around), so Wren is a young adult actor pitched up.
+Listen to: the whispers L02 "Wren did! I have proof!" and L09 "He's gone!", the low L06 "Too big to be a clue", the quiet L13 "Squint. Look down.", and whether Wren sounds like a child in L05, L08 and L11.
+Checking the words: ElevenLabs' own transcript repeats the prompt, direction tags included, so it proves nothing. A free offline decoder (pocketsphinx without the script) heard matching sounds and no spoken tags; the whispered L02 is the least clear.
+
+## Music
+`music/squint-tiptoe.mp3` (ElevenLabs, 60 s, 450 credits): tiptoe pizzicato, a chase, a return and a button. Cues are in script.json. It is silent from the moment Wren holds him until "He's wearing MY shoes".
 
 ## How it is built
 - `web/src/squint-kitchen.js` = the room, light, jam, shiny floor and the print finder, for every kitchen episode (pilot 2 and 3 can start there).
@@ -26,3 +36,6 @@ Script: `/mnt/project-files/squint/pilots/1-clean-floor/` (this folder holds the
 - His arms are 12 cm long in the scene: anything he holds must be within 12 cm of a shoulder, so the mop is brought to him.
 - `drawBehind()` (the room seen through his glass) was 60 % of the render time of a small frame. The draft now draws it small: 1.5 s a frame with 3 workers instead of 5-6 s.
 - A character that snaps to a new place on a cut needs `blend: 0.001, turn: 0.001`, or the first frames still show the old pose.
+- Real voices ran 3 s longer than the estimate. Because everything is timed on words, only two things had to be moved by hand: the cut to the camera under the table (0.5 s with nobody in the picture) and one long shot (split into Squint's close-up and Mom's silent stare).
+- `npm run qa -- <ep> --pre` found what the eye missed in the draft: captions on Squint's face (he is so small that a standing Mom pushes him down into the caption band; a lower camera with a wider lens lifts him out of it) and two cuts between near-identical pictures.
+- Run `npm run audio` after every `retime`, also when only a camera cut moved: the mix check fails on the old mix.

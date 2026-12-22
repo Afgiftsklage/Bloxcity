@@ -70,7 +70,7 @@ export class Squint2 {
     ch.headR = 0.225; for (const k in ch.finger) ch.finger[k].scale.setScalar(0.001);
     // ---- one-piece limbs
     const mats = {}; ch.group.traverse(o => { if (o.isMesh && /^(Left|Right)(Arm|Leg)Mesh/.test(o.name) || /(Elbow|Knee)Ball$/.test(o.name)) { (mats[/Arm|Elbow/.test(o.name) ? 'arm' : 'leg'] ??= o.material); o.visible = false; o.scale.multiplyScalar(1e-4); const r = ch.rest.get(o); if (r) r.s.copy(o.scale); } });
-    const coat = mats.arm.clone(), tro = mats.leg.clone(); coat.name = 'clay_sleeve'; tro.name = 'clay_leg'; for (const m of [coat, tro]) { m.side = THREE.FrontSide; clay(m, { ...CLAY2, rest: true }); }
+    const coat = mats.arm.clone(), tro = mats.leg.clone(); coat.name = 'clay_sleeve'; tro.name = 'clay_leg'; for (const m of [coat, tro]) { m.side = m === coat ? THREE.DoubleSide : THREE.FrontSide; clay(m, { ...CLAY2, rest: true }); }
     const cap = (t, r) => r * Math.sqrt(sat(1 - (1 - sat(t / 0.09)) ** 2)), arm = t => cap(t, mix(0.040, 0.0335, sm(t * 1.6)) + 0.004 * sm((t - 0.72) / 0.28)), leg = t => cap(t + 0.02, mix(0.036, 0.0265, sm(t * 1.5)) + 0.008 * sm((t - 0.80) / 0.16));
     this.tubes = [['armL', 'elbowL', 'LeftHand', coat, arm, 0.1], ['armR', 'elbowR', 'RightHand', coat, arm, 0.7], ['legL', 'kneeL', 'LeftShoe', tro, leg, 1.3], ['legR', 'kneeR', 'RightShoe', tro, leg, 1.9]].map(([p, j, e, m, r, sd]) => ({ p: ch[p], j: ch[j], e: g(e), leg: /^leg/.test(p), t: new Tube(ch.group, m, 'Tube_' + p, r, sd) }));
     this.skirt = g('Skirt'); this.skirtM = g('SkirtMesh'); this.skirtM.geometry = this.skirtM.geometry.clone(); this.skirt0 = this.skirtM.geometry.attributes.position.array.slice(); this.lens = g('Lens');
