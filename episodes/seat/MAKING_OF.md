@@ -21,7 +21,11 @@ blames the couch, Mom sits down herself. All six go off, land in a row on the ru
 
 ## Sound
 Music stops for every toot. Between the big one and the tiny one there is 1.2 s of nothing but faint room tone (-46 dB), so the seventh toot (-13 dB) stands about 32 dB clear.
-Mix check passed: -14 LUFS, true peak -1.5 dBTP, worst word 7.6 dB above the bed.
+Mix check passed: -14 LUFS, true peak -1.4 dBTP in the finished file, worst word 7.6 dB above the bed.
+
+## Final check
+`npm run qa -- seat`: QA PASSED: OK TO SHIP once the review pictures look right. The review pictures were looked at. One accepted flag: the speed lines on "WAIT." (`qa-accept.json`).
+Render in the cloud: 42.5 min frames (4 workers) + 8.8 min encode, 102 MB.
 
 ## Lessons
 - `snap` track keys need `turn: 0.01`, or the turn from the old facing shows after the cut.
