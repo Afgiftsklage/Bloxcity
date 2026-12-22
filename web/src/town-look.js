@@ -315,7 +315,7 @@ export function applyTown(s, T, root, moodName = 'day', opts = {}) {
         pool.forEach((p, i) => { const { l, d } = near[i], k = Math.min(1, 3.4 / d);      // a far lamp is pulled in, so a face is never left black: same direction, softer
           p.position.set(focus.x + (l.x - focus.x) * k, Math.max(1.9, l.y - 0.4), focus.z + (l.z - focus.z) * k); p.intensity = M.pool * (i ? 0.45 : 1) * (0.55 + 0.45 * k); });
         // a gathered crowd is lit from the thing they look at: warm faces across the ring, dark outlines in front
-        if (opts.crowd?.gather) { const [gx, gz] = opts.crowd.gather; pool[1].position.set(gx, (opts.crowd.y ?? 1.4) + 1.6, gz); pool[1].intensity = M.pool * 3.2; }
+        if (opts.crowd?.gather) { const [gx, gz] = opts.crowd.gather; pool[1].position.set(gx, (opts.crowd.y ?? 1.4) + 1.6, gz); pool[1].intensity = M.pool * 3.2; pool[0].position.y = 4.2; pool[0].intensity *= 0.7; }
         // the third one is the face light: lamp-coloured, always three-quarter from the camera's side, on the side of the nearest lantern
         const c = s.camera.position, dx = c.x - focus.x, dz = c.z - focus.z, L = Math.hypot(dx, dz) || 1, sd = Math.sign(dz * (near[0].l.x - focus.x) - dx * (near[0].l.z - focus.z)) || 1, q = Math.min(3.8, Math.max(Math.min(2.1, L * 0.95), L * 0.5));   // further back in wide shots, so it never burns a spot into something big
         pool[2].position.set(focus.x + (dx / L * 0.72 + sd * dz / L * 0.7) * q, focus.y + 0.75, focus.z + (dz / L * 0.72 - sd * dx / L * 0.7) * q); pool[2].intensity = M.pool * 0.85 * (q / 2.1) ** 2; }

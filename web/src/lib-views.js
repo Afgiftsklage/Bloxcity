@@ -54,7 +54,7 @@ const townSun = (s, focus) => { s.key.target.position.set(...focus); };
 export const VIEWS = {
   // THE TOWN
   town_main: { set: TOWN_SET, setup(s, T) { townDay(s, T); }, cam: { pos: [-2.5, 1.5, 3.6], look: [-9, 2.2, -6], fov: 55 } },
-  town_square: { set: TOWN_SET, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [1.6, 2.2, 3.8], look: [0, 4.2, -20], fov: 55 } },
+  town_square: { set: TOWN_SET, duration: 4, frame() {}, setup(s, T) { townDay(s, T, { wide: true }); }, cam: { pos: [1.6, 2.2, 3.8], look: [0, 4.2, -20], fov: 55 } },
   town_cast_a: { set: TOWN_SET, chars: pick(CAST_IDS.slice(0, 10)), setup(s, T) { townDay(s, T); lineup(s, CAST_IDS.slice(0, 10), -3.4, -6.2); }, cam: { pos: [0, 1.5, 1.2], look: [0, 0.8, -6.2], fov: 46 } },
   town_cast_b: { set: TOWN_SET, chars: pick(CAST_IDS.slice(10)), setup(s, T) { townDay(s, T); lineup(s, CAST_IDS.slice(10), -3.4, -6.2); }, cam: { pos: [0, 1.5, 1.2], look: [0, 0.8, -6.2], fov: 46 } },
   town_crowd: { set: TOWN_SET, chars: pick(CAST_IDS), setup(s, T) { townDay(s, T, { broken: true }); crowd(s); }, cam: { pos: [-7.2, 1.35, 1.9], look: [-10.6, 1.25, -4.2], fov: 52, focus: [-9.6, 1.0, -3.2] } },
@@ -65,7 +65,7 @@ export const VIEWS = {
   town_dusk: { set: TOWN_SET, setup(s, T) { townDusk(s, T); }, cam: { pos: [-3.5, 1.5, 3.8], look: [-9, 2.4, -6], fov: 55 } },
   town_night: { set: TOWN_SET, setup(s, T) { townNight(s, T); }, cam: { pos: [-3.5, 1.5, 3.8], look: [-9, 2.4, -6], fov: 55 } },
   town_storm: { set: TOWN_SET, setup(s, T) { townStorm(s, T, { wide: true }); }, cam: { pos: [1.6, 2.2, 3.8], look: [0, 4.2, -20], fov: 55 } },
-  town_gather: { set: TOWN_SET, setup(s, T) { townNight(s, T, { wide: true, crowd: { gather: [0, -9], n: 60, r0: 2.6 } }); }, cam: { pos: [0, 3.4, 1.5], look: [0, 1.6, -12], fov: 58 } },
+  town_gather: { set: TOWN_SET, duration: 4, frame() {}, setup(s, T) { townNight(s, T, { wide: true, crowd: { gather: [0, -9], n: 60, r0: 2.6 } }); }, cam: { pos: [0, 3.4, 1.5], look: [0, 1.6, -12], fov: 58 } },
   town_roofs: { set: TOWN_SET, setup(s, T) { townDusk(s, T, { wide: true }); }, cam: { pos: [-6, 22, 26], look: [-4, 1, -6], fov: 50 } },
   town_vehicles: { set: TOWN_SET, chars: pick(['postie', 'kid_cap', 'jogger']), props: [{ file: 'lib/prop_town_vehicles.glb' }],
     setup(s, T) { townDay(s, T, { wide: true }); const put = (n, x, z, r) => { s.lib[n].position.set(x, 0, z); s.lib[n].rotation.y = r; };
