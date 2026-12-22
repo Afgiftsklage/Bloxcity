@@ -1,5 +1,6 @@
 // Deterministic frame renderer: window.BT.renderFrame(n) poses everything for frame n and draws it.
 import * as THREE from 'three';
+import { fastPost, fixedNoise } from './engine/fastpost.js';
 import { Stage } from './engine/stage.js';
 import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
 import { makeWhen } from './engine/when.js';
@@ -17,7 +18,8 @@ if (episode.props) {                               // extra library GLBs (props/
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), gl = new GLTFLoader(); stage.lib = {};
   for (const p of episode.props) { const g = (await gl.loadAsync('/models/' + p.file)).scene; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); stage.lib[p.name] = g; stage.scene.add(g); }
 }
-stage.THREE = THREE;
+stage.THREE = THREE; if (!params.has('oldnoise')) fixedNoise(stage);
+if (!params.has('nofast')) fastPost(stage);          // same picture, fewer redundant passes (engine/fastpost.js)
 if (episode.locations) { const { initLocations } = await import('./locations.js'); await initLocations(stage, episode, THREE, Q); }   // several sets in one episode (locations.js)
 episode.setup?.(stage);
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
@@ -176,6 +178,9 @@ window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, render
   overlapCheck: f => { setFrame(f); stage.scene.updateMatrixWorld(true); const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible) { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } }); return overlaps(solids); },
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };
+
+window.BT.pose = setFrame;                            // pose a frame without drawing it (tools/check-scene.mjs)
+if (params.has('draft')) { stage.renderer.setSize(Q.width / 2, Q.height / 2, false); stage.composer.setSize(Q.width / 2, Q.height / 2); stage.fx.ao = stage.fx.dof = false; }   // quick look (render-frames --draft)
 
 if (params.has('preview')) {                       // simple scrub/play preview (npm run dev -> http://localhost:5173/?preview)
   document.body.classList.add('preview'); Object.assign(stage.fx, { ao: !params.has('fast'), dof: !params.has('fast') });

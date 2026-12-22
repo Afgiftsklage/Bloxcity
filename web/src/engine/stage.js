@@ -158,7 +158,7 @@ export class Stage {
     const cv = document.createElement('canvas'); cv.width = px; cv.height = Math.round(px * h / w); const c = cv.getContext('2d');
     if (bg) { c.fillStyle = bg; c.fillRect(0, 0, cv.width, cv.height); }
     c.fillStyle = color; c.font = font; c.textAlign = 'center'; c.textBaseline = 'middle';
-    [].concat(lines).forEach((t, i, a) => c.fillText(t, cv.width / 2, cv.height * (i + 0.5) / a.length + 6));
+    [].concat(lines).forEach((t, i, a) => c.fillText(t, cv.width / 2, cv.height * (i + 0.5) / a.length + 6, cv.width * 0.94));      // a long line is squeezed to fit, never cut off at the edges
     draw?.(c, cv);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, transparent: !bg, roughness: 0.6, emissive: '#fff', emissiveMap: tex, emissiveIntensity: emissive }));
