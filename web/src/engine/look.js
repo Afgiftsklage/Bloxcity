@@ -39,24 +39,25 @@ const HERO_OUT = `
   { vec3 em = totalEmissiveRadiance, c = outgoingLight - em, lkV = normalize(vViewPosition);
     float nv = clamp(dot(normal, lkV), 0.0, 1.0), fr = 1.0 - nv; fr *= fr; fr *= fr; fr *= LK_RIM;                        // 4th power: rounded edges light up, a flat side turned away does not
     float side = dot(normal.xy, lkRimDir);
-    vec3 body = diffuseColor.rgb * 0.8 + 0.06;
+    vec3 body = diffuseColor.rgb * 0.8 + LK_BASE;
     c += diffuseColor.rgb * lkFill * (0.62 + 0.38 * dot(normal, vec3(0.30, 0.45, 0.84)));
     c += body * lkRim * fr * smoothstep(-0.1, 0.75, side) + body * lkRim2 * fr * smoothstep(0.0, 0.8, -side);
     float m = max(c.r, max(c.g, c.b)), t = lkShoulder.x, w = lkShoulder.y;
     if (m > t) c *= (t + w * (1.0 - exp(-(m - t) / w))) / m;
     outgoingLight = c + em; }`;
 function patch(m, kind) {
+  const calm = kind === 'set' ? L.calm[m.name] : null;     // loud patterns (the plaid rug) are quietened: they pull the eye off the faces and turn to mush in the upload
   const prev = m.onBeforeCompile, prevKey = m.customProgramCacheKey;
   m.onBeforeCompile = function (s, r) {
     prev?.call(this, s, r); Object.assign(s.uniforms, U);
     const uni = `uniform float lkFocus, lkCeil, lkVar; uniform vec3 lkDim, lkDimTint, lkRim, lkRim2, lkFill; uniform vec2 lkRimDir, lkShoulder; varying vec3 vLk;`;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLk;').replace('#include <project_vertex>', '#include <project_vertex>' + VERT);
-    let f = s.fragmentShader.replace('#include <common>', '#include <common>\n' + uni + (kind === 'set' ? NOISE : `\n#define LK_RIM ${kind === 'hero' ? '1.0' : m.emissiveMap ? '0.0' : '0.4'}\n`));
-    if (kind === 'set') f = f.replace('#include <color_fragment>', '#include <color_fragment>' + SET_COLOR)
+    let f = s.fragmentShader.replace('#include <common>', '#include <common>\n' + uni + (kind === 'set' ? NOISE : `\n#define LK_RIM ${kind === 'hero' ? '1.0' : m.emissiveMap ? '0.0' : '0.4'}\n#define LK_BASE ${m.transparent && m.map ? '0.0' : '0.06'}\n`));
+    if (kind === 'set') f = f.replace('#include <color_fragment>', '#include <color_fragment>' + SET_COLOR + (calm ? `\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${new THREE.Color(calm.color).toArray().map(v => v.toFixed(4)).join(', ')}), ${calm.k.toFixed(2)});` : ''))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + lkVar * (lkA * 1.6 + lkB * 0.8), 0.08, 1.0);');
     s.fragmentShader = f.replace('#include <opaque_fragment>', (kind === 'set' ? SET_OUT : HERO_OUT) + '\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = function () { return 'look2-' + kind + (m.emissiveMap ? 'e' : '') + (prevKey ? prevKey.call(this) : ''); };
+  m.customProgramCacheKey = function () { return 'look2-' + kind + (calm ? m.name : '') + (m.emissiveMap ? 'e' : '') + (m.transparent && m.map ? 'd' : '') + (prevKey ? prevKey.call(this) : ''); };
   m.needsUpdate = true;
 }
 const _s = new THREE.Sphere(), _c = new THREE.Vector3(), _p = new THREE.Vector3(), _d = new THREE.Vector3(), _q = new THREE.Vector3();
@@ -171,7 +172,7 @@ const FinishShader = {
       c += lightTint * smoothstep(0.45, 1.0, l) + shadowTint * (1.0 - smoothstep(0.0, 0.45, l));
       vec2 q = (vUv - vec2(0.5, 0.56)) * vec2(0.9, 1.0); c *= 1.0 - vignette * smoothstep(0.62 - softness * 0.45, 0.72, length(q));
       vec2 fc = gl_FragCoord.xy; float r1 = fract(52.9829189 * fract(dot(fc, vec2(0.06711056, 0.00583715)))), r2 = fract(52.9829189 * fract(dot(fc + 5.588238, vec2(0.06711056, 0.00583715))));
-      gl_FragColor = vec4(clamp(c + (r1 + r2 - 1.0) * 1.5 / 255.0, 0.0, 1.0), 1.0);                                          // dither: dark walls keep a smooth gradient through H.264
+      gl_FragColor = vec4(clamp(c + (r1 + r2 - 1.0) * 1.0 / 255.0, 0.0, 1.0), 1.0);                                          // dither: dark walls keep a smooth gradient through H.264
     }`,
 };
 export const makeDof = gtao => { const p = new ShaderPass(DofShader); p.uniforms.tDepth.value = gtao.depthTexture; p.uniforms.res.value.set(Q.width, Q.height); return p; };
@@ -192,7 +193,15 @@ export class Look2 {
   // AO is a soft effect: working it out at half size costs a quarter and looks the same. Its depth/normal pictures stay full size (the DOF uses them).
   halfAO() {
     const g = this.stage.gtao, w = Q.width / 2, h = Q.height / 2;
-    g.gtaoRenderTarget.setSize(w, h); g.pdRenderTarget.setSize(w, h); g.gtaoMaterial.uniforms.resolution.value.set(w, h); g.pdMaterial.uniforms.resolution.value.set(w, h); g.pdMaterial.uniforms.radius.value = 5;
+    g.gtaoRenderTarget.setSize(w, h); g.pdRenderTarget.setSize(w, h); g.gtaoMaterial.uniforms.resolution.value.set(w, h); g.pdMaterial.uniforms.resolution.value.set(w, h); g.pdMaterial.uniforms.radius.value = 7;
+    // blow it back up edge by edge: only half-size samples at the same depth count, so no dark fuzz leaks across an outline
+    const m = g.blendMaterial; Object.assign(m.uniforms, { tDepth: { value: g.depthTexture }, half2: { value: new THREE.Vector2(w, h) }, nf: { value: new THREE.Vector2(this.stage.camera.near, this.stage.camera.far) } });
+    m.fragmentShader = `uniform float intensity; uniform sampler2D tDiffuse, tDepth; uniform vec2 half2, nf; varying vec2 vUv;
+      float Z(vec2 uv){ return nf.x * nf.y / (nf.y - texture2D(tDepth, uv).x * (nf.y - nf.x)); }
+      void main(){ vec2 p = vUv * half2 - 0.5, i = floor(p), f = p - i; float z = Z(vUv), s = 0.0, w = 1e-4 ; s = w;
+        for (int k = 0; k < 4; k++) { vec2 o = vec2(float(k == 1 || k == 3), float(k >= 2)), uv = (i + o + 0.5) / half2; float b = (o.x > 0.5 ? f.x : 1.0 - f.x) * (o.y > 0.5 ? f.y : 1.0 - f.y) + 0.02;
+          b *= exp(-abs(Z(uv) - z) / (0.015 * z)); s += b * texture2D(tDiffuse, uv).r; w += b; }
+        gl_FragColor = vec4(vec3(mix(1.0, s / w, intensity)), 1.0); }`; m.needsUpdate = true;
   }
   // Sharp zone [metres before, metres behind the focus point]. It grows to include the nearest face that looks at the camera, so a shot whose
   // focus is a prop, a floor point or the other character never leaves the acting face soft. Every weight fades, so focus never pops.

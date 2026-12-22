@@ -41,20 +41,21 @@ export const QUALITY = {
     moon: { dir: [-0.7, -2.9, 3.6], color: '#86a8ff', boost: 4.5, beam: 0.06 },                            // enters through the window
     dof: { aperture: 0.045, max: 0.011, dead: [0.5, 0.35], day: 0.45 },                               // share of the frame height; dead = metres before/behind the subject that stay sharp
     gtao: { radius: 0.34, scale: 1.45, thickness: 1.4 },                                                // stronger contact shadows under feet and furniture
-    key: 0.85, keyWhite: 0.4, practical: 1.6, hemi: 0.75,                                                          // factors on the night preset: less flat front light, more lamp
+    key: 0.85, keyWhite: 0.4, practical: 1.6, hemi: 1.0,                                                          // factors on the night preset: less flat front light, more lamp
+    calm: { rug: { color: '#7a3f36', k: 0.5 } },                                                      // set materials to quieten: mix k of a flat colour into the texture
     night: {
       exposure: 1.1, bloom: { strength: 0.3, radius: 0.55, threshold: 1.15 },
       behind: { dim: 0.36, from: 0.3, to: 2.2, tint: '#dfe6ff' },
       rim: { color: '#9dbbff', intensity: 5.5, dir: [-0.75, 0.66] }, rim2: { color: '#ffb067', intensity: 2.2 },
-      fill: { color: '#ffe9d8', intensity: 0.12 }, shoulder: [0.55, 0.42], ceilingFalloff: 0.35, variation: 0.22,
-      grade: { warmth: 0.0, saturation: 1.12, contrast: 0.28, lift: 0.0, vignette: 0.3, softness: 0.6, hue: 0.55, sharpen: 0.35, shadowTint: [-0.008, 0.0, 0.02], lightTint: [0.012, 0.004, -0.01] },
+      fill: { color: '#ffe9d8', intensity: 0.12 }, shoulder: [0.55, 0.42], ceilingFalloff: 0.25, variation: 0.22,
+      grade: { warmth: 0.0, saturation: 1.12, contrast: 0.28, lift: 0.0, vignette: 0.3, softness: 0.6, hue: 0.55, sharpen: 0.25, shadowTint: [-0.008, 0.0, 0.02], lightTint: [0.012, 0.004, -0.01] },
     },
     day: {
       exposure: 0.8, bloom: { strength: 0.2, radius: 0.6, threshold: 1.3 },
       behind: { dim: 0.12, from: 0.5, to: 6, tint: '#eef4ff' },
       rim: { color: '#fff2d6', intensity: 2.2, dir: [0.6, 0.8] }, rim2: { color: '#cfe2ff', intensity: 0.4 },
       fill: { color: '#fff4e6', intensity: 0.18 }, shoulder: [0.62, 0.35], ceilingFalloff: 0, variation: 0.16,
-      grade: { warmth: 0.0, saturation: 1.18, contrast: 0.3, lift: 0.0, vignette: 0.12, softness: 0.6, hue: 0.5, sharpen: 0.35, shadowTint: [-0.006, 0.0, 0.012], lightTint: [0.008, 0.003, -0.006] },
+      grade: { warmth: 0.0, saturation: 1.18, contrast: 0.3, lift: 0.0, vignette: 0.12, softness: 0.6, hue: 0.5, sharpen: 0.25, shadowTint: [-0.006, 0.0, 0.012], lightTint: [0.008, 0.003, -0.006] },
     },
   },
   tints: { wall: '#9fc3c9', blanket: { color: '#8c7ae6', noMap: true }, duvet: '#8fc0ee', rug: '#f0a184', couch: '#ffd58a', wood: '#ffe9d2', floor: '#ffeedd' },
