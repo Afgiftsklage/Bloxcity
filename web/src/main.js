@@ -174,7 +174,8 @@ function overlaps(solids) {
   return issues;
 }
 
-window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, cam: CAM, tracks: TRACKS,
+if (params.has('draft')) { stage.renderer.setSize(Q.width / 2, Q.height / 2, false); stage.composer.setSize(Q.width / 2, Q.height / 2); stage.fx.ao = stage.fx.dof = false; }   // quick look (render-frames --draft)
+window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, pose: f => setFrame(f), cam: CAM, tracks: TRACKS,
   overlapCheck: f => { setFrame(f); stage.scene.updateMatrixWorld(true); const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible) { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } }); return overlaps(solids); },
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };

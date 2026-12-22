@@ -15,7 +15,11 @@
     "check": "node tools/check-mix.mjs",
     "overlaps": "node tools/render-frames.mjs --overlaps",
     "framecheck": "python3 -I tools/framecheck.py",
-    "preflight": "node tools/preflight.mjs"
+    "preflight": "node tools/preflight.mjs",
+    "make": "node tools/make.mjs",
+    "draft": "node tools/draft.mjs",
+    "qa": "node tools/qa.mjs",
+    "compare": "node tools/compare.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.290",
