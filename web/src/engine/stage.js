@@ -107,7 +107,9 @@ export class Stage {
     const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: Q.msaa });
     const comp = this.composer = new EffectComposer(r, rt); comp.setPixelRatio(1); comp.setSize(W, H);
     comp.addPass(new RenderPass(scene, this.camera));
-    const gtao = this.gtao = new GTAOPass(scene, this.camera, W, H); gtao.output = GTAOPass.OUTPUT.Default; gtao.blendIntensity = Q.gtao.blendIntensity;
+    // three seeds the AO noise with Math.random, so every render worker had its own grain and it flickered from frame to frame: fixed seed
+    const rnd = Math.random; let sd = 7; Math.random = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+    const gtao = this.gtao = new GTAOPass(scene, this.camera, W, H); Math.random = rnd; gtao.output = GTAOPass.OUTPUT.Default; gtao.blendIntensity = Q.gtao.blendIntensity;
     gtao.updateGtaoMaterial({ radius: Q.gtao.radius, distanceExponent: Q.gtao.distanceExponent, thickness: Q.gtao.thickness, scale: Q.gtao.scale, samples: Q.gtao.samples, ...(L2?.gtao ?? {}) });
     comp.addPass(gtao);
     if (L2) comp.addPass(this.bokeh = makeDof(gtao)); else { this.bokeh = new BokehPass(scene, this.camera, { focus: 2, aperture: Q.dof.aperture, maxblur: Q.dof.maxblur }); comp.addPass(this.bokeh); }
@@ -220,5 +222,6 @@ export class Stage {
     const kc = this.key.color.clone(); if (F.length) this.key.color.lerp(WHITE, Q.look2.keyWhite);      // skin and eye whites: warm, not yellow
     this.composer.render();
     for (const [l, i] of F) l.intensity = i; this.key.color.copy(kc);
+    k.after();
   }
 }

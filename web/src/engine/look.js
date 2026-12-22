@@ -36,7 +36,7 @@ const SET_OUT = `
     c = mix(c, mix(vec3(l), c, 0.8) * lkDimTint, k);
     outgoingLight = c + em; }`;
 const HERO_OUT = `
-  { vec3 em = totalEmissiveRadiance, c = outgoingLight - em, lkV = normalize(vViewPosition);
+  { vec3 em = totalEmissiveRadiance, c = (outgoingLight - em) * LK_LIT, lkV = normalize(vViewPosition);
     float nv = clamp(dot(normal, lkV), 0.0, 1.0), fr = 1.0 - nv; fr *= fr; fr *= fr; fr *= LK_RIM;                        // 4th power: rounded edges light up, a flat side turned away does not
     float side = dot(normal.xy, lkRimDir);
     vec3 body = diffuseColor.rgb * 0.8 + LK_BASE;
@@ -52,7 +52,7 @@ function patch(m, kind) {
     prev?.call(this, s, r); Object.assign(s.uniforms, U);
     const uni = `uniform float lkFocus, lkCeil, lkVar; uniform vec3 lkDim, lkDimTint, lkRim, lkRim2, lkFill; uniform vec2 lkRimDir, lkShoulder; varying vec3 vLk;`;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLk;').replace('#include <project_vertex>', '#include <project_vertex>' + VERT);
-    let f = s.fragmentShader.replace('#include <common>', '#include <common>\n' + uni + (kind === 'set' ? NOISE : `\n#define LK_RIM ${kind === 'hero' ? '1.0' : m.emissiveMap ? '0.0' : '0.4'}\n#define LK_BASE ${m.transparent && m.map ? '0.0' : '0.06'}\n`));
+    let f = s.fragmentShader.replace('#include <common>', '#include <common>\n' + uni + (kind === 'set' ? NOISE : `\n#define LK_RIM ${kind === 'hero' ? '1.0' : m.emissiveMap ? '0.0' : '0.4'}\n#define LK_LIT ${m.emissiveMap ? '0.4' : '1.0'}\n#define LK_BASE ${m.transparent && m.map ? '0.0' : '0.06'}\n`));
     if (kind === 'set') f = f.replace('#include <color_fragment>', '#include <color_fragment>' + SET_COLOR + (calm ? `\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${new THREE.Color(calm.color).toArray().map(v => v.toFixed(4)).join(', ')}), ${calm.k.toFixed(2)});` : ''))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + lkVar * (lkA * 1.6 + lkB * 0.8), 0.08, 1.0);');
     s.fragmentShader = f.replace('#include <opaque_fragment>', (kind === 'set' ? SET_OUT : HERO_OUT) + '\n#include <opaque_fragment>');
@@ -221,6 +221,8 @@ export class Look2 {
   }
   // which preset the current picture uses: a daylight set, or an indoor/night one
   get mode() { const s = this.stage; return s.day || s.townSun?.visible ? 'day' : 'night'; }
+  // the gobo and beam only exist while a frame is drawn: the framing lint and the overlap check never see them
+  after() { for (const g of this.gobos.values()) g.visible = false; }
   before(focusDist) {
     const s = this.stage, m = L[this.mode], night = this.mode === 'night', lit = s.lit ?? 0;
     s._setRoots.add(s.room); for (const l of Object.values(s.locs ?? {})) s._setRoots.add(l.root);

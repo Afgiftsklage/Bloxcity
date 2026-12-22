@@ -38,7 +38,7 @@ export const QUALITY = {
   look: 2,
   look2: {
     shadow: { taps: 18, ortho: 9, slope: 0.12, key: 0.032, moon: 0.007, sun: 0.012 },                  // key/moon/sun = widest penumbra as a share of the shadow map
-    moon: { dir: [-0.7, -2.9, 3.6], color: '#86a8ff', boost: 4.5, beam: 0.06 },                            // enters through the window
+    moon: { dir: [-0.7, -2.9, 3.6], color: '#86a8ff', boost: 3.4, beam: 0.06 },                            // enters through the window
     dof: { aperture: 0.045, max: 0.011, dead: [0.5, 0.35], day: 0.45 },                               // share of the frame height; dead = metres before/behind the subject that stay sharp
     gtao: { radius: 0.34, scale: 1.45, thickness: 1.4 },                                                // stronger contact shadows under feet and furniture
     key: 0.85, keyWhite: 0.4, practical: 1.6, hemi: 1.0,                                                          // factors on the night preset: less flat front light, more lamp
