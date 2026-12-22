@@ -1,0 +1,34 @@
+{
+ "ep": "squint_look",
+ "title": "Inspector Squint look test (silent)",
+ "hook": null,
+ "fps": 30,
+ "beats": [
+  {
+   "id": "crumb",
+   "start": 0,
+   "end": 10,
+   "line": null,
+   "speaker": null,
+   "words": []
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "beat": "crumb",
+   "setup": 0,
+   "rep": 0,
+   "start": 0,
+   "end": 10
+  }
+ ],
+ "voices": [],
+ "cues": [],
+ "music": [],
+ "captions": [],
+ "cards": [],
+ "mouth": {},
+ "duration": 10,
+ "frames": 300
+}

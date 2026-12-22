@@ -51,6 +51,24 @@ export const LOCATION_PRESETS = {
     s.key.intensity = 8; s.practical.intensity = 0; s.rim.intensity = 0.5;
     for (const [c, i, p, d] of [['#fff1d6', 4.2, [0.1, 2.25, 0.1], 5.5], ['#d8f0ff', 1.8, [0.7, 1.3, -0.35], 2.6], ['#ffd9a0', 2.2, [1.3, 1.5, 0.9], 3.5], ['#ffe8c8', 1.4, [-0.6, 1.4, 1.2], 3.5]]) point(s, THREE, c, i, p, d);
   },
+  // Inspector Squint, the family kitchen at dusk (look test 2026-12-22): warm table lamp in the frame against a cool dusk window.
+  // Stage lights used: key = large warm lamp off screen left, rim = cool window light.  Added: squintLamp (the lamp in the frame, casts shadows)
+  // and squintDome (soft sky, driven by engine/accum.js).  Sizes and positions belong to the table at world height L.table.
+  squintDusk(s, THREE, L) {
+    const T = s.squintTable ?? [0, 0.7, 0];
+    s.renderer.toneMappingExposure = 1.22; s.scene.environmentIntensity = 0.09; s.practical.intensity = 0; s.scene.background = new THREE.Color('#0d1a24');
+    s.hemi.intensity = 0.10; s.hemi.color.set('#6f9fb4'); s.hemi.groundColor.set('#3a3226');
+    s.key.color.set('#ffd9ae'); s.key.intensity = 31; s.key.position.set(T[0] - 0.95, T[1] + 1.05, T[2] + 1.45); s.key.target.position.set(T[0] - 0.14, T[1] + 0.22, T[2] + 0.05); s.key.angle = 0.40; s.key.penumbra = 1;
+    s.rim.color.set('#86c4e6'); s.rim.intensity = 2.5; s.rim.position.set(T[0] + 1.7, T[1] + 1.3, T[2] - 2.0); s.rim.target.position.set(...T);
+    Object.assign(s.rim.shadow.camera, { left: -1, right: 1, top: 1, bottom: -1, near: 0.3, far: 6 }); s.rim.shadow.camera.updateProjectionMatrix();
+    const lamp = s.squintLamp = new THREE.SpotLight('#ffc27a', 8.5, 0, 1.15, 0.7, 2); lamp.position.set(T[0] - 0.17, T[1] + 0.615, T[2] - 0.60); lamp.target.position.set(T[0] - 0.05, T[1], T[2] + 0.1); lamp.castShadow = true;
+    lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.0008; lamp.shadow.normalBias = 0.003; lamp.shadow.camera.near = 0.12; lamp.shadow.camera.far = 3;
+    const wall = s.squintGlow = new THREE.PointLight('#ffb765', 0.45, 3.2, 2); wall.position.set(T[0] - 0.17, T[1] + 0.52, T[2] - 0.75);
+    const bounce = s.squintBounce = new THREE.PointLight('#ffe2b8', 0.32, 1.6, 2); bounce.position.set(T[0] - 0.16, T[1] + 0.10, T[2] + 0.62);          // lamp light coming back off the table into a face that looks down
+    const dome = s.squintDome = new THREE.DirectionalLight('#9fc4cf', 0.70); dome.position.set(T[0], T[1] + 3, T[2]); dome.target.position.set(T[0], T[1] + 0.1, T[2]); dome.castShadow = true;
+    dome.shadow.mapSize.set(1024, 1024); dome.shadow.bias = -0.0012; dome.shadow.normalBias = 0.004; Object.assign(dome.shadow.camera, { left: -0.95, right: 0.95, top: 0.95, bottom: -0.95, near: 0.5, far: 6 });
+    s.scene.add(lamp, lamp.target, wall, bounce, dome, dome.target); L.bloom = { strength: 0.16, radius: 0.6, threshold: 0.95 };
+  },
   hallNight(s, THREE) {
     s.key.intensity = 0; s.practical.intensity = 0; s.rim.intensity = 0.6;
     for (const [c, i, p, d] of [['#ffd59a', 3.5, [0.9, 0.9, 1.7], 5], ['#ffd9a0', 2.5, [1.6, 1.2, -0.3], 3], ['#9fb4ff', 1.6, [0, 1.6, -3.0], 4], ['#ffc089', 2, [0, 2.2, 2.5], 5]]) point(s, THREE, c, i, p, d);
