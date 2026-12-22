@@ -102,7 +102,7 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['march', 'w:rule:movie+0.1', F([0.14, 0.62, 1.35], [-0.60, 0.58, -0.86], 44, 'squint'), F([0.34, 0.56, 1.30], [0.06, 0.36, -0.50], 44, 'squint'), 'squint'],
   ['yours', 'b:swap', F([0.36, 0.44, 1.24], [0.45, 0.24, -0.24], 38, 'squint'), F([0.38, 0.43, 1.14], [0.45, 0.24, -0.24], 38, 'squint'), 'squint'],
   ['mop', 'w:swap:your#2', F([0.16, 0.88, 1.96], [0.60, 0.56, -0.26], 38, 'wren'), F([0.20, 0.88, 1.82], [0.60, 0.56, -0.26], 38, 'wren'), 'wren'],
-  ['and', 'b:prints', F([0.32, 1.02, 0.66], [0.84, 0.88, -0.26], 36, 'wren'), null, 'wren'],
+  ['and', 'b:prints', F([-0.26, 1.08, -0.10], [0.84, 0.89, -0.17], 32, 'wren'), F([-0.20, 1.07, -0.11], [0.84, 0.89, -0.17], 32, 'wren'), 'wren'],
   ['trail', 'w:prints:footprints', F([1.02, 1.02, 0.66], [0.18, 0.10, -0.30], 40, 'squint'), F([0.98, 0.98, 0.60], [0.18, 0.11, -0.30], 40, 'squint'), 'squint'],
   ['wave', 'b:big', F([0.46, 0.44, 0.62], [0.34, 0.37, -0.22], 36, 'squint'), F([0.46, 0.44, 0.56], [0.33, 0.37, -0.22], 36, 'squint'), 'squint'],
   ['row', 'w:big:clue-0.1', F([-0.62, 0.52, 0.80], [0.06, 0.24, -0.20], 40, 'squint'), null, 'squint'],
@@ -140,7 +140,7 @@ export function setup(s) {
   s.strip.position.set(-0.05, 0.0004, STRIP.z); s.strip.renderOrder = -200; s.strip.receiveShadow = true; s.strip.visible = false; s.scene.add(s.strip); s.floor.hide.push(s.strip); s.look2fx.seen.add(s.strip.material);
 }
 export function base(s, c) {
-  s.c = c; s.now = c.T; const M = s.M ??= marks(c.tm), t = c.T, near = t < M.rule0 && t > M.walked ? [-0.75, 0.70, -1.10] : t > M.film ? [-0.05, 0.55, 0.05] : t < M.walked ? [0.0, 0.45, -0.35] : t < M.swap ? [0.1, 0.55, -0.55] : [0.05, 0.55, -0.10];
+  s.c = c; s.now = c.T; const M = s.M ??= marks(c.tm), t = c.T, near = t < M.mops && t > M.walked ? [-0.75, 0.70, -1.10] : t > M.film ? [-0.05, 0.55, 0.05] : t < M.walked ? [0.0, 0.45, -0.35] : t < M.swap ? [0.1, 0.55, -0.55] : [0.05, 0.55, -0.10];
   kitchenLight(s, { at: near }); const inDoor = t > M.walked - 0.3 && t < M.swap; s.hallL.intensity = inDoor ? 1.1 : 0.35;
 }
 
@@ -160,10 +160,11 @@ export function afterActing(s, t) { s.now = t; const M = s.M; if (!M) return; if
 // ---- where the mop, bowl and basket are: [bottom point, top direction]
 function mopAt(s, t, M) {          // foot of the mop head on the floor .. direction of the pole
   const lean = [[1.18, 0, -0.40], [1.38, 1.12, -0.74]], his = [[0.465, 0.02, -0.215], [0.465, 1.15, -0.215]], hers = [[0.68, 0.02, -0.06], [0.67, 1.15, -0.04]], far = [[1.12, 1.10, -0.16], [-0.08, 0.02, -0.26]], shoe = [[1.06, 1.08, -0.10], [0.49, 0.04, -0.19]], up = [[1.00, 0.02, -0.02], [0.98, 1.15, -0.06]], table = [[0.42, 0, -0.42], [0.38, 1.12, -0.68]], moms = [[-0.46, 0.03, 0.24], [-0.50, 1.18, 0.20]], sq = [[-0.37, 0.02, -0.17], [-0.37, 1.16, -0.18]];
-  const flat = p => [...p[0], ...p[1]], v = key(t, [[M.your - 0.03, flat(lean)], [M.your - 0.01, flat(his)], [M.your + 0.10, flat(his)], [M.give, flat(hers), { settle: 0.05 }], [M.foot - 0.03, flat(hers)], [M.foot - 0.01, flat(far)], [M.foot + 0.35, flat(shoe)], [M.big - 0.03, flat(shoe)], [M.big - 0.01, flat(up)], [M.run + 0.35, flat(up)], [M.hold - 0.25, flat(table)], [M.shoes + 0.2, flat(table)], [M.verdict, flat(moms)], [M.set + 0.05, flat(moms)], [M.mop2 + 0.10, flat(sq)], [M.film - 0.01, flat(sq)]]);
+  const flat = p => [...p[0], ...p[1]], v = key(t, [[M.your - 0.03, flat(lean)], [M.your - 0.01, flat(his)], [M.your + 0.10, flat(his)], [M.give, flat(hers), { settle: 0.05 }], [M.foot - 0.03, flat(hers)], [M.foot - 0.01, flat(far)], [M.foot + 0.35, flat(shoe)], [M.big - 0.03, flat(shoe)], [M.big - 0.01, flat(up)], [M.run + 0.35, flat(up)], [M.hold - 0.25, flat(table)], [M.verdict - 0.03, flat(table)], [M.verdict - 0.01, flat(moms)], [M.set + 0.05, flat(moms)], [M.mop2 + 0.10, flat(sq)], [M.film - 0.01, flat(sq)]]);
   return [new V(...v.slice(0, 3)), new V(...v.slice(3))];
 }
-function setMop(s, a, b) { const m = s.mop, d = b.clone().sub(a).normalize(); m.position.copy(a); m.quaternion.setFromUnitVectors(new V(0, 1, 0), d); m.updateWorldMatrix(true, true); return u => a.clone().addScaledVector(d, u); }          // returns the point u metres up the pole
+function setMop(s, a, b) { const m = s.mop, film = s.now >= s.M.film; m.scale.setScalar(film ? 0.8 : 1);          // in the finale it is a little shorter, or the pole crosses their faces
+  const d = b.clone().sub(a).normalize(); m.position.copy(a); m.quaternion.setFromUnitVectors(new V(0, 1, 0), d); m.updateWorldMatrix(true, true); return u => a.clone().addScaledVector(d, u); }          // returns the point u metres up the pole
 function things(s, t, M) {
   const film = t >= M.film; s.strip.visible = film; s.thing('Toast').position.copy(s.toastAt); s.thing('Toast').visible = !film; s.thing('Bucket').position.set(...(film ? [0.62, 0, -0.10] : [0.98, 0, -1.24]));
   s.mop.traverse(o => { if (o.isMesh) o.castShadow = !(t > M.your - 0.1 && t < M.big + 0.6); });          // its thin shadow would fall across Wren's face
@@ -302,7 +303,7 @@ function squintFace(s, t, M) {
   let v = SQ[ks[0][1]]; for (let i = 1; i < ks.length; i++) { const a = ks[i][0], u = t - a, k = sm(0, 0.20, u) * (1 + 0.10 * Math.exp(-6 * Math.max(0, u)) * Math.sin(Math.max(0, u) * 14)); if (u > 0) v = mix3(v, SQ[ks[i][1]], k); }
   const look = key(t, [[0, [-0.36, 0.10]], [M.proof, [-0.1, 0.45]], [M.proof + 0.35, [0.35, 0.1]], [M.point, [0.55, -0.15]], [M.mops, [0.4, 0]], [M.swap + 0.15, [0.35, -0.55]], [M.toast + 0.1, [0.5, 0.1]], [M.your, [0.3, 0.6]], [M.prints, [0.3, 0.5]], [M.big, [0.05, -0.6]], [M.bigw + 0.1, [0.5, 0.35]], [M.walk + 0.3, [-0.2, 0.1]], [M.helper + 0.30, [0.0, -0.65]], [M.helper + 0.7, [0, -0.6]], [M.run - 0.2, [0.3, 0.2]], [M.run + 0.3, [0.5, -0.2]], [M.off + 0.1, [0.1, 0.45]], [M.high + 0.45, [0.3, -0.7]], [M.gone - 0.3, [-0.52, -0.74]], [M.gone - 0.02, [0.55, -0.72]], [M.gone + 0.45, [0.2, -0.5]], [M.stamp + 0.05, [0, -0.6]], [M.free + 0.1, [0, 0]], [M.up, [0.18, -0.80]], [M.caught, [-0.4, -0.4]], [M.caughtw + 0.2, [-0.2, 0.1]], [M.where, [0.6, 0.0]], [M.where + 0.2, [0.6, -0.1]], [M.where + 0.45, [-0.6, 0.0]], [M.down + 0.2, [-0.4, 0.3]], [M.downw + 0.05, [-0.2, 0.2]], [M.downw + 0.3, [0, -0.85]], [M.shoes, [0, -0.85]], [M.my - 0.1, [-0.4, 0.2]], [M.my + 0.25, [0, -0.6]], [M.verdict + 0.1, [-0.4, 0.35]], [M.mop2, [0, 0.2]], [M.film - 0.01, [0, 0.0]], [M.film, [-0.3, 0]], [M.again, [-0.3, 0]], [M.again + 0.2, [0.3, -0.6]], [M.floor, [0.05, 0]]]);
   const lv = speak(s, 'squint', t), rest = key(t, [[M.helper, 0.005], [M.helper + 0.4, 0.016], [M.high, 0.020], [M.high + 0.8, 0.010], [M.stamp, 0.030], [M.free + 0.2, 0.010], [M.down, 0.010], [M.verdict, 0.004]]);
-  s.sq.update({ swell: v[0], lid: v[1], lidTilt: v[2], low: v[3], pupil: v[4], look, gaze: 0, ownBlinks: true, blink: v[0] > 1.55 || t < 1.3 || t > M.again ? 0 : blinks(t, 0.19, 2.4), brow: { y: v[5] + 0.010 * lv, tilt: v[6], curve: -0.26, thick: 0.0182 }, mouth: { w: v[7] * (1 + 0.10 * Math.sin(t * 19) * lv), open: rest + 0.046 * Math.min(1, lv * 1.35), curve: v[8], tilt: 0.05 * Math.sin(t * 2.1) } });
+  s.sq.update({ swell: v[0], lid: v[1], lidTilt: v[2], low: v[3], pupil: v[4], look, gaze: 0, ownBlinks: true, blink: v[0] > 1.55 || t < 1.3 || t > M.again || (t > M.big - 0.1 && t < M.big + 0.5) || (t > M.caught && t < M.whereB) ? 0 : blinks(t, 0.19, 2.4), brow: { y: v[5] + 0.010 * lv, tilt: v[6], curve: -0.26, thick: 0.0182 }, mouth: { w: v[7] * (1 + 0.10 * Math.sin(t * 19) * lv), open: rest + 0.046 * Math.min(1, lv * 1.35), curve: v[8], tilt: 0.05 * Math.sin(t * 2.1) } });
 }
 
 // ==================================================================== before each picture
@@ -311,6 +312,7 @@ export function beforeRender(s, info) {
   if (!s.jamPrints) {          // the two stamped pairs land on clean floor: older prints under them are left out
     const inFilm = p => p.f / 30 >= M.film - 0.05; s.jamPrints = new Prints(s, { size: 0.20, sc: 0.58, pair: p => Math.abs(p.f / 30 - M.stamp) < 0.2 || Math.abs(p.f / 30 - M.set) < 0.2, keep: p => { const T = p.f / 30; if (T > M.off - 0.05 && T < M.stamp - 0.2) return false; for (const [t, q] of [[M.stamp, SPOT], [M.set, SETD]]) if (T < t - 0.2 && Math.hypot(p.x - q[0], p.z - q[2]) < 0.15) return false; return true; } }); BT.pose(f); }
   s.jamPrints.show(f); squintFace(s, s.now, M);
+  { s.caster ??= (() => { const a = []; s.squint.head.traverse(m => { if (m.isMesh && m.castShadow) a.push(m); }); return a; })(); const cast = !(s.now > M.off && s.now < M.set); for (const m of s.caster) m.castShadow = cast; }          // while she holds him up his glass would throw a hard shadow on her face
   if (globalThis.P1?.hook) globalThis.P1.hook(s, info, THREE);
   kitchenDraw(s, info, { draft: DRAFT && !globalThis.P1?.mirror });
 }
