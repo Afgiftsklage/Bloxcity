@@ -1,0 +1,35 @@
+{
+  "about": "Recorded-quality effects shared by every episode. Use the name in shots.js: { at, name: 'bark', gain }. Several files under one name are rotated, with a small pitch change (cents). The dog sounds are ElevenLabs sound effects made for Secret Puppy; the clock-tower bell was made for the episode 'hour' (its maker is not documented there). Nothing new was generated for this folder.",
+  "effects": {
+    "bark": {
+      "files": [
+        "barkA.wav",
+        "barkB.wav",
+        "barkC.wav"
+      ],
+      "cents": 40,
+      "source": "sp02"
+    },
+    "whimper": {
+      "files": [
+        "whimper.mp3"
+      ],
+      "cents": 60,
+      "source": "sp02"
+    },
+    "growl": {
+      "files": [
+        "growl.mp3"
+      ],
+      "cents": 60,
+      "source": "sp02"
+    },
+    "bell": {
+      "files": [
+        "bell.wav"
+      ],
+      "cents": 0,
+      "source": "episodes/hour"
+    }
+  }
+}

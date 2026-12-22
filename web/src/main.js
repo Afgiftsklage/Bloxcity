@@ -1,10 +1,13 @@
 // Deterministic frame renderer: window.BT.renderFrame(n) poses everything for frame n and draws it.
 import * as THREE from 'three';
+import { fastPost, fixedNoise } from './engine/fastpost.js';
 import { Stage } from './engine/stage.js';
 import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
 import { makeWhen } from './engine/when.js';
 import { compileTracks } from './engine/tracks.js';
 import { compileCamera } from './engine/cam.js';
+import { createActing } from './engine/acting.js';
+import { makeEffects } from './engine/fx.js';
 import { QUALITY as Q, WIDE } from './quality.js';
 
 const params = new URLSearchParams(location.search), ep = params.get('ep') || 'ep01';
@@ -12,14 +15,15 @@ const shotMods = import.meta.glob('../../episodes/*/shots.js'), tlMods = import.
 const episode = await shotMods[`../../episodes/${ep}/shots.js`]();
 const timeline = (await tlMods[`../../episodes/${ep}/timeline.json`]()).default;
 const canvas = document.getElementById('c');
-const stage = await new Stage().init(canvas, episode.characters, episode.set);
+const stage = await new Stage().init(canvas, episode.characters, { look: episode.look, ...episode.set });
 if (episode.props) {                               // extra library GLBs (props/creatures that are not v1 rigs): stage.lib[name] = scene
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), gl = new GLTFLoader(); stage.lib = {};
   for (const p of episode.props) { const g = (await gl.loadAsync('/models/' + p.file)).scene; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); stage.lib[p.name] = g; stage.scene.add(g); }
 }
-stage.THREE = THREE;
+stage.THREE = THREE; if (!params.has('oldnoise')) fixedNoise(stage);
+if (!params.has('nofast')) fastPost(stage);          // same picture, fewer redundant passes (engine/fastpost.js)
 if (episode.locations) { const { initLocations } = await import('./locations.js'); await initLocations(stage, episode, THREE, Q); }   // several sets in one episode (locations.js)
-episode.setup?.(stage);
+episode.setup?.(stage); await stage.townLook?.ready;
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
 // One-scene episodes (Mads 2026-12-10): `export const scene = { tracks, camera }` in shots.js. Every character runs on its own track on the
@@ -30,6 +34,7 @@ Object.assign(headYs, episode.trackOnly ?? {});     // tracks for non-rig actors
 const TRACKS = SC?.tracks ? compileTracks(SC.tracks, when, headYs) : null;
 stage.tracks = TRACKS;
 const CAM = SC?.camera ? compileCamera(SC.camera, when, TRACKS, { duration: timeline.duration }) : null;
+let EFFECTS = await makeEffects(stage, episode, timeline, { wide: WIDE });      // `export const fx = [...]` / a beat's `fx: [...]` in shots.js (engine/fx-list.mjs); null = none
 for (const w of TRACKS?.warnings ?? []) console.warn('track:', w);
 
 function runAct(t) {
@@ -42,16 +47,18 @@ function runAct(t) {
   const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, tm: when, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
     w: (word, nth = 0) => { const ws = (bt.words || []).filter(x => x.text.toLowerCase().replace(/[^a-z0-9]/g, '') === word.toLowerCase()); return ws[nth] ? ws[nth].start : 0; } };
   episode.base?.(stage, ctx); def.act?.(stage, ctx);
-  for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n));
+  for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n), !ACT.enabled);
   return { bt, def };
 }
+const ACT = createActing({ stage, timeline, episode, tracks: TRACKS });      // springs, life, gaze, speech, reactions, planted feet (engine/acting.js); `export const acting = false` = the old look
 // Natural motion (Mads 2026-12-10): blend each character's joints with where they were a moment ago, so pose switches ease in,
 // the head leads a turn and the arms follow through. Samples are clamped to the start of the shot (no slides across cuts, and the
 // same weights on every frame: dropping samples near a cut made motion that starts there stutter).
 // Smoothing window per joint kind (frames back). Hann-shaped weights (tiny weight on the current frame) turn any hard pose switch
 // into a smooth S-curve over the window instead of a pop. v2 used exponential weights: the current frame kept ~36 % so snaps still popped.
 const N_LAG = 10, LAG = Object.fromEntries(Object.entries({ head: 7, body: 10, arm: 10, leg: 8 }).map(([k, n]) => [k, Array.from({ length: N_LAG + 1 }, (_, i) => i > n ? 0 : Math.sin(Math.PI * (i + 1) / (n + 2)) ** 2)]));   // samples 1 frame apart (no aliasing)
-function runActSmooth(t, t0) {
+function runActSmooth(t, t0, t1 = timeline.shots.find(s => t < s.end)?.end ?? timeline.duration) {
+  if (ACT.enabled) return ACT.smooth(runAct, t, t0, t1);
   if (episode.smooth === false || window.NOSMOOTH) return runAct(t);
   const dt = 1 / fps, snaps = [];
   for (let k = N_LAG; k >= 1; k--) { const ts = Math.max(t0, t - k * dt); if (t - t0 < 0.5 / fps) break; runAct(ts); const sn = {}; for (const [n, c] of Object.entries(stage.chars)) sn[n] = c.snapshot(); snaps.push({ k, sn }); }
@@ -77,7 +84,7 @@ function setFrameBase(f) {
   const t = (f + 0.5) / fps;
   const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat] || {};
   if (CAM && !shot.legacy) {                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
-    runActSmooth(t, shot.start);
+    runActSmooth(t, shot.start); if (ACT.enabled) ACT.life(t);
     const fr = CAM.at(t); applyFraming(stage.camera, fr, t, fr.seg.i);
     const fp = new V(...fr.focus);
     return { shot, focusDist: fp.distanceTo(stage.camera.position), focus: fp, res: { look: new V(...fr.look) }, cam: fr };
@@ -86,6 +93,7 @@ function setFrameBase(f) {
   let res;
   if (spec.track) { runActSmooth(t, shot.start); res = resolveShot(spec, stage); }
   else { runAct((spec.anchor != null ? beatTimes[shot.beat].start + spec.anchor : shot.start) + 0.5 / fps); res = resolveShot(spec, stage); runActSmooth(t, shot.start); }
+  if (ACT.enabled) ACT.life(t);                      // after the shot is framed, so a nod or a breath never moves the camera
   applyShot(stage.camera, res, (t - shot.start) / (shot.end - shot.start), t, shot.i, shot.rep);
   let focusName = res.focus ?? def.focus ?? def.speaker ?? beatTimes[shot.beat].speaker, fp;
   if (Array.isArray(focusName)) fp = new V(...focusName); else if (stage.chars[focusName]) fp = stage.chars[focusName].headPos(new V()); else fp = res.look;
@@ -102,17 +110,26 @@ function setFrameWide(f) {
   c.projectionMatrix.elements[9] = mid / k; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();   // off-axis: the same picture as a crop of the vertical frame, shifted up by `lift`
   return info;
 }
-function renderFrame(f) { const info = setFrame(f); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
+// town scenes (town-look.js): move the background life, and look at the whole shot first so nothing of it gets in the way of the action
+function townTick(f, info) {
+  if (!stage.townLook || (stage.locs && !stage.townLook.root.visible)) return info;
+  const shot = info.cam ? { i: 'cam' + info.cam.seg.i, start: info.shot.start, end: info.shot.end } : info.shot, a = Math.ceil(shot.start * fps - 0.49), b = Math.max(a, Math.floor(shot.end * fps - 0.51)); let moved = false;
+  const samples = cb => { moved = true; return [0, 0.25, 0.5, 0.75, 1].map(u => { const g = Math.min(timeline.frames - 1, Math.round(a + (b - a) * u)), k = setFrame(g), c = stage.camera; c.updateMatrixWorld();
+    const q = { t: (g + 0.5) / fps, cam: c.position.clone(), focus: k.focus.clone(), chars: Object.values(stage.chars).filter(ch => ch.group.visible).map(ch => { const h = ch.headPos(new V()), n = h.clone().project(c); return { x: h.x, y: h.y, z: h.z, inView: n.z < 1 && Math.abs(n.x) < 1 && Math.abs(n.y) < 1 && h.distanceTo(c.position) < 9 }; }) }; cb(q); return q; }); };
+  stage.townLook.tick({ t: (f + 0.5) / fps, shot, focus: info.focus, samples });
+  if (!moved) return info; const again = setFrame(f); stage.townLook.tick({ t: (f + 0.5) / fps, shot, focus: again.focus }); return again;
+}
+function renderFrame(f) { const info = townTick(f, setFrame(f)); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); EFFECTS?.draw(info, f); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
 
 // automatic framing lint used by the contact sheet: camera inside the room / not inside objects, speaker's head in frame and not occluded
 function lint(f) {
-  const { shot, focus } = setFrame(f), cam = stage.camera, issues = [];
+  const { shot, focus } = townTick(f, setFrame(f)), cam = stage.camera, issues = [];
   const p = cam.position, B = stage.loc?.bounds ?? episode.set?.bounds ?? { x: [-2.33, 2.33], y: [0.08, 2.62], z: [-2.33, 2.33] };
   if (p.x < B.x[0] || p.x > B.x[1] || p.z < B.z[0] || p.z > B.z[1] || p.y < B.y[0] || p.y > B.y[1]) issues.push('camera outside the set');
   stage.scene.updateMatrixWorld(true);
   const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } });
-  const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep)/;
-  for (const o of solids) { box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
+  const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep|Town(Far|Houses|Street|Trees|LifeWire))/;
+  for (const o of solids) { if (o.isInstancedMesh) continue; box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
   const def = beatDefs[shot.beat] || {}, sc = CAM && !shot.legacy, spec = sc ? {} : def.shots[shot.setup];
   const names = sc ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
   for (const n of names) {
@@ -172,10 +189,13 @@ function overlaps(solids) {
   return issues;
 }
 
-window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, cam: CAM, tracks: TRACKS,
+window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, cam: CAM, tracks: TRACKS, setFx: async fx => { EFFECTS = await makeEffects(stage, { ...episode, fx }, timeline, { wide: WIDE }); },      // setFx: try effects from the console
   overlapCheck: f => { setFrame(f); stage.scene.updateMatrixWorld(true); const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible) { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } }); return overlaps(solids); },
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };
+
+window.BT.pose = setFrame;                            // pose a frame without drawing it (tools/check-scene.mjs)
+if (params.has('draft')) { stage.renderer.setSize(Q.width / 2, Q.height / 2, false); stage.composer.setSize(Q.width / 2, Q.height / 2); stage.fx.ao = stage.fx.dof = false; }   // quick look (render-frames --draft)
 
 if (params.has('preview')) {                       // simple scrub/play preview (npm run dev -> http://localhost:5173/?preview)
   document.body.classList.add('preview'); Object.assign(stage.fx, { ao: !params.has('fast'), dof: !params.has('fast') });

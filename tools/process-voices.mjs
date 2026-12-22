@@ -1,6 +1,7 @@
 // Raw ElevenLabs takes -> trimmed, pitched-up, normalized voice clips (+ lip-sync envelopes).
 // usage: node tools/process-voices.mjs ep01
 import fs from 'node:fs'; import path from 'node:path';
+import { limit } from './lib/dsp.mjs';
 import { SR, decode, writeWav, gatedRms, db, undb, rms } from './lib/wav.mjs';
 const ep = process.argv[2] || 'ep01', dir = `episodes/${ep}`;
 const script = JSON.parse(fs.readFileSync(`${dir}/script.json`));
@@ -35,22 +36,23 @@ for (const line of script.lines) {
     const before = x.length; x = Float32Array.from(parts.flatMap(p => Array.from(p)));
     if (before - x.length > SR * 0.02) console.log(`   ${line.id}: tightened ${((before - x.length) / SR).toFixed(2)} s of pauses`);
   }
-  // normalize speech level to -17 dBFS (gated RMS), then soft-limit peaks to -1 dBFS
+  // normalize speech level to -17 dBFS (gated RMS), then limit peaks to -3 dBFS
   const g = undb(TARGET_DB + (line.gain_db ?? 0)) / gatedRms(x), ceil = undb(PEAK_DB), knee = ceil * 0.7;
+  const clean = x.map(v => v * g); limit([clean], PEAK_DB);       // what you hear: a look-ahead limiter. The old waveshaper below bent every loud syllable (audible grit); it only still feeds the lip-sync envelope, so mouths move as before
   for (let i = 0; i < x.length; i++) {
     let v = x[i] * g; const av = Math.abs(v);
     if (av > knee) v = Math.sign(v) * (knee + (ceil - knee) * Math.tanh((av - knee) / (ceil - knee)));
     x[i] = v;
   }
   const fade = Math.round(SR * 0.008);
-  for (let i = 0; i < fade; i++) { x[i] *= i / fade; x[x.length - 1 - i] *= i / fade; }
-  writeWav(`${dir}/voices/${line.id}.wav`, [x, x]);   // dual-mono stereo: Remotion would play a mono clip 3 dB quieter
+  for (let i = 0; i < fade; i++) for (const y of [x, clean]) { y[i] *= i / fade; y[y.length - 1 - i] *= i / fade; }
+  writeWav(`${dir}/voices/${line.id}.wav`, [clean, clean]);   // dual-mono stereo: Remotion would play a mono clip 3 dB quieter
   // per-frame loudness envelope 0..1 for lip sync
   const hop = SR / FPS, env = [];
   for (let f = 0; f * hop < x.length; f++) env.push(rms(x, Math.floor(f * hop), Math.min(x.length, Math.floor((f + 1) * hop))));
   const mx = Math.max(...env);
-  out[line.id] = { speaker: line.speaker, as: line.as || line.speaker, dur: +(x.length / SR).toFixed(3), level_db: +db(gatedRms(x)).toFixed(2),
-    peak_db: +db(x.reduce((m, v) => Math.max(m, Math.abs(v)), 0)).toFixed(2), pitch_semitones: st, env: env.map(v => +Math.min(1, v / mx).toFixed(2)) };
+  out[line.id] = { speaker: line.speaker, as: line.as || line.speaker, dur: +(x.length / SR).toFixed(3), level_db: +db(gatedRms(clean)).toFixed(2),
+    peak_db: +db(clean.reduce((m, v) => Math.max(m, Math.abs(v)), 0)).toFixed(2), pitch_semitones: st, env: env.map(v => +Math.min(1, v / mx).toFixed(2)) };
   console.log(line.id, line.speaker.padEnd(7), `${out[line.id].dur}s`, `level ${out[line.id].level_db} dB`, `peak ${out[line.id].peak_db} dB`, `pitch +${st}st`);
 }
 fs.writeFileSync(`${dir}/voices.json`, JSON.stringify(out));

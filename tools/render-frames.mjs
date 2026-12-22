@@ -3,36 +3,39 @@
 //   node tools/render-frames.mjs ep01 --contact       one still per shot + framing lint -> episodes/ep01/contact_sheet.jpg
 //   node tools/render-frames.mjs ep01 --overlaps      hand / prop overlap check on every 2nd frame (--step N), no rendering
 //   options: --workers 3   --shots 4,7,12 (only these shots)   --from 0 --to 300   --force   --frame 123 (single test frame -> test.png)
+//   --lint: the framing lint of --contact on 5 frames per shot, without drawing anything (episodes/<ep>/lint.json)
+//   --stale: after an edit, re-render only what changed: frames made by older shots/engine code are probed (every 8th frame) and only shots that differ are redrawn
+//   --draft: quick look, half size, no AO / depth of field, every 2nd frame -> episodes/<ep>/frames_draft/*.jpg (see `npm run draft`)
 //   --wide: the 16:9 version (1920x1080, Mads 2026-12-18) -> episodes/<ep>/frames_wide/, contact_sheet_wide.jpg, contact_wide/
 //   PC jobs: --status <file.json> writes progress every ~2 min (job, stage, frames done/total, started, ETA, note) for the owner to watch.
 //            Pause: create a file named STOP in the episode folder (or next to the status file); workers finish their frame and exit.
 //            Resume: delete STOP and run the same command again (finished frames are skipped).
-import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
-import { createServer } from 'vite';
-const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
+import fs from 'node:fs'; import path from 'node:path';
+import sharp from 'sharp'; import { launchChromium, startVite } from './lib/browser.mjs'; import { renderSignature, readStamps, writeStamps, framePath, pngOk, ranges } from './lib/signature.mjs';
 const args = process.argv.slice(2), ep = args.find(a => !a.startsWith('--') && !/^[\d,]+$/.test(a)) || 'ep01';
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 const dir = `episodes/${ep}`, workers = +opt('workers', 3), wide = !!opt('wide'), W = wide ? 1920 : 1080, H = wide ? 1080 : 1920, sfx = wide ? '_wide' : '';
-const server = await createServer({ configFile: 'web/vite.config.js', server: { port: 5173, strictPort: false }, logLevel: 'error' });
-await server.listen(); const url = `http://localhost:${server.config.server.port}/?ep=${ep}${wide ? '&wide' + (typeof opt('wide') === 'string' ? '=' + opt('wide') : '') : ''}`;
-const exe = process.env.CHROME_PATH || (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);   // pre-installed Chromium when the bundled one is missing
-const launch = () => chromium.launch({ executablePath: exe, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
+const draft = !!opt('draft'), { server, port } = await startVite(5173);
+const url = `http://localhost:${port}/?ep=${ep}${draft ? '&draft' : ''}${wide ? '&wide' + (typeof opt('wide') === 'string' ? '=' + opt('wide') : '') : ''}`;
 const browsers = [];
 async function openPage() {            // one browser process per worker: software GL is single-process, so this is what scales across cores
-  const browser = await launch(); browsers.push(browser);
+  const browser = await launchChromium(); browsers.push(browser);
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('PAGE ERROR', e.message)); page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
-  await page.goto(url); await page.waitForFunction(() => window.BT?.ready, null, { timeout: 90000 });
+  await page.goto(url); await page.waitForFunction(() => window.BT?.ready, null, { timeout: 300000 });
   return page;
 }
-const save = (file, dataUrl) => fs.writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'));
+const save = (file, dataUrl) => { fs.writeFileSync(file + '.tmp', Buffer.from(dataUrl.split(',')[1], 'base64')); fs.renameSync(file + '.tmp', file); };      // whole file or no file
 const first = await openPage(); const tl = await first.evaluate(() => ({ frames: BT.frames, fps: BT.fps, shots: BT.timeline.shots }));
 
 if (opt('frame') !== undefined) {
   const t0 = Date.now(); save(opt('out', 'test.png'), await first.evaluate(f => BT.png(f), +opt('frame'))); console.log('frame', opt('frame'), 'rendered in', Date.now() - t0, 'ms');
+} else if (opt('lint')) {
+  const report = []; for (const s of tl.shots) { const by = {}; for (const a of [0.05, 0.25, 0.5, 0.75, 0.95]) { const f = Math.min(tl.frames - 1, Math.floor((s.start + (s.end - s.start) * a) * tl.fps)); for (const i of await first.evaluate(f2 => BT.lint(f2), f)) (by[i] ||= []).push(f); }
+    for (const [issue, frames] of Object.entries(by)) { report.push({ shot: s.i, beat: s.beat, issue, frames }); console.log(`shot ${String(s.i).padStart(2)} ${s.beat.padEnd(10)} ${issue}  (${frames.length} of 5 frames, first ${frames[0]})`); } }
+  fs.writeFileSync(`${dir}/lint.json`, JSON.stringify(report, null, 1)); console.log(report.length ? `LINT: ${report.length} issue(s)` : 'LINT OK');
 } else if (opt('contact')) {
-  const sharp = (await import('sharp')).default; fs.mkdirSync(`${dir}/contact${sfx}`, { recursive: true });
+  fs.mkdirSync(`${dir}/contact${sfx}`, { recursive: true });
   const only = typeof opt('shots') === 'string' ? opt('shots').split(',').map(Number) : null, report = [], at = +opt('at', 0.5);
   for (const s of tl.shots) {
     const f = Math.min(tl.frames - 1, Math.floor((s.start + (s.end - s.start) * at) * tl.fps)), file = `${dir}/contact${sfx}/shot_${String(s.i).padStart(2, '0')}.jpg`;
@@ -61,13 +64,25 @@ if (opt('frame') !== undefined) {
   fs.writeFileSync(`${dir}/overlaps.json`, JSON.stringify(report, null, 1));
   console.log(report.length ? `OVERLAPS in ${report.length} shots: check them with --frame N, fix the pose or the prop offset` : 'OVERLAP CHECK PASSED (no hand or prop inside another body part)');
 } else {
-  fs.mkdirSync(`${dir}/frames${sfx}`, { recursive: true });
-  let list = [...Array(tl.frames).keys()];
-  if (typeof opt('shots') === 'string') { const ids = opt('shots').split(',').map(Number); list = list.filter(f => { const t = (f + 0.5) / tl.fps, s = tl.shots.find(x => t < x.end) || tl.shots.at(-1); return ids.includes(s.i); }); }
-  list = list.filter(f => f >= +opt('from', 0) && f <= +opt('to', 1e9));
-  const file = f => `${dir}/frames${sfx}/f_${String(f).padStart(5, '0')}.png`;
+  const fdir = `${dir}/frames${draft ? '_draft' : ''}${sfx}`; fs.mkdirSync(fdir, { recursive: true });
+  let list = [...Array(tl.frames).keys()]; const shotAt = f => { const t = (f + 0.5) / tl.fps; return tl.shots.find(x => t < x.end) || tl.shots.at(-1); };
+  if (typeof opt('shots') === 'string') { const ids = opt('shots').split(',').map(Number); list = list.filter(f => ids.includes(shotAt(f).i)); }
+  list = list.filter(f => f >= +opt('from', 0) && f <= +opt('to', 1e9) && (!draft || f % 2 === 0));
+  const file = f => draft ? framePath(fdir, f).replace(/png$/, 'jpg') : framePath(fdir, f), sig = renderSignature(ep), stamps = readStamps(fdir);
+  const render = (page, f) => page.evaluate(([f2, d]) => { const u = d ? BT.jpg(f2, 0.85) : BT.png(f2); if (BT.stage.renderer.getContext().isContextLost()) throw new Error('WebGL context lost'); return u; }, [f, draft]);
   const wanted = list.length;
-  if (!opt('force')) list = list.filter(f => !fs.existsSync(file(f)));
+  if (draft) list = list.filter(f => opt('force') || stamps[f] !== sig || !fs.existsSync(file(f)));
+  else if (!opt('force')) {
+    const have = list.filter(f => pngOk(file(f))), old = have.filter(f => stamps[f] !== sig); list = list.filter(f => !have.includes(f));
+    if (old.length && !opt('stale')) console.log(`NOTE: ${old.length} finished frames were made by older shots or engine code (${ranges(old).slice(0, 200)}). They are kept. Add --stale to redraw what changed.`);
+    if (old.length && opt('stale')) {
+      const byShot = new Map(); for (const f of old) { const i = shotAt(f).i; byShot.set(i, [...(byShot.get(i) ?? []), f]); }
+      const raw = b => sharp(b).removeAlpha().raw().toBuffer(), redo = []; let same = 0;
+      for (const [i, fs2] of byShot) { let diff = null; for (const f of fs2.filter((_, k) => k % 8 === 0 || k === fs2.length - 1)) { const [x, y] = await Promise.all([raw(file(f)), raw(Buffer.from((await render(first, f)).split(',')[1], 'base64'))]); if (!x.equals(y)) { diff = f; break; } }
+        if (diff === null) { for (const f of fs2) stamps[f] = sig; same++; } else { redo.push(i); list.push(...fs2); } }
+      list.sort((a, b) => a - b); writeStamps(fdir, stamps); console.log(`--stale: ${same} shot(s) unchanged and kept, ${redo.length} redrawn${redo.length ? ' (shots ' + redo.join(', ') + ')' : ''}`);
+    }
+  }
   console.log(`rendering ${list.length} frames with ${workers} workers`);
   const statusFile = typeof opt('status') === 'string' ? opt('status') : null, total = wanted, already = wanted - list.length;
   const stopFiles = [`${dir}/STOP`, ...(statusFile ? [path.join(path.dirname(statusFile), 'STOP')] : [])], stopped = () => stopFiles.some(f => fs.existsSync(f));
@@ -79,10 +94,14 @@ if (opt('frame') !== undefined) {
   const pages = [first, ...await Promise.all(Array.from({ length: workers - 1 }, openPage))]; let done = 0, next = 0; const t0 = Date.now();
   status('rendering', `${list.length} frames to go, ${workers} workers`);
   await Promise.all(pages.map(async page => {
-    while (next < list.length && !stopped()) { const f = list[next++]; save(file(f), await page.evaluate(f2 => BT.png(f2), f)); done++;
+    while (next < list.length && !stopped()) { const f = list[next++];
+      for (let tries = 0; ; tries++) { try { save(file(f), await render(page, f)); break; }
+        catch (e) { if (tries >= 2) throw new Error(`frame ${f} failed 3 times: ${e.message}`); console.error(`frame ${f}: ${String(e.message).split('\n')[0]}: new browser, trying again`); page = await openPage(); } }
+      stamps[f] = sig; done++; if (done % 20 === 0) writeStamps(fdir, stamps);
       if (Date.now() - lastStatus > 120000) status('rendering');
       if (done % 30 === 0 || done === 5) { const el = (Date.now() - t0) / 1000; console.log(`${done}/${list.length}  ${(el / done).toFixed(2)} s/frame  eta ${((list.length - done) * el / done / 60).toFixed(1)} min`); } }
   }));
+  writeStamps(fdir, stamps);
   if (stopped()) { status('paused', 'STOP file found: delete it and run the same command to resume'); console.log(`paused by STOP after ${done} frames: delete STOP and run the same command to resume`); }
   else { status('done'); console.log('done in', ((Date.now() - t0) / 60000).toFixed(1), 'min'); }
 }

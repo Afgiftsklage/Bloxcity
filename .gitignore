@@ -14,3 +14,11 @@ episodes/*/out/framecheck/
 episodes/*/frames_wide/
 episodes/*/contact_wide/
 episodes/*/contact_sheet_wide.jpg
+episodes/*/frames_draft/
+episodes/*/qa/
+episodes/*/make.json
+episodes/*/make.lock
+episodes/*/out/*.tmp*
+episodes/*/lint.json
+episodes/*/scene.json
+episodes/*/out/draft_sheet.jpg

@@ -1,0 +1,72 @@
+{
+ "L01": [
+  {
+   "text": "ONE.",
+   "start": 0,
+   "end": 0.55
+  }
+ ],
+ "L02": [
+  {
+   "text": "TWO.",
+   "start": 0.02,
+   "end": 0.62
+  }
+ ],
+ "L03": [
+  {
+   "text": "Two",
+   "start": 0.02,
+   "end": 0.24
+  },
+  {
+   "text": "and",
+   "start": 0.25,
+   "end": 0.38
+  },
+  {
+   "text": "a",
+   "start": 0.39,
+   "end": 0.48
+  },
+  {
+   "text": "HALF.",
+   "start": 0.49,
+   "end": 1.06
+  }
+ ],
+ "L04": [
+  {
+   "text": "THREE.",
+   "start": 0.08,
+   "end": 0.46
+  }
+ ],
+ "L05": [
+  {
+   "text": "I've",
+   "start": 0.24,
+   "end": 0.65
+  },
+  {
+   "text": "never",
+   "start": 0.67,
+   "end": 1.08
+  },
+  {
+   "text": "gotten",
+   "start": 1.1,
+   "end": 1.44
+  },
+  {
+   "text": "this",
+   "start": 1.46,
+   "end": 1.69
+  },
+  {
+   "text": "FAR.",
+   "start": 1.71,
+   "end": 2.16
+  }
+ ]
+}

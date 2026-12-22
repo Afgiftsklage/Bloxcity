@@ -15,12 +15,34 @@ export class Character {
     this.root = g('Root'); this.torso = g('Torso'); this.head = g('Head');
     this.armL = g('LeftArm'); this.armR = g('RightArm'); this.legL = g('LeftLeg'); this.legR = g('RightLeg');
     this.bend = bend && this.splitLimbs(g);      // dec12: elbows + knees (opt-in per character: { bend: true })
+    this.actingParts(g);
     this.rest = new Map(); gltf.scene.traverse(o => { this.rest.set(o, { p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }); if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     this.face = head ? new Face(skin, { type: 'box', w: head.w * 0.96, d: head.d, y0: 0.012, height: head.h * 0.64 }) : new Face(skin, DIM.HEAD_R, 0.022, 0.16);
     this.head.add(this.face.mesh);
     this.held = {}; this.seed = hash(name.length * 7.3 + name.charCodeAt(0));
     this.reset();
   }
+  // parts the acting layer (acting.js) moves: chest, hair that swings, shoes, leg lengths, and a pointing finger per hand
+  actingParts(g) {
+    this.chest = g('TorsoMesh'); this.hair = []; this.head?.traverse(o => { if (o !== this.head && o.parent === this.head && /^(Pigtail|Band-?1|Bun|Tuft|Pony|Antenna|HairTuft)/i.test(o.name)) this.hair.push(o); });
+    this.hairPivot = new THREE.Vector3(0, this.headH * 0.5, 0); this.shoeL = g('LeftShoe'); this.shoeR = g('RightShoe'); this.heldHand = {}; this.gest = [];
+    if (this.kneeL) { this.legA = -this.kneeL.position.y; this.legB = DIM.LEG_H - this.legA; }
+    this.finger = {}; for (const [s, side] of [['L', 'Left'], ['R', 'Right']]) { const h = g(side + 'Hand'); if (!h || !h.isMesh) continue;      // index finger: along the forearm (-y), hidden inside the fist until a point
+      const r = 0.0165, f = new THREE.Mesh(new THREE.CapsuleGeometry(r, 0.05, 6, 12), h.material); f.name = side + 'Finger'; f.position.copy(h.position); f.position.z += 0.02; f.visible = false; f.userData.y0 = h.position.y; h.parent.add(f); this.finger[s] = f; }
+  }
+  showFinger(s, k) { const f = this.finger[s]; if (!f) return; f.visible = k > 0.05; if (f.visible) f.position.y = f.userData.y0 - 0.052 * Math.min(1, k); }
+  // is a hand pointing? (arm out front, elbow nearly straight, the other arm down, nothing in the hand, not bending over to reach). pose field `finger: false | 'L' | 'R'` decides by hand.
+  pointing() {
+    const P = this.last, out = { L: 0, R: 0 }; if (P.finger !== undefined) { if (P.finger) out[P.finger] = 1; return out; }
+    if ((P.torso?.[0] ?? 0) > 20 || (P.legL ?? 0) > 60) return out;
+    for (const [s, o] of [['L', 'R'], ['R', 'L']]) { const a = P['arm' + s]?.[0] ?? 0, b = P['arm' + o]?.[0] ?? 0; if (a > 68 && a < 125 && (P['elbow' + s] ?? 14) < 16 && b < 45) out[s] = 1; }
+    return out;
+  }
+  // legs that no pose has touched stand on the floor by themselves (foot planting in acting.js)
+  legsFree() { const P = this.last, z = v => Math.abs(v ?? 0) < 0.5; return this.walkOnly || (z(P.legL) && z(P.legR) && z(P.kneeL) && z(P.kneeR) && !(this.liftSum < -0.004)) ? 1 : 0; }
+  armFwd(s) { const p = this.last['arm' + s]; return Math.abs(p?.[0] ?? 0); }
+  // a named reaction from acting.js GESTURES, started at video time `at`: s.mom.do('gasp', c.T, c.tm('w:mom:candy'))
+  do(name, T, at, amp = 1) { this.gest.push({ name, u: T - at, amp }); return this; }
   // Split each one-piece arm/leg at its middle into upper + lower part with a pivot (elbow/knee) and a joint ball; the hand/shoe ride the lower part.
   // Re-uses the limb's own geometry and material, so the look is unchanged when the joint is straight.
   splitLimbs(g) {
@@ -45,7 +67,8 @@ export class Character {
   reset() {
     for (const [o, r] of this.rest) { o.position.copy(r.p); o.quaternion.copy(r.q); o.scale.copy(r.s); }
     this.group.visible = true; this.group.position.set(0, 0, 0); this.group.rotation.set(0, 0, 0); this.group.scale.setScalar(this.scale);
-    this.faceState = {}; this.auto = { idle: 1, blink: true, talk: 1 }; this.jset = {};
+    this.faceState = {}; this.auto = { idle: 1, blink: true, talk: 1 }; this.jset = {}; this.last = {}; this.liftSum = 0; this.walkOnly = false; this.gest = [];
+    for (const s in this.finger) this.finger[s].visible = false;
     for (const k in this.held) this.held[k].visible = false;
     return this;
   }
@@ -54,6 +77,7 @@ export class Character {
   at(x, z, facing = 0, y = 0) { this.group.position.set(x, y, z); this.group.rotation.y = rad(facing); return this; }
   // Pose in degrees. arms: [forward, out, twist]  legs: forward  head: [up, left, tilt]  torso: [lean fwd, twist left, lean side]
   pose(p = {}) {
+    for (const k in p) if (k !== 'arms' && k !== 'elbows') this.last[k] = p[k]; if (p.elbows != null) this.last.elbowL = this.last.elbowR = p.elbows; if (p.lift) this.liftSum += p.lift;
     const E = (o, x, y, z) => { if (o) o.rotation.set(rad(x), rad(y), rad(z), 'YXZ'); };
     if (p.torso) E(this.torso, p.torso[0] || 0, p.torso[1] || 0, -(p.torso[2] || 0));
     if (p.head) E(this.head, -(p.head[0] || 0), p.head[1] || 0, -(p.head[2] || 0));
@@ -75,7 +99,7 @@ export class Character {
   sit() { return this.pose({ legL: 88, legR: 88 }); }
   expr(st) { Object.assign(this.faceState, st); return this; }
   hold(key, obj, on = true, hand = 'R') {   // attach a prop to a hand (right by default); on a bendy rig it rides the forearm (origin = elbow)
-    if (!this.held[key] && obj) { this.held[key] = obj; (this.bend ? (hand === 'L' ? this.elbowL : this.elbowR) : (hand === 'L' ? this.armL : this.armR)).add(obj); }
+    if (!this.held[key] && obj) { this.held[key] = obj; this.heldHand[key] = hand; (this.bend ? (hand === 'L' ? this.elbowL : this.elbowR) : (hand === 'L' ? this.armL : this.armR)).add(obj); }
     if (this.held[key]) this.held[key].visible = on; return this;
   }
   headPos(target = new THREE.Vector3()) { this.group.updateWorldMatrix(true, true); return this.head.localToWorld(target.set(0, this.headH * 0.5, 0)); }
@@ -88,7 +112,7 @@ export class Character {
   }
   snapshot() { return { vis: this.group.visible, pos: this.group.position.clone(), q: this.joints().map(([o]) => o.quaternion.clone()) }; }
   // automatic secondary motion: breathing, blinking, talk-bob + lip sync from the voice envelope
-  finish(t, level = 0) {
+  finish(t, level = 0, drawFace = true) {      // drawFace false: acting.js draws the (blended) face afterwards
     const a = this.auto, s = this.seed * 10;
     if (a.idle) {
       this.torso.rotation.z += Math.sin(t * 1.7 + s) * 0.012 * a.idle; this.torso.position.y += Math.sin(t * 2.3 + s) * 0.004 * a.idle;
@@ -109,6 +133,7 @@ export class Character {
       if (!this.jset.kR && this.kneeR) this.kneeR.rotation.x = rad(3 + 6 * Math.max(0, -w));
       // (no envelope-driven elbow pump: the voice envelope changes every frame and made arms jitter, Mads 2026-12-10 'glitchy')
     }
+    if (!drawFace) { if (this.faceState.mouth === 'chew' && this.faceState.open == null) this.head.rotation.x += Math.sin(((t * 2.6 + this.seed) % 1) * 2 * Math.PI) * 0.035; return; }
     const period = 2.6 + this.seed * 1.4, ph = (t + this.seed * 5) % period;
     const st = { ...this.faceState };
     if (a.blink && ph < 0.1 && !['closed', 'happy', 'wince', 'shock', 'wide'].includes(st.eyes)) st.blink = true;

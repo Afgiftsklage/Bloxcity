@@ -1,0 +1,144 @@
+{
+  "id": "dec18",
+  "title": "When your sister blames the DOG",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 19
+  },
+  "ending": "follow",
+  "style_note": "Sister Stories #19, Christmas sister Short for Fri 18 Dec 2026 16:00 (weekly stats Dec 14: blame + secret food + Christmas; not another cookie). Frame 1: the cozy room at night, tree lit, Dottie on the rug by Mom's open red candy tin ('XMAS - HANDS OFF!'), cheeks full, folding a wrapper into a little STAR (her show-off habit = the plant). Pepper, the family dog (black and white), asleep on his bed next to her. She whispers 'the DOG ate it' and plants star wrappers round his nose. Mom believes it and punishes the dog: no treats, ears down, puppy eyes (viewer feels it for the dog AND Bean). Fake tears, 'Good boy' gloat (Pepper side-eyes her). [REHOOK] Mom: every wrapper is folded into a STAR? Trap = praise the scapegoat: 'Pepper must be the SMARTEST one in this family' -> Dottie can't stand the dog getting her credit: 'I'M the star-folding CHAMPION!' ...Oops. Pepper gets two treats (dog treats, never candy). Ending A: Bean 'Follow for more!'; behind him Dottie's hand creeps back to the tin -> loops to frame 1. One-scene engine (everyone moves at once, camera moves + face inserts), bendy rig, bite-by-bite eating.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "cues": {
+      "sneak": {
+        "track": "christmas-comedy",
+        "from": "sneak"
+      },
+      "bells": {
+        "track": "christmas-comedy",
+        "from": "bells"
+      },
+      "finale": {
+        "track": "christmas-comedy",
+        "endAt": "end"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie! mom's secret candy?!",
+      "caption": "Dottie! Mom's SECRET candy?!"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug, mouth full] [high voice] shh. the dog ate it.",
+      "caption": "Shh. The DOG ate it."
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "tts": "[calling from the hallway, suspicious] who opened my christmas candy?",
+      "caption": "Who opened my Christmas CANDY?!"
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[gasps, pointing, dramatic] [high voice] pepper did! i saw him!",
+      "caption": "PEPPER did! I SAW him!"
+    },
+    {
+      "id": "L05",
+      "speaker": "mom",
+      "tts": "[angry] pepper! bad dog! no treats!",
+      "caption": "Pepper! BAD dog! No TREATS!"
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] he didn't do it!",
+      "caption": "He didn't DO it!"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[fake sobbing] [high voice] why would i lie? i love pepper!",
+      "caption": "Why would I LIE? I LOVE Pepper!"
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] good boy.",
+      "caption": "Good boy."
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "tts": "[puzzled, slowly] hmm. every wrapper is a little star?",
+      "caption": "Hmm. Every wrapper is a little STAR?",
+      "note": "[REHOOK] contradiction/open question: a dog can't fold stars. The viewer saw Dottie fold every wrapper into a star in frame 1 (plant), Mom hasn't said who."
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[sly, impressed] wow. pepper must be a genius.",
+      "caption": "Wow. Pepper must be a GENIUS."
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[offended, shouting] [high voice] a genius?! i'm the star-folding champion!",
+      "caption": "A GENIUS?! I'M the star-folding CHAMPION!"
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[realizing, small voice] [high voice] ...oops.",
+      "caption": "...Oops."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] busted!",
+      "caption": "BUSTED!"
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[stern] dottie. no candy till christmas.",
+      "caption": "Dottie. NO candy till Christmas."
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[sweet] pepper? two treats.",
+      "caption": "Pepper? TWO treats."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[happy, to the viewer] [high voice] follow for more!",
+      "caption": "Follow for more!"
+    }
+  ]
+}

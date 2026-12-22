@@ -1,12 +1,23 @@
-// Music + sound effects composed directly in code (pure JS synthesis, no samples), timed to the timeline's cue points.
-// Then the bed (music + sfx) is ducked under every spoken word so each word sits >= 6 dB above it.
-// usage: node tools/synth-audio.mjs ep01   ->  episodes/ep01/audio/{music,sfx,bed,voice,mix}.wav
+// The whole soundtrack of an episode, mixed and mastered: voices (tools/lib/voice-chain.mjs), music from cleared cues, effects and automatic
+// footsteps (tools/lib/foley.mjs, scene-sound.mjs), the sound of each place (ambience.mjs), ducking, then a master at -14 LUFS with a true-peak ceiling.
+// usage: node tools/synth-audio.mjs ep01   ->  episodes/ep01/audio/{voice,music,sfx,bed,mix}.wav + events.json  (--stems adds ambience.wav)
+//   mix.wav is the finished master: the video plays it (timeline.master). bed.wav = everything except the voices, on the same scale as voice.wav.
+// script.json "sound" (all optional): { "ambience": "room" | false | { "default", "places": {place: kind}, "beats": {beat: kind} }, "foley": false,
+//   "narrator": "bean" (dry voice), "musicSnap": false, "lufs": -14 }
 import fs from 'node:fs';
 import { SR, decode, writeWav, rms, db, undb } from './lib/wav.mjs';
+import { biquad, boxSmooth, convolve, hitLoudness, kWeight, limit, lufs, powerCurve, repitch, rng, truePeak } from './lib/dsp.mjs';
+import { eqFor, tone as toneOf, voiceChain, VOICE_LUFS } from './lib/voice-chain.mjs';
+import { FOLEY, vary } from './lib/foley.mjs';
+import { KINDS, bedOf, impulse } from './lib/ambience.mjs';
+import { sceneSound } from './lib/scene-sound.mjs';
+import { mixSignature } from './lib/mix-signature.mjs';
 const ep = process.argv[2] || 'ep01', dir = `episodes/${ep}`;
 const tl = JSON.parse(fs.readFileSync(`${dir}/timeline.json`)), script = JSON.parse(fs.readFileSync(`${dir}/script.json`));
 const N = Math.ceil(tl.duration * SR), TAU = Math.PI * 2;
-const MARGIN_DB = 6, DUCK_TARGET_DB = 9;        // spec: >= 6 dB; we aim for 9 dB so there is headroom
+const MARGIN_DB = 7.5;                           // every word sits at least this far above music + effects + ambience (check-mix fails below 6)
+const MUSIC_UNDER = -14, MUSIC_OPEN = -8.5;      // music loudness against the voices: while someone talks | in a real pause
+const MASTER_LUFS = script.sound?.lufs ?? -14, CEILING = -1.5;       // YouTube turns louder files down and leaves quieter ones quiet; AAC adds up to ~0.4 dB of peak
 
 // ------------------------------------------------------------------ tiny DSP toolkit
 let seed = 1234; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0, seed / 4294967296 * 2 - 1);
@@ -134,6 +145,10 @@ for (const c of [0, 1]) for (let i = 0; i < N; i++) music[c][i] *= 0.6;
 for (const c of [0, 1]) { const dry = music[c].slice(); for (const [d, g] of [[0.0297 + c * 0.001, 0.72], [0.0371, 0.7], [0.0411 + c * 0.0013, 0.68], [0.0437, 0.66]]) { const D = Math.round(d * SR), y = new Float32Array(N); for (let i = D; i < N; i++) y[i] = dry[i - D] + y[i - D] * g; for (let i = 0; i < N; i++) music[c][i] += y[i] * 0.045; } }
 }
 
+// the last notes ring on for half a second instead of being chopped off: the final 0.3 s go through a short reverb that only sounds after the cut
+function ringOut(b) { const n = Math.round(0.3 * SR), L = Math.round(0.7 * SR); for (const ch of [0, 1]) { const R = rng('ring' + ch), h = new Float32Array(L); for (let i = 0; i < L; i++) h[i] = R.n() * Math.exp(-6.9 * i / L); let e = 0; for (const v of h) e += v * v; e = Math.sqrt(e);
+    const x = new Float32Array(n + L); for (let i = 0; i < n; i++) x[i] = music[ch][b - n + i] ?? 0; const y = convolve(biquad(x, 'lp', 5000), h); for (let i = n; i < x.length && b - n + i < N; i++) music[ch][b - n + i] += y[i] / e * 0.55; } }
+
 // Music from audio files. Two ways to point at them in script.json:
 //   EP04+   "music": { "file": "audio/music_src.mp3", "cues": { name: startSec | { "endAt": sec } | "continue" } }      one file inside the episode folder
 //   library "music": { "level_db": -16, "cues": { name: { "track": "christmas-comedy", "from": 16.3 | "jolly", "fadeIn": 0.03, "fadeOut": 0.07 } } }
@@ -145,9 +160,13 @@ function fileMusic() {
   const load = c => { const key = c.track ?? cfg.file, f = c.track ? `music/${lib[c.track]?.file ?? c.track + '.mp3'}` : `${dir}/${cfg.file}`;
     if (!cache[key]) { const src = [decode(f, 'pan=mono|c0=c0'), decode(f, 'pan=mono|c0=c1')], act = [];
       for (let i = 0; i < src[0].length; i += 2400) { const r = rms(src[0], i, Math.min(src[0].length, i + 2400)); if (r > 1e-4) act.push(r); }
-      cache[key] = { src, info: lib[c.track] ?? {}, gain: undb(cfg.level_db ?? LEVEL) / Math.max(1e-6, Math.sqrt(act.reduce((x, r) => x + r * r, 0) / Math.max(1, act.length))) }; }
+      const lv = Math.sqrt(act.reduce((x, r) => x + r * r, 0) / Math.max(1, act.length)); cache[key] = { src, info: lib[c.track] ?? {}, level: db(lv), gain: undb(cfg.level_db ?? LEVEL) / Math.max(1e-6, Math.sqrt(act.reduce((x, r) => x + r * r, 0) / Math.max(1, act.length))) }; }
     return cache[key]; };
   const LEVEL = tl.voices.length ? -24 : -16, perTrack = Object.values(cfg.cues).some(c => c?.track);       // nothing to duck under in a voice-free video, so the music sits 8 dB higher
+  // cut on the music's own boundaries: a cue starts on the nearest note attack (not halfway through one) and leaves just before the next attack
+  const onsets = t => t.on ??= (() => { const h = SR / 100, n = Math.floor(t.src[0].length / h), e = new Float32Array(n), o = new Float32Array(n), x = biquad(t.src[0], 'hp', 150); for (let i = 0; i < n; i++) e[i] = Math.log10(1e-6 + rms(x, i * h, (i + 1) * h)); for (let i = 1; i < n; i++) o[i] = Math.max(0, e[i] - e[i - 1]); return o; })();
+  const strongest = (t, a, b, prefer) => { const o = onsets(t); let best = null, v = 0.12; for (let i = Math.max(1, Math.ceil(a * 100)); i <= b * 100 && i < o.length; i++) { const w = o[i] * (1 - 0.6 * Math.abs(i / 100 - prefer) / Math.max(0.05, b - a)); if (w > v) { v = w; best = i / 100; } } return best; };
+  const SNAP = script.sound?.musicSnap !== false && tl.voices.length > 0;        // voice-free gags are timed to the beat grid by hand
   let last = null;
   for (const s of sections) {
     if (s.name === 'stop' || cfg.cues[s.name] == null) continue;
@@ -155,10 +174,17 @@ function fileMusic() {
     if (typeof c === 'number') c = { from: c };
     const t = load(c), sec = v => typeof v === 'string' ? (v === 'end' ? t.info.end : t.info.sections?.[v]) : v;
     if (c.from != null && sec(c.from) == null || c.endAt != null && sec(c.endAt) == null) throw new Error(`music cue "${s.name}": unknown section "${c.from ?? c.endAt}" in ${c.track}`);
-    const from = head[s.name] ?? (c.from != null ? sec(c.from) : sec(c.endAt) - (tl.duration - s.t));
-    const a = Math.round(s.t * SR), b = Math.round(s.end * SR), o = Math.round(from * SR) - a, fi = Math.round((c.fadeIn ?? 0.03) * SR), fo = Math.round((c.fadeOut ?? 0.07) * SR), k = perTrack ? t.gain : 1;
+    let from = head[s.name] ?? (c.from != null ? sec(c.from) : sec(c.endAt) - (tl.duration - s.t)), t0 = s.t, t1 = s.end; const hard = tl.music[sections.indexOf(s) + 1]?.name === 'stop';
+    if (SNAP && c.endAt == null) from = Math.max(0, (strongest(t, from - 0.3, from + 0.3, from) ?? from + 0.012) - 0.012);
+    if (SNAP && c.endAt != null) { const n = strongest(t, from, from + 0.35, from); if (n != null) t0 = Math.max(s.t, s.t + n - 0.012 - from); }        // the track's own ending stays on the last frame, only the way in moves
+    if (SNAP && hard) { const e = from + (s.end - s.t), n = strongest(t, e - 0.3, e, e); if (n != null && n - 0.012 - from > 0.8) t1 = s.end - (e - n) - 0.012; }
+    // a passage the composer mixed far below the rest of the track (the "tender" half of the clock-tower cue sits 24 dB down) would vanish under the voices: bring it to 6 dB under the track. "asIs": true on the cue keeps it
+    const act = []; for (let i = Math.round(from * SR); i < (from + s.end - s.t) * SR && i < t.src[0].length; i += 4800) { const r = rms(t.src[0], i, Math.min(t.src[0].length, i + 4800)); if (r > 1e-4) act.push(r * r); }
+    const low = act.length ? 10 * Math.log10(act.reduce((x, y) => x + y) / act.length) - t.level : 0, lift = tl.voices.length && !c.asIs && low < -9 ? Math.min(20, -6 - low) : 0; if (lift) console.log(`   "${s.name}" sits ${(-low).toFixed(0)} dB under the rest of the track: lifted ${lift.toFixed(0)} dB`);
+    const a = Math.round(t0 * SR), b = Math.round(t1 * SR), A0 = Math.round(s.t * SR), o = Math.round(from * SR) - A0, fi = Math.round((c.fadeIn ?? 0.03) * SR), fo = Math.round((c.fadeOut ?? 0.07) * SR), k = (perTrack ? t.gain : 1) * undb(lift);
     for (let i = a; i < b && i < N; i++) { const j = i + o; if (j < 0 || j >= t.src[0].length) continue;
       const g = Math.min(1, (i - a) / fi, (b - i) / fo) * k; music[0][i] = t.src[0][j] * g; music[1][i] = t.src[1][j] * g; }
+    if (SNAP && b < N) ringOut(b);
     head[s.name] = from + (s.end - s.t); last = { c, at: head[s.name] };
     console.log(`music ${s.t.toFixed(2)}–${s.end.toFixed(2)} s  "${s.name}"  ${c.track ?? cfg.file} @ ${from.toFixed(2)}–${head[s.name].toFixed(2)} s`);
   }
@@ -169,40 +195,80 @@ function fileMusic() {
   for (const ch of music) for (let i = 0; i < N; i++) ch[i] *= g;
 }
 
-const fileSfx = {};       // a recorded effect in the episode folder: { name: 'file', file: 'audio/sfx/bark1.mp3', peak } (Secret Puppy barks, ElevenLabs sound effects)
-SFX.file = c => (fileSfx[c.file] ||= norm(decode(`${dir}/${c.file}`), c.peak ?? 0.6));
-for (const c of tl.cues) { const gen = SFX[c.sfx || c.name]; if (!gen) { console.warn('unknown sfx', c.name); continue; } put(sfx, gen(c), c.t, (c.gain ?? 1) * 0.8, c.pan ?? 0); }
+// ------------------------------------------------------------------ effects: the author's cues + footsteps and movement read from the character tracks
+const scene = await sceneSound(ep, dir, tl, script), manifest = fs.existsSync('music/sfx/manifest.json') ? JSON.parse(fs.readFileSync('music/sfx/manifest.json')).effects : {}, files = {}, used = {};
+const fromFile = f => files[f] ||= decode(f);
+// loudness of an effect: "gain" in shots.js sets how loud it FEELS (loudest 50 ms, K-weighted), so gain 0.35 is equally loud for a click, a thud and a bark
+const loudOf = gain => Math.min(-10, -17 + 16 * Math.log10(Math.max(0.02, gain) / 0.35));
+function render(c, i) {
+  const name = c.sfx || c.name, k = used[c.file ?? name] = (used[c.file ?? name] ?? -1) + 1, R = rng(`${ep} ${name} ${k}`); let x;
+  if (name === 'file') x = fromFile(`${dir}/${c.file}`).slice();                                                // a recorded effect in an episode folder
+  else if (manifest[name]) { const v = manifest[name].files; x = vary(fromFile(`music/sfx/${v[(k + Math.floor(rng(ep + name).u() * v.length)) % v.length]}`), R, manifest[name].cents ?? 50); }      // recorded library: rotate the variants
+  else if (FOLEY[name]) x = FOLEY[name](R, c);
+  else if (SFX[name]) { x = SFX[name](c); if (k > 0) x = repitch(x, Math.pow(2, R.n() * 70 / 1200)); }           // cartoon accents: a repeat is never the same twice
+  else { console.warn('unknown sfx', name); return null; }
+  const loud = (c.loud ?? loudOf(c.gain ?? 1)) + (k > 0 && c.loud == null ? R.n() * 1.2 : 0); let g = undb(loud - hitLoudness(x) - 3), pk = 0; for (const v of x) pk = Math.max(pk, Math.abs(v)); g = Math.min(g, 0.6 / Math.max(1e-6, pk));
+  return { x, g, loud };
+}
+const events = [...tl.cues, ...scene.events].sort((a, b) => a.t - b.t).map((c, i) => { const r = render(c, i); if (!r) return null; put(sfx, r.x, c.t, r.g, c.pan ?? 0); return { t: c.t, name: c.sfx || c.name, dur: +(r.x.length / SR).toFixed(2), loud: +r.loud.toFixed(1), ...(c.auto ? { auto: c.auto } : { beat: c.beat }), ...(c.surface ? { surface: c.surface } : {}) }; }).filter(Boolean);
 
-// ------------------------------------------------------------------ voice track + ducking
-const voice = new Float32Array(N);
-for (const v of tl.voices) { const x = decode(`${dir}/${v.file}`), o = Math.round(v.start * SR); for (let i = 0; i < x.length && i + o < N; i++) voice[i + o] += x[i]; }
-const bedPre = [0, 1].map(c => { const b = new Float32Array(N); for (let i = 0; i < N; i++) b[i] = music[c][i] + sfx[c][i]; return b; });
-const bedMono = () => { const m = new Float32Array(N); for (let i = 0; i < N; i++) m[i] = (bed[0][i] + bed[1][i]) / 2; return m; };
-let bed = bedPre.map(b => b.slice());
-const target = new Float32Array(N).fill(1), pre = bedMono();
-const win = (s, e) => [Math.max(0, Math.round(s * SR)), Math.min(N, Math.round(e * SR))];
-for (const v of tl.voices) {                      // whole line: bed sits DUCK_TARGET_DB under the line's speech level (-17 dBFS)
-  const [a, b] = win(v.start - 0.05, v.start + v.dur + 0.05), need = undb(-17 - DUCK_TARGET_DB) / Math.max(1e-6, rms(pre, a, b));
-  for (let i = a; i < b; i++) target[i] = Math.min(target[i], need, 1);
+// ------------------------------------------------------------------ voices
+const voice = new Float32Array(N), clips = tl.voices.map(v => decode(`${dir}/${v.file}`)), who = {}, lineGain = Object.fromEntries((script.lines ?? []).map(l => [l.id, l.gain_db ?? 0]));
+tl.voices.forEach((v, i) => (who[v.speaker] ??= []).push(clips[i])); const EQ = Object.fromEntries(Object.entries(who).map(([k, c]) => [k, eqFor(c)])), processed = {};
+tl.voices.forEach((v, i) => { const { y } = voiceChain(clips[i], EQ[v.speaker], lineGain[v.line]); (processed[v.speaker] ??= []).push(y); const o = Math.round(v.start * SR); for (let j = 0; j < y.length && j + o < N; j++) voice[j + o] += y[j]; });
+const f1 = o => ['mud', 'presence', 'sib', 'air'].map(k => `${k} ${o[k].toFixed(1)}`).join('  ');
+for (const k in who) { const all = new Float32Array(processed[k].reduce((s, c) => s + c.length, 0)); let o = 0; for (const c of processed[k]) { all.set(c, o); o += c.length; } console.log(`voice ${k.padEnd(8)} tone vs body (dB): ${f1(EQ[k].measured)}  ->  ${f1(toneOf(all))}`); }
+
+// ------------------------------------------------------------------ music level: steady while someone talks, up in the real pauses
+const fadeCurve = regions => { const g = new Float32Array(N); for (const [a, b] of regions) for (let i = Math.max(0, a); i < Math.min(N, b); i++) g[i] = 1; return g; };
+const smoothStep = (x, sec) => boxSmooth(boxSmooth(x, Math.round(sec * SR / 2)), Math.round(sec * SR / 2));
+if (tl.voices.length) {
+  const talk = []; for (const v of [...tl.voices].sort((a, b) => a.start - b.start)) { const p = talk.at(-1); if (p && v.start - p[1] < 0.7) p[1] = Math.max(p[1], v.start + v.dur - 0.1); else talk.push([v.start, v.start + v.dur - 0.1]); }
+  const under = smoothStep(fadeCurve(talk.map(([a, b]) => [Math.round((a - 0.1) * SR), Math.round((b + 0.22) * SR)])), 0.2);            // down over 0.2 s, finished as the first word starts; back up over ~0.4 s after the last
+  const pw = powerCurve(music, 0.1), off = (script.music?.level_db ?? -24) + 24, H = Math.round(0.1 * SR);
+  const act = pw.filter(v => v > 1e-7), ref = act.length ? act.reduce((a, b) => a + b) / act.length : 0;
+  const ride = new Float32Array(N).fill(1);                                                                                              // slow fader: a quiet passage of the track comes up, a loud one down (at most 5 dB)
+  if (ref) { const r = Array.from(pw, (_, i) => { let s = 0, n = 0; for (let j = Math.max(0, i - 15); j <= Math.min(pw.length - 1, i + 15); j++) if (pw[j] > 1e-7) { s += pw[j]; n++; } return n ? Math.max(-5, Math.min(5, 10 * Math.log10(ref / (s / n)) * 0.8)) : 0; }); for (let i = 0; i < N; i++) { const p = i / H, a = Math.min(r.length - 1, Math.floor(p)), b = Math.min(r.length - 1, a + 1); ride[i] = undb(r[a] + (r[b] - r[a]) * (p - Math.floor(p))); } }
+  for (const ch of music) { const dip = biquad(ch, 'peak', 2200, 0.5, -5); for (let i = 0; i < N; i++) ch[i] = (ch[i] * (1 - under[i]) + dip[i] * under[i]) * ride[i]; }                             // while someone talks the music also makes room at 1-4 kHz, where the words are
+  const p2 = powerCurve(music, 0.1).filter(v => v > 1e-7), now = p2.length ? -0.691 + 10 * Math.log10(p2.reduce((a, b) => a + b) / p2.length) : 0;
+  for (const ch of music) for (let i = 0; i < N; i++) ch[i] *= undb(VOICE_LUFS + off - now + MUSIC_OPEN + (MUSIC_UNDER - MUSIC_OPEN) * under[i]);
 }
-const words = tl.captions.map(w => ({ ...w, s: w.startMs / 1000, e: Math.max(w.endMs / 1000, w.startMs / 1000 + 0.12) }));
-let gain, report;
-for (let pass = 0; pass < 8; pass++) {
-  // zero-phase smoothing of the gain curve (fast down, slow up) so ducking starts just before each word
-  gain = target.slice(); const att = Math.exp(-1 / (0.02 * SR)), rel = Math.exp(-1 / (0.18 * SR));
-  for (let i = 1; i < N; i++) gain[i] = gain[i] < gain[i - 1] ? gain[i] + (gain[i - 1] - gain[i]) * att : Math.min(gain[i], gain[i - 1] + (1 - rel) * (gain[i] - gain[i - 1]) + 0);
-  for (let i = N - 2; i >= 0; i--) gain[i] = Math.min(gain[i], gain[i + 1] + (gain[i] - gain[i + 1]) * (gain[i] > gain[i + 1] ? rel : 0));
-  for (let i = 0; i < N; i++) gain[i] = Math.min(gain[i], target[i]);
-  bed = bedPre.map(b => { const o = new Float32Array(N); for (let i = 0; i < N; i++) { let s = b[i] * gain[i]; if (Math.abs(voice[i]) > 0.02 && Math.abs(s) > 0.1) s = Math.sign(s) * (0.1 + 0.02 * Math.tanh((Math.abs(s) - 0.1) / 0.02)); o[i] = s; } return o; });
-  let worst = Infinity; report = [];
-  for (const w of words) { const [a, b] = win(w.s, w.e), vr = db(rms(voice, a, b)), br = db(Math.max(rms(bed[0], a, b), rms(bed[1], a, b))), m = vr - br; report.push({ ...w, voice_db: vr, bed_db: br, margin: m }); worst = Math.min(worst, m);
-    if (m < MARGIN_DB + 1.5) { const g = undb(m - (MARGIN_DB + 3)); const [a2, b2] = win(w.s - 0.03, w.e + 0.03); for (let i = a2; i < b2; i++) target[i] *= g; } }
-  console.log(`duck pass ${pass + 1}: worst word margin ${worst.toFixed(1)} dB`);
-  if (worst >= MARGIN_DB + 1.5) break;
+
+// ------------------------------------------------------------------ the place: ambience + one shared reverb
+const amb = [new Float32Array(N), new Float32Array(N)], wet = [new Float32Array(N), new Float32Array(N)], wetFx = [new Float32Array(N), new Float32Array(N)];
+for (const kind of new Set(scene.places.map(p => p.kind))) {
+  const mask = smoothStep(fadeCurve(scene.places.filter(p => p.kind === kind).map(p => [p.start <= 0 ? -SR : Math.round(p.start * SR), p.end >= tl.duration - 0.01 ? N + SR : Math.round(p.end * SR)])), 0.16), bed = bedOf(kind, tl.duration, ep), K = KINDS[kind];
+  for (const c of [0, 1]) { for (let i = 0; i < N; i++) amb[c][i] += bed[c][i] * mask[i]; if (K.wet < -60) continue;
+    const h = impulse(kind, c), send = new Float32Array(N), sv = new Float32Array(N); for (let i = 0; i < N; i++) { send[i] = sfx[c][i] * mask[i]; sv[i] = voice[i] * mask[i]; }
+    const a = convolve(send, h), gf = undb(K.wet + 5); for (let i = 0; i < N; i++) wetFx[c][i] += a[i] * gf;
+    if (!scene.narrated) { const b = convolve(sv, h), gv = undb(K.wet); for (let i = 0; i < N; i++) wet[c][i] += b[i] * gv; } }
 }
-// ------------------------------------------------------------------ write stems + final mix
+{ const f = Math.round(0.02 * SR); for (const c of amb) for (let i = 0; i < f; i++) { c[i] *= i / f; c[N - 1 - i] *= i / f; } }
+
+// ------------------------------------------------------------------ keep every word clear: effects step back under a word, then the music if that is not enough
+const win = (s, e) => [Math.max(0, Math.round(s * SR)), Math.min(N, Math.round(e * SR))], tFx = new Float32Array(N).fill(1), tMu = new Float32Array(N).fill(1);
+const words = tl.captions.map(w => ({ ...w, s: w.startMs / 1000, e: Math.max(w.endMs / 1000, w.startMs / 1000 + 0.12) })).filter(w => db(rms(voice, ...win(w.s, w.e))) > -38);       // a caption timed over silence has no word to protect
+let bed, gFx, gMu;
+// measured twice: full range, and through a phone speaker (nothing below 300 Hz), where the low half of a voice is gone but a bright effect is not
+const phone = x => biquad(biquad(x, 'hp', 300), 'hp', 300), fxAll = sfx.map((x, c) => x.map((v, i) => v + wetFx[c][i])), VIEWS = [{ need: MARGIN_DB, v: voice, fx: fxAll, mu: music, am: amb }];
+if (words.length) VIEWS.push({ need: 6.5, v: phone(voice), fx: fxAll.map(phone), mu: music.map(phone), am: amb.map(phone) });
+const lvl = (x, g, a, b) => { let s = 0; for (let i = a; i < b; i++) s += (x[i] * g[i]) ** 2; return s / Math.max(1, b - a); }, db10 = e => 10 * Math.log10(e + 1e-14);
+for (let pass = 0; pass < 12; pass++) {
+  gFx = boxSmooth(tFx, Math.round(0.02 * SR)); gMu = boxSmooth(tMu, Math.round(0.12 * SR)); let worst = Infinity;                       // gMu also carries the ambience: under a whispered word the whole place steps back
+  for (const w of words) { const [a, b] = win(w.s, w.e); let miss = 0, fxOwns = false;
+    for (const V of VIEWS) { const ch = [0, 1].map(c => [lvl(V.fx[c], gFx, a, b), lvl(V.mu[c], gMu, a, b) + lvl(V.am[c], gMu, a, b)]), top = ch[0][0] + ch[0][1] > ch[1][0] + ch[1][1] ? ch[0] : ch[1], lv = db(rms(V.v, a, b)), m = lv - db10(top[0] + top[1]); if (lv > -42 && m - V.need < miss) { miss = m - V.need; fxOwns = top[0] > top[1]; } }
+    worst = Math.min(worst, miss); if (miss >= 0) continue;
+    const pad = fxOwns ? 0.03 : 0.18, [a2, b2] = win(w.s - pad, w.e + pad), g = undb(Math.max(-6, miss - 0.7)), T = fxOwns ? tFx : tMu; for (let i = a2; i < b2; i++) T[i] = Math.max(fxOwns ? 0.05 : 0.08, T[i] * g); }
+  if (worst >= 0 || pass === 11) { if (words.length) console.log(`word clearance: ${worst >= 0 ? `every word >= ${MARGIN_DB} dB above the bed (6.5 on a phone speaker)` : `worst word is ${(-worst).toFixed(1)} dB short`} after ${pass + 1} pass(es)`); break; }
+}
+bed = [0, 1].map(c => { const o = new Float32Array(N); for (let i = 0; i < N; i++) o[i] = (music[c][i] + amb[c][i]) * gMu[i] + fxAll[c][i] * gFx[i]; return o; });
+// ------------------------------------------------------------------ master: loudness target + true-peak ceiling
+const mix = [0, 1].map(c => { const o = new Float32Array(N); for (let i = 0; i < N; i++) o[i] = voice[i] + wet[c][i] + bed[c][i]; return o; }), dry = mix.map(m => m.slice());
+let G = MASTER_LUFS - lufs(mix), gr = 0; for (let k = 0; k < 4; k++) { for (const c of [0, 1]) for (let i = 0; i < N; i++) mix[c][i] = dry[c][i] * undb(G); gr = limit(mix, CEILING); const d = MASTER_LUFS - lufs(mix); if (Math.abs(d) < 0.1) break; G += d; }
 fs.mkdirSync(`${dir}/audio`, { recursive: true });
-const mix = [0, 1].map(c => { const o = new Float32Array(N); for (let i = 0; i < N; i++) o[i] = Math.max(-0.985, Math.min(0.985, voice[i] + bed[c][i])); return o; });
-writeWav(`${dir}/audio/music.wav`, music); writeWav(`${dir}/audio/sfx.wav`, sfx); writeWav(`${dir}/audio/bed.wav`, bed); writeWav(`${dir}/audio/voice.wav`, [voice]); writeWav(`${dir}/audio/mix.wav`, mix);
-const pk = x => db(x.reduce((m, v) => Math.max(m, Math.abs(v)), 0));
-console.log(`music ${db(rms(music[0])).toFixed(1)} dB rms | sfx peak ${pk(sfx[0]).toFixed(1)} dB | bed peak ${pk(bed[0]).toFixed(1)} dB | mix peak ${pk(mix[0]).toFixed(1)} dB | ${tl.cues.length} sfx cues, ${sections.length} music sections`);
+writeWav(`${dir}/audio/music.wav`, music.map(x => x.map((v, i) => v * gMu[i]))); writeWav(`${dir}/audio/sfx.wav`, fxAll.map(x => x.map((v, i) => v * gFx[i]))); if (process.argv.includes('--stems')) writeWav(`${dir}/audio/ambience.wav`, amb); writeWav(`${dir}/audio/bed.wav`, bed); writeWav(`${dir}/audio/voice.wav`, [voice]); writeWav(`${dir}/audio/mix.wav`, mix);
+fs.writeFileSync(`${dir}/audio/events.json`, JSON.stringify({ version: 2, sig: mixSignature(tl, dir), lufs: MASTER_LUFS, ceiling: CEILING, places: scene.places, narrated: scene.narrated, walks: scene.walks, events }, null, 1));
+tl.master = 'audio/mix.wav'; fs.writeFileSync(`${dir}/timeline.json`, JSON.stringify(tl));        // the video plays the master; `npm run retime` writes a new timeline without it, so a stale master is never used
+console.log(`places: ${scene.places.map(p => `${p.kind} ${p.start.toFixed(1)}-${p.end.toFixed(1)}`).join(', ')}${scene.narrated ? ` | narrator ${scene.narrated} stays dry` : ''}`);
+console.log(`effects: ${tl.cues.length} from the shot file + ${scene.events.length} automatic (${['step', 'paw', 'cloth', 'roll'].map(n => `${scene.events.filter(e => e.name === n).length} ${n}`).join(', ')})`);
+console.log(`master: ${lufs(mix).toFixed(1)} LUFS, true peak ${truePeak(mix).toFixed(1)} dBTP, limiter at most ${gr.toFixed(1)} dB, gain ${G.toFixed(1)} dB`);

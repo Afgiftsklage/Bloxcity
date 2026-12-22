@@ -120,6 +120,9 @@ Our cuts every 1-2 s already carry the energy, so inside a shot:
 - each new shot starts with its subject where the eye was at the end of the last one.
 Measure it: `framecheck` prints MOTION (mean change inside shots). With `--ref` it compares with the best Short and says
 "CALM THE CAMERA" above 1.5×. Measured: chocolate 2.55 (the reference), story-worse 3.24, bell town 1.90.
+**Locked shots and exact loops:** add `still: true` to a shot spec (22 Dec 2026, `three`): no default push-in and no handheld drift. For a loop
+that must match frame for frame, use the same `still` shot first and last, build both ends from the same pose function, turn idle and blink off there,
+and have everything on its mark about 0.35 s before the cut (the joint smoothing looks 10 frames back). Then compare frame 0 with the last frame.
 
 **Animation craft that transfers 1:1 to our three.js pipeline:** every move starts on a word cue (we have word timings); nothing moves at constant
 speed (ease in and out); anticipation → action → small reaction (a felt, not seen, shake that dies in ~0.25 s); stagger anything plural by
