@@ -43,12 +43,12 @@ export const beats = [
   // [LOOP 1] bad acting -> her head snaps round
   B('stand', { line: 'L03', pad: [0.3, 0.15], sfx: [{ at: 'w:up', name: 'whoosh', gain: 0.2 }, { at: 'w:up+0.18', name: 'tick', gain: 0.5 }] }),
   B('lost', { line: 'L04', pad: [0.05, 0.0], sfx: [{ at: 0.1, name: 'step', gain: 0.3 }, { at: 0.35, name: 'step', gain: 0.3 }, { at: 0.6, name: 'step', gain: 0.3 }, { at: 'w:lost', name: 'whoosh', gain: 0.3 }, { at: 'w:seat+0.05', name: 'thud', gain: 0.4 }] }),
-  B('toot1', { dur: 1.25, music: 'stop', cards: [{ text: 'pfft', at: 0.05, dur: 0.6, y: 62, size: 96, rot: -6 }], sfx: [{ at: 0.03, name: 'file', file: TOOT('small'), peak: 0.75, gain: 0.95 }] }),
+  B('toot1', { dur: 1.25, music: 'stop', cards: [{ text: 'pfft', at: 0.05, dur: 0.6, x: 44, y: 56, size: 100, rot: -6 }], sfx: [{ at: 0.03, name: 'file', file: TOOT('small'), peak: 0.75, gain: 0.95 }] }),
   B('couch', { line: 'L05', pad: [0.05, 0.25] }),
   B('one', { line: 'L06', pad: [0.05, 0.1], sfx: [{ at: 'w:one', name: 'ding', gain: 0.16 }] }),
   // [LOOP 2] she would rather explain it than leave
   B('happy', { line: 'L07', pad: [0.1, 0.0], music: 'sneak2', sfx: [{ at: 'w:happy', name: 'boing', gain: 0.16 }] }),
-  B('toot2', { dur: 1.35, music: 'stop', cards: [{ text: 'PFFFFT', at: 0.05, dur: 0.95, y: 62, size: 130, rot: 5 }], sfx: [{ at: 0.03, name: 'file', file: TOOT('medium'), peak: 0.8, gain: 1.0 }] }),
+  B('toot2', { dur: 1.35, music: 'stop', cards: [{ text: 'PFFFFT', at: 0.05, dur: 0.95, x: 44, y: 56, size: 136, rot: 5 }], sfx: [{ at: 0.03, name: 'file', file: TOOT('medium'), peak: 0.8, gain: 1.0 }] }),
   B('two', { line: 'L08', pad: [0.05, 0.15], sfx: [{ at: 'w:two', name: 'ding', gain: 0.16 }] }),
   B('who', { line: 'L09', pad: [0.4, 0.45], sfx: [{ at: 0.0, name: 'creak', gain: 0.45 }] }),
   // [REHOOK] the one time she tells the truth
@@ -57,13 +57,13 @@ export const beats = [
   B('sit', { line: 'L12', pad: [0.05, 0.15], music: 'sneak2', sfx: [{ at: 0.1, name: 'whoosh', gain: 0.25 }, { at: 1.1, name: 'step', gain: 0.35 }, { at: 1.5, name: 'step', gain: 0.35 }] }),
   // [LOOP 3] the seat is free at last, but Mom is on her way down
   B('wait', { line: 'L13', pad: [0.5, 0.1], sfx: [{ at: 0.12, name: 'step', gain: 0.4 }, { at: 0.52, name: 'step', gain: 0.4 }, { at: 0.92, name: 'step', gain: 0.4 }] }),
-  B('big', { dur: 3.0, music: 'stop', cards: [{ text: 'PPFFFFFFT!', at: 0.08, dur: 1.75, y: 66, size: 190, rot: -4 }],
+  B('big', { dur: 3.0, music: 'stop', cards: [{ text: 'PPFFFFFT!', at: 0.2, dur: 1.6, x: 44, y: 68, size: 150, rot: -4 }],
     sfx: [{ at: 0.0, name: 'boom', gain: 0.5 }, { at: 0.02, name: 'file', file: TOOT('big'), peak: 0.95, gain: 1.2 }, ...[0, 1, 2, 3, 4, 5].map(i => ({ at: +(2.36 + i * 0.075).toFixed(3), name: 'pop', gain: 0.3 }))] }),
   B('hush', { dur: 1.1 }),                              // 1 s of nothing at all
-  B('tiny', { dur: 1.2, cards: [{ text: 'pft.', at: 0.03, dur: 0.6, y: 63, size: 66 }], sfx: [{ at: 0.0, name: 'file', file: TOOT('tiny'), peak: 0.75, gain: 0.95 }] }),
+  B('tiny', { dur: 1.2, cards: [{ text: 'pft.', at: 0.03, dur: 0.6, x: 44, y: 63, size: 72 }], sfx: [{ at: 0.0, name: 'file', file: TOOT('tiny'), peak: 0.75, gain: 0.95 }] }),
   B('seven', { line: 'L14', pad: [0.05, 0.2] }),
   // last story line; the follow ask is text only. Cut on the last word.
-  B('last', { line: 'L15', pad: [0.15, 0.04], cards: [{ style: 'label', text: 'Follow for more!', at: -1.5, y: 17, size: 64 }] }),
+  B('last', { line: 'L15', pad: [0.15, 0.42], cards: [{ style: 'end', text: 'Follow for more!', at: -1.5 }] }),
 ];
 
 // ---- poses. `back` (metres, read in base) slides the body backwards onto the seat; `lift` raises it.
@@ -80,7 +80,7 @@ const BUMPED = { torso: [8, 0, 20], armL: [70, 80, 0], elbowL: 14, armR: [30, 10
 const FLAIL = ({ t }) => ({ torso: [6, 0, 14 * Math.exp(-t * 3)], armL: [40, 70 + 24 * sin(t * 17), 0], elbowL: 20, armR: [40, 70 - 24 * sin(t * 17), 0], elbowR: 20 });
 const LIFTING = { torso: [22, 0, 0], armL: [92, 8, 0], elbowL: 16, armR: [92, 8, 0], elbowR: 16, head: [6, 0, 0] };
 const SHH = { torso: [14, 0, 0], armR: [84, -34, 0], elbowR: 104, armL: [70, 10, 0], elbowL: 20, head: [2, 0, 4] };
-const DRAMA = ({ t }) => ({ armR: [150, -34, 0], elbowR: 88, armL: [30, 60, 0], elbowL: 16, torso: [-12, 0, 6], head: [12, 0, -8], lift: 0.01 * sin(t * 6) });       // back of the hand to his forehead
+const DRAMA = ({ t }) => ({ armR: [150, -20, 0], elbowR: 84, armL: [30, 60, 0], elbowL: 16, torso: [-12, 0, 6], head: [12, 0, -8], lift: 0.01 * sin(t * 6) });       // back of the hand to his forehead
 const PRESENT = { armL: [70, 56, 0], elbowL: 10, armR: [70, 56, 0], elbowR: 10, torso: [-6, 0, 0] };
 const COUNT1 = { armR: [66, -6, 0], elbowR: 92, armL: [-4, 10, 0], elbowL: 16, head: [2, 0, 5] };
 const POINT_DN = D_SIT({ armR: [34, -22, 0], elbowR: 6, armL: [34, -22, 0], elbowL: 6, torso: [12, 0, 0], head: [16, 0, 0] });
@@ -99,6 +99,14 @@ const D_FACE = [SX, 1.0, -1.6];                        // Dottie's / Bean's face
 const M_FACE = [SX, 1.28, -1.7];
 const T_BIG = 'b:big';
 
+// ---- 3D effects, one per loop: her doubt, being caught, his panic, the big one, the landing
+export const fx = [
+  { at: 'b:toot1+0.62', do: 'pop', text: '?', on: 'dottie' },
+  { at: 'w:who:who', do: 'pop', text: '!', on: 'dottie' },
+  { at: 'w:wait:wait', do: 'speed', on: 'bean' },
+  { at: 'b:big+0.04', do: 'impact', on: 'mom' },
+];
+
 export const scene = {
   tracks: {
     dottie: [
@@ -114,7 +122,7 @@ export const scene = {
       { t: 'b:stand', at: D_RUG, snap: true, turn: 0.01, hide: false, face: -58, look: null, pose: POSES.hips, blend: 0.01, expr: { eyes: 'half', brows: 'neutral', mouth: 'flat' } },
       { t: 'w:stand:up-0.02', face: faceTo(D_RUG, SEAT), turn: 0.16, look: 'bean', expr: { eyes: 'wide', brows: 'raised', mouth: 'grin' } },
       // "Moved your feet" (struts in, right up to him)  "lost your SEAT" (bumps him, lands on "seat")
-      { t: 'w:lost:feet', at: [-0.36, -0.98], leave: 'b:lost', gait: 'run', speed: 1.5, face: faceTo([-0.36, -0.98], B_SIDE), turn: 0.2, look: 'bean', pose: ({ t }) => ({ armR: [48, -10, 0], elbowR: 70 + 20 * sin(t * 12), armL: [-6, 34, 0], elbowL: 95, torso: [6, 0, 8 * sin(t * 9)], head: [0, 0, 8 * sin(t * 9)] }), blend: 0.2, expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
+      { t: 'w:lost:feet', at: [-0.36, -0.98], leave: 'b:lost-0.12', gait: 'run', speed: 1.5, face: faceTo([-0.36, -0.98], B_SIDE), turn: 0.2, look: 'bean', pose: ({ t }) => ({ armR: [48, -10, 0], elbowR: 70 + 20 * sin(t * 12), armL: [-6, 34, 0], elbowL: 95, torso: [6, 0, 8 * sin(t * 9)], head: [0, 0, 8 * sin(t * 9)] }), blend: 0.2, expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
       { t: 'w:lost:seat+0.06', at: SEAT, leave: 'w:lost:lost+0.12', speed: 1.4, face: 0, turn: 0.2, look: null, swing: 0, pose: HOP(DIVE, 0.24, 0.42), poseAt: 'w:lost:seat-0.34', blend: 0.26, expr: { eyes: 'happy', brows: 'raised', mouth: 'grin' } },
       { t: 'w:lost:seat+0.3', pose: COMFY, blend: 0.22, expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
       // smirk -> flat
@@ -153,8 +161,8 @@ export const scene = {
       { t: 'w:hide:six-0.1', face: -28, turn: 0.3, pose: { ...LIFTING, head: [6, 30, 8] }, blend: 0.25, expr: { eyes: 'happy', brows: 'raised', mouth: 'grin' } },
       // [LOOP 1] sitting, then the worst acting in the world
       { t: 'b:stand', at: SEAT, snap: true, turn: 0.01, face: 6, look: 'dottie', pose: B_SIT(), blend: 0.01, expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
-      { t: 'w:stand:oh', look: null, pose: B_SIT({ armR: [150, -34, 0], elbowR: 96, torso: [-6, 0, 0], head: [12, 0, -8] }), blend: 0.2, expr: { eyes: 'wide', brows: 'raised', mouth: 'scream' } },
-      { t: 'w:stand:im-0.12', pose: B_SIT({ back: -0.1, lift: 0.275, legL: 70, legR: 70, kneeL: 50, kneeR: 50, armR: [150, -34, 0], elbowR: 92, torso: [4, 0, 0], head: [10, 0, -8] }), blend: 0.26 },      // scoots off the edge first, so his legs never pass through the cushion
+      { t: 'w:stand:oh', look: null, pose: B_SIT({ armR: [150, -20, 0], elbowR: 84, torso: [-6, 0, 0], head: [12, 0, -8] }), blend: 0.2, expr: { eyes: 'wide', brows: 'raised', mouth: 'scream' } },
+      { t: 'w:stand:im-0.12', pose: B_SIT({ back: -0.1, lift: 0.24, legL: 70, legR: 70, kneeL: 50, kneeR: 50, armR: [150, -20, 0], elbowR: 84, torso: [4, 0, 0], head: [10, 0, -8] }), blend: 0.26 },      // scoots off the edge first, so his legs never pass through the cushion
       { t: 'w:stand:up', at: [0.2, -1.12], leave: 'w:stand:im-0.05', speed: 0.8, face: 14, pose: DRAMA, poseAt: 'w:stand:im+0.2', blend: 0.3, swing: 0, expr: { eyes: 'closed', brows: 'raised', mouth: 'scream' } },
       { t: 'e:stand', look: 'dottie', pose: DRAMA, expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
       { t: 'w:lost:lost', at: B_SIDE, leave: 'w:lost:feet+0.1', speed: 0.9, face: faceTo(B_SIDE, SEAT) + 26, turn: 0.3, look: 'dottie', pose: LIMP, blend: 0.3, expr: { eyes: 'half', brows: 'raised', mouth: 'flat' } },
@@ -201,7 +209,7 @@ export const scene = {
     cam.insert('w:hide:these+0.06', 1.0, null, { frame: cam.F([SX, 1.42, -0.62], [SX, 0.3, -1.62], { fov: 54, focus: [SX, 0.42, -1.68] }), to: cam.F([SX, 1.34, -0.7], [SX, 0.3, -1.62], { fov: 54, focus: [SX, 0.42, -1.68] }) }),
     // the trap, one evening: everything from here on is one place and one time
     cam.seg('trap', 'b:stand', 'end', cam.take(cam.F([0.02, 1.0, 1.1], [-0.18, 0.6, -1.0], { fov: 50, focus: 'bean' }), [
-      { move: 'handover', to: cam.F([0.1, 0.95, 0.75], [0.08, 0.62, -1.2], { fov: 54, focus: 'dottie' }), at: 'b:lost+0.15', dur: 0.8, subject: ['dottie', 'bean'] },
+      { move: 'handover', to: cam.F([0.0, 0.95, 1.0], [0.02, 0.62, -1.2], { fov: 54, focus: 'dottie' }), at: 'b:lost-0.35', dur: 0.8, subject: ['dottie', 'bean'] },
       { move: 'push', to: cam.F([0.2, 0.92, 0.55], [0.22, 0.68, -1.4], { fov: 50, focus: D_FACE }), at: 'b:couch', dur: 1.0, subject: [] },
       { move: 'handover', to: cam.F([0.45, 1.15, 1.75], [-0.18, 0.72, -1.2], { fov: 50, focus: D_FACE }), at: 'b:who', dur: 0.4, subject: [] },
       { move: 'handover', to: cam.F([-0.02, 1.05, 2.2], [-0.03, 0.84, -1.5], { fov: 58, focus: M_FACE }), at: 'b:sit+0.4', dur: 1.2, subject: [] },
@@ -224,9 +232,9 @@ export const scene = {
     cam.insert('b:big+0.85', 0.42, null, { frame: ON([B_SIDE[0] + 0.12, 0.66, B_SIDE[1] + 0.06], -46, 1.3, { h: 0.0, fov: 42 }) }),
     cam.insert('b:big+1.27', 0.42, null, { frame: ON([D_OUT[0] - 0.12, 0.74, D_OUT[1] + 0.06], 46, 1.4, { h: 0.0, fov: 42 }) }),
     cam.insert('b:tiny', 1.2, null, { frame: cam.F([SX + 0.04, 1.08, 0.12], [SX, 0.96, -1.65], { fov: 46, focus: M_FACE }) }),
-    cam.insert('b:seven', 0.95, null, { frame: cam.F([0.02, 1.15, 1.5], [0.17, 0.5, -0.95], { fov: 55, focus: 'bean' }) }),
+    cam.insert('b:seven', 0.95, null, { frame: cam.F([0.02, 1.15, 1.5], [0.17, 0.6, -0.95], { fov: 55, focus: 'bean' }) }),
     cam.insert('w:seven:seven-0.14', 0.9, null, { frame: cam.F([0.0, 1.45, 0.7], [0.0, 0.0, -0.52], { fov: 50, focus: [0, 0.03, ROW_Z] }) }),
-    cam.insert('b:last', 1.7, null, { frame: cam.F([0.0, 1.16, 0.72], [0.0, 1.02, -1.55], { fov: 54, focus: M_FACE }), to: cam.F([0.0, 1.16, 0.5], [0.0, 1.04, -1.55], { fov: 54, focus: M_FACE }) }),
+    cam.insert('b:last', 2.08, null, { frame: cam.F([0.0, 1.16, 0.72], [0.0, 1.02, -1.55], { fov: 54, focus: M_FACE }), to: cam.F([0.0, 1.16, 0.5], [0.0, 1.04, -1.55], { fov: 54, focus: M_FACE }) }),
   ],
 };
 
