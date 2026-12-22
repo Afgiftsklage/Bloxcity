@@ -182,5 +182,10 @@
     "version": 2,
     "fx": false
   },
-  "style_note_captions": "Only the evidence is red: shouted words are gold here (key: gold on every line with a shout), never the engine's red."
+  "style_note_captions": "Only the evidence is red: shouted words are gold here (key: gold on every line with a shout), never the engine's red.",
+  "sound": {
+    "ambience": {
+      "default": "kitchen"
+    }
+  }
 }

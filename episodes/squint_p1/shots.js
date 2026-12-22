@@ -22,24 +22,24 @@ export const characters = { squint: SQUINT2, wren: FAMILY.wren3, mom: FAMILY.mom
 
 // ==================================================================== the lines
 export const beats = [
-  { id: 'crime', dur: 0.85, shots: [] },
+  { id: 'crime', dur: 0.85, sfx: [{ at: 0.03, name: 'squish', gain: 0.5 }, { at: 0.24, name: 'squish', gain: 0.42 }, { at: 0.46, name: 'squish', gain: 0.38 }, { at: 0.7, name: 'squish', gain: 0.32 }], shots: [] },
   { id: 'who', line: 'L01', pad: [0.05, 0.15], min: 2.1, shots: [] },
-  { id: 'proof', line: 'L02', pad: [0.1, 0.15], min: 2.2, shots: [] },
-  { id: 'rule', line: 'L03', pad: [0.1, 0.25], min: 2.9, shots: [] },
-  { id: 'swap', line: 'L04', pad: [0.25, 0.3], min: 2.8, shots: [] },
-  { id: 'prints', line: 'L05', pad: [0.15, 0.35], min: 1.7, shots: [] },
-  { id: 'big', line: 'L06', pad: [0.1, 0.2], min: 2.0, shots: [] },
-  { id: 'helper', line: 'L07', pad: [0.35, 0.9], min: 3.8, shots: [] },
-  { id: 'hold', line: 'L08', pad: [0.1, 0.3], min: 2.1, shots: [] },
-  { id: 'gone', line: 'L09', pad: [0.3, 0.4], min: 1.9, shots: [] },
-  { id: 'back', line: 'L10', pad: [0.75, 0.5], min: 2.2, shots: [] },
+  { id: 'proof', line: 'L02', pad: [0.1, 0.15], min: 2.2, sfx: [{ at: 'w:proof:have', name: 'squish', gain: 0.3 }], shots: [] },
+  { id: 'rule', line: 'L03', pad: [0.1, 0.25], min: 2.9, sfx: [{ at: 'w:rule:movie+0.05', name: 'squish', gain: 0.45 }, { at: 'w:rule:movie+0.38', name: 'squish', gain: 0.42 }, { at: 'w:rule:movie+0.72', name: 'squish', gain: 0.42 }], shots: [] },
+  { id: 'swap', line: 'L04', pad: [0.25, 0.3], min: 2.8, sfx: [{ at: 'b:swap+0.1', name: 'squish', gain: 0.3 }, { at: 'w:swap:mop', name: 'whoosh', gain: 0.25 }, { at: 'w:swap:mop+0.14', name: 'thud', gain: 0.35 }], shots: [] },
+  { id: 'prints', line: 'L05', pad: [0.15, 0.35], min: 1.7, sfx: [{ at: 'w:prints:footprints', name: 'glide', gain: 0.2 }, { at: 'w:prints:footprints+0.35', name: 'tick', gain: 0.4 }], shots: [] },
+  { id: 'big', line: 'L06', pad: [0.1, 0.2], min: 2.0, sfx: [{ at: 'w:big:to+0.1', name: 'squish', gain: 0.45 }, { at: 'w:big:to+0.45', name: 'squish', gain: 0.45 }, { at: 'w:big:to+0.8', name: 'squish', gain: 0.45 }], shots: [] },
+  { id: 'helper', line: 'L07', pad: [0.35, 0.9], min: 3.8, sfx: [{ at: 'b:helper', name: 'squeak', gain: 0.25 }, { at: 'b:helper+0.36', name: 'sting', gain: 0.3 }, { at: 'w:helper:behind-0.05', name: 'whoosh', gain: 0.35 }, ...[0, 1, 2, 3, 4, 5, 6].map(i => ({ at: `w:helper:behind+${(0.1 + i * 0.3).toFixed(2)}`, name: 'squish', gain: 0.34 }))], shots: [] },
+  { id: 'hold', line: 'L08', pad: [0.1, 0.3], min: 2.1, sfx: [{ at: 'w:hold:hold+0.1', name: 'cloth', gain: 0.5 }, { at: 'w:hold:hold+0.4', name: 'whoosh', gain: 0.3 }], shots: [] },
+  { id: 'gone', line: 'L09', pad: [0.3, 0.4], min: 1.9, sfx: [{ at: 'b:gone+0.1', name: 'cricket', gain: 0.25 }], shots: [] },
+  { id: 'back', line: 'L10', pad: [0.75, 0.5], min: 2.2, sfx: [{ at: 'w:back:hes-0.07', name: 'squish', gain: 0.9 }, { at: 'w:back:hes-0.07', name: 'thud', gain: 0.45 }, { at: 'w:back:hes+0.5', name: 'whoosh', gain: 0.3 }], shots: [] },
   { id: 'caught', line: 'L11', pad: [0.15, 0.2], min: 1.9, shots: [] },
   { id: 'where', line: 'L12', pad: [0.1, 0.5], min: 1.3, shots: [] },
-  { id: 'down', line: 'L13', pad: [0.1, 1.0], min: 2.4, shots: [] },
+  { id: 'down', line: 'L13', pad: [0.1, 1.0], min: 2.4, sfx: [{ at: 'w:down:down+0.3', name: 'drip', gain: 0.4 }], shots: [] },
   { id: 'shoes', line: 'L14', pad: [0.15, 0.35], min: 1.9, shots: [] },
-  { id: 'verdict', line: 'L15', pad: [0.15, 0.45], min: 2.2, shots: [] },
-  { id: 'film', dur: 1.15, shots: [] },
-  { id: 'again', line: 'L16', pad: [0.1, 0.03], shots: [], cards: [{ style: 'end', text: 'Follow for more!', at: -1.9 }] },
+  { id: 'verdict', line: 'L15', pad: [0.15, 0.45], min: 2.2, sfx: [{ at: 'w:verdict:shoes', name: 'squish', gain: 0.85 }, { at: 'w:verdict:shoes', name: 'thud', gain: 0.4 }, { at: 'w:verdict:mop+0.05', name: 'thud', gain: 0.35 }], shots: [] },
+  { id: 'film', dur: 1.15, sfx: [{ at: 0.1, name: 'chomp', gain: 0.35 }, { at: 'b:film+0.25', name: 'squish', gain: 0.45 }, { at: 'b:film+0.6', name: 'squish', gain: 0.45 }, { at: 'b:film+0.95', name: 'squish', gain: 0.45 }, { at: 0.8, name: 'chomp', gain: 0.3 }], shots: [] },
+  { id: 'again', line: 'L16', pad: [0.1, 0.62], sfx: [{ at: 'b:again+0.2', name: 'squeak', gain: 0.22 }], shots: [], cards: [{ style: 'end', text: 'Follow for more!', at: -1.2 }] },
 ];
 
 // ==================================================================== staging (metres)
@@ -122,7 +122,7 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['verdict', 'b:verdict', F([-0.34, 1.06, 3.20], [-0.40, 0.80, 0.0], 38, [-0.3, 1.0, 0.0]), F([-0.34, 1.06, 3.02], [-0.40, 0.80, 0.0], 38, [-0.3, 1.0, 0.0]), 'mom'],
   ['splat', 'w:verdict:can', F([-0.34, 0.50, 1.10], [-0.28, 0.28, 0.06], 36, [-0.28, 0.4, 0.1]), null, 'squint'],
   ['cinema', 'b:film', F([0.0, 1.02, 3.30], [-0.02, 0.60, 0.0], 32, [0, 0.8, 0]), F([-0.02, 1.00, 3.14], [-0.03, 0.60, 0.0], 32, [0, 0.6, 0.3]), 'wren'],
-  ['again', 'b:again+0.2', F([-0.44, 0.42, 1.50], [-0.08, 0.38, 0.55], 36, 'squint'), F([-0.43, 0.42, 1.43], [-0.08, 0.38, 0.55], 36, 'squint'), 'squint'],
+  ['again', 'b:again+0.2', F([-0.46, 0.44, 1.66], [-0.08, 0.36, 0.55], 36, 'squint'), F([-0.45, 0.44, 1.58], [-0.08, 0.36, 0.55], 36, 'squint'), 'squint'],
   ['loop', 'w:again:my', F([0.0, 1.00, 3.16], [-0.02, 0.60, 0.0], 32, [0, 0.6, 0.3]), F([0.0, 0.98, 3.02], [-0.02, 0.60, 0.0], 32, [0, 0.6, 0.3]), 'squint'],
 ];
 scene.camera = CUTS.map(([name, a, p, q, subject], i) => { const b = CUTS[i + 1]?.[1] ?? 'end'; return cam.seg('kitchen', a, b, cam.take(p, q ? [{ move: 'push', to: q, at: a, end: b === 'end' ? 'e:again' : b, ease: 'out' }] : []), { subject, name, cut: true }); });
@@ -199,7 +199,7 @@ function wrenAct(s, t, M) {
     grab(w, 'R', [p[0] + 0.105, p[1] + 0.045, p[2] + 0.01], { hand: 'hold', fingers: [-0.5, -0.5, 0.5], palm: [-1, 0, 0], pole: [0.6, -0.6, -0.2] }); const mouth = w.head.localToWorld(new V(0.02, 0.045, 0.115)).toArray(), dip = [p[0] + 0.02, p[1] + 0.17, p[2]]; grab(w, 'L', mix3(dip, mouth, t > M.again + 0.2 ? 0.35 : eat), { hand: 'grip', fingers: [-0.7, 0.2, 0.2], palm: [-0.2, -0.6, -0.6], pole: [0.8, -0.5, 0.2] }); }
   // face
   const e = eyesTo(w, lk(0.08)), f = faceAt(t, [[0, 'deadpan'], [M.walked, 'side'], [M.proof + 0.2, 'side'], [M.have, 'caught'], [M.mops, 'worry'], [M.swap + 0.2, 'flat'], [M.your + 0.1, 'flat'], [M.prints, 'brow'], [M.big + 0.3, 'flat'], [M.run + 0.1, 'brow'], [M.hold, 'set'], [M.high + 0.7, 'brow'], [M.step + 0.3, 'set'], [M.up + 0.4, 'flat'], [M.caught, 'call'], [M.where + 0.25, 'flat'], [M.shoes + 0.5, 'brow'], [M.verdict + 0.3, 'fond'], [M.film, 'fond'], [M.again + 0.5, 'flat']], WREN), lv = speak(s, 'wren', t);
-  f.look = [e[0], e[1]]; talk(f, lv, t); w.face.shape(f, Math.max(0, blinks(t, 0.37, 2.6)));
+  f.look = [e[0], e[1]]; talk(f, lv, t); w.face.shape(f, t > M.floor ? 0 : Math.max(0, blinks(t, 0.37, 2.6)));
 }
 const foot = (t, a) => { const k = key(t, [[a, 0], [a + 0.30, 1]]); return [STEP[0] * k, STEP[1] * k, 0.045 * Math.sin(Math.PI * k)]; };
 const MOP = (s, t, M) => { const [a, b] = t >= M.film ? stripMop(s, t, M) : mopAt(s, t, M); return setMop(s, a, b); };
