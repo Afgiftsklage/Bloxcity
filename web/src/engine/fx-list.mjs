@@ -44,3 +44,11 @@ export function fxProblems(list, mod, timeline) {
   for (let i = 1; i < fl.length; i++) if (fl[i].t - fl[i - 1].t < 1) bad.push(`fx: two flashes within a second (${fl[i - 1].t.toFixed(1)} s and ${fl[i].t.toFixed(1)} s); one per second at most, for photosensitive viewers`);
   return bad;
 }
+
+// Default since 22 Dec (Mads: "yes" to film finish + impact frames on new Shorts, motion blur stays off):
+// every episode NOT listed here gets the film finish unless shots.js says  export const vfx = { film: false }.
+// Listed = delivered, booked or already being built on 22 Dec, so they render exactly as before (opt in with vfx = { film: true }).
+export const BEFORE_VFX = new Set(['cardtest', 'onescene', 'hour', 'kg', 'dec02', 'dec02b', 'dec02c', 'dec03', 'dec08', 'dec09', 'dec09b', 'dec11',
+  'dec12', 'dec14', 'dec17', 'dec18', 'dec18b', 'dec23', 'dec24', 'dec24b', 'dec25', 'noon', 'upnoon', 'three',
+  ...Array.from({ length: 9 }, (_, i) => `ep0${i + 1}`), 'ep10', 'sp01', 'sp02', 'sp03', 'sp04', 'sp05',
+  'acttest', 'camdemo', 'seat', 'qseat', 'squint_cover', 'squint_family', 'squint_lift', 'squint_look', 'squint_look2', 'squint_p1']);
