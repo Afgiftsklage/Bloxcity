@@ -6,7 +6,7 @@
 export function makeWhen(tl) {
   const beats = Object.fromEntries(tl.beats.map(b => [b.id, b]));
   const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-  return function when(x) {
+  const when = function when(x) {
     if (x == null) return null;
     if (typeof x === 'number') return x;
     const m = String(x).match(/^([bew]):([^:+\-#]+)(?::([^+\-#]+))?(?:#(\d+))?([+-][\d.]+)?$/);
@@ -22,4 +22,6 @@ export function makeWhen(tl) {
     }
     return t + (off ? +off : 0);
   };
+  when.beats = tl.beats;                             // the camera grammar (grammar.js) puts its automatic cut-ins on word starts
+  return when;
 }
