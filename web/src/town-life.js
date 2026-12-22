@@ -200,7 +200,9 @@ export function dog(lib, t, { at = null, heading = null, dist = null, excited = 
 }
 export function balloons(lib, t, wind = 0.5) { for (let i = 0; i < 3; i++) { const g = lib['Balloon' + i]; if (!g) continue; g.rotation.z = wobble(t * 0.7, i) * 0.12 * wind; g.position.y += 0; } if (lib.BalloonsRoot) lib.BalloonsRoot.rotation.z = wobble(t * 0.5, 9) * 0.18 * wind + 0.1 * wind; }
 // set-level life: flag, fountain, clock, shop light flicker.  hour = clock time (e.g. 17.5 = half past five).  wind 0 = dead still flag.
+export const ambientClock = { t: null };       // the town's own time: town-dress.js moves the background people, birds and cars by it, so a town frozen by the episode is frozen everywhere
 export function townAmbient(stage, t, { wind = 0.6, hour = 10.17, fountain = 1 } = {}) {
+  ambientClock.t = t;
   const o = n => stage.obj(n), f = o('TownFlagPivot');
   if (f) { f.rotation.y = wind ? sin(t * 2.6) * 0.22 * wind + wobble(t * 1.1, 1) * 0.2 * wind : 0; f.scale.x = wind ? 0.86 + 0.14 * sin(t * 5.1) * wind : 0.3; f.rotation.z = wind ? -0.05 * sin(t * 3.3) : -1.2; }
   const w = o('FountainWater'); if (w) { w.scale.y = fountain * (1 + 0.12 * sin(t * 7) + 0.06 * sin(t * 17.3)); w.scale.x = w.scale.z = fountain ? 1 + 0.08 * sin(t * 11) : 0.001; }

@@ -25,6 +25,8 @@ music/                      shared music cues + library.json (tempo, sections) f
 Needs Node 20+, Python 3.10+, ffmpeg (with rubberband) and Blender 4.2+ on the PATH; the script checks and installs what it can.
 
 ## Make an episode
+Short version (December 2026): `npm run make -- <ep> --draft`, watch the draft, then `npm run make -- <ep>`; it must end with `QA PASSED`.
+What each part of the engine does and how to switch it: `docs/upgrade/`. The single steps:
 ```bash
 npm run assets                 # only when models change (EP02 set: blender -b --python blender/build_ep02.py)
 npm run voices -- ep01         # after the raw ElevenLabs takes are in episodes/ep01/voices_raw/

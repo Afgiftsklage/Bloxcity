@@ -120,6 +120,9 @@ Our cuts every 1-2 s already carry the energy, so inside a shot:
 - each new shot starts with its subject where the eye was at the end of the last one.
 Measure it: `framecheck` prints MOTION (mean change inside shots). With `--ref` it compares with the best Short and says
 "CALM THE CAMERA" above 1.5×. Measured: chocolate 2.55 (the reference), story-worse 3.24, bell town 1.90.
+**Locked shots and exact loops:** add `still: true` to a shot spec (22 Dec 2026, `three`): no default push-in and no handheld drift. For a loop
+that must match frame for frame, use the same `still` shot first and last, build both ends from the same pose function, turn idle and blink off there,
+and have everything on its mark about 0.35 s before the cut (the joint smoothing looks 10 frames back). Then compare frame 0 with the last frame.
 
 **Animation craft that transfers 1:1 to our three.js pipeline:** every move starts on a word cue (we have word timings); nothing moves at constant
 speed (ease in and out); anticipation → action → small reaction (a felt, not seen, shake that dies in ~0.25 s); stagger anything plural by
@@ -187,20 +190,41 @@ Since 22 Dec it also lints the story: the `story` plan block, the word budget (s
 repeated signature words, and the same engine or trap as recent Shorts in the series (STORY.md section 8).
 Test each line for a 10-year-old: if they would ask "what does that mean?", rewrite it.
 
+## Engine upgrade (22 December 2026)
+Seven parts of the engine were rebuilt in one pass after the views drop. New episodes get all of it by default; the how-to for each part is in `docs/upgrade/`.
+
+| Part | What a new episode gets without asking | Switch | How-to |
+|---|---|---|---|
+| Look 2 | camera-relative rim light, face fill, soft contact shadows, moonlight through the window, depth of field, neutral whites | `export const look = 1` = old picture | [look.md](docs/upgrade/look.md) |
+| Town | paved and dressed streets, bunting, string lights, 50-60 background people, moods `townNight`, `townDusk`, `townStorm`, `crowd: { gather }` | `light: 'townNight'` on the location | [town.md](docs/upgrade/town.md) |
+| Acting | eyes that follow `look` and lead head turns, blinks, breath, listener reactions, blended expressions, word-driven mouths, walks with knees, 15 reactions (`do: 'gasp'`), 16 moods | `export const acting = false` | [acting.md](docs/upgrade/acting.md) |
+| Camera | `edit()` shot grammar inside one scene, eased moves, automatic cut-ins, `npm run shotlint`, `npm run tastebook` | opt in with `edit()` | [camera.md](docs/upgrade/camera.md) |
+| Captions and effects | frame-accurate captions, gold key words, red shouts, safe zones for the platform buttons, gold Follow end line, 14 named 3D effects (`export const fx`) | `"graphics": 1` or `{ "version": 2, "fx": false }` | [graphics.md](docs/upgrade/graphics.md) |
+| Sound | cleaner voice chain, phrase ducking, room tone, automatic footsteps, -14 LUFS master at -1.5 dBTP, sound muxed in sync | `"sound": { "version": 1 }` = old chain | [sound.md](docs/upgrade/sound.md) |
+| Production | `npm run make`, `npm run draft`, `npm run qa` (one PASS/FAIL gate with a review sheet), `tools/compare.mjs`, faster reproducible frames, upload-ready encode | | [pipeline.md](docs/upgrade/pipeline.md) |
+
+Episodes delivered before the upgrade keep their captions and overlays (list `FINISHED` in `remotion/src/plan.mjs`). They do get look 2, the acting layer and the new sound
+when re-rendered, unless they set the switches above (as `three` does). Known gaps: every hand is still a fist, the sound effects are still synthesized,
+indoor walls are bare next to the reference, and nobody has measured these changes on viewers yet.
+
 ## Episode workflow
 0. **Title first** → pick the title format from [PUBLISHING.md](PUBLISHING.md) (relatable POV / "When your…", or an "In this world" rule) and make sure the story delivers it.
 1. **Script** → `episodes/<ep>/script.json` (lines, speaker, TTS text with tags, caption text).
    **Script gate before any voice credits** → [STORY.md](STORY.md) section 8 (premises, plan block, scorecard, blind panel) + `npm run preflight -- <ep>`.
 2. **Voices** → ElevenLabs, one take per line → `voices_raw/` → `npm run voices -- <ep>` → `npm run captions -- <ep>`.
-3. **Retime** → `npm run retime -- <ep>` fits every beat and cut to the real voice lengths (prints any shot outside 1–2 s).
-4. **Audio** → `npm run audio -- <ep>` then `npm run check -- <ep>` (must print `MIX CHECK PASSED`).
-5. **Contact sheet** → `npm run contact -- <ep>`: one still per shot + framing lint. Fix every flagged shot
-   (camera inside objects, arms covering faces, characters cut off, hands or props inside a body) **before** the full render.
-   Then `npm run overlaps -- <ep>`: the same hand/prop test on every 2nd frame, so a pose between keyframes can't slip through.
-6. **Frames** → `npm run frames -- <ep>` (on the PC: run `tools/pc-check.ps1` first and add `--status`, see "Shared render PC").
-7. **Video** → `npm run video -- <ep>` → `episodes/<ep>/out/<ep>.mp4` (an older render is kept as `<ep>.prev-<date>.mp4`, never overwritten).
-8. **Final check** → `npm run framecheck -- episodes/<ep>/out/<ep>.mp4 --ref <best Short>.mp4`, look at every strip it lists,
-   then still frames across the video (captions, framing) + the mix check, then deliver the MP4.
+3. **Timing and sound** → `npm run make -- <ep> --to audio` (voices, retime, audio, mix check in the right order; it skips what is up to date).
+   Word timings: `npm run words -- <ep>`, then fix first words and shouts by hand. Never run `npm run captions` on a hand-fixed words.json.
+   Run `npm run audio -- <ep>` again after every retime: the video plays `audio/mix.wav`, the finished master.
+4. **Draft** → `npm run make -- <ep> --draft` gives a half-size video with sound and captions in about 5 minutes. Watch it at full speed, with and without sound.
+   Fix every FAIL and every shot without a clear face, and repeat until the draft works on its own.
+5. **Render** → `npm run make -- <ep>` (frames, video, checks). After a crash or an edit, run the same command: it carries on where it stopped
+   and never overwrites a finished MP4. Renders run in the cloud or on the Mac, never on the Windows PC (Mads, 12 Dec).
+6. **Gate** → it must end with `QA PASSED` (`npm run qa -- <ep>` runs it alone). Open `qa/review.jpg`, `qa/first.jpg` and `qa/flags.jpg` and look at them.
+   A FAIL you accept needs a written reason in `qa-accept.json`. The single checks still exist: `contact`, `overlaps`, `shotlint`, `check`, `framecheck`,
+   `node tools/check-graphics.mjs <ep>`.
+7. **Compare** → `npm run tastebook -- <mp4> <best Short>.mp4` prints shot length, first cut, longest gap without a new picture and camera travel next to our best videos.
+   A before/after of two versions: `node tools/compare.mjs A B out.mp4 --labels "before,after"`.
+8. **Deliver** the MP4 only after 6, with `qa/review.jpg` next to it. Put the last line of the qa output in MAKING_OF.md.
 9. **Publish** → `episodes/<ep>/publish.md` (titles, YouTube description + tags, Instagram caption + max 5 tags) per PUBLISHING.md; after posting, add the episode's views to the results table there.
 
 ## Character styles
@@ -369,6 +393,9 @@ export const scene = {
 
 **Rules for one-scene Shorts** (the calm-camera rule above, adapted to long takes):
 - Cut only for a change of place or time. In one place, hand over to the next subject with one eased camera move (Afgiftsklage, 8 Dec).
+  **Changed 22 Dec 2026:** this holds for long takes only. The one-scene Shorts made this way showed a new picture every 2.4-3 s against 1.1-1.4 s in the hits,
+  with gaps of up to 7.5 s. New episodes use `edit()` (web/src/engine/grammar.js, docs/upgrade/camera.md): one continuous scene where everybody keeps moving, and a change of
+  subject is a hard cut to a framed shot. Still at most one whip per video and one move per shot.
 - One camera move at a time, then hold at least 0.5 s (1-2 s after a reveal). Start the first move on frame 1 (`ease: 'out'`), never frozen.
 - The camera lags the action a little (aims 0.1 s behind the tracks): it reacts, it doesn't predict.
 - While the camera holds, the characters carry the energy: overlap their actions (one turns while another walks) instead of cutting.
