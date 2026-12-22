@@ -34,7 +34,7 @@ if (!EV) {
   if (Math.abs(L - want) > 0.7) fail(`LOUD ${L.toFixed(1)} LUFS (want ${want} ±0.7)`);
   if (tp > -1) fail(`PEAK ${tp.toFixed(1)} dBTP (want -1 or lower, or phones and re-encoding distort it)`);
   const w = Math.round(SR * 0.05), e = []; for (let i = 0; i + w <= mix[0].length; i += w) e.push(db(Math.max(rms(mix[0], i, i + w), rms(mix[1], i, i + w))));
-  for (let i = 0; i < e.length;) { if (e[i] >= -52) { i++; continue; } let j = i; while (j < e.length && e[j] < -52) j++; if (j - i >= 4) fail(`DEAD ${((j - i) * 0.05).toFixed(2)} s without sound at ${(i * 0.05).toFixed(2)} s (add ambience or let the music carry it)`); i = j; }
+  for (let i = 0; i < e.length;) { if (e[i] >= -52) { i++; continue; } let j = i; while (j < e.length && e[j] < -52) j++; const mid = (i + j) * 0.025, meant = (EV.places ?? []).some(p => p.kind === 'none' && mid >= p.start && mid <= p.end); if (j - i >= 4 && !meant) fail(`DEAD ${((j - i) * 0.05).toFixed(2)} s without sound at ${(i * 0.05).toFixed(2)} s (add ambience or let the music carry it)`); i = j; }
   const first = e.findIndex(v => v > -35) * 0.05, k = kWeight(mix[0]), sec = -0.691 + 10 * Math.log10(2 * rms(k, 0, SR) ** 2 + 1e-12);
   if (first < 0 || first > 0.2) fail(`START first audible sound at ${first < 0 ? 'never' : first.toFixed(2) + ' s'} (want within 0.2 s: open on a voice or an action sound)`);
   if (sec < want - 10) fail(`START first second at ${sec.toFixed(1)} LUFS (want ${want - 10} or louder)`); else if (sec < want - 5) note(`quiet first second: ${sec.toFixed(1)} LUFS against ${want} for the whole video`);

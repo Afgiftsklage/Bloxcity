@@ -7,7 +7,8 @@ import { FRAME, FRAME_WIDE, SAFE, SAFE_CX, box, outside, overlap, safeRect, text
 // Episodes finished before the graphics upgrade (Dec 2026) keep their look; everything newer gets version 2 without asking.
 // Any of these opts in with  "graphics": 2  in script.json (no retime needed). A new episode can go back with "graphics": 1.
 const FINISHED = new Set(['cardtest', 'onescene', 'hour', 'kg', 'dec02', 'dec02b', 'dec02c', 'dec03', 'dec08', 'dec09', 'dec09b', 'dec11', 'dec12', 'dec14', 'dec18', 'dec18b', 'dec24',
-  ...Array.from({ length: 9 }, (_, i) => `ep0${i + 1}`), 'sp01', 'sp02', 'sp03', 'sp04']);
+  ...Array.from({ length: 9 }, (_, i) => `ep0${i + 1}`), 'sp01', 'sp02', 'sp03', 'sp04',
+  'three', 'dec17', 'dec23', 'dec24b', 'dec25', 'noon', 'upnoon']);      // delivered from other branches before the upgrade reached main
 export const graphicsVersion = (timeline, script = {}) => script.graphics?.version ?? (typeof script.graphics === 'number' ? script.graphics : FINISHED.has(timeline.ep) ? 1 : 2);
 
 export const CAPTION = { y: 0.68, fontSize: 136, stroke: 28, soft: 0.8 }, CAPTION_WIDE = { y: 0.86, fontSize: 92, stroke: 19, soft: 0.85 };

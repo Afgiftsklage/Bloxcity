@@ -14,6 +14,10 @@ import { sceneSound } from './lib/scene-sound.mjs';
 import { mixSignature } from './lib/mix-signature.mjs';
 const ep = process.argv[2] || 'ep01', dir = `episodes/${ep}`;
 const tl = JSON.parse(fs.readFileSync(`${dir}/timeline.json`)), script = JSON.parse(fs.readFileSync(`${dir}/script.json`));
+if (script.sound?.version === 1) {      // an episode delivered before the December 2026 sound upgrade keeps its old mix when it is rebuilt: "sound": { "version": 1 } in script.json
+  await import('./synth-audio-v1.mjs'); const t = JSON.parse(fs.readFileSync(`${dir}/timeline.json`)); if (t.master) { delete t.master; fs.writeFileSync(`${dir}/timeline.json`, JSON.stringify(t, null, 1)); }
+  process.exit(0);
+}
 const N = Math.ceil(tl.duration * SR), TAU = Math.PI * 2;
 const MARGIN_DB = 7.5;                           // every word sits at least this far above music + effects + ambience (check-mix fails below 6)
 const MUSIC_UNDER = -14, MUSIC_OPEN = -8.5;      // music loudness against the voices: while someone talks | in a real pause
