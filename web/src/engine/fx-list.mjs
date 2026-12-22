@@ -16,7 +16,7 @@ export const FX = {
   stars:    { dur: 1.5, part: 'head' },                // dizzy stars circling the head
   hearts:   { dur: 1.4, part: 'head' },                // hearts float up
   zzz:      { dur: 2.4, part: 'head' },                // Z z z from a sleeper
-  confetti: { dur: 2.2, part: 'head', through: true }, // a party burst: a win, the button
+  confetti: { dur: 1.6, part: 'head', through: true }, // a party burst: a win, the button
   splash:   { dur: 0.8, part: 'feet' },                // water drops + a ring
   speed:    { dur: 0.45, part: 'body' },               // speed lines from the frame edges toward the subject: a shout, a dash, a shock
   flash:    { dur: 0.2, part: 'body' },                // one white frame-flash that dies in 6 frames
