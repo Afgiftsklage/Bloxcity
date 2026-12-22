@@ -6,6 +6,7 @@ const C = QUALITY.camera, V = THREE.Vector3;
 
 // Resolve a spec against the stage (characters posed at the shot's anchor time).
 // spec A (free):      { pos:[x,y,z], look:[x,y,z] | 'bean', fov, dolly:[dx,dy,dz], focus }
+// add still: true for a locked camera (no default push-in, no handheld drift): held wides and exact loops
 // spec B (on a char): { on:'bean', dist, yaw, pitch, up, side, fov, dolly, focus }   yaw 0 = straight in front of the character
 export function resolveShot(spec, stage) {
   let pos, look;
@@ -22,8 +23,8 @@ export function resolveShot(spec, stage) {
     look = typeof spec.look === 'string' ? headOf(spec.look) : new V(...spec.look);
   }
   const fwd = look.clone().sub(pos).normalize();
-  const dolly = spec.dolly ? new V(...spec.dolly) : fwd.clone().multiplyScalar(pos.distanceTo(look) * C.dollyPush);   // default: slow push-in
-  return { pos, look, dolly, fov: spec.fov ?? C.fov, focus: spec.focus ?? spec.on ?? null, shake: spec.shake ?? 0, track: spec.track ?? null };
+  const dolly = spec.dolly ? new V(...spec.dolly) : spec.still ? new V() : fwd.clone().multiplyScalar(pos.distanceTo(look) * C.dollyPush);   // default: slow push-in
+  return { pos, look, dolly, fov: spec.fov ?? C.fov, focus: spec.focus ?? spec.on ?? null, shake: spec.shake ?? 0, track: spec.track ?? null, still: !!spec.still };
 }
 
 // u = 0..1 progress through the shot, t = absolute time (s), seed = shot index, rep = how many times this setup was already used in the beat
@@ -31,7 +32,7 @@ export function applyShot(cam, r, u, t, seed, rep = 0) {
   const pos = r.pos.clone(), look = r.look.clone();
   if (rep > 0) pos.lerp(look, 1 - Math.pow(C.punchIn, rep));          // jump-cut punch-in when a setup repeats
   pos.addScaledVector(r.dolly, u - 0.5);                              // dolly: linear move through the whole shot
-  const k = 1 + r.shake * 6;
+  const k = r.still ? 0 : 1 + r.shake * 6;                            // still: a locked tripod shot, no push and no drift (loops that must match frame for frame)
   pos.x += wobble(t * 1.1, seed + 1) * C.driftPos * k; pos.y += wobble(t * 1.3, seed + 2) * C.driftPos * 0.8 * k; pos.z += wobble(t * 0.9, seed + 3) * C.driftPos * k;
   look.x += wobble(t * 0.8, seed + 4) * C.driftPos * 1.2 * k; look.y += wobble(t * 1.0, seed + 5) * C.driftPos * 1.2 * k;
   if (r.shake) { look.x += Math.sin(t * 47 + seed) * 0.012 * r.shake; look.y += Math.sin(t * 53 + seed * 2) * 0.016 * r.shake; }
