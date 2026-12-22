@@ -51,9 +51,9 @@ const solid = (name, color, rough, opts) => clay(Object.assign(new THREE.MeshSta
 const catchLight = (parent, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff6e2' })); m.name = 'CatchLight'; m.castShadow = false; parent.add(m); return m; };
 
 // the iris gets fine fibres, a dark outer ring and a light inner glow (drawn once)
-function irisTexture() {
+function irisTexture(P = ['#7fd0c0', '#45a9a4', '#1f7f88', '#0f4a58', '#0a3240']) {
   const n = 512, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), h = n / 2;
-  const base = g.createRadialGradient(h, h, 0, h, h, h); base.addColorStop(0, '#7fd0c0'); base.addColorStop(0.5, '#45a9a4'); base.addColorStop(0.80, '#1f7f88'); base.addColorStop(0.93, '#0f4a58'); base.addColorStop(1, '#0a3240');
+  const base = g.createRadialGradient(h, h, 0, h, h, h); [0, 0.5, 0.80, 0.93, 1].forEach((q, i) => base.addColorStop(q, P[i]));
   g.fillStyle = base; g.fillRect(0, 0, n, n); let s = 5; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 260; i++) { const a = rnd() * 6.283, r0 = h * (0.42 + rnd() * 0.12), r1 = h * (0.66 + rnd() * 0.26); g.strokeStyle = rnd() < 0.6 ? `rgba(196,240,214,${0.10 + rnd() * 0.25})` : `rgba(8,52,66,${0.12 + rnd() * 0.25})`; g.lineWidth = 1.5 + rnd() * 3.5; g.beginPath(); g.moveTo(h + Math.cos(a) * r0, h + Math.sin(a) * r0); const b = a + (rnd() - 0.5) * 0.10; g.lineTo(h + Math.cos(b) * r1, h + Math.sin(b) * r1); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
@@ -116,3 +116,4 @@ export function reach(ch, side, target, pole = [side === 'L' ? 1 : -1, -0.4, -0.
 }
 // even-speed-ish curve through points, u = 0..1
 export function curveAt(P, u) { const c = new THREE.CatmullRomCurve3(P.map(p => new THREE.Vector3(...p)), false, 'centripetal'); return c.getPoint(Math.min(1, Math.max(0, u))).toArray(); }
+export { Sheet, Roll, Lid, irisTexture, planarUV };            // shared with squint2.js (version 2)

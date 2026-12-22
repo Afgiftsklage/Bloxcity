@@ -1,0 +1,151 @@
+// INSPECTOR SQUINT v2 (22 Dec 2026): the character of lib/char_squint2.glb, his glass, and what the kitchen floor needs.
+//   export const characters = { squint: SQUINT2 };                       // normal rig: tracks, acting layer and foot planting all work
+//   setup(s)        { s.sq = new Squint2(s.squint); }
+//   beforeRender(s) { s.sq.update({ swell, lid, brow, mouth ... }); }    // after the acting layer: it takes gaze, blinks and brow flashes from there
+// What is his own: lids, brow and mouth (soft shapes rebuilt from a few numbers), arms and legs as ONE bent piece of clay (no joints),
+// coat tails that hang when he bows, a glass lens the room shows through.
+import * as THREE from 'three';
+import { clay } from './engine/clay.js';
+import { Sheet, Roll, Lid, irisTexture, planarUV } from './squint-cast.js';
+
+export const SQUINT2 = { model: 'lib/char_squint2', scale: 0.46, skin: '#D9E6DC', bend: true, leg: 0.30 * 0.46, height: 1.30 * 0.46, head: { type: 'box', w: 0.36, h: 0.70, d: 0.05 } };
+export const CLAY2 = { v2: true, tile: 0.5, dents: 0.0038, prints: 0.00048, colour: 0.16, rough: 0.30, soft: 0.14 };       // for things built in rig units (scale 0.46)
+export const CLAY2_M = { ...CLAY2, tile: 0.24 };                                                                              // the same thumbs on things built in metres
+const V = THREE.Vector3, mix = (a, b, k) => a + (b - a) * k, sat = x => Math.min(1, Math.max(0, x)), sm = x => { x = sat(x); return x * x * (3 - 2 * x); }, rad = d => d * Math.PI / 180;
+export function clay2(root, base = CLAY2, over = {}) { root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (/^clay_/.test(m.name)) clay(m, { ...base, ...(over[m.name] ?? {}) }); }); }
+
+// one bent roll of clay from a to c with its bend at b (points in the group's space); `side` = the axis the joint turns on
+class Tube extends Sheet {
+  constructor(parent, mat, name, radius, seed) {
+    super(28, 44, mat, parent, name); this.radius = radius; this.seed = seed; const n = this.geo.attributes.position.count;
+    this.geo.setAttribute('restP', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); this.geo.setAttribute('restN', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    const P = this.geo.attributes.restP, N = this.geo.attributes.restN; let k = 0;
+    for (let j = 0; j <= 44; j++) for (let i = 0; i <= 28; i++) { const a = i / 28 * 6.28319, r = radius(j / 44); P.setXYZ(k, Math.cos(a) * r + seed, -j / 44 * 0.30, Math.sin(a) * r); N.setXYZ(k++, Math.cos(a), 0, Math.sin(a)); }
+  }
+  bend(a, b, c, side) {
+    const d1 = b.clone().sub(a), d2 = c.clone().sub(b), l1 = d1.length(), l2 = d2.length(), T1 = a.clone(), k = 0.62, p1 = b.clone().addScaledVector(d1, -k), p2 = b.clone().addScaledVector(d2, k), L = l1 + l2, s1 = l1 * (1 - k) / L, s2 = 1 - l2 * (1 - k) / L;
+    const at = t => { if (t < s1) return a.clone().lerp(p1, t / s1); if (t > s2) return p2.clone().lerp(c, (t - s2) / (1 - s2)); const u = (t - s1) / (s2 - s1); return p1.clone().multiplyScalar((1 - u) ** 2).addScaledVector(b, 2 * u * (1 - u)).addScaledVector(p2, u * u); };
+    const flex = Math.acos(Math.max(-1, Math.min(1, d1.dot(d2) / (l1 * l2 || 1)))), rows = [];
+    for (let j = 0; j <= 44; j++) { const t = j / 44, p = at(t), tan = at(Math.min(1, t + 0.01)).sub(at(Math.max(0, t - 0.01))).normalize(), n = new V().crossVectors(tan, side).normalize(), bi = new V().crossVectors(n, tan); rows.push([p, n, bi, this.radius(t)]); }
+    this.update((u, v) => { const [p, n, bi, r0] = rows[Math.round(v * 44)], a = -u * 6.28319, inn = Math.max(0, -Math.cos(a)), near = Math.exp(-(((v - (s1 + s2) / 2) / 0.10) ** 2));
+      const r = r0 * (1 + 0.030 * Math.sin(3 * a + this.seed * 5 + v * 9) + 0.022 * Math.sin(v * 41 + 2 * a + this.seed) - near * flex * 0.10 * inn + near * flex * 0.10 * Math.max(0, Math.cos(a)) + near * flex * 0.05 * inn * Math.sin(v * 95));      // creases inside the elbow, a point outside
+      return [p.x + (n.x * Math.cos(a) + bi.x * Math.sin(a)) * r, p.y + (n.y * Math.cos(a) + bi.y * Math.sin(a)) * r, p.z + (n.z * Math.cos(a) + bi.z * Math.sin(a)) * r]; });
+  }
+}
+
+// a soft window reflection painted on the glass: two bent strips near the upper left rim, a faint one low right
+function glint() {
+  const n = 512, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, n, n); g.translate(n / 2, n / 2); g.lineCap = 'butt'; g.filter = 'blur(2.5px)';
+  const arc = (r, w, a0, a1, v) => { g.strokeStyle = `rgba(255,255,255,${v})`; g.lineWidth = w; g.beginPath(); g.arc(0, 0, r, rad(a0), rad(a1)); g.stroke(); };
+  arc(213, 20, 199, 233, 0.95); arc(213, 20, 236, 252, 0.95); arc(188, 7, 203, 229, 0.45); g.filter = 'blur(5px)'; arc(222, 9, 22, 66, 0.40);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+export class Squint2 {
+  constructor(s) {
+    const ch = this.ch = s.squint, g = this.g = n => ch.group.getObjectByName(n); this.s = s;
+    ch.face.mesh.visible = false; ch.face = { mesh: ch.face.mesh, P: { lookX: 0, lookY: 0, shut: 0, brow: 0 }, setParams(P) { this.P = P; }, set() {} };      // the acting layer's face numbers land here
+    ch.headR = 0.225; for (const k in ch.finger) ch.finger[k].scale.setScalar(0.001);
+    // ---- one-piece limbs
+    const mats = {}; ch.group.traverse(o => { if (o.isMesh && /^(Left|Right)(Arm|Leg)Mesh/.test(o.name) || /(Elbow|Knee)Ball$/.test(o.name)) { (mats[/Arm|Elbow/.test(o.name) ? 'arm' : 'leg'] ??= o.material); o.visible = false; o.scale.multiplyScalar(1e-4); const r = ch.rest.get(o); if (r) r.s.copy(o.scale); } });
+    const coat = mats.arm.clone(), tro = mats.leg.clone(); coat.name = 'clay_sleeve'; tro.name = 'clay_leg'; for (const m of [coat, tro]) { m.side = THREE.FrontSide; clay(m, { ...CLAY2, rest: true }); }
+    const cap = (t, r) => r * Math.sqrt(sat(1 - (1 - sat(t / 0.09)) ** 2)), arm = t => cap(t, mix(0.040, 0.0335, sm(t * 1.6)) + 0.004 * sm((t - 0.72) / 0.28)), leg = t => cap(t + 0.02, mix(0.036, 0.0265, sm(t * 1.5)) + 0.008 * sm((t - 0.80) / 0.16));
+    this.tubes = [['armL', 'elbowL', 'LeftHand', coat, arm, 0.1], ['armR', 'elbowR', 'RightHand', coat, arm, 0.7], ['legL', 'kneeL', 'LeftShoe', tro, leg, 1.3], ['legR', 'kneeR', 'RightShoe', tro, leg, 1.9]].map(([p, j, e, m, r, sd]) => ({ p: ch[p], j: ch[j], e: g(e), leg: /^leg/.test(p), t: new Tube(ch.group, m, 'Tube_' + p, r, sd) }));
+    this.skirt = g('Skirt'); this.skirtM = g('SkirtMesh'); this.skirtM.geometry = this.skirtM.geometry.clone(); this.skirt0 = this.skirtM.geometry.attributes.position.array.slice(); this.lens = g('Lens');
+    clay2(ch.group, CLAY2, { clay_brass: { colour: 0.12, dents: 0.0050, prints: 0.00026 }, clay_handle: { colour: 0.10 }, clay_coat: { prints: 0.00046 }, clay_lapel: { prints: 0.00062 } });
+    // ---- the eye
+    this.pivot = g('EyePivot'); this.spin = g('EyeSpin'); this.pupil = g('EyePupil'); this.pupil.material = new THREE.MeshStandardMaterial({ name: 'eye_pupil', color: '#07090b', roughness: 1, envMapIntensity: 0 }); this.p0 = this.pivot.position.clone(); this.s0 = this.pivot.scale.clone(); const R = this.R = 0.080;
+    const iris = g('EyeIris'); iris.geometry = iris.geometry.clone(); planarUV(iris, 0.0404); iris.material = new THREE.MeshStandardMaterial({ map: irisTexture(['#9fb9b2', '#6f9896', '#486f76', '#29464f', '#182b33']), roughness: 0.30 }); iris.castShadow = this.pupil.castShadow = false;
+    g('EyeBall').material = new THREE.MeshStandardMaterial({ name: 'eye_white', color: '#ece7d6', roughness: 0.34 });
+    const solid = (name, color, o) => clay(Object.assign(new THREE.MeshStandardMaterial({ color, roughness: 0.85, side: THREE.DoubleSide }), { name }), { ...CLAY2, ...o });
+    const lid = solid('clay_lid', '#8FA69C', { dents: 0.002, prints: 0.0004 }), bag = solid('clay_bag', '#7E958D', { dents: 0.002, prints: 0.0004 }), ink = solid('clay_brow', '#12161B', { dents: 0.002, prints: 0.0002, colour: 0.06 });
+    this.up = new Lid(lid, this.pivot, 'LidUp', R, true, 0.105); this.lo = new Lid(bag, this.pivot, 'LidLow', R, false, 0.085);
+    this.brow = new Roll(ink, this.lens, 'BrowRoll'); this.mouth = new Roll(ink, this.lens, 'MouthRoll');
+    this.catch = new THREE.Mesh(new THREE.PlaneGeometry(0.0125, 0.0165), new THREE.MeshBasicMaterial({ color: '#fff2d8' })); this.catch.name = 'CatchLight'; this.pivot.add(this.catch);
+    // ---- the glass.  Back: a real refracting surface, so the room behind bends toward the rim.  Milk: a pale bloom in the middle that carries the face
+    // and fades out before the rim.  Front: only reflections.
+    const back = g('GlassBack'), milk = g('GlassMilk'), front = g('GlassFront');
+    this.bg = new THREE.WebGLRenderTarget(540, 960, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });      // the room WITHOUT him (three's own transmission also bent his eye, mouth and rim: three mouths)
+    this.glass = back.material = new THREE.ShaderMaterial({ name: 'lens_back', side: THREE.DoubleSide, uniforms: { tBg: { value: this.bg.texture }, tint: { value: new THREE.Color('#e2f1ec') } },
+      vertexShader: `varying vec4 vS; varying float vR; varying vec2 vP; void main(){ float r = length(position.xy) / 0.186, k = -(1.15 + 1.7 * r * r * r); vR = r; vP = position.xy / 0.186;
+        vS = projectionMatrix * modelViewMatrix * vec4(position.xy * (1.0 - k), position.z, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform sampler2D tBg; uniform vec3 tint; varying vec4 vS; varying float vR; varying vec2 vP; void main(){ vec2 uv = clamp(vS.xy / vS.w * 0.5 + 0.5, 0.002, 0.998);
+        vec3 c = vec3(0.0); for (int i = 0; i < 8; i++) { float a = float(i) * 2.39996, d = sqrt((float(i) + 0.5) / 8.0) * 0.0055; c += min(texture2D(tBg, uv + vec2(cos(a), sin(a) * 0.5625) * d, 0.6).rgb, vec3(4.0)); }
+        c = c / 8.0 * tint * 1.35; float e = smoothstep(0.80, 1.0, vR); c *= 1.0 - 0.45 * e; c += vec3(0.16, 0.22, 0.22) * smoothstep(0.88, 0.96, vR) * smoothstep(1.0, 0.96, vR) * (0.35 + 0.65 * smoothstep(-0.4, 0.9, -vP.x + vP.y));      // the thick edge of the glass: a dark band with a thin bright line in it
+        gl_FragColor = vec4(c, 1.0); }` });
+    this.milk = milk.material = new THREE.MeshStandardMaterial({ name: 'lens_milk', color: '#c6d6cf', emissive: '#8fa8a0', emissiveIntensity: 0.16, roughness: 0.75, transparent: true, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 0.6 });
+    this.uMilk = { value: new THREE.Vector3(0.50, 0.05, 0.180) };
+    milk.material.onBeforeCompile = q => { q.uniforms.uMilk = this.uMilk; q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vR;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvR = position.xy;');
+      q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vR; uniform vec3 uMilk;').replace('#include <color_fragment>', '#include <color_fragment>\n float mr = length(vR); diffuseColor.a = uMilk.x * (1.0 - smoothstep(uMilk.y, uMilk.z, mr));'); };
+    front.material = new THREE.MeshPhysicalMaterial({ name: 'lens_front', color: '#dff0ec', transparent: true, opacity: 0.05, roughness: 0.10, depthWrite: false, envMapIntensity: 0.6, specularIntensity: 0.6 });
+    const gl = new THREE.Mesh(front.geometry.clone(), this.glintM = new THREE.MeshBasicMaterial({ map: glint(), color: '#dfeef0', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); planarUV(gl, 0.186); gl.name = 'GlassGlint'; gl.position.z = 0.002; front.parent.add(gl);
+    back.renderOrder = 0; milk.renderOrder = 1; front.renderOrder = 6; gl.renderOrder = 7; this.back = back; this.mk = milk; this.front = front; this.gl = gl;
+    for (const m of [back, milk, front, gl]) { m.castShadow = false; m.receiveShadow = false; }
+    const seen = s.look2fx?.seen; if (seen) for (const m of [front.material, milk.material]) seen.add(m);            // the glass keeps its own shading
+  }
+  // swell 1 = rest .. 1.85 = fills the glass    lid: rim angle of the upper lid (90 open, 0 half shut)    everything else adds to the acting layer's numbers
+  update({ swell = 1, lid = 14, lidTilt = -5, low = 50, pupil = 1, look = [0, 0], gaze = 1, brow = {}, mouth = {}, blink = 0, ownBlinks = false } = {}) {
+    const ch = this.ch, P = ch.face.P, k = sat((swell - 1) / 0.85);
+    this.pivot.scale.set(this.s0.x * swell, this.s0.y * swell, this.s0.z * mix(1, 0.86, k) * swell);
+    this.pivot.position.set(this.p0.x, this.p0.y + mix(0.014, 0.024, k), this.p0.z);
+    this.spin.rotation.set(rad(-(look[1] + P.lookY * gaze) * 27), rad((look[0] + P.lookX * gaze) * 30), 0, 'YXZ'); this.pupil.scale.set(pupil, pupil, 1);
+    const b = Math.sin(sat(ownBlinks ? blink : Math.max(blink, P.shut)) * Math.PI / 2);
+    this.up.shape(mix(lid, -40, b), lidTilt * (1 - b), 0.10); this.lo.shape(mix(low, 44, b), 0, 0.08);
+    this.catch.position.set(-0.026, 0.022, 0.0790); this.catch.rotation.set(-0.25, -0.30, 0.05); this.catch.visible = b < 0.4 && lid > -8;
+    const bw = { w: 0.150, curve: mix(-0.10, -0.34, k), tilt: mix(0.10, 0.02, k), thick: 0.0160, x: 0, y: mix(0.112, 0.190, k), z: mix(0.052, 0.046, k), taper: 0.42, flat: 0.75, ...brow }; bw.y += (P.brow || 0) * 0.0007 * (1 - k); this.brow.shape(bw);
+    this.mouth.shape({ w: 0.100, curve: -0.16, thick: 0.0108, taper: 0.45, x: 0, flat: 0.8, ...mouth, y: mix(-0.112, -0.150, k) + (mouth.y ?? 0), z: mix(0.030, 0.026, k) + (mouth.z ?? 0) });
+    // coat tails hang: they undo most of a bow, and twist a little with the stride
+    const e = new THREE.Euler().setFromQuaternion(ch.torso.quaternion, 'YXZ'), a = o => new THREE.Euler().setFromQuaternion(o.quaternion, 'YXZ').x;
+    this.skirt.rotation.set(-e.x * 0.80, (a(ch.legL) - a(ch.legR)) * 0.10, -e.z * 0.5);
+    const f = Math.max(0, -Math.min(a(ch.legL), a(ch.legR))), h = Math.max(0, a(ch.legL), a(ch.legR)), P0 = this.skirt0, A = this.skirtM.geometry.attributes.position;      // the tails open in front of a lifted knee and behind a trailing leg
+    for (let i = 0; i < A.count; i++) { const y = P0[i * 3 + 1], z = P0[i * 3 + 2], u = sat(-y / 0.175); A.setZ(i, z * (1 + u * (z > 0 ? 0.55 * f : 0.45 * h))); } A.needsUpdate = true; this.skirtM.geometry.computeVertexNormals();
+    this.limbs();
+  }
+  // the room as the lens sees it: drawn at half size with him hidden, before the frame itself
+  drawBehind() { const s = this.s, r = s.renderer, G = this.ch.group, v = G.visible, old = r.getRenderTarget(); G.visible = false; r.setRenderTarget(this.bg); r.setClearColor(0, 1); r.clear(); r.render(s.scene, s.camera); r.setRenderTarget(old); G.visible = v; }
+  limbs() {
+    const G = this.ch.group; G.updateWorldMatrix(true, true); const inv = G.matrixWorld.clone().invert(), at = (o, x = 0, y = 0, z = 0) => o.localToWorld(new V(x, y, z)).applyMatrix4(inv);
+    for (const q of this.tubes) { const a = at(q.p, 0, q.leg ? 0 : 0.012, 0), b = at(q.j), c = q.leg ? at(q.e, 0, 0.066, -0.026) : at(q.e, 0, 0.022, 0), side = new V(1, 0, 0).transformDirection(q.j.matrixWorld).transformDirection(inv); q.t.bend(a, b, c, side); }
+  }
+}
+
+// ---- jam: dark and clear in the middle, bright where it is thin, wet on top
+export function jamMaterial() {
+  const m = new THREE.MeshPhysicalMaterial({ name: 'jam', color: '#7e0a0e', roughness: 0.20, clearcoat: 1, clearcoatRoughness: 0.10, envMapIntensity: 1.6, emissive: '#5a0310', emissiveIntensity: 0.22 });
+  m.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+      { float t = 1.0 - saturate(dot(normal, geometryViewDir)); reflectedLight.directDiffuse *= 0.80 + 0.9 * t * t; reflectedLight.indirectDiffuse += vec3(0.040, 0.0010, 0.003) * t; }`); };
+  m.customProgramCacheKey = () => 'jam2'; return m;
+}
+
+// ---- a floor somebody has just mopped: a blurred mirror picture of the scene, stronger at flat angles, broken by dried strokes; fine tile joints
+export class ShinyFloor {
+  constructor(s, mesh, { scale = 0.5, y = 0, strength = 0.55 } = {}) {
+    this.s = s; this.mesh = mesh; this.y = y; const sz = s.renderer.getDrawingBufferSize(new THREE.Vector2());
+    this.rt = new THREE.WebGLRenderTarget(Math.round(sz.x * scale), Math.round(sz.y * scale), { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    this.cam = new THREE.PerspectiveCamera(); this.M = new THREE.Matrix4(); this.hide = [mesh];
+    const m = mesh.material; m.roughness = 0.42; m.metalness = 0; m.envMapIntensity = 0.5; const U = { tMir: { value: this.rt.texture }, uMir: { value: this.M }, uK: { value: strength }, uPx: { value: new THREE.Vector2(1 / this.rt.width, 1 / this.rt.height) } };
+    m.onBeforeCompile = q => { Object.assign(q.uniforms, U);
+      q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uMir; varying vec4 vMir; varying vec3 vFl;').replace('#include <project_vertex>', '#include <project_vertex>\n vFl = (modelMatrix * vec4(transformed, 1.0)).xyz; vMir = uMir * vec4(vFl, 1.0);');
+      q.fragmentShader = q.fragmentShader.replace('#include <common>', `#include <common>
+        uniform sampler2D tMir; uniform float uK; uniform vec2 uPx; varying vec4 vMir; varying vec3 vFl;
+        float flH(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+        float flN(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(mix(flH(i), flH(i + vec2(1, 0)), f.x), mix(flH(i + vec2(0, 1)), flH(i + vec2(1, 1)), f.x), f.y); }`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+        vec2 tp = (vFl.xz + vec2(0.115, 0.19)) / 0.42, tc = abs(fract(tp) - 0.5), fw = fwidth(tp) * 1.2; float jt = max(smoothstep(0.5 - 0.0065 - fw.x, 0.5 - 0.0045, tc.x), smoothstep(0.5 - 0.0065 - fw.y, 0.5 - 0.0045, tc.y));
+        diffuseColor.rgb *= (0.965 + 0.07 * flH(floor(tp))) * (1.0 - 0.34 * jt);`)
+        .replace('#include <opaque_fragment>', `
+        { vec2 uv = vMir.xy / vMir.w; float nv = saturate(dot(normalize(vViewPosition), normal)), F = 0.05 + 0.95 * pow(1.0 - nv, 4.0);
+          float wipe = flN(vec2(vFl.x * 3.0 + vFl.z * 5.0, vFl.x * 26.0 - vFl.z * 15.0)) * 0.55 + flN(vFl.xz * 7.0) * 0.45; vec3 r = vec3(0.0); float w = 0.0;
+          for (int i = 0; i < 10; i++) { float a = float(i) * 2.39996, d = sqrt((float(i) + 0.5) / 10.0); vec2 o = vec2(cos(a), sin(a) * 2.2) * d * (3.0 + 5.0 * wipe); r += min(texture2D(tMir, uv + o * uPx, 1.2).rgb, vec3(3.0)); w += 1.0; }
+          outgoingLight = mix(outgoingLight, r / w, clamp(F * uK * 2.2, 0.0, 0.62) * (0.72 + 0.4 * wipe) * (1.0 - 0.6 * jt)); }
+        #include <opaque_fragment>`); };
+    m.customProgramCacheKey = () => 'mopfloor'; m.needsUpdate = true;
+  }
+  draw(focusDist) {
+    const s = this.s, c = s.camera, r = s.renderer, v = this.cam; s.look2fx?.before(focusDist); c.updateMatrixWorld(true);
+    const p = new V().setFromMatrixPosition(c.matrixWorld), f = new V(0, 0, -1).transformDirection(c.matrixWorld), u = new V(0, 1, 0).transformDirection(c.matrixWorld); p.y = 2 * this.y - p.y; f.y *= -1; u.y *= -1;
+    v.position.copy(p); v.up.copy(u); v.lookAt(p.clone().add(f)); v.updateMatrixWorld(true); v.projectionMatrix.copy(c.projectionMatrix); v.projectionMatrixInverse.copy(c.projectionMatrixInverse); v.near = c.near; v.far = c.far;
+    this.M.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
+    const vis = this.hide.map(o => o.visible); this.hide.forEach(o => { o.visible = false; }); const old = r.getRenderTarget(); r.setRenderTarget(this.rt); r.setClearColor(0, 1); r.clear(); r.render(s.scene, v); r.setRenderTarget(old); this.hide.forEach((o, i) => { o.visible = vis[i]; });
+  }
+}
