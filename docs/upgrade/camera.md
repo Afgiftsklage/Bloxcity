@@ -26,7 +26,7 @@ A shot lasts until the next one. Times are the usual `when` strings. Working exa
 | `on(who, size)` | size = face width / frame width: `ecu` 72 %, `cu` 52 %, `mcu` 36 %, `ms` 24 %, `ws` 14 %, or a number |
 | `both([a, b, ...])` | the closest framing that holds all of them above the captions |
 | `ots(over, who)` | over a shoulder; steps sideways until the near body clears the far face |
-| `prop(point, width)` | insert. Point = `[x,y,z]`, `{ on, fwd, side, up }` or `{ hand: 'mom', left: true }` |
+| `prop(point, width)` | insert. Point = `[x,y,z]`, `{ on, fwd, side, up }` or `{ hand: 'mom', left: true }`. The hand is estimated from the pose (up to about 10 cm off): look at one still and nudge with `x` / `y` |
 | `free(pos, look)` | by hand |
 
 Decided for you, once per shot, each can be overridden (`side`/`az`, `h`, `x`, `y`, `fov`, `focus`, `move`, `trace: false`, `fill: false`):
@@ -40,6 +40,8 @@ Decided for you, once per shot, each can be overridden (`side`/`az`, `h`, `x`, `
 - **Focus** on the front of the face, not the middle of the head. `rack: { to, at }` pulls it.
 - **Automatic cut-ins**: a shot longer than 3 s without a `to` is split on word starts (listener's reaction, then the speaker closer). `edit(..., { react: ['bean'] })` names who may react;
   `fill: false` on a shot or on the edit turns it off. Automatic shots are marked in the `retime` output. They are a safety net: write the important cuts yourself.
+
+Animals on the floor: also pass `az` (world degrees, toward the muzzle), `h: 0.12`, `y: 0.06`, or half the frame is empty rug (`pepper()` in `episodes/camdemo/shots.js`).
 
 Other sets: `bounds` = the room, `bounds: null` = outdoors; a shot in another place takes its own `{ place, bounds, avoid }`. The cozy room's fixed furniture is built in; for anything else
 `node tools/shotlint.mjs <ep> --boxes` prints the set as an `avoid` list to copy from.
