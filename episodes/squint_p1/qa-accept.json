@@ -1,0 +1,54 @@
+{
+ "framing": [
+  {
+   "match": "TeeSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "CollarSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "TowelSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "ButtonsSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "TrousersSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "mom face blocked by Laundry3",
+   "why": "the joke of the shot: Mom peers over a full laundry basket"
+  },
+  {
+   "match": "head cut off",
+   "why": "planned close-up: the crown is cropped, the face is whole"
+  },
+  {
+   "match": "GlassGlint inside wren's head",
+   "why": "Wren leans in and her cheek passes close in front of the lens while she sets him down (under half a second); looked at frame by frame, reads as leaning in"
+  },
+  {
+   "match": "EyeR inside squint's head",
+   "why": "Squint is stamped down fast here; the brow and lid squash into the rim for a few frames, not visible at speed"
+  },
+  {
+   "match": "LidUpR inside squint's head",
+   "why": "Squint is stamped down fast here; the brow and lid squash into the rim for a few frames, not visible at speed"
+  },
+  {
+   "match": "BrowR inside squint's head",
+   "why": "Squint is stamped down fast here; the brow and lid squash into the rim for a few frames, not visible at speed"
+  }
+ ],
+ "overlaps": [
+  {
+   "match": "inside",
+   "why": "looked at all 32 shots, 22 Dec: collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face. The others (lens glint against Wren's cheek in shots 16, 19, 27, 28; bowl and popcorn at chest height in shot 8; Squint's own brow in the stamp) are short and read fine."
+  }
+ ]
+}
