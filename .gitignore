@@ -21,3 +21,4 @@ episodes/*/make.lock
 episodes/*/out/*.tmp*
 episodes/*/lint.json
 episodes/*/scene.json
+episodes/*/out/draft_sheet.jpg
