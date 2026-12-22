@@ -1,6 +1,6 @@
 # When Mom counts to THREE (Sister Stories #27)
 
-18 s gag · Bean, Dottie, Mom · suggested slot: Sunday 27 Dec 2026, 16:00 Copenhagen, YouTube + Instagram (free in Cadence on 22 Dec), the day after the seat prank (#26); never the same day as the seat prank Short (both are live tests of the new story rules).
+18 s gag · Bean, Dottie, Mom · OKed by Mads and BOOKED 22 Dec: Sunday 27 Dec 2026, 16:00 Copenhagen, YouTube (post_36d469588662) + Instagram (post_57f5ebd53ac6) in Cadence, the day after the seat prank (#26); never the same day as the seat prank Short (both are live tests of the new story rules).
 
 ## YouTube Short
 **Titles (best first; hashtags go in the title, description stays empty)**
