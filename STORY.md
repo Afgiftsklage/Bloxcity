@@ -224,7 +224,7 @@ offered to the culprit, agreeing with the lie, the evidence she planted earlier.
 All loops answer **one question**, written at the top of the script. A loop that opens a second question is a second story.
 
 **Endings.** The last beat uses something planted before halfway; Bean does something in the last 10 s and is on screen in the
-last 5; the last spoken words belong to the story; one ask at most. Shapes (worked rewrites of our own endings:
+last 5; the last spoken words belong to the story; the ask is on-screen text only (section 9). Shapes (worked rewrites of our own endings:
 `research/2026-12-22-storytelling/05`, section 5):
 
 | Shape | In one line | Use |
@@ -383,14 +383,19 @@ problem → payoff loops (this file adds: one question, and each loop changes wh
 ElevenLabs voices only; original characters, no brands, kid-safe; not all-Christmas; town Shorts keep the outside narrator
 (this file adds the 35-word cap); Secret Puppy keeps its recap and tease ending.
 
-**Waiting for his decision** (evidence in the linked studies; nothing here is applied until he says so). The first two rows
-carry over to any new show; the last two matter only if more Secret Puppy or town Shorts are made:
+**Decided by Mads on 22 Dec 2026:**
+- **The ask is on-screen text only.** "Follow for more!" is a text card over the last story beat for the last 1.5 s. No spoken
+  follow line and no spoken send line; the last thing heard is the story's last line (QUALITY.md, "Endings"). Evidence: the one
+  hit with a 4 s spoken send line lost 17 % of its remaining viewers in the last 6 %, hits with no spoken ask lost 1-8 %, and a
+  1.2 s spoken ask over action lost 2 % (a lean from a few Shorts, not proof).
+- **Two finished scripts are made as a live test of these rules** with the current cast: the seat prank (`w1-bean-plan`) and the
+  17 s gag (`w6-gag-counts-to-three`).
+
+**Waiting for his decision** (nothing here is applied until he says so; both matter only if more Secret Puppy or town Shorts are made):
 
 | Rule today | What the evidence suggests | Evidence |
 |---|---|---|
-| "Follow for more!" is spoken, or on screen under a spoken send line | On screen only, over the last story beat, for the last 1.5 s. Test 4 spoken against 4 on-screen on end loss (92 → 98 % of the length) | None of our 14 hits over 10K had a spoken ask as its own beat except one, and that one lost 17 % of its remaining viewers in the last 6 % (the others 1-8 %). A 1.2 s ask over action lost 2 % (one Short) |
-| Spoken send line ("Send this to the sister who...") A/B | Pause it; put the habit in the dialogue instead | It was a 4 s beat both times, and asking for shares sits close to Meta's own definition of engagement bait |
-| Secret Puppy opens on the Ep 1 recap, ~1:20 | Today's trouble in 0-4 s, then a 3 s closet flash with one line; 45-55 s. Test on two episodes: pass if the loss from 5.6 to 13 s is under 22 % | 35 % leave during the recap hand-over; 32-36 s watched whatever the length |
+| Secret Puppy opens on the Ep 1 recap, ~1:20 | Today's trouble in 0-4 s, then a 3 s closet flash with one line; 45-55 s. Test on two episodes: pass if the loss from 5.6 to 13 s is under 22 % | 35 % leave during the recap hand-over; 32-36 s watched whatever the length; the trouble-first script beat its recap-first twin with all three blind readers |
 | Town Shorts: outside third-person narrator, whole town | One test Short acted in one place with a kid inside the story, like our only town hit | The hit has no narrator; the narrated million-view stories in our notes use a kid in first person; our own data does not settle it |
 
 ---
@@ -405,5 +410,6 @@ carry over to any new show; the last two matter only if more Secret Puppy or tow
   Note the Philippine and US view share next to every result: it correlates 0.61 with like rate across our hits.
 - Log per Short in publish.md: engine, opening type, trap type, ending shape, ask type, words, seconds from verdict to end,
   whether the stand-in acts, and the blind panel's ranks, so that the panel itself can be checked against real results.
-- **One variable per upload** (the `Testing:` line in PUBLISHING.md). The first three tests, in order: where the ask sits;
-  a Bean-plan ending (F1/F9) against a standard verdict, 6 against 6; three habit premises against three level 4-5 premises.
+- **One variable per upload** (the `Testing:` line in PUBLISHING.md). The first tests, in order: a stand-in-plan ending (F1/F9)
+  against a standard verdict, 6 against 6; three habit premises against three level 4-5 premises. The on-screen ask is read
+  against the old baseline on end loss (1-8 %).

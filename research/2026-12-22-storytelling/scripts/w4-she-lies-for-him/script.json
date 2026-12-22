@@ -6,7 +6,7 @@
   "series": {
     "name": "Sister Stories"
   },
-  "ending": "follow",
+  "ending": "follow-text",
   "story": {
     "format": "sister",
     "engine": "she-lies-for-him",
@@ -170,14 +170,6 @@
       "tts": "[innocent] [high voice] you lost count.",
       "caption": "You lost COUNT.",
       "note": "Last STORY line. To the boy who never loses count. Bean's arm stops, wide eyes, the rope flops."
-    },
-    {
-      "id": "L20",
-      "speaker": "bean",
-      "tts": "[quick, cheerful] follow for more!",
-      "caption": "Follow for more!",
-      "note": "About 1 s, over the next mischief: the washing machine dings, Bean reaches in and holds out a doll-size YELLOW STAR sweater, shaking = frame 1 in a new colour, only now it is HER sweater and Dottie is not smiling.",
-      "cta": true
     }
   ]
 }

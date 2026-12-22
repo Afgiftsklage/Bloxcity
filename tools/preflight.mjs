@@ -37,12 +37,12 @@ const rh = rows.find(r => r.rehook);
 if (rh) { const p = rh.start / total * 100; console.log(`re-hook at ~${p.toFixed(0)} % (rule: 45-55 %)`); if (p < 42 || p > 58) flags.push(`re-hook ${rh.id} lands at ~${p.toFixed(0)} %, outside 45-55 %`); }
 else if (total > 20) flags.push('no line is marked [REHOOK] (QUALITY.md: every Short over ~20 s plants one at 45-55 %)');
 const last = rows.at(-1), end = String(last?.text || '');
-if (/subscribe/i.test(end)) flags.push(`${last.id}: say "Follow for more!", not "subscribe" (one wording for YouTube + Instagram, Mads Dec 7)`);
 const puppy = /secret puppy/i.test(s.series?.name || '');
-if (puppy) console.log('Secret Puppy: no spoken follow line; end on the tease + on-screen "Ep N+1 tomorrow!", pinned playlist comment in publish.md');
-if (puppy && /follow for more/i.test(end)) flags.push(`${last.id}: Secret Puppy episodes have no spoken "Follow for more!" (Mads, Dec 10)`);
-if (!puppy && last && !/follow/i.test(end) && !/send this/i.test(end)) flags.push('no ending CTA: end on "Follow for more!" (version A) or a send line with "Follow for more!" as on-screen text (version B)');
-if (/send this/i.test(end)) console.log('ending: send line (version B): put "Follow for more!" on screen in the last 1.5 s and tag publish.md "ending: send"');
+// The ask is on-screen text only (Mads, 22 Dec 2026): nobody says "Follow for more!" or a send line. The tool can't see cards in shots.js.
+for (const r of rows) if (/follow for more|send this|subscribe/i.test(String(r.text))) flags.push(`${r.id}: a spoken ask ("${String(r.text).slice(0, 40)}"). The follow CTA is on-screen text only: cut the line and put "Follow for more!" on the last story beat as a card for the last 1.5 s (QUALITY.md, "Endings")`);
+if (puppy) console.log('Secret Puppy: end on the tease + on-screen "Ep N+1 tomorrow!", pinned playlist comment in publish.md');
+else console.log('ending: put "Follow for more!" on screen over the last story beat (a card in shots.js, last 1.5 s) and tag publish.md "ending: follow-text"');
+if (!puppy && s.ending && s.ending !== 'follow-text') flags.push(`"ending": "${s.ending}" in script.json: set it to "follow-text" (on-screen only since 22 Dec)`);
 if (!s.series) console.log('no series tag: add "series": { "name": "Sister Stories", "no": N } if this Short belongs to a series');
 // 3. story lint (STORY.md). Flags are things to fix before voices; notes are things to look at.
 const notes = [], st = s.story || {}, format = st.format || (puppy ? 'serial' : 'sister');
@@ -64,8 +64,6 @@ const all = story.map(r => String(r.text)).join(' \n '), count = re => (all.matc
 if (/\boops\b/i.test(all) && /\bbusted\b/i.test(all)) flags.push('"Oops" and "BUSTED" are both in the script: one or neither (15 of 26 sister scripts ended on that pair)');
 for (const [w, re] of [['Relax.', /\brelax\b/gi], ['Interesting.', /\binteresting\b/gi]])
   if (count(re) > (w === 'Relax.' && st.callback === 'relax' ? 2 : 1)) notes.push(`"${w}" is said ${count(re)} times: a signature word is used once, where it is the joke (twice only as a planted call-back: "callback": "relax")`);
-const ask = rows.find(isAsk);
-if (ask && ask.dur > 1.5) notes.push(`${ask.id}: the ask takes ~${ask.dur.toFixed(1)} s as its own beat. Our one hit with a 4 s spoken ask lost 17 % of its remaining viewers there; hits with no spoken ask lost 1-8 %. Keep it under 1.5 s over action (STORY.md section 9)`);
 // rotation against the other scripts in this checkout that carry a plan block and a number in the same series
 if (s.series?.no && st.engine) for (const d of fs.readdirSync('episodes')) {
   const o = d === ep ? null : read(`episodes/${d}/script.json`); if (!o?.story || o.series?.name !== s.series.name || !o.series?.no) continue;

@@ -6,7 +6,7 @@
   "series": {
     "name": "Sister Stories"
   },
-  "ending": "follow",
+  "ending": "follow-text",
   "story": {
     "format": "sister",
     "engine": "bean-plan-works-too-well",
@@ -147,14 +147,6 @@
       "tts": "[calm] that was the couch.",
       "caption": "That was the COUCH.",
       "note": "BUTTON, last story line. Dottie's lie, word for word, from Mom, who sips and stays put. Cut on the last word."
-    },
-    {
-      "id": "L16",
-      "speaker": "bean",
-      "tts": "[quick, cheerful] follow for more!",
-      "caption": "Follow for more!",
-      "cta": true,
-      "note": "CTA, about 1 s, over action: Mom gets up with her mug, Bean drops into his seat, rises half a second to wave at us, and Dottie is already sliding in = frame 1. If the spoken line is dropped the same picture runs in 0.8 s."
     }
   ]
 }

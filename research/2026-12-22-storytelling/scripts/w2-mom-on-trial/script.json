@@ -6,7 +6,7 @@
   "series": {
     "name": "Sister Stories"
   },
-  "ending": "follow",
+  "ending": "follow-text",
   "story": {
     "format": "sister",
     "engine": "mom-on-trial",
@@ -149,14 +149,6 @@
       "tts": "[small voice] ...they fell.",
       "caption": "...They FELL.",
       "note": "BUTTON, last story line. Mom's words, Mom's wide eyes, Mom's foot. Cut on the last word."
-    },
-    {
-      "id": "L16",
-      "speaker": "bean",
-      "tts": "[quick, cheerful] follow for more!",
-      "caption": "Follow for more!",
-      "cta": true,
-      "note": "CTA, about 1 s, over the mischief: Bean snatches a crumpled drawing off the floor and swings it up at the camera while behind him the foot keeps pushing paper down. Same composition as frame 1; Mom's foot replaces Grandma's on the cut. Drop the line if the ask goes on screen only."
     }
   ]
 }

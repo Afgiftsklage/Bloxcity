@@ -22,3 +22,8 @@ versions, and nothing here has been voiced, rendered or posted. They use the cur
 
 Do not run `w1-dibs` and `w3-room-smaller` back to back (same engine), and keep `w2-mom-on-trial` and `w3-room-smaller` five
 Shorts apart (same trap type).
+
+**Endings (Mads, 22 Dec 2026):** the spoken "Follow for more!" line was removed from every script here; the ask is an on-screen
+text card over the last story beat (`"ending": "follow-text"`). Older notes.md files may still mention a spoken follow line.
+
+**In production (Mads, 22 Dec 2026):** `w1-bean-plan` (whoopee-cushion version) and `w6-gag-counts-to-three`, as a live test of the rules.

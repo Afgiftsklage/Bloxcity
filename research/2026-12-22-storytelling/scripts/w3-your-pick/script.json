@@ -6,7 +6,7 @@
   "series": {
     "name": "Sister Stories"
   },
-  "ending": "follow",
+  "ending": "follow-text",
   "story": {
     "format": "sister",
     "engine": "own-worst-enemy",
@@ -149,14 +149,6 @@
       "tts": "[fast asleep, mumbling] five more minutes.",
       "caption": "Five more MINUTES.",
       "note": "BUTTON. Mom, cheek on the table, party hat, eyes shut. Dottie's own words. Held on Dottie's face, 0.8 s."
-    },
-    {
-      "id": "L17",
-      "speaker": "bean",
-      "tts": "[quick, cheerful] follow for more!",
-      "caption": "Follow for more!",
-      "note": "1 s, over action (Bean's eyes stay shut; he says it into the present). Dottie marches past with the rope, throws the loop over the hill and hauls. The sun pops up on the end of it, startled: that is frame 1.",
-      "cta": true
     }
   ]
 }

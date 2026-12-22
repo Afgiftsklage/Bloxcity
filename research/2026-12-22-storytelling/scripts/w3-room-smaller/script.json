@@ -6,7 +6,7 @@
   "series": {
     "name": "Sister Stories"
   },
-  "ending": "follow",
+  "ending": "follow-text",
   "story": {
     "format": "sister",
     "engine": "her-own-rule",
@@ -138,14 +138,6 @@
       "tts": "[calm] [high voice] relax. you're growing.",
       "caption": "Relax. You're GROWING.",
       "note": "BUTTON, last story line. He looks round her door in her exact pose from L02, his own enormous room behind him. Cut on the last word."
-    },
-    {
-      "id": "L15",
-      "speaker": "bean",
-      "tts": "[quick, cheerful] follow for more!",
-      "caption": "Follow for more!",
-      "cta": true,
-      "note": "CTA, about 1 s, over action: Dottie turns round, puts her back to the wall and shoves it at Bean again; it flies across and his bed starts to fold = frame 1."
     }
   ]
 }
