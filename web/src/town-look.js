@@ -27,40 +27,41 @@ export const MOODS = {
     lit: 0.12, win: 0.35, shop: 0.55, lamp: 0.5, bulb: 1.5, glow: 0, pool: 0, albedo: 0.86, bloom: [0.2, 0.6, 0.98], birds: 1, fireflies: 0,
   },
   dusk: {
-    exposure: 0.92, env: 0.5, bg: 1.0, fog: [30, 215], haze: '#d98f7e', mist: [0.004, 7],
-    sun: { color: '#ff9a52', intensity: 2.7, offset: [-13, 6.5, 7] }, rim: { color: '#9a8cff', intensity: 1.9, offset: [8, 6, -9] }, hemi: ['#a58bd0', '#6b5560', 0.5],
-    sky: { zenith: '#2c2f72', mid: '#9a5f9c', horizon: '#ffae76', ground: '#5d4c5c', cloud: '#ff9e86', shade: '#5b4684', cover: 0.55, glow: '#ffd08a', glowI: 1.1, stars: 0.25 },
-    lit: 0.6, win: 1.5, shop: 1.5, lamp: 4.0, bulb: 4.5, glow: 0.85, pool: 5, albedo: 0.88, bloom: [0.36, 0.7, 0.9], birds: 1, fireflies: 0.6,
+    exposure: 0.92, env: 0.5, bg: 1.0, fog: [30, 215], haze: '#d99a8c', mist: [0.0035, 7],
+    sun: { color: '#ffa55c', intensity: 3.3, offset: [-13, 7, 8] }, rim: { color: '#9a8cff', intensity: 1.9, offset: [8, 6, -9] }, hemi: ['#7f9be8', '#5f5a70', 0.6],
+    sky: { zenith: '#22408f', mid: '#6f78c8', horizon: '#ffb684', ground: '#565468', cloud: '#ffa988', shade: '#6a5ea6', cover: 0.5, glow: '#ffd08a', glowI: 1.1, stars: 0.25 },
+    lit: 0.6, win: 1.2, shop: 0.8, lamp: 4.0, bulb: 4.0, glow: 0.6, pool: 4, albedo: 0.88, bloom: [0.36, 0.7, 0.9], birds: 1, fireflies: 0.6,
   },
   night: {
     exposure: 1.02, env: 0.42, bg: 1.0, fog: [22, 190], haze: '#2a3f6e', mist: [0.010, 4.5],
     sun: { color: '#9db8ff', intensity: 1.15, offset: [-9, 12, -8] }, rim: { color: '#7fa2ff', intensity: 1.5, offset: [9, 7, -8] }, hemi: ['#5f7fd0', '#2c2f45', 0.55],
     sky: { zenith: '#070d2a', mid: '#13244f', horizon: '#33507f', ground: '#1b2238', cloud: '#4a639c', shade: '#101a3a', cover: 0.45, glow: '#cfdcff', glowI: 0.6, stars: 1, moon: [-0.38, 0.40, -0.83] },
-    lit: 0.62, win: 1.7, shop: 1.8, lamp: 6.0, bulb: 6.0, glow: 1.25, pool: 9, albedo: 0.9, bloom: [0.45, 0.75, 0.88], birds: 0, fireflies: 1,
+    lit: 0.72, win: 1.45, shop: 0.85, lamp: 6.0, bulb: 6.0, glow: 1.25, pool: 10, albedo: 0.9, bloom: [0.45, 0.75, 0.88], birds: 0, fireflies: 1,
   },
   // overcast and uneasy: for a monster in town, a mystery, something wrong with the rule.  Grey-green light, every lamp on in daytime.
   storm: {
     exposure: 0.95, env: 0.5, bg: 1.0, fog: [14, 150], haze: '#7d90a0', mist: [0.012, 7],
     sun: { color: '#c3d4e6', intensity: 1.5, offset: [-7, 13, 6] }, rim: { color: '#a8d4ff', intensity: 2.0, offset: [6, 7, -9] }, hemi: ['#8aa0b4', '#3f4646', 0.45],
-    sky: { zenith: '#39465a', mid: '#5b6c80', horizon: '#93a5b2', ground: '#454d52', cloud: '#a3b2c0', shade: '#2c3646', cover: 0.95, glow: '#c9d8e4', glowI: 0.25, stars: 0 },
-    lit: 0.6, win: 1.5, shop: 1.5, lamp: 5.0, bulb: 5.0, glow: 0.8, pool: 5.5, albedo: 0.74, bloom: [0.36, 0.7, 0.9], birds: 1, fireflies: 0,
+    sky: { zenith: '#2c3a50', mid: '#5f7488', horizon: '#a5b9c2', ground: '#454d52', cloud: '#b6c6cf', shade: '#27313f', cover: 0.66, glow: '#c9d8e4', glowI: 0.25, stars: 0 },
+    lit: 0.6, win: 1.3, shop: 0.8, lamp: 5.0, bulb: 5.0, glow: 0.8, pool: 5.5, albedo: 0.74, bloom: [0.36, 0.7, 0.9], birds: 1, fireflies: 0,
   },
 };
 
 const NOISE = `
   float th(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+  vec3 flatN(vec3 p, vec3 vn){ vec3 g = normalize(cross(dFdx(p), dFdy(p))); if (dot(g, vn) < 0.0) g = -g; return normalize(floor(g * 48.0 + 0.5) / 48.0); }      // the true face normal (the models have rounded shading normals)
   float tn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(th(i), th(i + vec2(1, 0)), f.x), mix(th(i + vec2(0, 1)), th(i + vec2(1, 1)), f.x), f.y); }`;
 
 // ------------------------------------------------------------------------------------------------ sky (equirect, drawn once)
 function makeSky(renderer, S, haze) {
-  const rt = new THREE.WebGLRenderTarget(4096, 2048, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  const rt = new THREE.WebGLRenderTarget(3072, 1536, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   const moon = S.moon ? new THREE.Vector3(...S.moon).normalize() : new THREE.Vector3(0, -1, 0), sun = new THREE.Vector3(...S.sunDir).normalize();
   const mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false,
     uniforms: { zenith: { value: C(S.zenith) }, mid: { value: C(S.mid) }, horizon: { value: C(S.horizon) }, hazeC: { value: C(haze) }, ground: { value: C(S.ground) }, cloud: { value: C(S.cloud) }, shade: { value: C(S.shade) }, glow: { value: C(S.glow) },
       cover: { value: S.cover }, glowI: { value: S.glowI }, stars: { value: S.stars }, sun: { value: sun }, moon: { value: moon }, hasMoon: { value: S.moon ? 1 : 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `varying vec2 vUv; uniform vec3 zenith, mid, horizon, hazeC, ground, cloud, shade, glow, sun, moon; uniform float cover, glowI, stars, hasMoon; ${NOISE}
-      float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 6; i++) { s += a * tn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return s; }
+      float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a * tn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return s; }
       float cl(vec2 p){ float big = fbm(p * 0.55 + 3.1), d = fbm(p * 1.5); return smoothstep(1.02 - cover * 0.62, 1.22 - cover * 0.62, big + d * 0.62); }
       void main(){
         float la = (vUv.x - 0.5) * 6.2831853, ph = (vUv.y - 0.5) * 3.14159265; vec3 d = vec3(cos(ph) * cos(la), sin(ph), cos(ph) * sin(la));
@@ -71,9 +72,9 @@ function makeSky(renderer, S, haze) {
         if (stars > 0.0 && d.y > 0.03) { vec2 g = vec2(la * 60.0 * max(cos(ph), 0.2), ph * 60.0), i = floor(g); float r = th(i + 0.5); vec2 o = vec2(th(i + 3.7), th(i + 9.1)) * 0.7 + 0.15;
           c += vec3(0.9, 0.95, 1.1) * stars * step(0.86, r) * smoothstep(0.13, 0.02, length(fract(g) - o)) * (0.4 + 2.2 * fract(r * 57.0)) * smoothstep(0.03, 0.3, d.y); }
         if (hasMoon > 0.5) { float a = acos(clamp(dot(d, moon), -1.0, 1.0)); vec3 mx = normalize(cross(vec3(0, 1, 0), moon)); vec2 q = vec2(dot(d, mx), dot(d, cross(moon, mx))) * 22.0;
-          float crat = smoothstep(0.45, 0.7, tn(q * 1.6 + 5.0)) * 0.22; c = mix(c, vec3(1.45, 1.42, 1.28) * (1.0 - crat), smoothstep(0.083, 0.079, a)); c += glow * (0.30 * exp(-a * 7.0) + 0.10 * exp(-a * 2.2)); }
+          float crat = smoothstep(0.45, 0.7, tn(q * 1.6 + 5.0)) * 0.22; c = mix(c, vec3(1.45, 1.42, 1.28) * (1.0 - crat), smoothstep(0.083, 0.079, a)); c += glow * (0.20 * exp(-a * 9.0) + 0.05 * exp(-a * 2.4)); }
         if (d.y > 0.0) { vec2 p = d.xz / (d.y + 0.16) * 1.25; float k = cl(p), fade = smoothstep(0.02, 0.16, d.y);
-          vec2 to = normalize(sun.xz + 1e-3) * 0.16; float occ = cl(p + to) * 0.55 + cl(p + to * 2.2) * 0.3;                      // thick toward the light = shaded
+          vec2 to = normalize(sun.xz + 1e-3) * 0.16; float occ = cl(p + to) * 0.85;                      // thick toward the light = shaded
           vec3 cc = mix(cloud, shade, clamp(occ * 0.95 - (1.0 - k) * 0.4, 0.0, 1.0)); cc = mix(hazeC, cc, 0.35 + 0.65 * fade);
           c = mix(c, cc, k * fade * 0.96); }
         c = mix(c, ground, smoothstep(-0.02, -0.25, d.y));
@@ -93,14 +94,14 @@ const PAT = {
     c *= mix(0.60, mix(0.80, 1.10, r), mix(1.0, g, near)); c *= mix(vec3(1.0), vec3(1.06, 0.97, 0.88), step(0.7, fract(r * 7.7))); c *= mix(vec3(1.0), vec3(0.88, 0.95, 1.06), step(0.8, fract(r * 3.3)));
     c *= 0.80 + 0.32 * tn(p.xz * 0.55) + 0.06 * tn(p.xz * 9.0);`,
   walk: `vec2 q = p.xz / 1.1, i = floor(q), f = fract(q); float r = th(i + 4.1); vec2 e = min(f, 1.0 - f) * 1.1; float g = smoothstep(0.008, 0.024, min(e.x, e.y)); h = g * 0.014;
-    float cr = abs(tn(p.xz * 1.3 + 9.0) - 0.5); float crack = (1.0 - smoothstep(0.0, 0.012, cr)) * step(0.55, r) * near; c *= mix(0.62, 0.90 + 0.18 * r, mix(1.0, g, near)) * (1.0 - 0.30 * crack);
+    float cr = abs(tn(p.xz * 1.3 + 9.0) - 0.5); float crack = (1.0 - smoothstep(0.0, 0.008, cr)) * step(0.72, r) * near; c *= mix(0.62, 0.90 + 0.18 * r, mix(1.0, g, near)) * (1.0 - 0.30 * crack);
     c *= 0.80 + 0.30 * tn(p.xz * 0.6 + 2.0) + 0.10 * tn(p.xz * 14.0) * near;`,
-  road: `float sp = th(floor(p.xz * 55.0)); c *= 1.0 + (sp - 0.5) * 0.30 * near; c *= 0.78 + 0.34 * tn(p.xz * 0.45) + 0.12 * tn(p.xz * 3.0); h = sp * 0.003;
+  road: `float sp = tn(p.xz * 60.0) * 0.6 + tn(p.xz * 130.0) * 0.4; c *= 1.0 + (sp - 0.5) * 0.55 * near; c *= 0.78 + 0.34 * tn(p.xz * 0.45) + 0.12 * tn(p.xz * 3.0); h = sp * 0.003;
     float lane = abs(abs(abs(p.z) < 2.6 ? p.z : abs(p.x) - 21.0) - 1.25); c *= 1.0 - 0.20 * smoothstep(0.25, 0.0, abs(lane - 0.62));                       // tyre tracks
     vec2 pq = floor(p.xz / vec2(3.7, 1.9)); float pr = th(pq + 2.0); vec2 pf = abs(fract(p.xz / vec2(3.7, 1.9)) - 0.5); float patch_ = step(0.80, pr) * smoothstep(0.42, 0.40, max(pf.x, pf.y)); c *= 1.0 - 0.24 * patch_;   // repairs
-    float cr = abs(tn(p.xz * 0.9 + 3.0) - 0.5); c *= 1.0 - 0.40 * (1.0 - smoothstep(0.0, 0.010, cr)) * near;`,
+    float cr = abs(tn(p.xz * 0.7 + 0.35 * tn(p.xz * 3.0) + 3.0) - 0.5); c *= 1.0 - 0.35 * (1.0 - smoothstep(0.0, 0.007, cr)) * near * smoothstep(0.55, 0.72, tn(p.xz * 0.4 + 31.0));`,
   line: 'float w = tn(p.xz * 6.0) * 0.6 + tn(p.xz * 21.0) * 0.4; c *= mix(0.52, 0.95, smoothstep(0.20, 0.34, w));',
-  grass: `float a = tn(p.xz * 0.22), b = tn(p.xz * 1.6 + 5.0), d = tn(p.xz * vec2(38.0, 26.0)); c *= 0.62 + 0.36 * a + 0.22 * b + 0.26 * (d - 0.5) * near; c = mix(c, c * vec3(1.28, 1.08, 0.55), smoothstep(0.52, 0.85, tn(p.xz * 0.6 + 19.0)) * 0.6);
+  grass: `float a = tn(p.xz * 0.22), b = tn(p.xz * 1.6 + 5.0), d = 0.5 * tn(mat2(0.8, 0.6, -0.6, 0.8) * p.xz * 34.0) + 0.5 * tn(mat2(0.6, -0.8, 0.8, 0.6) * p.xz * 61.0); c *= 0.62 + 0.36 * a + 0.22 * b + 0.26 * (d - 0.5) * near; c = mix(c, c * vec3(1.28, 1.08, 0.55), smoothstep(0.52, 0.85, tn(p.xz * 0.6 + 19.0)) * 0.6);
     c *= 1.0 + 0.09 * step(0.5, fract(p.x * 0.42)); float fl = th(floor(p.xz * 6.0)); vec2 ff = fract(p.xz * 6.0) - 0.5; c = mix(c, fl > 0.985 ? vec3(1.0, 0.85, 0.25) : vec3(0.95), step(0.962, fl) * step(length(ff), 0.20) * near); h = d * 0.022;`,
   soil: 'float d = tn(p.xz * 14.0); c *= 0.6 + 0.6 * d; h = d * 0.03;',
   board: `float q = v / 0.21, r = th(vec2(floor(q), 3.0)), f = fract(q); h = -f * 0.018; c *= 0.93 + 0.12 * r; c *= mix(1.0, 0.66, smoothstep(0.86, 0.97, f) * near); c *= 1.0 + 0.10 * smoothstep(0.14, 0.02, f) * near;
@@ -116,7 +117,7 @@ const PAT = {
     c = mix(c, c * vec3(0.72, 0.95, 0.62), 0.55 * smoothstep(0.62, 0.85, tn(vec2(u, v) * 0.9 + 11.0)));`,
   leaf: 'float b = tn(p.xz * 4.5 + p.y * 3.1), d = tn(vec2(p.x + p.y, p.z - p.y) * 11.0); c *= 0.52 + 0.45 * b + 0.36 * d; c *= 0.80 + 0.30 * n.y; c = mix(c, c * vec3(1.30, 1.10, 0.6), smoothstep(0.55, 0.9, b) * 0.5); h = (b + d) * 0.05;',
   hill: `float a = tn(p.xz * 0.10), b = tn(p.xz * 0.45), d = tn(p.xz * 1.7 + p.y); c *= 0.50 + 0.45 * a + 0.30 * b; c = mix(c, vec3(0.05, 0.14, 0.09), 0.62 * smoothstep(0.50, 0.62, b * 0.6 + d * 0.45)); h = d * 0.35;`,
-  wood: `float bd = floor(max(abs(u), abs(v)) / 0.16); float gr = tn(vec2(u * 2.0, v * 34.0) + bd); c *= 0.72 + 0.42 * gr; h = gr * 0.004;`,
+  wood: `float gr = tn(vec2(u * 1.6, v * 26.0)) * 0.7 + 0.3 * tn(vec2(u * 6.0, v * 60.0)); c *= 0.72 + 0.42 * gr; h = gr * 0.004;`,
   stone: 'float b = tn(vec2(u, v) * 3.0), d = tn(vec2(u, v) * 24.0); c *= 0.74 + 0.28 * b + 0.12 * d * near; h = (b * 0.5 + d * 0.3) * 0.012;',
   cloth: 'c *= 0.92 + 0.10 * tn(vec2(u, v) * 40.0);',
   water: `vec2 q = p.xz * 2.2; float a = tn(q + vec2(uT * 0.35, uT * 0.22)), b = tn(q * 2.3 - vec2(uT * 0.5, uT * 0.1)); h = (a + b * 0.5) * 0.05; float s = smoothstep(0.03, 0.0, abs(a - b * 0.55 - 0.22)); c = mix(c * vec3(0.42, 0.62, 0.80), c * vec3(0.75, 1.0, 1.05), a) + vec3(0.32) * s * near;`,
@@ -153,20 +154,20 @@ const GLOWFN = `uniform sampler2D uGlow; uniform float uGlowI, uT, uLit, uWinI, 
 const MIST = `#include <fog_fragment>
   { float td = distance(vTW, cameraPosition); float mf = 1.0 - exp(-td * uMist.x * exp(-max(vTW.y, 0.0) / uMist.y)); gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, clamp(mf, 0.0, 0.92)); }`;
 
-export function patchTownMaterial(m, U, kind, { albedo = true } = {}) {
+export function patchTownMaterial(m, U, kind, { skin = false } = {}) {
   if (!m.isMeshStandardMaterial) return; if (RECOLOR[m.name]) m.color.set(RECOLOR[m.name]);
   const ground = /^(plaza|walk|road|line|grass|soil)$/.test(kind), wall = /^(board|brick|stucco|ashlar)$/.test(kind);
-  hook(m, 'town-' + kind, sh => {
+  hook(m, 'town-' + kind + (skin ? 'S' : ''), sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VARY).replace('#include <worldpos_vertex>', VERT);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\n${VARY}\nuniform float uAlb;\n${NOISE}\n${GLOWFN}\nfloat tH;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        { vec3 p = vTW, n = normalize(vTN), c = diffuseColor.rgb; float h = 0.0, td = distance(p, cameraPosition), near = 1.0 - smoothstep(7.0, 26.0, td), mid_ = 1.0 - smoothstep(18.0, 60.0, td);
+        { vec3 p = vTW, n = ${/^(leaf|hill|water)$/.test(kind) || skin ? 'normalize(vTN)' : 'flatN(vTW, vTN)'}, c = diffuseColor.rgb; float h = 0.0, td = distance(p, cameraPosition), near = 1.0 - smoothstep(7.0, 26.0, td), mid_ = 1.0 - smoothstep(18.0, 60.0, td);
           vec3 T = abs(n.y) > 0.98 ? vec3(1.0, 0.0, 0.0) : normalize(cross(vec3(0.0, 1.0, 0.0), n)), B = cross(n, T); float u = dot(p, T), v = abs(n.y) > 0.98 ? p.z : dot(p, B);
           ${ground ? `if (n.y > 0.7) { ${PAT[kind]} }` : PAT[kind]}
           ${ground ? 'if (n.y > 0.7) c *= mix(1.0, 0.50, townMap(p).a);' : ''}
           ${wall ? 'c *= mix(0.60, 1.0, smoothstep(0.0, 1.1, p.y + 0.35 * tn(vec2(u * 2.0, 1.0)))); c *= 0.92 + 0.10 * smoothstep(0.5, 5.0, p.y);' : ''}
-          diffuseColor.rgb = c * ${albedo ? 'uAlb' : '1.0'}; tH = h * near; }`)
+          diffuseColor.rgb = c * uAlb; tH = h * near; }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition); vec3 r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec3 g = sign(dt) * (clamp(dFdx(tH), -0.02, 0.02) * r1 + clamp(dFdy(tH), -0.02, 0.02) * r2); normal = normalize(abs(dt) * normal - g); }`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * townGlow(vTW, normalize(vTN));')
@@ -208,9 +209,11 @@ function patchWindow(m, U, shop) {
           vec3 refl = mix(uHaze * 0.55, vec3(0.30, 0.52, 0.80) * (0.25 + 0.75 * dot(uHaze, vec3(0.4))), smoothstep(0.0, 0.6, R.y)) + streak * 0.07; float fr = 0.22 + 0.55 * pow(1.0 - abs(dot(V, n)), 3.0);
           ${shop ? `float ceil_ = smoothstep(0.90, 0.97, q.y); vec3 room = mix(vec3(0.50, 0.33, 0.20), vec3(0.72, 0.54, 0.34), q.y);
           float sy = mm.y / 0.56, row = floor(sy), fy = fract(sy); vec2 cell = vec2(floor(mm.x / 0.23 + row * 0.4), row); float cr = th(cell + floor(r * 90.0)), fx = fract(mm.x / 0.23 + row * 0.4);
-          vec3 good = 0.5 + 0.5 * cos(6.2831 * (cr * 1.7 + vec3(0.0, 0.33, 0.67))); good = mix(good, vec3(0.95, 0.75, 0.45), 0.35);
-          float inG = step(0.12, fx) * step(fx, 0.88) * step(0.10, fy) * step(fy, 0.42 + 0.42 * fract(cr * 9.0)) * step(0.14, cr); vec3 rm = mix(room, good * 0.75, inG); rm = mix(rm, vec3(0.30, 0.18, 0.10), step(fy, 0.10));
-          rm = mix(rm, vec3(1.0, 0.92, 0.72), ceil_); rm *= 0.75 + 0.35 * q.y; diffuseColor.rgb = mix(rm * 0.55, refl, fr); tE = rm * vec3(1.0, 0.80, 0.52) * uShopI;`
+          vec3 good = cr < 0.25 ? vec3(0.78, 0.40, 0.14) : cr < 0.42 ? vec3(0.80, 0.12, 0.10) : cr < 0.56 ? vec3(0.95, 0.62, 0.10) : cr < 0.70 ? vec3(0.10, 0.38, 0.62) : cr < 0.84 ? vec3(0.14, 0.45, 0.20) : vec3(0.92, 0.80, 0.62);
+          float gh = 0.34 + 0.40 * fract(cr * 9.0), round_ = step(0.45, fract(cr * 23.0)), top = 0.10 + gh * mix(1.0, sqrt(max(0.0, 1.0 - pow(abs(fx - 0.5) / 0.42, 2.0))), round_);      // boxes, jars and loaves
+          float inG = step(0.09, fx) * step(fx, 0.91) * step(0.10, fy) * step(fy, top) * step(0.12, th(cell + 40.0)); good *= 0.72 + 0.45 * smoothstep(0.1, top, fy); good = mix(good, vec3(0.95, 0.90, 0.78), (1.0 - round_) * step(abs(fy - 0.10 - gh * 0.5), 0.05) * 0.8);
+          vec3 rm = mix(room * (0.45 + 0.55 * smoothstep(0.0, 0.25, 1.0 - fy)), good, inG); rm = mix(rm, vec3(0.30, 0.17, 0.09), step(fy, 0.10));
+          rm = mix(rm, vec3(1.0, 0.92, 0.72), ceil_); rm *= 0.75 + 0.35 * q.y; diffuseColor.rgb = mix(rm * 0.75, refl, fr * 0.6); tE = rm * vec3(1.0, 0.80, 0.52) * uShopI;`
         : `float cw = 0.16 + 0.12 * r2, cx = min(q.x, 1.0 - q.x), cur = step(cx, cw * (1.0 + 0.25 * smoothstep(0.7, 0.0, q.y))) * step(0.25, r3); float fold = 0.78 + 0.22 * sin(q.x * vP.w * 42.0);
           vec3 cc = mix(mix(vec3(0.95, 0.90, 0.80), vec3(0.88, 0.45, 0.40), step(0.55, r2)), vec3(0.45, 0.62, 0.80), step(0.8, r2)) * fold; float blind = step(0.86, r3) * step(0.45, q.y); vec3 bl = vec3(0.92, 0.88, 0.76) * (0.8 + 0.2 * step(0.5, fract(mm.y / 0.09)));
           vec3 room = mix(vec3(0.05, 0.07, 0.11), vec3(0.11, 0.13, 0.18), q.y); vec3 day = mix(mix(room, cc * 0.62, cur), bl * 0.62, blind); diffuseColor.rgb = mix(day, refl, fr);
@@ -309,8 +312,11 @@ export function applyTown(s, T, root, moodName = 'day', opts = {}) {
       if (!root.visible) return; const lt = life?.clock?.(t) ?? t; U.uT.value = lt; sc.backgroundRotation.y = -lt * 0.0035;
       if (pool.length && focus) { const near = lamps.map(l => ({ l, d: Math.hypot(l.x - focus.x, l.z - focus.z) })).sort((a, b) => a.d - b.d).slice(0, 3);
         pool.forEach((p, i) => { const { l, d } = near[i], k = Math.min(1, 3.4 / d);      // a far lamp is pulled in, so a face is never left black: same direction, softer
-          p.position.set(focus.x + (l.x - focus.x) * k, Math.max(1.9, l.y - 0.4), focus.z + (l.z - focus.z) * k); p.intensity = M.pool * (i ? 0.45 : 1) * (0.55 + 0.45 * k); }); }
-      if (focus) life?.aim(focus); life?.update(lt, t, shot, samples, own);
+          p.position.set(focus.x + (l.x - focus.x) * k, Math.max(1.9, l.y - 0.4), focus.z + (l.z - focus.z) * k); p.intensity = M.pool * (i ? 0.45 : 1) * (0.55 + 0.45 * k); });
+        // the third one is the face light: lamp-coloured, always three-quarter from the camera's side, on the side of the nearest lantern
+        const c = s.camera.position, dx = c.x - focus.x, dz = c.z - focus.z, L = Math.hypot(dx, dz) || 1, sd = Math.sign(dz * (near[0].l.x - focus.x) - dx * (near[0].l.z - focus.z)) || 1, q = Math.min(2.1, L * 0.95);
+        pool[2].position.set(focus.x + (dx / L * 0.72 + sd * dz / L * 0.7) * q, focus.y + 0.75, focus.z + (dz / L * 0.72 - sd * dx / L * 0.7) * q); pool[2].intensity = M.pool * 0.85 * (q / 2.1) ** 2; }
+      if (focus) life?.aim(focus, s.camera.position); life?.update(lt, t, shot, samples, own);
     } };
   return look;
 }

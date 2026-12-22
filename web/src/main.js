@@ -120,7 +120,7 @@ function lint(f) {
   if (p.x < B.x[0] || p.x > B.x[1] || p.z < B.z[0] || p.z > B.z[1] || p.y < B.y[0] || p.y > B.y[1]) issues.push('camera outside the set');
   stage.scene.updateMatrixWorld(true);
   const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible && o.name !== 'FaceDecal') { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } });
-  const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep)/;
+  const box = new THREE.Box3(), SKIP = /^(Wall|Floor|Ceiling|Grass|Sidewalk|Road|Curb|Fan(Floor|Back|Side)|House(Interior|Roof)|Shop(Ceil|Floor)|Hill|PorchStep|Town(Far|Houses|Street|Trees|LifeWire))/;
   for (const o of solids) { if (o.isInstancedMesh) continue; box.setFromObject(o); if (box.containsPoint(p) && !SKIP.test(o.name)) issues.push('camera inside ' + o.name); if (box.distanceToPoint(p) < 0.06 && !SKIP.test(o.name)) issues.push('camera touching ' + o.name); }
   const def = beatDefs[shot.beat] || {}, sc = CAM && !shot.legacy, spec = sc ? {} : def.shots[shot.setup];
   const names = sc ? [].concat(CAM.segAt((f + 0.5) / fps).subject ?? []).filter(n => typeof n === 'string' && stage.chars[n]) : (spec.on ? [spec.on] : typeof spec.focus === 'string' ? [spec.focus] : typeof spec.look === 'string' ? [spec.look] : []).filter(n => stage.chars[n]);   // lint the subject of the shot
