@@ -32,9 +32,10 @@ export function lower(ch, { drop = 0, back = 0, side = 0, lean = 0, twist = 0, t
   ch.group.updateWorldMatrix(true, true);
 }
 const eyeY = ch => ch.headH * 0.55;
-export function aim(ch, target, { w = 1, yaw = 60, pitch = 40, tilt = 0, keep = 0.6 } = {}) {
+// around: true = a target that passes behind the back: the head comes round through straight ahead, instead of flipping from one shoulder to the other in one frame
+export function aim(ch, target, { w = 1, yaw = 60, pitch = 40, tilt = 0, keep = 0.6, around = false } = {}) {
   const H = ch.head, P = H.parent; P.updateWorldMatrix(true, false); const l = P.worldToLocal(new V(...target)).sub(H.position); l.y -= eyeY(ch);
-  const y = cl(Math.atan2(l.x, l.z), -rad(yaw), rad(yaw)), p = cl(Math.atan2(l.y, Math.hypot(l.x, l.z)), -rad(pitch), rad(pitch)), life = new Q().slerp(H.quaternion, keep);
+  const a = Math.atan2(l.x, l.z), y = around && Math.abs(a) > rad(yaw) ? Math.sign(a) * rad(yaw) * (Math.PI - Math.abs(a)) / (Math.PI - rad(yaw)) : cl(a, -rad(yaw), rad(yaw)), p = cl(Math.atan2(l.y, Math.hypot(l.x, l.z)), -rad(pitch), rad(pitch)), life = new Q().slerp(H.quaternion, keep);
   H.quaternion.setFromEuler(new E(-p * w, y * w, rad(-tilt), 'YXZ')).multiply(life); H.updateWorldMatrix(true, true);
 }
 export function eyesTo(ch, target) { const l = ch.head.worldToLocal(new V(...target)); l.y -= eyeY(ch); return [cl(Math.atan2(l.x, l.z) / rad(32), -0.95, 0.95), cl(Math.atan2(l.y, Math.hypot(l.x, l.z)) / rad(26), -0.95, 0.9)]; }
