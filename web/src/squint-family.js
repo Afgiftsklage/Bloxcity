@@ -7,7 +7,7 @@
 //   s.wren.face.hold = FACES.fib                     a sculpted expression that wins over expr() (null = back to expr / acting)
 // Skin and clothes are one piece each, bent by the rig's own pivots, so no elbow, knee or shoulder joint shows.
 import * as THREE from 'three';
-import { clay } from './squint-family-clay.js';
+import { clay } from './engine/clay.js';
 import { faceParams } from './engine/face.js';
 
 const V3 = THREE.Vector3, rad = d => d * Math.PI / 180, mix = (a, b, k) => a + (b - a) * k, sat = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { const t = sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
