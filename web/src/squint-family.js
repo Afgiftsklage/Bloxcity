@@ -86,6 +86,7 @@ export const LOOKS = {
   wren2c: { eyes: 10, brow: [1.75, 1.60, 0.30], lash: '#5A4E3A', browColor: '#85785C', drop: 0.0460, hem: true, cool: true },
   wren3: { eyes: 10, brow: [1.75, 1.62, 0.34], lash: '#3A3226', browColor: '#3A3226', drop: 0.0500, hem: true, cool: WARM, skin: '#B07A4C', skinClay: { dents: 0.30, prints: 0.35, colour: 0.12 }, puff: 0.70 },
   mom3: { eyes: 6, brow: [1.75, 1.55, 0.30], lash: '#3A3226', browColor: '#3A3226', cool: WARM, skin: '#B07A4C', skinClay: { dents: 0.30, prints: 0.35, colour: 0.12 }, headScale: 1.13 },
+  mom4: { eyes: 6, brow: [1.75, 1.55, 0.30], lash: '#3A3226', browColor: '#3A3226', cool: WARM, skin: '#B07A4C', skinClay: { dents: 0.30, prints: 0.35, colour: 0.12 }, headScale: 1.24, neck: 0.022, slim: 0.80, elbows: 22, clogs: 0.82 },          // look fix 22 Dec: bigger head on a shorter neck, slimmer trousers, soft elbows (cold viewers: long neck, small head, huge legs, stiff)
   mom2: { eyes: 6, brow: [1.75, 1.55, 0.30], lash: '#3A3226', browColor: '#3A3226', cool: true },
 };
 export const FACES2 = {          // the second Wren: one lid, one brow, a mouth that never shows a row of teeth
@@ -179,6 +180,14 @@ export function sculpt(ch, o = {}) {
   if (ch.look?.cool) coolSkin(mats(ch, 'clay_skin'), ch.look.cool === true ? {} : ch.look.cool);
   if (ch.look?.puff) { const p = g('PuffMesh'), k = ch.look.puff; p.scale.setScalar(k); p.position.y += 0.212 * (1 - k); p.position.z += -0.034 * (1 - k); ch.rest.get(p).s.copy(p.scale); ch.rest.get(p).p.copy(p.position); }          // shrinks toward the band it grows out of
   if (ch.look?.headScale) { ch.head.scale.setScalar(ch.look.headScale); ch.rest.get(ch.head).s.copy(ch.head.scale); }
+  if (ch.look?.neck) { ch.head.position.y -= ch.look.neck / ch.scale; ch.rest.get(ch.head).p.copy(ch.head.position); }
+  if (ch.look?.slim) ch.group.traverse(m => { if (!m.isMesh || m.material?.name !== 'clay_trousers') return;          // skinned: narrow each trouser leg round its own middle, in the mesh's bind space
+    const g = m.geometry = m.geometry.clone(), P = g.attributes.position; g.computeBoundingBox(); const { min, max } = g.boundingBox, top = max.y - (max.y - min.y) * 0.16; let cx = 0, cz = 0, n = 0;
+    for (let i = 0; i < P.count; i++) if (P.getY(i) < top) { cx += Math.abs(P.getX(i)); cz += P.getZ(i); n++; } cx /= n; cz /= n;
+    for (let i = 0; i < P.count; i++) { const y = P.getY(i), k = mix(1, ch.look.slim, sat((top + (max.y - min.y) * 0.08 - y) / ((max.y - min.y) * 0.16))), x = P.getX(i), c = Math.sign(x) * cx; P.setX(i, c + (x - c) * k); P.setZ(i, cz + (P.getZ(i) - cz) * k); }
+    P.needsUpdate = true; g.computeVertexNormals(); });
+  if (ch.look?.clogs) ch.group.traverse(m => { if (!m.isMesh || m.material?.name !== 'clay_clog') return; const g = m.geometry = m.geometry.clone(), P = g.attributes.position; g.computeBoundingBox(); const c = g.boundingBox.getCenter(new V3()), lo = g.boundingBox.min.y, k = ch.look.clogs;          // smaller slippers, still on the floor
+    for (let i = 0; i < P.count; i++) P.setXYZ(i, c.x + (P.getX(i) - c.x) * k, lo + (P.getY(i) - lo) * k, c.z + (P.getZ(i) - c.z) * k); P.needsUpdate = true; g.computeVertexNormals(); });
   ch.face.mesh.removeFromParent(); ch.face = new ClayFace(ch, { ...(ch.look?.browColor && { brow: ch.look.browColor }), skin: '#' + mats(ch, 'clay_skin').color.getHexString(), ...o.face });
   // hands
   const parts = { L: {}, R: {} }; for (const [s, side] of [['L', 'Left'], ['R', 'Right']]) for (const h of HANDS) parts[s][h] = g(`${side}Hand_${h}`);
@@ -191,6 +200,8 @@ export function sculpt(ch, o = {}) {
   ch.showFinger = (s, k) => { if (k > 0.5 && !ch.last['hand' + s]) ch.show(s, 'point'); };              // acting.js points by itself on a straight raised arm
   return ch;
 }
+// look fix 22 Dec: arms that hang dead straight read as a mannequin.  Call in afterActing before hands are placed: adds `deg` to each elbow that the acting left nearly straight.
+export function soften(ch, deg = ch.look?.elbows ?? 0) { if (!deg) return; for (const e of [ch.elbowL, ch.elbowR]) if (e.rotation.x > -rad(deg + 12)) e.rotation.x -= rad(deg) * sat((e.rotation.x + rad(deg + 12)) / rad(12)); ch.group.updateWorldMatrix(true, true); }
 // call after the pose is final: the hem of a loose cardigan hangs down instead of sticking out behind when she bends (needs look.hem)
 export function drape(ch, k = 0.85) { if (!ch.hem) return; const e = new THREE.Euler().setFromQuaternion(ch.torso.quaternion, 'YXZ'); ch.hem.rotation.set(-Math.max(-12, Math.min(62, e.x * 180 / Math.PI)) * k * Math.PI / 180, 0, -e.z * 0.5); ch.group.updateWorldMatrix(true, true); }
 const mats = (ch, name) => { let r = null; ch.group.traverse(m => { if (m.isMesh && m.material.name === name) r = m.material; }); return r; };

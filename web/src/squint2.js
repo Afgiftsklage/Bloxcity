@@ -64,7 +64,7 @@ class Jaw extends Sheet {
   }
 }
 export class Squint2 {
-  constructor(s, { lips = false, bg = 1, jaw = false } = {}) {
+  constructor(s, { lips = false, bg = 1, jaw = false, point = false } = {}) {
     const ch = this.ch = s.squint, g = this.g = n => ch.group.getObjectByName(n); this.s = s;
     ch.face.mesh.visible = false; ch.face = { mesh: ch.face.mesh, P: { lookX: 0, lookY: 0, shut: 0, brow: 0 }, setParams(P) { this.P = P; }, set() {} };      // the acting layer's face numbers land here
     ch.headR = 0.225; for (const k in ch.finger) ch.finger[k].scale.setScalar(0.001);
@@ -106,6 +106,10 @@ export class Squint2 {
     back.renderOrder = 0; milk.renderOrder = 1; front.renderOrder = 6; gl.renderOrder = 7; this.back = back; this.mk = milk; this.front = front; this.gl = gl;
     for (const m of [back, milk, front, gl]) { m.castShadow = false; m.receiveShadow = false; }
     const seen = s.look2fx?.seen; if (seen) for (const m of [front.material, milk.material]) seen.add(m);            // the glass keeps its own shading
+    // point: true (look fix 22 Dec): a gesture is a point.  When an arm is raised or held out (hand more than ~55 deg from hanging) the mitten closes to a fist and one
+    // index finger of the same clay sticks out along it, so cold viewers see WHERE he points.  Off while he is lifted off the floor, and for a side in this.noPoint (e.g. holding the mop).
+    if (point) this.fingers = ['L', 'R'].map(k => { const h = g(k === 'L' ? 'LeftHand' : 'RightHand'), f = new THREE.Mesh(new THREE.CapsuleGeometry(0.0088, 0.040, 6, 14), h.material); f.name = (k === 'L' ? 'Left' : 'Right') + 'PointFinger'; f.position.set(0, -0.076, 0.010); f.visible = false; f.castShadow = true; h.add(f); return { k, h, f, s0: h.scale.y }; });
+    this.noPoint = {};
   }
   // swell 1 = rest .. 1.85 = fills the glass    lid: rim angle of the upper lid (90 open, 0 half shut)    everything else adds to the acting layer's numbers
   update({ swell = 1, lid = 14, lidTilt = -5, low = 50, pupil = 1, look = [0, 0], gaze = 1, brow = {}, mouth = {}, blink = 0, ownBlinks = false } = {}) {
@@ -124,7 +128,17 @@ export class Squint2 {
     this.skirt.rotation.set(-e.x * 0.80, (a(ch.legL) - a(ch.legR)) * 0.10, -e.z * 0.5);
     const f = Math.max(0, -Math.min(a(ch.legL), a(ch.legR))), h = Math.max(0, a(ch.legL), a(ch.legR)), P0 = this.skirt0, A = this.skirtM.geometry.attributes.position;      // the tails open in front of a lifted knee and behind a trailing leg
     for (let i = 0; i < A.count; i++) { const y = P0[i * 3 + 1], z = P0[i * 3 + 2], u = sat(-y / 0.175); A.setZ(i, z * (1 + u * (z > 0 ? 0.55 * f : 0.45 * h))); } A.needsUpdate = true; this.skirtM.geometry.computeVertexNormals();
-    this.limbs();
+    this.limbs(); this.points();
+  }
+  points() {
+    if (!this.fingers) return; const G = this.ch.group; G.updateWorldMatrix(true, true); const up = new V().setFromMatrixPosition(G.matrixWorld).y > 0.04;
+    const K = this.fingers.map(q => { const d = new V(0, -1, 0).transformDirection(q.h.matrixWorld); return up || this.noPoint[q.k] ? 0 : sat((Math.acos(Math.max(-1, Math.min(1, -d.y))) * 180 / Math.PI - 50) / 15); });
+    if (K[0] > 0 && K[1] > 0) K[K[0] >= K[1] ? 1 : 0] = 0;          // one finger at a time: two pointing hands read as finger guns
+    for (const q of this.fingers) { const d = new V(0, -1, 0).transformDirection(q.h.matrixWorld), k = K[q.k === 'L' ? 0 : 1];
+      if (k > 0) { const th = new V(0, 0, 1).transformDirection(q.h.matrixWorld), want = new V(0, 1, 0).addScaledVector(d, -d.y).normalize(), side = new V().crossVectors(d, th);          // roll the hand round the finger so the thumb is on top: a pointing hand, not an open palm
+        q.h.rotateY(-Math.atan2(want.dot(side), want.dot(th)) * k * (q.k === 'L' ? 1 : 1)); q.h.updateWorldMatrix(true, true); }
+      const sy = 1 - 0.32 * k; q.h.scale.y = q.s0 * sy; q.f.visible = k > 0.02; q.f.scale.set(1, (1 / sy) * (0.3 + 0.7 * k), 1); q.f.position.set(0, (-0.070 * sy - 0.027 * k) / sy, 0.012); }
+    G.updateWorldMatrix(true, true);
   }
   // the room as the lens sees it: drawn at half size with him hidden, before the frame itself
   drawBehind() { const s = this.s, r = s.renderer, G = this.ch.group, v = G.visible, old = r.getRenderTarget(); G.visible = false; r.setRenderTarget(this.bg); r.setClearColor(0, 1); r.clear(); r.render(s.scene, s.camera); r.setRenderTarget(old); G.visible = v; }
@@ -160,7 +174,8 @@ function solePrint(x, z) {
 // A FLAT smear instead of a raised blob: one quad lying on the floor with a painted shoe print (thin and see-through where the sole pressed, a little thicker at the
 // rim where the jam was squeezed out, dragged a short way to the back, a few seeds) and a normal map from the same thickness.  sx +1 left, -1 right.
 // sole: true = a boot print you can name at phone size (pilot 1): a closed forefoot with three tread grooves, a gap under the arch, a heel with one groove; clean edges, no drag streaks.
-export function jamPrint(sx, seed, { size = 0.150, sc = 0.46, clean = false, n = 384, wet = false, sole = false } = {}) {          // wet: for close views: no scratchy streaks, deeper pools, more and larger seeds, more gloss
+// tone: 'berry' (look fix 22 Dec): lighter strawberry red with more seeds, so a first glance reads jam, not blood
+export function jamPrint(sx, seed, { size = 0.150, sc = 0.46, clean = false, n = 384, wet = false, sole = false, tone = null } = {}) {          // wet: for close views: no scratchy streaks, deeper pools, more and larger seeds, more gloss
   let sd = seed * 7919 + 13; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, cl = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const nz = f => { const g = Array.from({ length: (f + 2) * (f + 2) }, rnd); return (u, v) => { const x = cl(u) * f, y = cl(v) * f, i = Math.min(f, Math.floor(x)), j = Math.min(f, Math.floor(y)), a = ss(0, 1, x - i), b = ss(0, 1, y - j), at = (p, q) => g[q * (f + 2) + p]; return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b; }; };
   const A = nz(9), B = nz(26), C = nz(70), T = new Float32Array(n * n), O = new Float32Array(n * n), k = sc * 1.06;
@@ -176,8 +191,8 @@ export function jamPrint(sx, seed, { size = 0.150, sc = 0.46, clean = false, n =
     for (const [cx, cz, r] of drips) { const e = Math.hypot(X - cx, Z - cz) - r + w * 0.2, q = ss(0.0010, -0.0010, e); if (q > 0) { o = Math.max(o, q); t = Math.max(t, q * 0.7 * Math.sqrt(cl(-e / r))); } }
     T[y * n + x] = cl(t); O[y * n + x] = o;
   }
-  const seeds = Array.from({ length: wet ? 14 : clean ? 6 : 3 + Math.floor(rnd() * 3) }, () => { for (let i = 0; i < 60; i++) { const x = Math.floor((0.15 + 0.7 * rnd()) * n), y = Math.floor((0.08 + 0.84 * rnd()) * n); if (O[y * n + x] > 0.98) return [x, y, rnd() * 3.14]; } return null; }).filter(Boolean);
-  const col = new Uint8Array(n * n * 4), nor = new Uint8Array(n * n * 4), thin = [226, 44, 62], fat = [158, 10, 26];
+  const seeds = Array.from({ length: tone === 'berry' ? (clean ? 10 : 9) : wet ? 14 : clean ? 6 : 3 + Math.floor(rnd() * 3) }, () => { for (let i = 0; i < 60; i++) { const x = Math.floor((0.15 + 0.7 * rnd()) * n), y = Math.floor((0.08 + 0.84 * rnd()) * n); if (O[y * n + x] > 0.98) return [x, y, rnd() * 3.14]; } return null; }).filter(Boolean);
+  const col = new Uint8Array(n * n * 4), nor = new Uint8Array(n * n * 4), thin = tone === 'berry' ? [240, 78, 92] : [226, 44, 62], fat = tone === 'berry' ? [204, 30, 52] : [158, 10, 26];
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = y * n + x, j = i * 4, t = ss(0.12, 0.72, T[i]); for (let c = 0; c < 3; c++) col[j + c] = thin[c] + (fat[c] - thin[c]) * t; col[j + 3] = 255 * O[i] * (0.80 + 0.20 * t);
     const at = (a, b) => T[Math.min(n - 1, Math.max(0, b)) * n + Math.min(n - 1, Math.max(0, a))], gx = (at(x + 2, y) - at(x - 2, y)) * 1.5, gy = (at(x, y + 2) - at(x, y - 2)) * 1.5, l = Math.hypot(gx, gy, 1); nor[j] = 127.5 - 127.5 * gx / l; nor[j + 1] = 127.5 - 127.5 * gy / l; nor[j + 2] = 127.5 + 127.5 / l; nor[j + 3] = 255; }
   const S = n / size / 384 * (wet ? 0.29 : 0.42); for (const [cx, cy, a] of seeds) for (let y = -9; y <= 9; y++) for (let x = -9; x <= 9; x++) { const X = (x * Math.cos(a) + y * Math.sin(a)) / (5.6 * S * 0.75 + 1e-6), Y = (-x * Math.sin(a) + y * Math.cos(a)) / (3.4 * S * 0.75 + 1e-6), e = Math.hypot(X, Y), px = cx + x, py = cy + y; if (e > 1 || px < 0 || py < 0 || px >= n || py >= n) continue; const j = (py * n + px) * 4, h = 1 - e * 0.25; col[j] = 224 * h; col[j + 1] = 188 * h; col[j + 2] = 104 * h; }
