@@ -7,6 +7,7 @@ import { makeWhen } from './engine/when.js';
 import { compileTracks } from './engine/tracks.js';
 import { compileCamera } from './engine/cam.js';
 import { createActing } from './engine/acting.js';
+import { makeEffects } from './engine/fx.js';
 import { QUALITY as Q, WIDE } from './quality.js';
 
 const params = new URLSearchParams(location.search), ep = params.get('ep') || 'ep01';
@@ -33,6 +34,7 @@ Object.assign(headYs, episode.trackOnly ?? {});     // tracks for non-rig actors
 const TRACKS = SC?.tracks ? compileTracks(SC.tracks, when, headYs) : null;
 stage.tracks = TRACKS;
 const CAM = SC?.camera ? compileCamera(SC.camera, when, TRACKS, { duration: timeline.duration }) : null;
+let EFFECTS = await makeEffects(stage, episode, timeline, { wide: WIDE });      // `export const fx = [...]` / a beat's `fx: [...]` in shots.js (engine/fx-list.mjs); null = none
 for (const w of TRACKS?.warnings ?? []) console.warn('track:', w);
 
 function runAct(t) {
@@ -117,7 +119,7 @@ function townTick(f, info) {
   stage.townLook.tick({ t: (f + 0.5) / fps, shot, focus: info.focus, samples });
   if (!moved) return info; const again = setFrame(f); stage.townLook.tick({ t: (f + 0.5) / fps, shot, focus: again.focus }); return again;
 }
-function renderFrame(f) { const info = townTick(f, setFrame(f)); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
+function renderFrame(f) { const info = townTick(f, setFrame(f)); episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); EFFECTS?.draw(info, f); return info; }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
 
 // automatic framing lint used by the contact sheet: camera inside the room / not inside objects, speaker's head in frame and not occluded
 function lint(f) {
@@ -187,7 +189,7 @@ function overlaps(solids) {
   return issues;
 }
 
-window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, cam: CAM, tracks: TRACKS,
+window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, renderFrame, lint, cam: CAM, tracks: TRACKS, setFx: async fx => { EFFECTS = await makeEffects(stage, { ...episode, fx }, timeline, { wide: WIDE }); },      // setFx: try effects from the console
   overlapCheck: f => { setFrame(f); stage.scene.updateMatrixWorld(true); const solids = []; stage.scene.traverse(o => { if (o.isMesh && o.visible) { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); if (v) solids.push(o); } }); return overlaps(solids); },
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };

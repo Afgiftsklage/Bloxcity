@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FREDOKA_BOLD } from './font';
 import { AbsoluteFill, Audio, Img, Sequence, spring, useCurrentFrame, useVideoConfig, delayRender, continueRender } from 'remotion';
-import { createTikTokStyleCaptions, Caption } from '@remotion/captions';
+import { plan, CAPTION, CAPTION_WIDE } from './plan.mjs';
+import { EMPH, popAt, shake } from './captions.mjs';
+import { Badge, KitCard } from './overlays';
 
-export type EpisodeProps = { base: string; timeline: any; v?: string; wide?: boolean };
+export type EpisodeProps = { base: string; timeline: any; script?: any; v?: string; wide?: boolean };
 
 // caption font: big white rounded bold (Fredoka 700), thick black outline
 const fontCss = `@font-face { font-family: 'Fredoka'; font-weight: 700; src: url(${FREDOKA_BOLD}) format('woff2'); }`;
@@ -14,19 +16,17 @@ const useCaptionFont = () => {
 };
 
 export const MASTER = 0.89;        // -1 dB safety trim on every audio layer so the encoded true peak stays below 0 dBFS
-export const CAPTION = { top: '68%', fontSize: 136, stroke: 28, maxHoldMs: 250 };
-export const CAPTION_WIDE = { top: '86%', fontSize: 92, stroke: 19 };   // 16:9 version: a lower third, below the faces
 
-const Word: React.FC<{ text: string; wide?: boolean }> = ({ text, wide }) => {
-  const frame = useCurrentFrame(), { fps } = useVideoConfig(), C = wide ? { ...CAPTION, ...CAPTION_WIDE } : CAPTION;
-  const pop = spring({ frame, fps, config: { damping: 11, stiffness: 320, mass: 0.45 }, durationInFrames: 8 });
-  const size = text.length > 14 && wide ? C.fontSize * 14 / text.length : !wide && text.length > 9 ? C.fontSize * 9.5 / text.length : C.fontSize;
+// One caption word. Size, timing, emphasis and place come from plan.mjs; the pop curves from captions.mjs.
+const Word: React.FC<{ w: any; wide?: boolean }> = ({ w, wide }) => {
+  const f = useCurrentFrame(), C = wide ? CAPTION_WIDE : CAPTION, E = w.kind ? EMPH[w.kind as keyof typeof EMPH] : null, k = w.stroke / C.stroke;
+  const rim = !!E && 'shake' in E, [dx, dy, rot] = rim ? shake(f) : [0, 0, 0];          // a shout also gets a white rim, so the red holds on red and orange sets
   return (
     <AbsoluteFill>
-      <div style={{ position: 'absolute', top: C.top, left: 0, width: '100%', textAlign: 'center', transform: `translateY(-50%) scale(${0.55 + 0.45 * pop})`,
-        fontFamily: 'Fredoka', fontWeight: 700, fontSize: size, lineHeight: 1, color: '#fff', letterSpacing: 1,
-        WebkitTextStroke: `${C.stroke}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${wide ? 7 : 10}px 0 rgba(0,0,0,0.45)` }}>
-        {text}
+      <div style={{ position: 'absolute', top: `${C.y * 100}%`, left: 0, width: '100%', textAlign: 'center', whiteSpace: 'pre', transform: `translate(${dx}px, ${dy}px) translateY(-50%) rotate(${rot}deg) scale(${popAt(E?.pop ?? (w.soft ? 'soft' : 'word'), f)})`,
+        fontFamily: 'Fredoka', fontWeight: 700, fontSize: w.size, lineHeight: 1, letterSpacing: 1 }}>
+        <div style={{ color: E?.color ?? '#fff', WebkitTextStroke: `${w.stroke + (rim ? 11 * k : 0)}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${(wide ? 7 : 10) * k}px 0 rgba(0,0,0,0.45)` }}>{w.text}</div>
+        {rim ? <div style={{ position: 'absolute', inset: 0, color: E?.color, WebkitTextStroke: `${11 * k}px #fff`, paintOrder: 'stroke fill' }}>{w.text}</div> : null}
       </div>
     </AbsoluteFill>
   );
@@ -64,7 +64,7 @@ const SeriesTag: React.FC<{ name: string; no?: number }> = ({ name, no }) => (
 //   label  = small dark pill for a fact on screen ("FLOOR: -40°")
 //   bubble = white speech bubble for someone we cannot hear; tail: 'left' | 'right' | 'down' | 'up' points at the speaker
 export const CARD = { pop: { y: 68, size: 136, min: 70 }, label: { y: 30, size: 54 }, bubble: { y: 30, size: 60 }, outFrames: 4 };
-const FONT = "Fredoka, 'Noto Color Emoji', sans-serif";
+const FONT = "Fredoka, 'Noto Color Emoji', sans-serif", KIT_STYLES = new Set(['end', 'counter', 'timer', 'ticket']);      // newer card styles: overlays.tsx
 const Card: React.FC<{ card: any; frames: number }> = ({ card, frames }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig(), style = card.style as 'pop' | 'label' | 'bubble', d = CARD[style] ?? CARD.pop;
   const pop = spring({ frame, fps, config: { damping: 11, stiffness: 320, mass: 0.45 }, durationInFrames: 8 }), out = Math.min(1, Math.max(0, (frames - frame) / CARD.outFrames));
@@ -114,14 +114,10 @@ const Card: React.FC<{ card: any; frames: number }> = ({ card, frames }) => {
   return <AbsoluteFill><div style={{ ...box, width: '100%', color: card.color ?? '#fff', letterSpacing: 1, lineHeight: 1, WebkitTextStroke: `${Math.round(CAPTION.stroke * Math.max(0.6, size / CAPTION.fontSize))}px #000`, paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.45)' }}>{body}</div></AbsoluteFill>;
 };
 
-export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '', wide = false }) => {
+export const Episode: React.FC<EpisodeProps> = ({ base, timeline, script, v = '', wide = false }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig();
   useCaptionFont();
-  // word-by-word captions: one word per page
-  const pages = useMemo(() => {
-    const captions: Caption[] = timeline.captions.map((c: any) => ({ text: ' ' + c.text, startMs: c.startMs, endMs: c.endMs, timestampMs: (c.startMs + c.endMs) / 2, confidence: 1 }));
-    return createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: 0 }).pages;
-  }, [timeline]);
+  const P = useMemo(() => plan(timeline, script ?? {}, { wide }), [timeline, script, wide]);      // every overlay: when, where, how big
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <style>{fontCss}</style>
@@ -133,16 +129,9 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '', wide =
         </Sequence>
       ))}
       {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps) >= timeline.frames ? 1e9 : Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
-      {timeline.series?.name && !wide ? <SeriesTag name={timeline.series.name} no={timeline.series.no} /> : null}
-      {(timeline.cards ?? []).filter((c: any) => !(wide && (c.wide === false || /\bep\s*\d+\s+tomorrow/i.test(String(c.text))))).map((c: any, i: number) => { const from = Math.round(c.start * fps), dur = Math.max(2, Math.round(c.end * fps) - from);
-        return <Sequence key={'card' + i} from={from} durationInFrames={dur}><Card card={c} frames={dur} /></Sequence>; })}
-      {pages.map((p, i) => {
-        const from = Math.round(p.startMs / 1000 * fps), next = pages[i + 1]?.startMs ?? Infinity;
-        const spokenEnd = timeline.captions[i]?.endMs ?? p.startMs + p.durationMs;      // a word leaves shortly after it was spoken (no captions over silent beats)
-        const endMs = Math.min(next, Math.max(spokenEnd, p.startMs + 160) + CAPTION.maxHoldMs);
-        const dur = Math.max(2, Math.round(endMs / 1000 * fps) - from);
-        return <Sequence key={i} from={from} durationInFrames={dur}><Word text={p.text.trim()} wide={wide} /></Sequence>;
-      })}
+      {P.badge ? (P.v2 ? <Badge name={P.badge.name} no={P.badge.no} /> : <SeriesTag name={P.badge.name} no={P.badge.no} />) : null}
+      {P.cards.map((c: any, i: number) => <Sequence key={'card' + i} from={c.from} durationInFrames={c.dur}>{KIT_STYLES.has(c.style) || (P.v2 && c.style === 'label') ? <KitCard card={c} frames={c.dur} toEnd={c.from + c.dur >= timeline.frames} /> : <Card card={c} frames={c.dur} />}</Sequence>)}
+      {P.words.map((w: any, i: number) => <Sequence key={i} from={w.from} durationInFrames={w.dur}><Word w={w} wide={wide} /></Sequence>)}
     </AbsoluteFill>
   );
 };
