@@ -9,7 +9,7 @@ It stays a pure function of the frame number: "history" comes from re-posing the
 | Nobody freezes | Breathing chest, weight shifts from foot to foot, small head re-aims with rests in between |
 | Eyes look at things | Pupils aim at the track's `look` target, about 3 frames before the head gets there; small darts; a blink on big gaze shifts. With `look: null` the eyes go where the head is about to go. `expr.look` still wins |
 | The speaker's body talks | Head, chest, brows and free hands hit stressed words. **CAPS in the caption = full stress**, `!`/`?` = medium |
-| Listeners react | 0.13-0.28 s after a stressed word: brow flash, small recoil (a bigger one and a blink for `CAPS!`), nods and head tilts at sentence ends. Only within 3.2 m of the speaker |
+| Listeners react | 0.13-0.28 s after a stressed word: brow flash, small recoil (a bigger one and a blink for `CAPS!`, which also opens the speaker's whole mouth), nods and head tilts at sentence ends. Only within 3.2 m of the speaker |
 | Lip-sync | Opening = voice level; shape = the letters of the word being spoken (lips close on m/b/p, round on o/u/w, wide on e/i). The emotion stays on the talking mouth: a smile talks with corners up, a shout with angry brows has corners down and teeth |
 | Expressions blend | Every eye, brow and mouth is a set of numbers, so a switch takes about 4 frames |
 | Feet stay put | Leg IK on bendy rigs whose legs the pose left alone. Track walks land on fixed marks, hips dip per step, turns on the spot are stepped, a lean bends at the hip |
@@ -33,3 +33,5 @@ It stays a pure function of the frame number: "history" comes from re-posing the
 ## Checks
 - `episodes/acttest` is a 15 s voice-free demo of every gesture plus a walk, a turn and a run (not for upload).
 - `npm run overlaps -- <ep>` as before. The layer backs an arm off if a wind-up or a nod would push a hand into the character's own head; it does not know about other characters or loose props.
+- After a change to `feet()` or the springs, compare every frame's acceleration with the old build, not only strips: a one-frame hip drop on long strides was invisible in 4-frame strips (found 2026-12-22, fixed).
+- `facepalm` puts the hand at the temple, not over the eyes: the blocky arm is too short.
