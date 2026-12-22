@@ -69,6 +69,7 @@ function patchScene(stage, seen) {
     set ||= stage._setRoots.has(o); actor ||= actors.has(o);
     if (o.isMesh) for (const m of [].concat(o.material)) {
       if (!m?.isMeshStandardMaterial || seen.has(m)) continue;
+      if (o.name === 'FaceDecal') o.receiveShadow = true;        // the drawn face used to ignore shadows: eyes glowed blue on a shaded head
       seen.add(m); if (m.blending === THREE.AdditiveBlending) continue;
       let kind = set ? 'set' : actor ? 'hero' : 'prop';
       if (!set) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); _s.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld); if (_s.radius > 0.9) kind = 'set'; }
