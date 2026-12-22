@@ -53,7 +53,7 @@ B('busted', { line: 'L13', fx: [{ at: 'w:busted', do: 'impact', on: 'dottie' }],
 | `confetti` | a win; the only one that runs across a cut |
 
 - `on`: a character, a track-only actor (the dog), `[x, y, z]`, `[x, z]` on the floor, or `s => Object3D / [x, y, z]`. Extra: `size`, `dur`, `part`, `dx/dy/dz`, `color`, `through`.
-- Built in: never over the face of a rig character that looks at the camera; faint behind a caption; hidden by things in front; readable size in a wide shot; ends at the cut.
+- Built in: never over the face of a rig character that looks at the camera; small ones go faint behind a caption (`impact`, `glow`, `dust` stay full, the caption is drawn over them); hidden by things in front; readable size in a wide shot; ends at the cut.
 - Not built in: a track-only actor's face (the dog) is not protected, so give those a `dy`.
 - A new episode needs about one effect per 12 s (at least 3) or the check fails and lists the beats that already have a matching sound. For a story that has none: `"graphics": { "version": 2, "fx": false }`.
 - Use one or two at a time, on the beat's main action. Two big ones (`impact`, `speed`, `flash`, `confetti`) together only on the twist.
