@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "make": "node tools/make.mjs",
+    "quick": "node tools/quick.mjs",
+    "autostage": "node tools/autostage.mjs",
     "draft": "node tools/draft.mjs",
     "qa": "node tools/qa.mjs",
     "compare": "node tools/compare.mjs",

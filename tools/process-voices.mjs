@@ -38,7 +38,8 @@ for (const line of script.lines) {
   }
   // normalize speech level to -17 dBFS (gated RMS), then limit peaks to -3 dBFS
   const g = undb(TARGET_DB + (line.gain_db ?? 0)) / gatedRms(x), ceil = undb(PEAK_DB), knee = ceil * 0.7;
-  const clean = x.map(v => v * g); limit([clean], PEAK_DB);       // what you hear: a look-ahead limiter. The old waveshaper below bent every loud syllable (audible grit); it only still feeds the lip-sync envelope, so mouths move as before
+  const clean = x.map(v => v * g); limit([clean], PEAK_DB);
+  for (let pass = 0; pass < 4; pass++) { const miss = TARGET_DB + (line.gain_db ?? 0) - db(gatedRms(clean)); if (miss < 0.4) break; const k = undb(miss); for (let i = 0; i < clean.length; i++) clean[i] *= k; limit([clean], PEAK_DB); }   // a peaky take (a whisper with one hard consonant) loses level in the limiter: make it up, or check-mix fails LEVEL       // what you hear: a look-ahead limiter. The old waveshaper below bent every loud syllable (audible grit); it only still feeds the lip-sync envelope, so mouths move as before
   for (let i = 0; i < x.length; i++) {
     let v = x[i] * g; const av = Math.abs(v);
     if (av > knee) v = Math.sign(v) * (knee + (ceil - knee) * Math.tanh((av - knee) / (ceil - knee)));
