@@ -6,7 +6,7 @@
   "series": {
     "name": "Sister Stories"
   },
-  "ending": "follow",
+  "ending": "follow-text",
   "story": {
     "format": "sister",
     "engine": "her-own-rule",
@@ -154,14 +154,6 @@
       "tts": "[enjoying it] and your mom is thirsty.",
       "caption": "And your mom is THIRSTY.",
       "note": "LAST STORY LINE. She taps the note on her apron and hangs her empty mug on Dottie's hand. Only Dottie's bow shows above the pile. Bean is beside Mom in the shot. Cut on the last word."
-    },
-    {
-      "id": "L17",
-      "speaker": "bean",
-      "tts": "[quick, cheerful] follow for more!",
-      "caption": "Follow for more!",
-      "cta": true,
-      "note": "CTA, about 1 s, over action: Dottie bursts out from behind the pile, rips the note off Bean's chest, and the same swing brings it down towards his chair arm; Bean hugs the arm. No new note. Cut on the swing = frame 1. If the spoken line is dropped the same picture runs in 0.8 s."
     }
   ]
 }

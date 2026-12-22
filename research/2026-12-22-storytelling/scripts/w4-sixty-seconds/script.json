@@ -6,7 +6,7 @@
   "series": {
     "name": "Sister Stories"
   },
-  "ending": "follow",
+  "ending": "follow-text",
   "story": {
     "format": "sister",
     "engine": "get-the-story-straight",
@@ -182,14 +182,6 @@
       "tts": "[innocent] ...what's a cup?",
       "caption": "...What's a CUP?",
       "note": "[Rehook payoff] Last STORY line, and the button. Cut on the last syllable, no reaction line."
-    },
-    {
-      "id": "L21",
-      "speaker": "bean",
-      "tts": "[quick, cheerful] follow for more!",
-      "caption": "Follow for more!",
-      "note": "About 1 s, over the next mischief: Mom hands out three brooms, the biggest to Grandma, whose slipper is on the popper pedal. Pop, pop, popcorn climbs to the waist, Bean turns and points = frame 1.",
-      "cta": true
     }
   ]
 }

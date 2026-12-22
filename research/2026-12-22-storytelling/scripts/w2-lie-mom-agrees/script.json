@@ -6,7 +6,7 @@
   "series": {
     "name": "Sister Stories"
   },
-  "ending": "follow",
+  "ending": "follow-text",
   "story": {
     "format": "sister",
     "engine": "lie-mom-agrees",
@@ -170,14 +170,6 @@
       "tts": "[sleepy] relax, bean. it's an island.",
       "caption": "Relax, Bean. It's an ISLAND.",
       "note": "BUTTON. Eyes shut, mug on her tummy, stacks of clothes all round like a coast. Dottie's word and Dottie's trick, now Mom's."
-    },
-    {
-      "id": "L20",
-      "speaker": "bean",
-      "tts": "[quick, cheerful] follow for more!",
-      "caption": "Follow for more!",
-      "cta": true,
-      "note": "Over the mischief, about 1 s: Dottie, choosing an outfit, throws dress after dress over her shoulder; they land on Bean's bed and bury Mom until only a pillow corner is left, with Dottie putting the last sock on top: frame 1 again. Drop the line if the ask goes on screen only."
     }
   ]
 }

@@ -269,7 +269,7 @@ repeating the same call picks up the same pull. To keep data older than 30 days,
 ## publish.md template
 ```
 # EPxx — <working title>
-Test tags: ending: follow | send · series: <name> #<no> (QUALITY.md, "Endings, CTA wording, series tag")
+Test tags: ending: follow-text (on-screen only since 22 Dec; older Shorts: follow | send) · series: <name> #<no> (QUALITY.md, "Endings, CTA wording, series tag")
 Testing: <one question> · compare with: <baseline> · pass if: <number>   (answer after 72 h: yes / no / unclear + numbers)
 ## Titles (best first)
 1. …

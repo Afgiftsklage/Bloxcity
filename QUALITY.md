@@ -142,13 +142,13 @@ silhouettes pop in the dark room. If colours look off under ACES, test Khronos P
 - ElevenLabs credits are one pool for both channels: check the balance before a batch of voices or a music cue.
 
 **Endings, CTA wording, series tag, AI label (Mads, 2026-12-07).**
-- **One CTA wording for both platforms:** say **"Follow for more!"** (the same Short goes to YouTube and Instagram; "follow" is understood on
-  YouTube, "subscribe" is wrong on Instagram). On-screen CTA text uses the same words. Don't say "subscribe" any more.
-- **Send line vs follow test (approved):** alternate the ending. Version A = the spoken "Follow for more!" as now. Version B = a spoken send line
-  that names the episode's habit as a person ("Send this to the sister who always eats the last slice"), with "Follow for more!" as quiet on-screen
-  text under it in the last 1.5 s (still a follow CTA on every Short, so the owner rule holds). Never two spoken asks in a row. Tag each Short
-  `ending: follow` or `ending: send` in its publish.md and the results table; compare shares per 1,000 views and subs gained per 1,000 views at +72 h;
-  decide after 6-8 Shorts per version, not before. Don't change the premise type at the same time (a Christmas Short and a new ending in one Short can't be separated).
+- **The ask is on-screen text only (Mads, 2026-12-22; replaces the spoken follow line and the send-line test of 2026-12-07).** Every Short
+  still ends with a follow CTA, worded **"Follow for more!"** on both platforms (never "subscribe"), but nobody says it: it is a text card over
+  the **last story beat** for the last 1.5 s (a `cards` entry on the last beat in `shots.js`, e.g. `{ text: 'Follow for more!', at: -1.5 }`;
+  same type and position as the Secret Puppy end text below), so the last thing heard is the story's own last line. No spoken ask and no
+  spoken "Send this to..." line. Tag `ending: follow-text` in publish.md. Why: the one hit with a 4 s spoken send line lost 17 % of its remaining
+  viewers in the last 6 % of its length, hits with no spoken ask lost 1-8 % (`research/2026-12-22-storytelling/05`). The send-line A/B is closed
+  unread (two Shorts). If shares are tested again, put the habit in the dialogue or the title, not in an ask.
 - **Secret Puppy exception (Mads, 2026-12-10):** the daily serial "The Secret Puppy" has NO spoken "Follow for more!" and no send line.
   It ends on the one-line tease of tomorrow, then on-screen end text **"Ep N+1 tomorrow!"** (Fredoka Bold, white, black outline ~10 px,
   ~110 px, centred at y≈1560 below the caption band, fades in over 0.2 s once the last caption is gone, held to the last frame; Ep 30:
@@ -182,7 +182,7 @@ always..."). Score each 0-2 on: the stake in the first 4 words · one concrete t
 talks to one viewer · said in 2.5 s or less. Drop any with a greeting, "wait for it", "in this video", or a setup that turns out to be a dream or a joke.
 The score only removes weak hooks; it can't predict a hit (the method's own author measured almost coin-flip accuracy on real hooks).
 Then `npm run preflight -- <ep>` estimates every line from our voices' measured speed and flags a hook over 3 s, a line over 4 s, a premise
-later than 4 s, a missing `[REHOOK]` or one outside 45-55 %, and a missing follow ending (a spoken send line with the follow as on-screen text counts). Fix length by cutting words, never by speeding up the voice.
+later than 4 s, a missing `[REHOOK]` or one outside 45-55 %, and a spoken ask at the end (since 22 Dec the follow CTA is on-screen text only). Fix length by cutting words, never by speeding up the voice.
 Since 22 Dec it also lints the story: the `story` plan block, the word budget (sister 50-75, town 90-110), lines over 10 words, "Oops" with "BUSTED",
 repeated signature words, and the same engine or trap as recent Shorts in the series (STORY.md section 8).
 Test each line for a 10-year-old: if they would ask "what does that mean?", rewrite it.
