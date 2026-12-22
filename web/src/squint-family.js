@@ -13,6 +13,9 @@ import { faceParams } from './engine/face.js';
 const V3 = THREE.Vector3, rad = d => d * Math.PI / 180, mix = (a, b, k) => a + (b - a) * k, sat = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { const t = sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const FAMILY = {
   wren: { model: 'lib/char_wren', scale: 1.40, skin: '#C9A06A', leg: 0.565, height: 1.20, head: { type: 'box', w: 0.17, h: 0.22, d: 0.17 } },
+  // the second Wren (blender/library/squint_wren2.py): three options, `look` = opt-in face and clothes settings read by sculpt()
+  ...Object.fromEntries(['a', 'b', 'c'].map(v => ['wren2' + v, { model: 'lib/char_wren2_' + v, scale: 1.40, skin: '#C9A06A', leg: 0.530, height: 1.16, look: 'wren2' + v, head: { type: 'box', w: 0.17, h: 0.22, d: 0.17 } }])),
+  mom2: { model: 'lib/char_mom2', scale: 1.62, skin: '#C9A06A', leg: 0.79, height: 1.62, look: 'mom2', head: { type: 'box', w: 0.14, h: 0.20, d: 0.15 } },
   mom: { model: 'lib/char_mom', scale: 1.62, skin: '#C9A06A', leg: 0.79, height: 1.62, head: { type: 'box', w: 0.14, h: 0.20, d: 0.15 } },
 };
 
@@ -51,6 +54,13 @@ function irisTex(hex) {                                  // drawn once: dark rin
   for (let i = 0; i < 120; i++) { const a = rnd() * 6.283; g.strokeStyle = rnd() < 0.55 ? 'rgba(240,240,190,0.16)' : 'rgba(10,20,20,0.20)'; g.lineWidth = 1 + rnd() * 2; g.beginPath(); g.moveTo(h + Math.cos(a) * h * 0.45, h + Math.sin(a) * h * 0.45); g.lineTo(h + Math.cos(a) * h * (0.7 + rnd() * 0.2), h + Math.sin(a) * h * (0.7 + rnd() * 0.2)); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+// Skin only: brown stays brown and never turns red.  Last step of the skin's shader, in linear light: blue never falls under `b` of red (so a shaded cheek loses saturation
+// instead of going rust red), green never under `k` of the way from blue to red, and the shadow side goes a little cool.
+export function coolSkin(m, { k = 0.46, b = 0.36, cool = 0.25 } = {}) {
+  const old = m.onBeforeCompile, key = m.customProgramCacheKey; m.onBeforeCompile = (q, r) => { old.call(m, q, r); q.fragmentShader = q.fragmentShader.replace('#include <dithering_fragment>', `{ vec3 c = max(gl_FragColor.rgb, vec3(0.0)); float y = dot(c, vec3(0.30, 0.59, 0.11)), sh = 1.0 - smoothstep(0.02, 0.20, y); c = mix(c, y * vec3(0.97, 1.00, 1.03), sh * ${cool.toFixed(3)});
+      if (c.r > c.b) { c.b = max(c.b, c.r * (${b.toFixed(3)} + 0.08 * sh)); c.g = max(c.g, c.b + (c.r - c.b) * ${k.toFixed(3)}); } gl_FragColor.rgb = c; }
+      #include <dithering_fragment>`); }; m.customProgramCacheKey = () => key.call(m) + 'cool' + [k, b, cool]; m.needsUpdate = true; return m;
+}
 function cap(R, ang, m) { const g = new THREE.SphereGeometry(R, 40, 10, 0, Math.PI * 2, 0, ang); g.rotateX(Math.PI / 2); const p = g.attributes.position, uv = g.attributes.uv, w = R * Math.sin(ang); for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w / 2 + 0.5, p.getY(i) / w / 2 + 0.5); return new THREE.Mesh(g, m); }
 
 // ------------------------------------------------------------------ expressions.  lid: upper rim angle [her left, her right]; low: lower rim (90 = open); brow y in eye radii (0 = rest), tilt + = inner end up (worried)
@@ -64,11 +74,25 @@ export const FACES = {
   fond:       { look: [0, 0], lid: [16, 16], low: 40, browY: [0.12, 0.12], browT: [0.12, 0.12], mouth: { w: 0.46, c: 0.16, s: 0.05 } },
   unimpressed: { look: [0, -0.06], lid: [6, 6], low: 58, browY: [-0.12, 0.26], browT: [-0.04, 0.02], mouth: { w: 0.34, c: -0.10, s: -0.04 } },
 };
+// per character, opt-in (spec.look): eyes = degrees each eye turns outward front on, brow = [height, width, thickness] in eye radii, lash = colour of the soft line on the lid's rim (it also draws the closed eye)
+export const LOOKS = {
+  wren2a: { eyes: 10, brow: [1.75, 1.62, 0.34], lash: '#3A3226', browColor: '#3A3226', drop: 0.0500, hem: true, cool: true },
+  wren2b: { eyes: 10, brow: [1.72, 1.55, 0.32], lash: '#4A3D2B', browColor: '#54452F', drop: 0.0530, hem: true, cool: true },
+  wren2c: { eyes: 10, brow: [1.75, 1.60, 0.30], lash: '#5A4E3A', browColor: '#85785C', drop: 0.0460, hem: true, cool: true },
+  mom2: { eyes: 6, brow: [1.75, 1.55, 0.30], lash: '#3A3226', browColor: '#3A3226', cool: true },
+};
+export const FACES2 = {          // the second Wren: one lid, one brow, a mouth that never shows a row of teeth
+  deadpan:    { look: [0, 0], lid: [26, 26], low: 58, lidT: -5, browY: [0, 0.06], browT: [-0.05, -0.05], mouth: { w: 0.44, c: -0.03, s: 0.02 } },
+  suspicious: { look: [-0.55, 0.02], lid: [4, 24], low: 32, lidT: -7, browY: [-0.40, 0.55], browT: [-0.24, 0.02], mouth: { w: 0.36, c: -0.06, s: 0.12, x: -0.12 } },
+  caught:     { look: [0.62, -0.12], lid: [66, 66], low: 76, lidT: 3, browY: [0.55, 0.62], browT: [0.36, 0.36], pupil: 0.84, mouth: { w: 0.26, c: -0.04, open: 0.085, x: 0.10 } },
+  delighted:  { look: [0, 0.04], lid: [34, 34], low: 16, browY: [0.55, 0.62], browT: [0.06, 0.06], pupil: 1.12, mouth: { w: 0.62, c: 0.26, s: 0.05, open: 0.12, teeth: 0.4, x: 0.02 } },
+};
 export class ClayFace {
   constructor(ch, { skin, brow = '#37322C', line = '#37392B', eye = 1 } = {}) {
-    const g = n => ch.group.getObjectByName(n), H = ch.head, lidM = mat('clay_lid', skin, 0.84, ch.clayOpts); this.ch = ch; this.mesh = new THREE.Object3D(); this.hold = null;
+    const g = n => ch.group.getObjectByName(n), H = ch.head, lidM = mat('clay_lid', skin, 0.84, ch.look ? { ...ch.clayOpts, dents: 0, prints: 0, colour: 0.04 } : ch.clayOpts); this.ch = ch; this.mesh = new THREE.Object3D(); this.hold = null;
     this.surf = reliefOf(g('HeadMesh')); const browM = mat('clay_brow', brow, 0.85, ch.clayOpts), lineM = mat('clay_line', line, 0.9, { dents: 0.0004, prints: 0.0001 });
-    const lashM = ch.lash ? mat('clay_lash', '#2E2A2A', 0.9, { dents: 0, prints: 0 }) : null; this.eyes = ['L', 'R'].map((n, i) => { const o = g('Eye' + n), d = o.userData, r = this.r = d.r, piv = new THREE.Group(), spin = new THREE.Group(); o.rotation.set(0, 0, 0); piv.scale.set(1, d.tall, d.squash); piv.rotation.y = rad(d.yaw); o.add(piv); piv.add(spin);
+    this.wall = rad(ch.look?.eyes ?? 0); this.br = ch.look?.brow ?? [1.62, 1.18, ch.browThick ?? 0.24]; if (ch.look?.cool) coolSkin(lidM);
+    const lashM = ch.lash || ch.look?.lash ? mat('clay_lash', ch.look?.lash ?? '#2E2A2A', 0.9, { dents: 0, prints: 0 }) : null; this.eyes = ['L', 'R'].map((n, i) => { const o = g('Eye' + n), d = o.userData, r = this.r = d.r, piv = new THREE.Group(), spin = new THREE.Group(); o.rotation.set(0, 0, 0); piv.scale.set(1, d.tall, d.squash); piv.rotation.y = rad(d.yaw); o.add(piv); piv.add(spin);
       const white = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), new THREE.MeshStandardMaterial({ name: 'eye_white', color: '#EFEBDC', roughness: 0.38 })), iris = cap(r * 1.012, 0.60 * eye, new THREE.MeshStandardMaterial({ name: 'eye_iris', map: irisTex(d.iris), roughness: 0.35 })), pupil = cap(r * 1.03, 0.30 * eye, new THREE.MeshStandardMaterial({ name: 'eye_pupil', color: '#0f1214', roughness: 0.25 }));
       const glint = new THREE.Mesh(new THREE.SphereGeometry(r * 0.095, 14, 10), new THREE.MeshBasicMaterial({ color: '#fff4dc' })); glint.name = 'CatchLight'; piv.add(white, glint); spin.add(iris, pupil); for (const m of [white, iris, pupil]) m.receiveShadow = true;
       return { i, m: i ? -1 : 1, o, spin, pupil, glint, yaw: rad(d.yaw), up: new Lid(lidM, piv, 'LidUp' + n, r, true, 0.10), lo: new Lid(lidM, piv, 'LidLow' + n, r, false, 0.075), lash: lashM && new Sheet(30, 6, lashM, piv, 'Lash' + n), brow: new Roll(browM, H, 'Brow' + n, this.surf) }; });
@@ -78,12 +102,13 @@ export class ClayFace {
     this.shape(FACES.deadpan);
   }
   shape(f, blink = 0) {
+    if (this.ch.look) for (const e of this.eyes) { const p = e.up.mesh.parent, d = e.o.userData; p.scale.set(1, d.tall * (1 - 0.10 * sat(blink)), d.squash * (1 - 0.16 * sat(blink))); }
     const { r, X } = this, b = Math.sin(sat(blink) * Math.PI / 2), l = f.look ?? [0, 0];
     for (const e of this.eyes) { const i = e.i, m = e.m, lid = f.lid[i] + l[1] * 14;
-      e.spin.rotation.set(rad(-l[1] * 26), rad(l[0] * 32) - e.yaw * 0.8, 0, 'YXZ'); const p = f.pupil ?? 1; e.pupil.scale.set(p, p, 1);
-      e.up.shape(mix(lid, -40, b), (f.lidT ?? 0) * m * (1 - b)); e.lo.shape(mix(f.low, 42, b), 0, 0.10);
-      e.lash?.update((u, v) => { const th = Math.PI * (m > 0 ? u : 1 - u) * 0.96, c = Math.cos(th) * m, sn = Math.sin(th), out = Math.max(0, c * m), a = v * 6.283, e0 = mix(lid, -40, b) + (f.lidT ?? 0) * m * (1 - b) * c - 4.8 * (1 - sn) - 1, q = r * 0.052 * Math.sin(Math.PI * Math.min(1, u * 0.96 + 0.04)) ** 0.5 * (1 + 0.7 * out), R = r * 1.065 + Math.cos(a) * q, ph = rad(Math.max(-88, Math.min(96, e0)) + Math.sin(a) * q / r * 57); return [c * R * (1 + 0.05 * out), sn * Math.sin(ph) * R, sn * Math.cos(ph) * R]; }); e.glint.position.set(-r * 0.30, r * 0.36, r * 0.93); e.glint.visible = lid > 14 && b < 0.4;
-      const y0 = this.Y + r * (1.62 + (f.browY[i] ?? 0) * 0.62), w = r * 1.18, t = f.browT[i] ?? 0; e.brow.along(u => { const s = u * 2 - 1; return [m * X * 1.04 + s * w, y0 - s * m * t * w * 0.62 - s * s * r * 0.24 - (s * m > 0 ? s * s * r * 0.10 : 0)]; }, r * (this.ch.browThick ?? 0.24), { taper: 0.55 }); }
+      e.spin.rotation.set(rad(-l[1] * 26), rad(l[0] * 32) - e.yaw * 0.8 + this.wall * m, 0, 'YXZ'); const p = f.pupil ?? 1; e.pupil.scale.set(p, p, 1);
+      const shut = this.ch.look ? -20 : -40; e.up.shape(mix(lid, shut, b), (f.lidT ?? 0) * m * (1 - b)); e.lo.shape(mix(f.low, this.ch.look ? 21 : 42, b), 0, 0.10);
+      e.lash?.update((u, v) => { const th = Math.PI * (m > 0 ? u : 1 - u) * 0.96, c = Math.cos(th) * m, sn = Math.sin(th), out = Math.max(0, c * m), a = v * 6.283, e0 = mix(lid, shut, b) + (f.lidT ?? 0) * m * (1 - b) * c - 4.8 * (1 - sn) - 1, q = r * 0.052 * (this.ch.look ? 1 + 1.1 * b : 1) * Math.sin(Math.PI * Math.min(1, u * 0.96 + 0.04)) ** 0.5 * (1 + 0.7 * out), R = r * (this.ch.look ? 1.065 + 0.055 * b : 1.065) + Math.cos(a) * q, ph = rad(Math.max(-88, Math.min(96, e0)) + Math.sin(a) * q / r * 57); return [c * R * (1 + 0.05 * out), sn * Math.sin(ph) * R, sn * Math.cos(ph) * R]; }); e.glint.position.set(-r * 0.30, r * 0.36, r * 0.93); e.glint.visible = lid > 14 && b < 0.4;
+      const y0 = this.Y + r * (this.br[0] + (f.browY[i] ?? 0) * 0.62), w = r * this.br[1], t = f.browT[i] ?? 0; e.brow.along(u => { const s = u * 2 - 1; return [m * X * 1.04 + s * w, y0 - s * m * t * w * 0.62 - s * s * r * 0.24 - (s * m > 0 ? s * s * r * 0.10 : 0)]; }, r * this.br[2], { taper: 0.55 }); }
     const M = f.mouth, w = M.w * X * 1.3, x0 = (M.x ?? 0) * X, o = (M.open ?? 0) * X, c = (M.c ?? 0) * X, k = (M.s ?? 0) * X, mid = s => this.my + c * (s * s - 0.45) + k * s, open = o > X * 0.012, th = X * 0.055;
     const top = s => mid(s) + o * 0.55 * Math.sqrt(Math.max(0, 1 - s * s)), bot = s => mid(s) - o * 1.45 * Math.sqrt(Math.max(0, 1 - s * s)) ** 0.9;
     this.lipU.along(u => { const s = u * 2 - 1; return [x0 + s * w, open ? top(s) : mid(s)]; }, open ? th * 0.8 : th, { taper: 0.55, sink: 0.1, lump: 0.05 }); this.lipD.mesh.visible = this.hole.mesh.visible = open; this.teeth.mesh.visible = open && (M.teeth ?? 0) > 0.05;
@@ -114,14 +139,14 @@ function reliefOf(mesh) {
 const BONES = ['TorsoMesh', 'LeftArm', 'LeftElbow', 'RightArm', 'RightElbow', 'LeftLeg', 'LeftKnee', 'LeftShoe', 'RightLeg', 'RightKnee', 'RightShoe'];
 function skin(ch, m, G, nodes) {
   const { hip, hx, kn, an, sx, sy, sz, up, low, S } = G, A = rad(G.a), dir = s => new V3(s * Math.sin(A), -Math.cos(A), 0), bind = [], M = (x, y, z, r = 0) => new THREE.Matrix4().makeRotationZ(r).setPosition(x / S, y / S, z / S);
-  bind.push(M(0, hip, 0)); for (const s of [1, -1]) { const d = dir(s); bind.push(M(s * sx, sy, sz, s * A), M(s * sx + d.x * up, sy + d.y * up, sz, s * A)); } for (const s of [1, -1]) bind.push(M(s * hx, hip, 0), M(s * hx, kn, 0), M(s * hx, an, 0));
-  const p = m.geometry.attributes.position, n = p.count, I = new Uint16Array(n * 4), W = new Float32Array(n * 4), v = new V3(), top = /^(Cardigan|Shirt|Tee|Collar|Buttons|Forearm|Towel)/.test(m.name), towel = /^Towel/.test(m.name), fore = /^Forearm/.test(m.name), wide = /^Trousers/.test(m.name), k = G.k;
+  bind.push(M(0, hip, 0)); const HEM = nodes.length > 11; for (const s of [1, -1]) { const d = dir(s); bind.push(M(s * sx, sy, sz, s * A), M(s * sx + d.x * up, sy + d.y * up, sz, s * A)); } for (const s of [1, -1]) bind.push(M(s * hx, hip, 0), M(s * hx, kn, 0), M(s * hx, an, 0));
+  if (HEM) bind.push(M(0, hip + 0.075, 0)); const p = m.geometry.attributes.position, n = p.count, I = new Uint16Array(n * 4), W = new Float32Array(n * 4), v = new V3(), top = /^(Cardigan|Shirt|Tee|Collar|Buttons|Forearm|Towel)/.test(m.name), towel = /^Towel/.test(m.name), fore = /^Forearm/.test(m.name), wide = /^Trousers/.test(m.name), k = G.k;
   for (let i = 0; i < n; i++) {
-    v.fromBufferAttribute(p, i).multiplyScalar(S); const w = new Float32Array(11), s = v.x >= 0 ? 1 : -1, L = s > 0 ? 0 : 1;
+    v.fromBufferAttribute(p, i).multiplyScalar(S); const w = new Float32Array(12), s = v.x >= 0 ? 1 : -1, L = s > 0 ? 0 : 1;
     if (top) {
       const d = dir(s), q = v.clone().sub(new V3(s * sx, sy, sz)), t = q.dot(d), r = q.addScaledVector(d, -t).length(), a = fore ? 1 : ss(-0.045 * k, 0.075 * k, t) * (1 - ss(0.060 * k, 0.105 * k, r)) * (towel ? 0.35 : 1), e = ss(up - 0.055 * k, up + 0.045 * k, t);
       w[1 + L * 2] = a * (1 - e); w[2 + L * 2] = a * e; let rest = 1 - a;
-      const lap = ss(hip + 0.03, hip - 0.055, v.y) * ss(-0.02, 0.06, v.z + 0.02) * 0.92, side = ss(-0.045, 0.045, v.x); w[5] += rest * lap * side; w[8] += rest * lap * (1 - side); w[0] += rest * (1 - lap);       // the hem rides up on the thighs when she sits
+      const lap = ss(hip + 0.03, hip - 0.055, v.y) * ss(-0.02, 0.06, v.z + 0.02) * (HEM ? 0.38 : 0.92), side = ss(-0.045, 0.045, v.x); w[5] += rest * lap * side; w[8] += rest * lap * (1 - side); const hb = HEM ? ss(hip + 0.13, hip - 0.01, v.y) : 0; w[0] += rest * (1 - lap) * (1 - hb); w[11] += rest * (1 - lap) * hb;       // the hem rides up on the thighs when she sits
     } else {
       const side = ss(-0.012, 0.012, v.x), h = ss(hip + 0.035, hip - 0.055, v.y), b = wide ? 0.075 : 0.05, c = ss(kn + b, kn - b, v.y), f = wide ? 0 : ss(an + 0.030, an - 0.012, v.y);
       w[0] = 1 - h; for (const [o, q] of [[5, side], [8, 1 - side]]) { w[o] += h * q * (1 - c); w[o + 1] += h * q * c * (1 - f); w[o + 2] += h * q * c * f; }
@@ -136,12 +161,14 @@ function skin(ch, m, G, nodes) {
 export const HANDS = ['relax', 'open', 'point', 'grip', 'hold'];
 export function sculpt(ch, o = {}) {
   const g = n => ch.group.getObjectByName(n), root = g('Root'), f = root.userData.family, G = { hip: f[0], hx: f[1], kn: f[2], an: f[3], sx: f[4], sy: f[5], sz: f[6], up: f[7], low: f[8], a: f[9], S: f[10] }; G.k = G.up / 0.158; ch.dim = G;
+  ch.look = LOOKS[o.look] ?? null; if (ch.look?.drop) ch.mouthDrop = ch.look.drop;
   ch.clayOpts = { tile: 0.13 / G.S, dents: 0.0042 / G.S, prints: 0.0013 / G.S, colour: 0.13, ...o.clay };
   ch.elbowL = g('LeftElbow'); ch.elbowR = g('RightElbow'); ch.kneeL = g('LeftKnee'); ch.kneeR = g('RightKnee'); ch.handL = g('LeftHand'); ch.handR = g('RightHand'); ch.bend = true; ch.legA = (G.hip - G.kn) / G.S; ch.legB = G.kn / G.S; ch._joints = null;
   const base = ch.joints(); base.push([ch.handL, 'arm'], [ch.handR, 'arm']);                        // wrists are smoothed with the arms
-  const nodes = BONES.map(g), skins = []; ch.group.traverse(m => { if (m.isMesh && /Skin$/.test(m.name)) skins.push(m); }); for (const m of skins) skin(ch, m, G, nodes);
-  ch.group.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; for (const x of [].concat(m.material)) if (/^clay_/.test(x.name)) clay(x, /skin/.test(x.name) ? { ...ch.clayOpts, colour: 0.07 } : /hair/.test(x.name) ? { ...ch.clayOpts, colour: 0.2 } : ch.clayOpts); } });
-  ch.face.mesh.removeFromParent(); ch.face = new ClayFace(ch, { skin: '#' + mats(ch, 'clay_skin').color.getHexString(), ...o.face });
+  const nodes = BONES.map(g), skins = []; if (ch.look?.hem) { ch.hem = new THREE.Object3D(); ch.hem.name = 'HemPivot'; ch.hem.position.y = 0.075 / G.S; g('TorsoMesh').add(ch.hem); nodes.push(ch.hem); } ch.group.traverse(m => { if (m.isMesh && /Skin$/.test(m.name)) skins.push(m); }); for (const m of skins) skin(ch, m, G, nodes);
+  ch.group.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; for (const x of [].concat(m.material)) if (/^clay_/.test(x.name)) clay(x, ch.look && /skin/.test(x.name) ? { ...ch.clayOpts, colour: 0.05, dents: ch.clayOpts.dents * 0.03, prints: 0 } : /skin/.test(x.name) ? { ...ch.clayOpts, colour: 0.07 } : /hair/.test(x.name) ? { ...ch.clayOpts, colour: 0.2 } : ch.clayOpts); } });
+  if (ch.look?.cool) coolSkin(mats(ch, 'clay_skin'));
+  ch.face.mesh.removeFromParent(); ch.face = new ClayFace(ch, { ...(ch.look?.browColor && { brow: ch.look.browColor }), skin: '#' + mats(ch, 'clay_skin').color.getHexString(), ...o.face });
   // hands
   const parts = { L: {}, R: {} }; for (const [s, side] of [['L', 'Left'], ['R', 'Right']]) for (const h of HANDS) parts[s][h] = g(`${side}Hand_${h}`);
   ch.show = (s, kind) => { for (const h of HANDS) parts[s][h].visible = h === kind; }; ch.show('L', 'relax'); ch.show('R', 'relax');
@@ -153,6 +180,8 @@ export function sculpt(ch, o = {}) {
   ch.showFinger = (s, k) => { if (k > 0.5 && !ch.last['hand' + s]) ch.show(s, 'point'); };              // acting.js points by itself on a straight raised arm
   return ch;
 }
+// call after the pose is final: the hem of a loose cardigan hangs down instead of sticking out behind when she bends (needs look.hem)
+export function drape(ch, k = 0.85) { if (!ch.hem) return; const e = new THREE.Euler().setFromQuaternion(ch.torso.quaternion, 'YXZ'); ch.hem.rotation.set(-Math.max(-12, Math.min(62, e.x * 180 / Math.PI)) * k * Math.PI / 180, 0, -e.z * 0.5); ch.group.updateWorldMatrix(true, true); }
 const mats = (ch, name) => { let r = null; ch.group.traverse(m => { if (m.isMesh && m.material.name === name) r = m.material; }); return r; };
 
 // Put a palm on a world point.  fingers = direction the fingers run, palm = direction the palm faces (world vectors), pole = where the elbow points (world).

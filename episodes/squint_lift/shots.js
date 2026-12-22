@@ -8,7 +8,7 @@ import * as cam from '../../web/src/engine/cam.js';
 import { applyFraming } from '../../web/src/engine/camera.js';
 import { clayHouse, clayify } from '../../web/src/engine/clay.js';
 import { SQUINT2, Squint2, ShinyFloor, jamMaterial3, jamPrint, clay2 } from '../../web/src/squint2.js';
-import { FAMILY, FACES, sculpt } from '../../web/src/squint-family.js';
+import { FAMILY, FACES, FACES2, sculpt, drape } from '../../web/src/squint-family.js';
 import { key, lower, aim, eyesTo, under } from '../../web/src/squint-carry.js';
 import { GAIT } from '../../web/src/engine/tracks.js';
 import { QUALITY } from '../../web/src/quality.js';
@@ -20,7 +20,8 @@ const SS = +(Q.get('ss') ?? 1); if (SS !== 1) { QUALITY.width = Math.round(QUALI
 QUALITY.look2.shadow.taps = 26; Object.assign(QUALITY.look2.night.rim2, { color: '#ffd9a0', intensity: 1.1 });                                                  // only evidence is red: look 2's orange edge light turned skin red on the shadow side (this page only)
 clayHouse({ v3: true });
 GAIT.scamper = { name: 'run', speed: 0.62, amp: 44, step: 0.33 };
-export const characters = { squint: SQUINT2, wren: FAMILY.wren };
+export const characters = { squint: SQUINT2, wren: FAMILY[Q.get('wren')] ?? FAMILY.wren, ...(Q.has('mom') && { mom: FAMILY.mom2 }) };          // ?wren=wren2b: the second Wren in the same film; without it everything is as delivered
+const W2 = FAMILY[Q.get('wren')]?.look;
 export const props = [{ name: 'sq', file: 'lib/prop_squint2.glb' }, { name: 'dress', file: 'lib/prop_squint_dressing.glb' }];
 export const set = { model: 'lib/set_squint_kitchen.glb', noCast: /^(Wall_|Skirting|KitchenWin_|WinFrame|HallLampShade|Hall(Back|Side)|Floor)/, bounds: { x: [-2.4, 2.4], y: [0.05, 2.6], z: [-2.0, 4.2] } };
 export const acting = { life: 0.75, gaze: 0, spring: 1 };
@@ -46,10 +47,11 @@ export function setup(s) {
   { const C = s.THREE.ShaderChunk; C.shadowmap_pars_fragment = C.shadowmap_pars_fragment.replace('i < 8; i++', 'i < 16; i++').replace('(float(i) + 0.5) / 8.0', '(float(i) + 0.5) / 16.0'); }
   const o = n => s.lib.sq.getObjectByName(n) ?? s.lib.dress.getObjectByName(n), put = (n, x, z, ry = 0, y = 0, sc = 1) => { const m = o(n); m.position.set(x, y, z); m.rotation.y = rad(ry); m.scale.setScalar(sc); return m; };
   // Wren: skin away from yellow, lids thinner; then the usual rig
-  s.wren.group.traverse(m => { if (m.isMesh && m.material.name === 'clay_skin') m.material.color.set('#C3A88B'); if (m.isMesh && m.material.name === 'clay_wool') m.material.color.set('#5F6A4B'); });
+  if (!W2) s.wren.group.traverse(m => { if (m.isMesh && m.material.name === 'clay_skin') m.material.color.set('#C3A88B'); if (m.isMesh && m.material.name === 'clay_wool') m.material.color.set('#5F6A4B'); });
   s.wren.group.traverse(m => { if (m.isMesh && /^Tee/.test(m.name)) { const P = m.geometry.attributes.position; m.geometry.computeBoundingBox(); const top = m.geometry.boundingBox.max.y; for (let i = 0; i < P.count; i++) { const k = 1 - 0.30 * sm(0.045, 0.10, top - P.getY(i)) * Math.max(sm(0.030, 0.060, Math.abs(P.getX(i))), sm(0.02, -0.02, P.getZ(i))); P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k); } P.needsUpdate = true; } });          // the shirt stays inside the cardigan when she reaches
   const CL = { tile: 0.24, dents: 0.0050, prints: 0.00055, colour: 0.15 }, inRig = k => ({ ...CL, tile: CL.tile / k, dents: CL.dents / k, prints: CL.prints / k });
-  s.wren.mouthDrop = 0.0535; sculpt(s.wren, { clay: inRig(1.40) }); s.sq = new Squint2(s, { lips: true }); s.sq.uMilk.value.set(0.66, 0.08, 0.186);
+  if (W2) { const k = 0.40 / 1.40; sculpt(s.wren, { look: W2, clay: { tile: k, dents: 0.0068 / 1.40, prints: 0.00010 / 1.40, colour: 0.13 } }); s.wren.group.traverse(m => { if (m.isMesh && m.material.name === 'clay_trousers') s.look2fx.seen.add(m.material); });          // without this the look's blue edge light paints a hard patch on a bent thigh
+    if (s.mom) { sculpt(s.mom, { look: 'mom2', clay: { tile: 0.40 / 1.62, dents: 0.0062 / 1.62, prints: 0.00010 / 1.62, colour: 0.13 } }); s.mom.group.visible = false; } } else { s.wren.mouthDrop = 0.0535; sculpt(s.wren, { clay: inRig(1.40) }); } s.sq = new Squint2(s, { lips: true, jaw: !!globalThis.SQ_JAW }); s.sq.uMilk.value.set(0.66, 0.08, 0.186);
   // table a little to the left so that he can run round its end; stools and bucket on the right
   for (const [n, m] of s.props) if (/^Table/.test(n) && m.parent === s.room) { m.position.x -= 0.24; s.rest.get(m).p.x -= 0.24; }
   put('Toast', TOAST[0] + 0.01, TOAST[1] + 0.03, 30, 0, 1.35); o('Crumb').visible = false; put('Stool', 0.90, -0.98, 12); put('Stool2', 1.18, -0.55, 40); put('PopBowl', 0.90, -0.98, 0, 0.503); put('Bucket', 0.80, -1.50, 0, 0, 1.0); const mop = put('Mop', 0.98, -1.52, 0); mop.rotation.set(rad(-7), 0, rad(-9));
@@ -88,6 +90,7 @@ export function afterActing(s, TT) {
   const t = s.now = TT - PRE, q = s.squint, w = s.wren;
   const c = key(t, [[1.62, [0, 0, 0, 0, 0, 0]], [2.26, [0.215, 0.030, 0, 50, 0, 0]], [M.off, [0.220, 0.030, 0, 52, 0, 0]], [M.high, [0.008, 0.030, 0.010, -7, 4, 2], { settle: 0.14 }], [5.10, [0.006, 0.026, 0.012, -5, 2, 2]], [M.wind + 0.12, [0.012, 0.030, 0.008, -10, 2, 1]], [M.stamp, [0.250, 0.035, 0, 43, 0, 0], { ease: 'in' }], [M.free, [0.245, 0.035, 0, 42, 0, 0]], [M.up + 0.05, [0.010, 0.030, 0.010, -5, 2, 1], { settle: 0.12 }], [7.35, [0.004, 0.022, 0.014, -4, 2, 3]], [10.5, [0.004, 0.022, 0.014, -4, 2, 3]]]);
   lower(w, { drop: c[0], back: c[1], side: c[2], lean: c[3], twist: c[4], tilt: c[5], steps: { body: STEP.map(v => v * key(t, [[4.70, 0], [5.28, 1]])), R: foot(t, 4.70), L: foot(t, 4.96) } });
+  drape(w);
   // ---- Squint.  On the floor the engine runs him; from the frame his feet leave it, he goes where her hands go
   const bodyYaw = new THREE.Euler().setFromQuaternion(q.group.quaternion, 'YXZ').y * 180 / Math.PI;
   if (t >= M.off) {
@@ -151,7 +154,7 @@ export function beforeRender(s, info) {
   squintFace(s, s.now); { const cast = !(f >= PRE * 30 + 79 && f <= PRE * 30 + 171); s.caster ??= (() => { const a = []; s.squint.head.traverse(m => { if (m.isMesh && m.castShadow) a.push(m); }); return a; })(); for (const m of s.caster) m.castShadow = cast; }          // while she holds him up, his handle would draw a dark stripe down her nose
   if (info.cam) { const c = s.camera, w = 0.0020; applyFraming(c, { ...info.cam }, 0, 0); c.position.set(info.cam.pos[0] + wobble(s.now * 0.7, 1) * w, info.cam.pos[1] + wobble(s.now * 0.8, 2) * w, info.cam.pos[2] - 0.012 * Math.min(s.now, 7.6)); c.up.set(0, 1, 0); c.lookAt(...info.cam.look); c.updateMatrixWorld(true); }
   s.look2fx.before(info.focusDist); for (const g of s.look2fx.gobos.values()) g.traverse(o => { if (/Gobo/.test(o.name) && o.isMesh) o.material.colorWrite = o.material.depthWrite = false; });
-  LIFT.hook?.(s, info); if (!LIFT.draft) { s.sq.drawBehind(); s.floor.draw(info.focusDist); }
+  LIFT.FACES2 = FACES2; LIFT.drape = drape; LIFT.THREE = THREE; LIFT.hook?.(s, info); if (!LIFT.draft) { s.sq.drawBehind(); s.floor.draw(info.focusDist); }
   const g = s.grade.uniforms; g.contrast.value = 0.42; g.saturation.value = 1.04;
 }
 // dusk outside: blue falling to a pale band behind rooftops

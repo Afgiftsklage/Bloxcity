@@ -52,8 +52,19 @@ class LipRing extends Sheet {
     this.hole.update((u, v) => { const s = (u * 2 - 1) * 1.02; const q = Math.max(-1, Math.min(1, s)), a = up(q) + 0.002, b = lo(q) - 0.002; return [x + s * w / 2, a + (b - a) * v, z - 0.001]; });
   }
 }
+// The mouth stops floating: the rim itself has a jaw.  A lump of the rim's own clay fills the lowest part of the glass and grows out of the brass on both sides; the mouth is
+// pressed into that lump.  Opt-in: new Squint2(s, { lips: true, jaw: true })     same mouth numbers as before
+class Jaw extends Sheet {
+  constructor(parent, mat) { super(48, 18, mat, parent, 'RimJaw'); }
+  shape({ top = -0.112, sag = 0.016, bulge = 0.020, push = 0 }) {          // top = height of its upper edge in the middle, sag = how much higher it sits where it meets the rim
+    const R = 0.192, edge = x => top + push + sag * (x / 0.15) ** 2 + 0.0022 * Math.sin(x * 60 + 1);
+    let w = 0.10; for (let i = 0; i < 12; i++) w = Math.sqrt(Math.max(1e-4, R * R - edge(w) ** 2));
+    this.update((u, v) => { const s = u * 2 - 1, x = w * Math.sin(s * Math.PI / 2), y1 = edge(x), y0 = -Math.sqrt(Math.max(0, R * R - x * x)), k = Math.max(0, (v - 0.22) / 0.78), y = y1 + (y0 - y1) * k ** 1.15, a = Math.min(1, v / 0.22), fat = Math.sqrt(Math.max(0, 1 - s ** 4));       // the first rows roll over the lip and back into the glass
+      const face = 0.026 + bulge * fat * Math.sin(Math.PI * Math.min(1, 0.30 + k * 0.70)) + 0.0016 * Math.sin(x * 90 + y * 70); return [x, y + 0.006 * Math.sin(a * Math.PI), a < 1 ? -0.010 + (face + 0.010) * Math.sin(a * Math.PI / 2) : face]; });
+  }
+}
 export class Squint2 {
-  constructor(s, { lips = false, bg = 1 } = {}) {
+  constructor(s, { lips = false, bg = 1, jaw = false } = {}) {
     const ch = this.ch = s.squint, g = this.g = n => ch.group.getObjectByName(n); this.s = s;
     ch.face.mesh.visible = false; ch.face = { mesh: ch.face.mesh, P: { lookX: 0, lookY: 0, shut: 0, brow: 0 }, setParams(P) { this.P = P; }, set() {} };      // the acting layer's face numbers land here
     ch.headR = 0.225; for (const k in ch.finger) ch.finger[k].scale.setScalar(0.001);
@@ -71,8 +82,10 @@ export class Squint2 {
     const solid = (name, color, o) => clay(Object.assign(new THREE.MeshStandardMaterial({ color, roughness: 0.85, side: THREE.DoubleSide }), { name }), { ...CLAY2, ...o });
     const lid = solid('clay_lid', '#8FA69C', { dents: 0.002, prints: 0.0004 }), bag = solid('clay_bag', '#7E958D', { dents: 0.002, prints: 0.0004 }), ink = solid('clay_brow', '#12161B', { dents: 0.002, prints: 0.0002, colour: 0.06 });
     this.up = new Lid(lid, this.pivot, 'LidUp', R, true, 0.105); this.lo = new Lid(bag, this.pivot, 'LidLow', R, false, 0.085);
-    this.brow = new Roll(ink, this.lens, 'BrowRoll'); this.mouth = new Roll(ink, this.lens, 'MouthRoll'); if (lips) { this.lips = new LipRing(this.lens, lid); this.mouth.mesh.visible = false; }
-    this.catch = new THREE.Mesh(new THREE.PlaneGeometry(0.0125, 0.0165), new THREE.MeshBasicMaterial({ color: '#fff2d8' })); this.catch.name = 'CatchLight'; this.pivot.add(this.catch);
+    this.brow = new Roll(ink, this.lens, 'BrowRoll'); this.mouth = new Roll(ink, this.lens, 'MouthRoll'); if (lips) { const brass = jaw && clay(Object.assign(new THREE.MeshStandardMaterial({ color: g('HeadMesh').material.color.clone(), roughness: g('HeadMesh').material.roughness, side: THREE.DoubleSide }), { name: 'clay_jaw' }), { ...CLAY2, colour: 0.12, dents: 0.0040, prints: 0.00020 });
+      if (jaw) { this.jaw = new Jaw(this.lens, brass); this.lipM = clay(Object.assign(new THREE.MeshStandardMaterial({ color: g('HeadMesh').material.color.clone().multiplyScalar(0.86), roughness: 0.7, side: THREE.DoubleSide }), { name: 'clay_jawlip' }), { ...CLAY2, colour: 0.08, dents: 0.0016, prints: 0.0001 }); }
+      this.lips = new LipRing(this.lens, jaw ? this.lipM : lid); this.mouth.mesh.visible = false; }
+    this.catch = new THREE.Mesh(new THREE.PlaneGeometry(0.0125, 0.0165), new THREE.MeshBasicMaterial({ color: '#fff2d8' })); this.catch.name = 'CatchLight'; this.pivot.add(this.catch); if (jaw) this.pivot.remove(this.catch);          // the square window light bites a notch out of the iris; the small round one stays
     // ---- the glass.  Back: a real refracting surface, so the room behind bends toward the rim.  Milk: a pale bloom in the middle that carries the face
     // and fades out before the rim.  Front: only reflections.
     const back = g('GlassBack'), milk = g('GlassMilk'), front = g('GlassFront');
@@ -104,7 +117,8 @@ export class Squint2 {
     this.up.shape(mix(lid, -40, b), lidTilt * (1 - b), 0.10); this.lo.shape(mix(low, 44, b), 0, 0.08);
     this.catch.position.set(-0.026, 0.022, 0.0790); this.catch.rotation.set(-0.25, -0.30, 0.05); this.catch.visible = b < 0.4 && lid > -8;
     const bw = { w: 0.150, curve: mix(-0.10, -0.34, k), tilt: mix(0.10, 0.02, k), thick: 0.0160, x: 0, y: mix(0.112, 0.190, k), z: mix(0.052, 0.046, k), taper: 0.42, flat: 0.75, ...brow }; bw.y += (P.brow || 0) * 0.0007 * (1 - k); this.brow.shape(bw);
-    if (this.lips) this.lips.shape({ ...mouth, y: mix(-0.116, -0.150, k) + (mouth.y ?? 0), z: mix(0.034, 0.030, k) }); else this.mouth.shape({ w: 0.100, curve: -0.16, thick: 0.0108, taper: 0.45, x: 0, flat: 0.8, ...mouth, y: mix(-0.112, -0.150, k) + (mouth.y ?? 0), z: mix(0.030, 0.026, k) + (mouth.z ?? 0) });
+    if (this.jaw) { const o = mouth.open ?? 0.004, t = mix(-0.108, -0.126, k); this.jaw.shape({ top: t, bulge: mix(0.022, 0.020, k), push: Math.min(0.012, o * 0.30) }); this.lips.shape({ thick: 0.0068, ...mouth, w: (mouth.w ?? 0.11) * mix(1, 0.88, k), open: o * mix(0.80, 0.55, k), y: mix(-0.146, -0.156, k) + (mouth.y ?? 0), z: 0.0485 + Math.min(0.006, o * 0.25) }); }
+    else if (this.lips) this.lips.shape({ ...mouth, y: mix(-0.116, -0.150, k) + (mouth.y ?? 0), z: mix(0.034, 0.030, k) }); else this.mouth.shape({ w: 0.100, curve: -0.16, thick: 0.0108, taper: 0.45, x: 0, flat: 0.8, ...mouth, y: mix(-0.112, -0.150, k) + (mouth.y ?? 0), z: mix(0.030, 0.026, k) + (mouth.z ?? 0) });
     // coat tails hang: they undo most of a bow, and twist a little with the stride
     const e = new THREE.Euler().setFromQuaternion(ch.torso.quaternion, 'YXZ'), a = o => new THREE.Euler().setFromQuaternion(o.quaternion, 'YXZ').x;
     this.skirt.rotation.set(-e.x * 0.80, (a(ch.legL) - a(ch.legR)) * 0.10, -e.z * 0.5);
@@ -137,7 +151,7 @@ export function jamMaterial3() {
 }
 // A FLAT smear instead of a raised blob: one quad lying on the floor with a painted shoe print (thin and see-through where the sole pressed, a little thicker at the
 // rim where the jam was squeezed out, dragged a short way to the back, a few seeds) and a normal map from the same thickness.  sx +1 left, -1 right.
-export function jamPrint(sx, seed, { size = 0.150, sc = 0.46, clean = false, n = 384 } = {}) {
+export function jamPrint(sx, seed, { size = 0.150, sc = 0.46, clean = false, n = 384, wet = false } = {}) {          // wet: for close views: no scratchy streaks, deeper pools, more and larger seeds, more gloss
   let sd = seed * 7919 + 13; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, cl = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const nz = f => { const g = Array.from({ length: (f + 2) * (f + 2) }, rnd); return (u, v) => { const x = cl(u) * f, y = cl(v) * f, i = Math.min(f, Math.floor(x)), j = Math.min(f, Math.floor(y)), a = ss(0, 1, x - i), b = ss(0, 1, y - j), at = (p, q) => g[q * (f + 2) + p]; return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b; }; };
   const A = nz(9), B = nz(26), C = nz(70), T = new Float32Array(n * n), O = new Float32Array(n * n), k = sc * 1.06;
@@ -147,20 +161,31 @@ export function jamPrint(sx, seed, { size = 0.150, sc = 0.46, clean = false, n =
     const u = x / n, v = y / n, X = (u - 0.5) * size / k, Z = (v - 0.5) * size / k; let d = 9; const w = (A(u, v) - 0.5) * 0.016 + (B(u, v) - 0.5) * 0.008;
     for (const [cx, cz, rx, rz] of E) { const q = Math.hypot((X - cx) / rx, (Z - cz) / rz), e = (q - 1) * Math.min(rx, rz) + w * (clean ? 0.45 : 1); const h = Math.max(0, 0.012 - Math.abs(d - e)) / 0.012; d = Math.min(d, e) - h * h * 0.003; }
     const drag = clean ? 9 : (() => { const q = Math.hypot((X - E[0][0]) / 0.034, (Z - 0.004) / 0.060) - 1; return q * 0.03 + 0.012 + (C(u, v * 0.16) - 0.42) * 0.075; })();            // streaks behind the ball of the foot
-    let o = ss(0.0014, -0.0014, d), t = o * (0.42 + 0.46 * Math.exp(-(((d + 0.0045) / 0.0034) ** 2)) + (B(u, v) - 0.5) * 0.34 + (C(u * 0.5, v) - 0.5) * 0.30 + 0.05 * Math.sin((Z + X * 0.22 * sx) * 520) * ss(-0.004, -0.014, d));
+    let o = ss(0.0014, -0.0014, d), t = o * (0.42 + 0.46 * Math.exp(-(((d + 0.0045) / 0.0034) ** 2)) + (B(u, v) - 0.5) * (wet ? 0.50 : 0.34) + (wet ? (A(v, u) - 0.5) * 0.55 : (C(u * 0.5, v) - 0.5) * 0.30 + 0.05 * Math.sin((Z + X * 0.22 * sx) * 520) * ss(-0.004, -0.014, d)));
     const o2 = ss(0.0030, -0.0040, drag) * 0.72; if (o2 > o) { t = Math.max(t, 0.18 * o2); o = o2; }
     for (const [cx, cz, r] of drips) { const e = Math.hypot(X - cx, Z - cz) - r + w * 0.2, q = ss(0.0010, -0.0010, e); if (q > 0) { o = Math.max(o, q); t = Math.max(t, q * 0.7 * Math.sqrt(cl(-e / r))); } }
     T[y * n + x] = cl(t); O[y * n + x] = o;
   }
-  const seeds = Array.from({ length: clean ? 6 : 3 + Math.floor(rnd() * 3) }, () => { for (let i = 0; i < 60; i++) { const x = Math.floor((0.15 + 0.7 * rnd()) * n), y = Math.floor((0.08 + 0.84 * rnd()) * n); if (O[y * n + x] > 0.98) return [x, y, rnd() * 3.14]; } return null; }).filter(Boolean);
+  const seeds = Array.from({ length: wet ? 14 : clean ? 6 : 3 + Math.floor(rnd() * 3) }, () => { for (let i = 0; i < 60; i++) { const x = Math.floor((0.15 + 0.7 * rnd()) * n), y = Math.floor((0.08 + 0.84 * rnd()) * n); if (O[y * n + x] > 0.98) return [x, y, rnd() * 3.14]; } return null; }).filter(Boolean);
   const col = new Uint8Array(n * n * 4), nor = new Uint8Array(n * n * 4), thin = [226, 44, 62], fat = [158, 10, 26];
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = y * n + x, j = i * 4, t = ss(0.12, 0.72, T[i]); for (let c = 0; c < 3; c++) col[j + c] = thin[c] + (fat[c] - thin[c]) * t; col[j + 3] = 255 * O[i] * (0.80 + 0.20 * t);
     const at = (a, b) => T[Math.min(n - 1, Math.max(0, b)) * n + Math.min(n - 1, Math.max(0, a))], gx = (at(x + 2, y) - at(x - 2, y)) * 1.5, gy = (at(x, y + 2) - at(x, y - 2)) * 1.5, l = Math.hypot(gx, gy, 1); nor[j] = 127.5 - 127.5 * gx / l; nor[j + 1] = 127.5 - 127.5 * gy / l; nor[j + 2] = 127.5 + 127.5 / l; nor[j + 3] = 255; }
-  const S = n / size / 384 * 0.42; for (const [cx, cy, a] of seeds) for (let y = -9; y <= 9; y++) for (let x = -9; x <= 9; x++) { const X = (x * Math.cos(a) + y * Math.sin(a)) / (5.6 * S * 0.75 + 1e-6), Y = (-x * Math.sin(a) + y * Math.cos(a)) / (3.4 * S * 0.75 + 1e-6), e = Math.hypot(X, Y), px = cx + x, py = cy + y; if (e > 1 || px < 0 || py < 0 || px >= n || py >= n) continue; const j = (py * n + px) * 4, h = 1 - e * 0.25; col[j] = 224 * h; col[j + 1] = 188 * h; col[j + 2] = 104 * h; }
+  const S = n / size / 384 * (wet ? 0.29 : 0.42); for (const [cx, cy, a] of seeds) for (let y = -9; y <= 9; y++) for (let x = -9; x <= 9; x++) { const X = (x * Math.cos(a) + y * Math.sin(a)) / (5.6 * S * 0.75 + 1e-6), Y = (-x * Math.sin(a) + y * Math.cos(a)) / (3.4 * S * 0.75 + 1e-6), e = Math.hypot(X, Y), px = cx + x, py = cy + y; if (e > 1 || px < 0 || py < 0 || px >= n || py >= n) continue; const j = (py * n + px) * 4, h = 1 - e * 0.25; col[j] = 224 * h; col[j + 1] = 188 * h; col[j + 2] = 104 * h; }
   const tx = (d, srgb) => { const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; return t; };
   const g = new THREE.PlaneGeometry(size, size); { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < 4; i++) { const X = p.getX(i), Y = p.getY(i); uv.setXY(i, X / size + 0.5, 0.5 - Y / size); } g.rotateX(-Math.PI / 2); }          // lies flat; texture v runs along the shoe (+z = toes)
   const m = new THREE.MeshPhysicalMaterial({ name: 'jam', map: tx(col, true), normalMap: tx(nor), normalScale: new THREE.Vector2(0.55, -0.55), roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.12, envMapIntensity: 1.0, emissive: '#ffffff', emissiveIntensity: 0.10, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.emissiveMap = m.map;
+  if (wet) { m.roughness = 0.14; m.clearcoat = 1; m.clearcoatRoughness = 0.06; m.normalScale.set(1.5, -1.5); m.envMapIntensity = 1.6; }
   const o = new THREE.Mesh(g, m); o.name = 'JamPrint'; o.castShadow = false; o.receiveShadow = true; o.renderOrder = -1; return o;
+}
+
+// ---- a jam jar you can see: pale greenish glass, nearly clear in the middle and milky at its edges, with one tall window reflection.  The jar stands on its own y axis.
+export function jarGlass() {
+  const m = new THREE.MeshStandardMaterial({ name: 'jarglass2', color: '#cfe0d6', roughness: 0.15, transparent: true, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 0.8 });
+  m.onBeforeCompile = q => { q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vJ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvJ = (modelMatrix * vec4(position, 1.0)).xyz - modelMatrix[3].xyz;');
+    q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vJ;').replace('#include <opaque_fragment>', `{ float f = 1.0 - abs(dot(normalize(normal), geometryViewDir)); float e = smoothstep(0.30, 0.95, f); diffuseColor.a = 0.10 + 0.72 * e; outgoingLight = mix(outgoingLight, outgoingLight * 0.55 + vec3(0.20, 0.27, 0.24), e);
+        vec3 r = normalize(vec3(viewMatrix[0][0], 0.0, viewMatrix[2][0])); float s = dot(normalize(vec3(vJ.x, 0.0, vJ.z)), r); float w = smoothstep(-0.74, -0.68, s) * smoothstep(-0.44, -0.50, s) * smoothstep(0.30, 0.05, f * 0.0) * (gl_FrontFacing ? 1.0 : 0.0); diffuseColor.a = max(diffuseColor.a, 0.42 * w); outgoingLight += vec3(0.40, 0.39, 0.34) * w; }
+      #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'jarglass2'; return m;
 }
 
 // ---- a floor somebody has just mopped: a blurred mirror picture of the scene, stronger at flat angles, broken by dried strokes; fine tile joints
