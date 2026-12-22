@@ -10,9 +10,11 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { QUALITY as Q } from '../quality.js';
+import { Look2, installSoftShadows, makeDof, makeFinish } from './look.js';
 import { Character } from './rig.js';
 import { lerp, rad } from './util.js';
 
+const WHITE = new THREE.Color('#ffffff');
 const GradeShader = {
   uniforms: { tDiffuse: { value: null }, warmth: { value: Q.grade.warmth }, saturation: { value: Q.grade.saturation }, contrast: { value: Q.grade.contrast },
     lift: { value: Q.grade.lift }, vignette: { value: Q.grade.vignette }, softness: { value: Q.grade.vignetteSoftness } },
@@ -36,6 +38,8 @@ export class Stage {
   // set = { model: 'room.glb', lighting: 'night' | 'day', noCast: RegExp, materials(mats) }  (default: the EP01 cozy room at night)
   async init(canvas, charDefs, set = {}) {
     const W = Q.width, H = Q.height, day = set.lighting === 'day', D = Q.day; this.day = day;
+    const look = this.look = +((typeof location !== 'undefined' && new URLSearchParams(location.search).get('look')) || set.look || Q.look), L2 = look >= 2 ? Q.look2 : null;   // look 1 = the picture before December 2026
+    if (L2) installSoftShadows();
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     r.setPixelRatio(1); r.setSize(W, H, false);
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = this.exposure = day ? D.exposure : Q.exposure; r.outputColorSpace = THREE.SRGBColorSpace;
@@ -66,7 +70,7 @@ export class Stage {
     // lights
     if (day) {
       const sun = this.key = new THREE.DirectionalLight(D.sun.color, D.sun.intensity); sun.castShadow = true;
-      sun.shadow.mapSize.set(D.sun.mapSize, D.sun.mapSize); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012;
+      sun.shadow.mapSize.set(D.sun.mapSize, D.sun.mapSize); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012; if (L2) sun.shadow.radius = L2.shadow.sun;
       const h = D.sun.shadowHalf; Object.assign(sun.shadow.camera, { left: -h, right: h, top: h, bottom: -h, near: 0.5, far: 40 });
       this.rim = new THREE.DirectionalLight(D.rim.color, D.rim.intensity);
       this.hemi = new THREE.HemisphereLight(D.hemi.sky, D.hemi.ground, D.hemi.intensity);
@@ -75,11 +79,12 @@ export class Stage {
     } else {
       const key = this.key = new THREE.SpotLight(Q.key.color, Q.key.intensity, 0, Q.key.angle, Q.key.penumbra, 2);
       key.position.set(...Q.key.pos); key.target.position.set(...Q.key.target); key.castShadow = true;
-      key.shadow.mapSize.set(Q.shadows.mapSize, Q.shadows.mapSize); key.shadow.bias = Q.shadows.bias; key.shadow.normalBias = Q.shadows.normalBias; key.shadow.camera.near = 0.5; key.shadow.camera.far = 9;
+      key.shadow.mapSize.set(Q.shadows.mapSize, Q.shadows.mapSize); key.shadow.bias = Q.shadows.bias; key.shadow.normalBias = Q.shadows.normalBias; key.shadow.camera.near = 0.5; key.shadow.camera.far = 9; if (L2) key.shadow.radius = -L2.shadow.key;
       const rim = this.rim = new THREE.DirectionalLight(Q.rim.color, Q.rim.intensity);
       rim.position.set(...Q.rim.pos); rim.target.position.set(...Q.rim.target); rim.castShadow = true;
       rim.shadow.mapSize.set(Q.shadows.mapSize, Q.shadows.mapSize); rim.shadow.bias = Q.shadows.bias; rim.shadow.normalBias = Q.shadows.normalBias;
       Object.assign(rim.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: 0.5, far: 12 });
+      if (L2) { rim.color.set(L2.moon.color); rim.position.copy(rim.target.position).addScaledVector(new THREE.Vector3(...L2.moon.dir), -2.4); Object.assign(rim.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, far: 20 }); rim.shadow.radius = L2.shadow.moon; }
       this.practical = new THREE.PointLight(Q.practical.color, Q.practical.intensity, Q.practical.distance, 2); this.practical.position.set(...Q.practical.pos);
       this.hemi = new THREE.HemisphereLight(Q.hemi.sky, Q.hemi.ground, Q.hemi.night);
       this.ceiling = new THREE.PointLight(Q.ceiling.color, 0, 0, 2); this.ceiling.position.set(...Q.ceiling.pos);
@@ -103,12 +108,13 @@ export class Stage {
     const comp = this.composer = new EffectComposer(r, rt); comp.setPixelRatio(1); comp.setSize(W, H);
     comp.addPass(new RenderPass(scene, this.camera));
     const gtao = this.gtao = new GTAOPass(scene, this.camera, W, H); gtao.output = GTAOPass.OUTPUT.Default; gtao.blendIntensity = Q.gtao.blendIntensity;
-    gtao.updateGtaoMaterial({ radius: Q.gtao.radius, distanceExponent: Q.gtao.distanceExponent, thickness: Q.gtao.thickness, scale: Q.gtao.scale, samples: Q.gtao.samples });
+    gtao.updateGtaoMaterial({ radius: Q.gtao.radius, distanceExponent: Q.gtao.distanceExponent, thickness: Q.gtao.thickness, scale: Q.gtao.scale, samples: Q.gtao.samples, ...(L2?.gtao ?? {}) });
     comp.addPass(gtao);
-    this.bokeh = new BokehPass(scene, this.camera, { focus: 2, aperture: Q.dof.aperture, maxblur: Q.dof.maxblur }); comp.addPass(this.bokeh);
+    if (L2) comp.addPass(this.bokeh = makeDof(gtao)); else { this.bokeh = new BokehPass(scene, this.camera, { focus: 2, aperture: Q.dof.aperture, maxblur: Q.dof.maxblur }); comp.addPass(this.bokeh); }
     const bl = day ? D.bloom : Q.bloom; this.bloom = new UnrealBloomPass(new THREE.Vector2(W, H), bl.strength, bl.radius, bl.threshold); comp.addPass(this.bloom);
-    comp.addPass(new OutputPass());
-    this.grade = new ShaderPass(GradeShader); comp.addPass(this.grade);
+    if (!L2) comp.addPass(new OutputPass());
+    this.grade = L2 ? makeFinish() : new ShaderPass(GradeShader); comp.addPass(this.grade);
+    if (L2) this.look2fx = new Look2(this);
     this.fx = { ao: true, dof: true, bloom: true };
     return this;
   }
@@ -194,8 +200,25 @@ export class Stage {
       this.rim.target.position.copy(focus); this.rim.position.copy(focus).add(new THREE.Vector3(...Q.day.rim.offset));
     }
     this.gtao.enabled = this.fx.ao; this.bokeh.enabled = this.fx.dof; this.bloom.enabled = this.fx.bloom;
+    if (this.look2fx) return this.renderLook2(focusDist);
     const u = this.bokeh.uniforms; u.focus.value = focusDist; u.aperture.value = Q.dof.aperture; u.maxblur.value = Q.dof.maxblur; u.aspect.value = this.camera.aspect;
     u.nearClip.value = this.camera.near; u.farClip.value = this.camera.far;
     this.composer.render();
+  }
+  renderLook2(focusDist) {
+    const D = Q.look2.dof, u = this.bokeh.uniforms, g = this.grade.uniforms, k = this.look2fx; k.before(focusDist);
+    u.focus.value = focusDist; const dk = k.mode === 'day' ? D.day : 1; u.aperture.value = D.aperture * dk; u.maxR.value = D.max * dk; u.dead.value.set(...k.sharpZone(focusDist)); u.near.value = this.camera.near; u.far.value = this.camera.far;
+    const mode = k.mode, m = Q.look2[mode], G = m.grade; g.exposure.value = this.renderer.toneMappingExposure * m.exposure;
+    if (this._mode !== mode) {                       // day <-> night set: swap the grade, but keep any value the episode changed itself (dream scenes)
+      const old = Q.look2[this._mode]?.grade; this._mode = mode;
+      for (const n in G) if (Array.isArray(G[n])) g[n].value.set(...G[n]); else if (!old || g[n].value === old[n]) g[n].value = G[n];
+    }
+    Object.assign(this.bloom, { strength: m.bloom.strength, radius: m.bloom.radius, threshold: m.bloom.threshold });
+    // light balance of the night preset, applied on top of whatever the episode or location set for this frame, and undone after the frame
+    const F = mode === 'night' ? [[this.key, Q.look2.key], [this.hemi, Q.look2.hemi], [this.rim, Q.look2.moon.boost], ...(this.practical ? [[this.practical, Q.look2.practical]] : [])].map(([l, f]) => [l, l.intensity, f]) : [];
+    for (const [l, i, f] of F) l.intensity = i * f;
+    const kc = this.key.color.clone(); if (F.length) this.key.color.lerp(WHITE, Q.look2.keyWhite);      // skin and eye whites: warm, not yellow
+    this.composer.render();
+    for (const [l, i] of F) l.intensity = i; this.key.color.copy(kc);
   }
 }

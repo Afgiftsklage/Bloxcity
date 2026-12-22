@@ -12,7 +12,7 @@ const shotMods = import.meta.glob('../../episodes/*/shots.js'), tlMods = import.
 const episode = await shotMods[`../../episodes/${ep}/shots.js`]();
 const timeline = (await tlMods[`../../episodes/${ep}/timeline.json`]()).default;
 const canvas = document.getElementById('c');
-const stage = await new Stage().init(canvas, episode.characters, episode.set);
+const stage = await new Stage().init(canvas, episode.characters, { look: episode.look, ...episode.set });
 if (episode.props) {                               // extra library GLBs (props/creatures that are not v1 rigs): stage.lib[name] = scene
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), gl = new GLTFLoader(); stage.lib = {};
   for (const p of episode.props) { const g = (await gl.loadAsync('/models/' + p.file)).scene; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); stage.lib[p.name] = g; stage.scene.add(g); }
