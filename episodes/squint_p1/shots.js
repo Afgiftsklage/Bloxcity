@@ -312,7 +312,7 @@ export function beforeRender(s, info) {
   if (!s.jamPrints) {          // the two stamped pairs land on clean floor: older prints under them are left out
     const inFilm = p => p.f / 30 >= M.film - 0.05; s.jamPrints = new Prints(s, { size: 0.20, sc: 0.58, pair: p => Math.abs(p.f / 30 - M.stamp) < 0.2 || Math.abs(p.f / 30 - M.set) < 0.2, keep: p => { const T = p.f / 30; if (T > M.off - 0.05 && T < M.stamp - 0.2) return false; for (const [t, q] of [[M.stamp, SPOT], [M.set, SETD]]) if (T < t - 0.2 && Math.hypot(p.x - q[0], p.z - q[2]) < 0.15) return false; return true; } }); BT.pose(f); }
   s.jamPrints.show(f); squintFace(s, s.now, M);
-  { s.caster ??= (() => { const a = []; s.squint.head.traverse(m => { if (m.isMesh && m.castShadow) a.push(m); }); return a; })(); const cast = !(s.now > M.off && s.now < M.set); for (const m of s.caster) m.castShadow = cast; }          // while she holds him up his glass would throw a hard shadow on her face
+  { s.caster ??= (() => { const a = []; s.squint.group.traverse(m => { if (m.isMesh && m.castShadow) a.push(m); }); return a; })(); const cast = !(s.now > M.off && s.now < M.set); for (const m of s.caster) m.castShadow = cast; }          // while she holds him up his shadow would fall as hard black patches on her face and sleeve
   if (globalThis.P1?.hook) globalThis.P1.hook(s, info, THREE);
   kitchenDraw(s, info, { draft: DRAFT && !globalThis.P1?.mirror });
 }
