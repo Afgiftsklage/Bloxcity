@@ -95,6 +95,7 @@ const SFX = {
   shiver: () => { const o = buf(0.6); for (let k = 0; k < 11; k++) mixin(o, decay(bandpass(noise(0.03), 2600 + 500 * (k % 2), 5), 0.005), 1, k * 0.052); return norm(o, 0.3); },                           // chattering teeth
   glide: () => { const o = bandpass(noise(0.7, 0.05, 0.3), 5200, 3, 3000); for (let i = 0; i < o.length; i++) o[i] *= Math.pow(Math.sin(Math.PI * i / o.length), 0.8); return norm(highpass(o, 1800), 0.3); },          // a skate blade carving the ice
   slip: () => { const o = buf(0.5); [0, 0.11, 0.2, 0.28].forEach((at, i) => mixin(o, tone(0.09, t => 900 + 700 * Math.sin(t / 0.09 * Math.PI) + i * 120, 'sine', 0.008, 0.03), 0.8, at)); return norm(o, 0.32); },      // feet scrabbling on ice (rubbery squeaks)
+  purr: c => { const d = c.dur ?? 1.6, o = lowpass(noise(d, 0.08, 0.25), 260); for (let i = 0; i < o.length; i++) { const t = i / SR, ph = (t * 26) % 1, br = 0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, (t % 1.1) / 1.1)); o[i] *= (0.25 + 0.75 * Math.pow(Math.sin(Math.PI * ph), 3)) * br; } mixin(o, tone(d, t => 26 + 2 * Math.sin(t * 3), 'saw', 0.08, 0.25), 0.05); return norm(lowpass(o, 420), 0.5); },   // a cat's purr: low rumble pulsing about 26 times a second (squint_blink)
   slurp: () => { const o = bandpass(noise(0.45, 0.04, 0.08), 500, 5, 2600); for (let i = 0; i < o.length; i++) o[i] *= 0.6 + 0.4 * Math.sin(i / SR * TAU * 31); mixin(o, decay(tone(0.1, t => 300 + 900 * t), 0.04), 0.5, 0.4); return norm(o, 0.4); },   // a smug sip
 };
 
