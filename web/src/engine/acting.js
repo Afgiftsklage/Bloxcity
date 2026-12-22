@@ -265,9 +265,11 @@ export function createActing({ stage, timeline, episode, tracks }) {
         _v.set(p[0] + ox - c.group.position.x, 0, p[1] + oz - c.group.position.z).applyQuaternion(iq).divideScalar(sc);
         const high = walk.run ? 0.1 : walk.gait === 'stomp' ? 0.11 : walk.gait === 'tiptoe' ? 0.075 : 0.06, fy = clamp(((hd - yaw + 5 * PI) % (2 * PI)) - PI, -0.9, 0.9);
         tgt[s] = { x: lerp(q.x, _v.x, kw), z: lerp(q.z, _v.z, kw), y: lerp(q.y, f.lift * high, kw), yaw: lerp(q.yaw, fy, kw), pitch: kw * (f.lift > 0 ? lerp(0.55, -0.35, smooth(f.u)) * Math.min(1, f.lift * 1.6) : walk.gait === 'tiptoe' ? 0.35 : 0) };
-        if (!f.lift) { const h = hipOf(s), r = Math.min(0.24, Math.hypot(h.x - tgt[s].x, h.z - tgt[s].z)); low = Math.max(low, h.y - tgt[s].y - Math.sqrt((A + B) ** 2 - r * r) + 0.002); }      // the hips drop just enough for the standing leg to reach its mark
+        // the hips drop just enough for the standing leg to reach its mark; the need fades in while a foot comes down and out after it leaves, so a long step never yanks the body in one frame
+        const need = f.lift ? smooth(Math.abs(f.u - 0.5) * 2) : 1, h = hipOf(s), r = Math.min(0.24, Math.hypot(h.x - tgt[s].x, h.z - tgt[s].z));
+        low = Math.max(low, need * (h.y - (f.lift ? 0 : tgt[s].y) - Math.sqrt((A + B) ** 2 - r * r) + 0.002));
       }
-      c.torso.position.y -= (Math.max(0, low) + 0.004 * moving) * w0; const st = tgt.L.y > tgt.R.y ? -1 : tgt.R.y > tgt.L.y ? 1 : 0, m = Math.min(1, Math.abs(tgt.L.y - tgt.R.y) / 0.05) * moving; c.torso.position.x += st * 0.012 * m; addRot(c.torso, 0, 0, rad(-2.2) * st * m);
+      c.torso.position.y -= (softcap(Math.max(0, low), 0.055) + 0.004 * moving) * w0; const st = tgt.L.y > tgt.R.y ? -1 : tgt.R.y > tgt.L.y ? 1 : 0, m = Math.min(1, Math.abs(tgt.L.y - tgt.R.y) / 0.05) * moving; c.torso.position.x += st * 0.012 * m; addRot(c.torso, 0, 0, rad(-2.2) * st * m);
     }
     for (const s of ['L', 'R']) {
       const leg = c['leg' + s], knee = c['knee' + s], shoe = c['shoe' + s], T = tgt[s]; if (!leg || !knee) continue;
