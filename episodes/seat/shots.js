@@ -143,7 +143,8 @@ export const scene = {
       { t: 0.44, face: faceTo(B_BUMP, SEAT) + 30, turn: 0.3, look: 'dottie', pose: FLAIL, blend: 0.25, expr: { eyes: 'angry', brows: 'angry', mouth: 'frown' } },
       // steal 2: sitting, gets up for one second
       { t: 'w:hook:always-0.06', at: SEAT, snap: true, turn: 0.01, face: 10, look: null, pose: B_SIT(), blend: 0.01, expr: { eyes: 'open', brows: 'neutral', mouth: 'smile' } },
-      { t: 'w:hook:steals+0.16', at: [0.1, -1.18], leave: 'w:hook:always+0.24', speed: 1.4, face: 36, pose: RISE, poseAt: 'w:hook:always+0.24', blend: 0.26, swing: 0, expr: { eyes: 'open', brows: 'raised', mouth: 'smile' } },
+      { t: 'w:hook:always+0.2', pose: B_SIT({ back: -0.1, lift: 0.24, legL: 66, legR: 66, kneeL: 46, kneeR: 46, torso: [26, 0, 0], head: [-12, 0, 0] }), blend: 0.14 },      // off the edge first (legs clear of the cushion)
+      { t: 'w:hook:steals+0.16', at: [0.1, -1.18], leave: 'w:hook:always+0.24', speed: 1.4, face: 36, pose: RISE, poseAt: 'w:hook:always+0.34', blend: 0.2, swing: 0, expr: { eyes: 'open', brows: 'raised', mouth: 'smile' } },
       { t: 'w:hook:my#2+0.3', at: B_BUMP, leave: 'w:hook:my#2+0.02', speed: 2, face: 40, pose: BUMPED, blend: 0.16, swing: 0, expr: { eyes: 'shock', brows: 'worried', mouth: 'o' } },
       { t: 'w:hook:seat', face: 6, turn: 0.25, look: null, pose: { armL: [-4, 12, 0], elbowL: 14, armR: [-4, 12, 0], elbowR: 14, head: [2, 0, 0] }, blend: 0.3, expr: { eyes: 'half', brows: 'angry', mouth: 'frown' } },
       // alone: lifts the cushion, tells us
@@ -153,7 +154,8 @@ export const scene = {
       // [LOOP 1] sitting, then the worst acting in the world
       { t: 'b:stand', at: SEAT, snap: true, turn: 0.01, face: 6, look: 'dottie', pose: B_SIT(), blend: 0.01, expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
       { t: 'w:stand:oh', look: null, pose: B_SIT({ armR: [150, -34, 0], elbowR: 96, torso: [-6, 0, 0], head: [12, 0, -8] }), blend: 0.2, expr: { eyes: 'wide', brows: 'raised', mouth: 'scream' } },
-      { t: 'w:stand:up', at: [0.2, -1.12], leave: 'w:stand:im-0.05', speed: 0.8, face: 14, pose: DRAMA, blend: 0.35, swing: 0, expr: { eyes: 'closed', brows: 'raised', mouth: 'scream' } },
+      { t: 'w:stand:im-0.12', pose: B_SIT({ back: -0.1, lift: 0.275, legL: 70, legR: 70, kneeL: 50, kneeR: 50, armR: [150, -34, 0], elbowR: 92, torso: [4, 0, 0], head: [10, 0, -8] }), blend: 0.26 },      // scoots off the edge first, so his legs never pass through the cushion
+      { t: 'w:stand:up', at: [0.2, -1.12], leave: 'w:stand:im-0.05', speed: 0.8, face: 14, pose: DRAMA, poseAt: 'w:stand:im+0.2', blend: 0.3, swing: 0, expr: { eyes: 'closed', brows: 'raised', mouth: 'scream' } },
       { t: 'e:stand', look: 'dottie', pose: DRAMA, expr: { eyes: 'half', brows: 'raised', mouth: 'smirk' } },
       { t: 'w:lost:lost', at: B_SIDE, leave: 'w:lost:feet+0.1', speed: 0.9, face: faceTo(B_SIDE, SEAT) + 26, turn: 0.3, look: 'dottie', pose: LIMP, blend: 0.3, expr: { eyes: 'half', brows: 'raised', mouth: 'flat' } },
       { t: 'b:toot1+0.1', expr: { eyes: 'wide', brows: 'raised', mouth: 'puff' } },
@@ -365,7 +367,7 @@ export function base(s, c) {
 
   // ---- puffs: out from under the front edge of the cushion
   s.puffs.forEach((m, i) => {
-    const E = i < 5 ? [t1, 0.6, 0.06, 0.32] : i < 12 ? [t2, 0.85, 0.085, 0.46] : i < 24 ? [t3, 0.8, 0.1, 1.15] : [t4, 0.5, 0.032, 0.14], k0 = i < 5 ? i : i < 12 ? i - 5 : i < 24 ? i - 12 : i - 24, n = i < 5 ? 5 : i < 12 ? 7 : i < 24 ? 12 : 2;
+    const E = i < 5 ? [t1, 0.6, 0.06, 0.32] : i < 12 ? [t2, 0.7, 0.045, 0.2] : i < 24 ? [t3, 0.8, 0.1, 1.15] : [t4, 0.5, 0.032, 0.14], k0 = i < 5 ? i : i < 12 ? i - 5 : i < 24 ? i - 12 : i - 24, n = i < 5 ? 5 : i < 12 ? 7 : i < 24 ? 12 : 2;
     const rate = i < 5 ? 0.06 : i < 12 ? 0.12 : i < 24 ? 0.15 : 0.08, u = (E[0] - k0 * rate) / E[1]; m.visible = u > 0 && u < 1; if (!m.visible) return;
     const a = n > 1 ? (k0 * 0.618 % 1) * 2 - 1 : 0, e = 1 - (1 - u) ** 2;
     m.position.set(SX + a * (0.22 + E[3] * e * 0.8), 0.44 + E[3] * 0.22 * e + 0.05 * rnd(i, 3), -1.46 + E[3] * 0.55 * e * (1 - 0.5 * abs(a)));

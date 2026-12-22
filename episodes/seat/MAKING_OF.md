@@ -24,7 +24,9 @@ Mix check passed, worst word 7.6 dB above the bed.
 - A held mug: check it from behind too. The first offset looked right from the front and floated off the fist from the back.
 - Puffs that look soft in the wide shot hang as flat circles in front of faces in a close-up: hide them there.
 - The grey shapes on the rug are the characters' own moonlight shadows, not a rendering fault.
+- Standing up from the couch: an intermediate pose (scoot off the edge, `back` negative) before the legs drop, or they pass through the cushion for 2-10 frames.
 - For quick looks, render about 25 small frames without depth of field in parallel browsers (30 s) instead of the full contact sheet.
+- Render time: 47 min for 1109 frames with 4 cloud workers (about 2.6 s per frame, slower than earlier episodes).
 
 ## Listen to these before posting
 The four toots (above all the last tiny one), "Moved your feet, lost your SEAT" (sing-song), and the one-word lines "One." and "Two.".
