@@ -126,12 +126,14 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, v = '', wide =
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <style>{fontCss}</style>
       <Img src={`${base}/frames${wide ? '_wide' : ''}/f_${String(frame).padStart(5, '0')}.png`} style={wide ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }} />
+      {timeline.master ? <Audio src={`${base}/${timeline.master}?v=${v}`} /> : <>{/* the finished master from synth-audio; without one, the old separate layers */}
       <Audio src={`${base}/audio/bed.wav?v=${v}`} volume={MASTER} />
       {timeline.voices.map((c: any) => (
         <Sequence key={c.line} from={Math.round(c.start * fps)} durationInFrames={Math.ceil(c.dur * fps) + 3} layout="none">
           <Audio src={`${base}/${c.file}?v=${v}`} volume={MASTER} />
         </Sequence>
       ))}
+      </>}
       {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps) >= timeline.frames ? 1e9 : Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
       {timeline.series?.name && !wide ? <SeriesTag name={timeline.series.name} no={timeline.series.no} /> : null}
       {(timeline.cards ?? []).filter((c: any) => !(wide && (c.wide === false || /\bep\s*\d+\s+tomorrow/i.test(String(c.text))))).map((c: any, i: number) => { const from = Math.round(c.start * fps), dur = Math.max(2, Math.round(c.end * fps) - from);

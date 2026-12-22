@@ -31,6 +31,7 @@ if (opt('still') !== undefined) {
    
     frameRange: opt('from') !== undefined ? [+opt('from'), +opt('to')] : null, ...common,
     onProgress: p => { if (p.progress - last > 0.1) { last = p.progress; console.log(`${Math.round(p.progress * 100)}%`); } } });
+  if (timeline.master && opt('from') === undefined) (await import('./mux-audio.mjs')).muxAudio(ep, { video: out });       // the master goes in untouched and in sync (Remotion's AAC starts 43 ms late)
   console.log('wrote', out, `in ${((Date.now() - t0) / 60000).toFixed(1)} min`);
 }
 server.close(); process.exit(0);

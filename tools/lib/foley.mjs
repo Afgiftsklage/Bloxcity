@@ -1,0 +1,53 @@
+// Foley built from physical parts instead of single tones: contact noise + the ringing modes of the thing that is hit, many small grains for
+// crunch and cloth, rising bubbles for water, stick-slip pulses for a creaking hinge. Every call takes a random stream, so no two hits are identical
+// and a rebuild gives the same file. All of it keeps energy above 300 Hz: a phone speaker plays nothing below that.
+import { SR } from './wav.mjs';
+import { biquad, repitch } from './dsp.mjs';
+const TAU = Math.PI * 2, S = d => new Float32Array(Math.ceil(d * SR));
+const add = (a, b, g = 1, at = 0) => { const o = Math.round(at * SR); for (let i = 0; i < b.length && i + o < a.length; i++) if (i + o >= 0) a[i + o] += b[i] * g; return a; };
+const norm = (x, p = 0.6) => { let m = 0; for (const v of x) m = Math.max(m, Math.abs(v)); if (m) for (let i = 0; i < x.length; i++) x[i] *= p / m; const f = Math.min(x.length, 240); for (let i = 0; i < f; i++) x[x.length - 1 - i] *= i / f; return x; };
+function burst(R, dur, tau, lo, hi, a = 0.0008) { const x = S(dur); for (let i = 0; i < x.length; i++) x[i] = R.n() * Math.min(1, i / (a * SR)) * Math.exp(-i / (tau * SR)); return biquad(biquad(x, 'hp', lo), 'lp', hi); }
+function modes(R, dur, list, spread = 0.05) { const x = S(dur); for (const [f0, tau, g] of list) { const f = f0 * (1 + spread * R.n()), ph = R.r(0, 0.6), k = g * R.r(0.6, 1.2); for (let i = 0; i < x.length; i++) x[i] += k * Math.sin(TAU * f * i / SR + ph) * Math.exp(-i / (tau * SR)) * Math.min(1, i / 24); } return x; }
+function grains(R, dur, n, lo, hi, { tau = 0.002, shape = u => Math.sin(Math.PI * u), q = 2.5 } = {}) { const x = S(dur + 0.03); for (let k = 0; k < n; k++) { const u = R.u(), g = shape(u) * R.r(0.15, 1) ** 2; if (g < 0.01) continue; const f = lo * Math.pow(hi / lo, R.u()), t = tau * R.r(0.5, 2), m = Math.ceil(t * 6 * SR), o = Math.round(u * dur * SR), ph = R.r(0, TAU);
+  for (let i = 0; i < m && o + i < x.length; i++) x[o + i] += g * (Math.sin(TAU * f * i / SR + ph) * 0.6 + R.n() * 0.4) * Math.exp(-i / (t * SR)); } return biquad(biquad(x, 'hp', lo * 0.7), 'lp', Math.min(18000, hi * q)); }
+function bubble(R, f, tau) { const d = tau * 7, x = S(d), rise = R.r(0.8, 2.6) / d * 0.12; let ph = 0; for (let i = 0; i < x.length; i++) { const t = i / SR; ph += TAU * f * (1 + rise * t * 6) / SR; x[i] = Math.sin(ph) * Math.exp(-t / tau) * Math.min(1, i / 40); } return x; }
+const bubbles = (R, dur, n, lo, hi, shape = () => 1) => { const x = S(dur + 0.15); for (let k = 0; k < n; k++) { const u = R.u(), f = lo * Math.pow(hi / lo, R.u()); add(x, bubble(R, f, 0.004 + 6 / f * R.r(0.6, 1.4)), shape(u) * R.r(0.2, 1) * Math.pow(lo / f, 0.35), u * dur); } return x; };
+
+// one foot: heel, then the ball of the foot 45-75 ms later. weight 0 = small child / paw ... 1 = adult
+const SURF = {
+  wood: (R, w) => { const o = S(0.22), hit = (g, k) => { const h = modes(R, 0.16, [[130 / k, 0.03, 0.8], [235 / k, 0.028, 0.9], [410 / k, 0.02, 0.8], [690 / k, 0.012, 0.5], [1150 / k, 0.008, 0.3]], 0.08); add(h, burst(R, 0.03, 0.005, 500, 3800), 1.1); add(h, burst(R, 0.05, 0.012, 1800, 7000), 0.12); for (let i = 0; i < h.length; i++) h[i] *= g; return h; }; const k = 0.85 + 0.35 * w; add(o, hit(1, k)); add(o, hit(R.r(0.35, 0.6), k * 0.8), 1, R.r(0.045, 0.075)); return o; },
+  tile: (R, w) => { const o = S(0.2), k = 0.85 + 0.3 * w; const hit = g => { const h = modes(R, 0.1, [[320 / k, 0.012, 0.6], [940 / k, 0.007, 0.5], [2100, 0.004, 0.4]], 0.1); add(h, burst(R, 0.03, 0.004, 1100, 7500), 1); for (let i = 0; i < h.length; i++) h[i] *= g; return h; }; add(o, hit(1)); add(o, hit(R.r(0.3, 0.55)), 1, R.r(0.05, 0.08)); return o; },
+  pavement: (R, w) => { const o = S(0.24), k = 0.85 + 0.35 * w; const hit = g => { const h = modes(R, 0.09, [[210 / k, 0.014, 0.8], [430 / k, 0.01, 0.6]], 0.1); add(h, burst(R, 0.04, 0.006, 500, 4500), 1); add(h, grains(R, 0.07, 26, 1500, 6000, { tau: 0.0007 }), 0.35, 0.004); for (let i = 0; i < h.length; i++) h[i] *= g; return h; }; add(o, hit(1)); add(o, hit(R.r(0.4, 0.65)), 1, R.r(0.05, 0.08)); return o; },
+  grass: R => { const o = S(0.28); add(o, grains(R, 0.17, 150, 1200, 7500, { tau: 0.0012, shape: u => Math.pow(Math.sin(Math.PI * Math.pow(u, 0.6)), 1.4) }), 1); add(o, burst(R, 0.08, 0.02, 180, 900), 0.8); return o; },
+  snow: R => { const o = S(0.32); add(o, grains(R, 0.2, 240, 700, 4200, { tau: 0.0016, shape: u => Math.pow(Math.sin(Math.PI * Math.pow(u, 0.7)), 1.2) }), 1); add(o, burst(R, 0.1, 0.03, 200, 1100), 0.7); return o; },
+  paw: R => { const o = S(0.08); add(o, burst(R, 0.03, 0.005, 350, 2200), 1); add(o, grains(R, 0.018, 4, 2600, 5200, { tau: 0.0012 }), 0.45, 0.002); return o; },
+};
+SURF.water = R => { const o = S(0.45); add(o, burst(R, 0.3, 0.05, 500, 6500, 0.006), 0.9); add(o, bubbles(R, 0.25, 22, 420, 2200, u => 1 - u), 0.55, 0.02); return o; };
+const step = (R, c = {}) => norm((SURF[c.surface] ?? SURF.wood)(R, c.weight ?? 0.4));
+
+function creak(R, c = {}) { const d = c.dur ?? R.r(0.5, 0.75), x = S(d); let t = 0.01; const f0 = R.r(26, 40), f1 = R.r(70, 120);          // stick-slip: uneven clicks that speed up, heard through the door's own resonances
+  while (t < d - 0.02) { const u = t / d, k = Math.floor(t * SR), g = Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.05)), 0.6) * R.r(0.4, 1); x[k] += g; if (k + 2 < x.length) x[k + 2] -= g * 0.7; t += (1 / (f0 + (f1 - f0) * u)) * R.r(0.75, 1.3); }
+  const o = S(d + 0.1); for (const [f, q, g] of [[410, 14, 1], [730, 18, 1.1], [1240, 22, 0.9], [1980, 24, 0.6], [2900, 20, 0.35]]) add(o, biquad(x, 'bp', f * (1 + 0.06 * R.n()), q), g * 6); add(o, burst(R, d, d / 2, 900, 5000, 0.05), 0.02); return norm(o, 0.5); }
+const latch = R => { const o = S(0.14); [[0, 1], [R.r(0.035, 0.06), 0.8]].forEach(([at, g]) => { add(o, modes(R, 0.06, [[1650, 0.006, 1], [2900, 0.005, 0.8], [4300, 0.004, 0.5]], 0.1), g * 0.5, at); add(o, burst(R, 0.02, 0.0025, 1200, 9000), g, at); }); return o; };
+function doorslam(R) { const o = S(0.75); add(o, burst(R, 0.12, 0.02, 90, 1500), 1.2); add(o, modes(R, 0.5, [[78, 0.09, 1], [142, 0.08, 1], [265, 0.06, 0.9], [430, 0.045, 0.7], [720, 0.03, 0.5], [1150, 0.02, 0.3]], 0.05), 0.6); add(o, latch(R), 0.5, 0.012); add(o, grains(R, 0.22, 26, 900, 3200, { shape: u => (1 - u) ** 2 }), 0.18, 0.04); return norm(o, 0.85); }
+function splash(R, c = {}) { const d = c.big ? 1.3 : 0.8, o = S(d + 0.3); const a = burst(R, d, d * 0.13, 400, 9000, 0.01); add(o, a, 1); add(o, burst(R, 0.12, 0.03, 120, 700), 0.8); add(o, bubbles(R, d * 0.7, c.big ? 95 : 55, 320, 2600, u => (1 - u) ** 1.3), 0.4, 0.04); add(o, grains(R, d, 90, 2500, 9000, { shape: u => u < 0.15 ? 0 : (1 - u) ** 1.5 }), 0.16); return norm(o, 0.7); }
+
+export const FOLEY = {
+  step, paw: R => norm(SURF.paw(R), 0.5),
+  thud: R => { const o = S(0.4); add(o, burst(R, 0.09, 0.015, 180, 2600), 1.5); add(o, modes(R, 0.35, [[92, 0.05, 0.7], [175, 0.05, 0.9], [350, 0.035, 0.9], [620, 0.02, 0.6]], 0.07), 0.5); add(o, cloth(R), 0.18, 0.02); return norm(o, 0.75); },
+  creak, doorslam, latch: R => norm(latch(R), 0.5),
+  door: R => { const o = S(0.95); add(o, latch(R), 0.7); add(o, creak(R, { dur: 0.6 }), 0.5, 0.14); return norm(o, 0.55); },
+  knock: R => { const o = S(0.25); add(o, modes(R, 0.2, [[175, 0.03, 1], [340, 0.026, 1], [610, 0.018, 0.8], [980, 0.011, 0.5]], 0.05), 0.7); add(o, burst(R, 0.02, 0.003, 700, 5000), 0.9); return norm(o, 0.7); },
+  splash, drip: R => norm(add(S(0.2), bubble(R, R.r(900, 1700), 0.022)), 0.4),
+  gurgle: R => { const o = S(0.95); add(o, bubbles(R, 0.75, 30, 190, 820, u => Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.05))), 1); add(o, burst(R, 0.8, 0.4, 500, 2600, 0.15), 0.07); return norm(o, 0.6); },
+  squish: R => { const o = S(0.32); add(o, grains(R, 0.17, 120, 450, 2400, { tau: 0.002 }), 0.9); add(o, bubbles(R, 0.12, 7, 350, 900), 0.4, 0.02); add(o, burst(R, 0.12, 0.03, 200, 900, 0.01), 0.7); return norm(o, 0.5); },
+  chomp: R => { const o = S(0.42); [0, R.r(0.13, 0.18)].forEach((at, k) => { add(o, grains(R, 0.075, 60, 900, 5200, { tau: 0.0011, shape: u => (1 - u) ** 1.2 }), 1 - 0.3 * k, at); add(o, burst(R, 0.05, 0.01, 220, 900), 0.8, at); }); return norm(o, 0.55); },
+  crash: R => { const o = S(1.2); add(o, burst(R, 0.3, 0.035, 700, 12000), 1); add(o, burst(R, 0.1, 0.02, 120, 700), 0.8); for (let k = 0; k < 26; k++) { const at = Math.pow(R.u(), 1.8) * 0.75, f = R.r(1500, 5200); add(o, modes(R, 0.3, [[f, R.r(0.012, 0.05), 1], [f * 1.62, 0.02, 0.6], [f * 2.41, 0.012, 0.4]], 0.02), R.r(0.05, 0.22) * (1 - at * 0.8), at); add(o, burst(R, 0.012, 0.002, 2500, 12000), R.r(0.05, 0.25) * (1 - at), at); } return norm(o, 0.8); },
+  rattle: R => { const o = S(0.6); let t = 0; while (t < 0.45) { const g = R.r(0.25, 1); add(o, modes(R, 0.09, [[760, 0.012, 0.8], [1480, 0.014, 0.8], [2380, 0.011, 0.6], [3650, 0.008, 0.4]], 0.12), g * 0.35, t); add(o, burst(R, 0.015, 0.002, 900, 7000), g * 0.7, t); t += R.r(0.018, 0.06); } return norm(o, 0.55); },
+  cloth,
+  roll: (R, c = {}) => { const d = Math.max(0.6, c.dur ?? 1.2), o = S(d), n = o.length; let g = 0.5, t = 0.5; for (let i = 0; i < n; i++) { if (i % 2400 === 0) t = R.r(0.35, 1); g += (t - g) * 0.0006; o[i] = R.n() * g; } const y = biquad(biquad(o, 'hp', 220), 'lp', 1300); let ph = 0; for (let i = 0; i < n; i++) { const u = i / n, e = Math.min(1, u * 5, (1 - u) * 4); ph += TAU * (165 + 60 * Math.sin(Math.PI * u)) / SR; y[i] = (y[i] + 0.05 * (Math.sin(ph) + 0.6 * Math.sin(2 * ph) + 0.4 * Math.sin(3 * ph))) * e; } return norm(y, 0.5); },          // wheels + a small motor (the mayor's car, a stroller)
+  whoosh: (R, c = {}) => { const d = c.dur ?? R.r(0.32, 0.45), o = S(d), n = o.length; let lo = 0, bp = 0, lo2 = 0, bp2 = 0; const pk = R.r(0.5, 0.65), top = R.r(1500, 2300);          // air: two moving bands, loudest where the move is fastest
+    for (let i = 0; i < n; i++) { const u = i / n, e = u < pk ? (u / pk) ** 2.2 : ((1 - u) / (1 - pk)) ** 1.5, f = 2 * Math.sin(Math.PI * (380 + top * e) / SR), f2 = 2 * Math.sin(Math.PI * (900 + top * 1.9 * e) / SR), x = R.n(); lo += f * bp; const h = x - lo - bp * 0.8; bp += f * h; lo2 += f2 * bp2; const h2 = x - lo2 - bp2 * 1.1; bp2 += f2 * h2; o[i] = (bp + bp2 * 0.35) * e; } return norm(o, 0.55); },
+};
+function cloth(R, c = {}) { const d = c.dur ?? R.r(0.16, 0.3), o = S(d), n = o.length; let g = 0, t = 0; for (let i = 0; i < n; i++) { if (i % 480 === 0) t = R.u() ** 2; g += (t - g) * 0.004; o[i] = R.n() * g * Math.sin(Math.PI * i / n); } const y = biquad(biquad(o, 'hp', 900), 'lp', 5200); return norm(add(y, grains(R, d * 0.8, 16, 1500, 5000, { tau: 0.0008 }), 0.15), 0.5); }
+export const vary = (x, R, cents = 60) => repitch(x, Math.pow(2, R.n() * cents / 1200));
