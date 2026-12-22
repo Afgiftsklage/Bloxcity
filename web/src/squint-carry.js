@@ -51,3 +51,10 @@ export function under(ch, sq, w, { spread = 0, low, half, fwd, roll = 0.035 } = 
     if (w < 1) J.forEach((o, k) => o.quaternion.copy(old[k].slerp(o.quaternion.clone(), w))); if (w < 0.55) ch.show(s, w > 0.12 ? 'open' : 'relax'); }
   ch.group.updateWorldMatrix(true, true); return miss;
 }
+// A standing pose with the weight on one leg (pilot 1: Mom stood like a post).  hip 'L' | 'R' = the leg that carries her; k = how much; foot = where the free foot rests [sideways, forward] in metres.
+// Hips go over the standing leg, the shoulders lean back the other way, the free knee is soft.  Both feet stay on the floor.  Call it in afterActing, before hands are placed.
+export function stance(ch, hip = 'R', k = 1, { shift = 0.040, foot = [0.050, 0.085], twist = 7, tilt = 4.5, drop = 0.012 } = {}) {
+  if (k <= 0) return; const m = hip === 'L' ? 1 : -1, f = new V(0, 0, 1).applyQuaternion(ch.group.quaternion), l = new V(1, 0, 0).applyQuaternion(ch.group.quaternion), go = l.clone().multiplyScalar(-m * foot[0] * k).addScaledVector(f, foot[1] * k);
+  const free = [go.x, go.z, 0], still = [0, 0, 0]; lower(ch, { drop: drop * k, side: m * shift * k, tilt: -m * tilt * k, twist: m * twist * k, steps: { body: [0, 0], L: m > 0 ? still : free, R: m > 0 ? free : still } });
+  ch.head.quaternion.premultiply(new Q().setFromEuler(new E(0, rad(-m * twist * 0.6 * k), rad(-m * tilt * 0.8 * k), 'YXZ'))); ch.group.updateWorldMatrix(true, true);
+}

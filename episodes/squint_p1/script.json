@@ -1,0 +1,186 @@
+{
+  "id": "squint_p1",
+  "title": "WHO Walked on Mom's CLEAN Floor?",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Inspector Squint"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "squint",
+    "engine": "squint-did-it",
+    "game": "the one where Squint keeps hunting his own footprints",
+    "question": "When will Squint find out they are his own feet?",
+    "viewer_knows": "Squint stepped in his own jam toast and walked it across the floor",
+    "evidence": "red jam footprints that appear wherever Squint walks",
+    "opening": "A",
+    "ending": "F8 perfect loop: the culprit now has to clean, and says the victim's first line",
+    "hero_acts": true,
+    "stand_in": "Wren",
+    "recognition": 2,
+    "level": 2
+  },
+  "cast": [
+    "squint",
+    "mom",
+    "wren"
+  ],
+  "room": "kitchen",
+  "style_note": "FRAME 1: Squint steps off a squashed slice of jam toast at the foot of Wren's stool and strides across a gleaming cream floor, nose in the air; behind him a line of small red footprints runs from the toast straight to his shoes. No hair, no other clue: the toast and the prints are the whole picture. MAP (side-on, never changes): door on the LEFT, table in the MIDDLE, two stools on the RIGHT with Wren on one, in socks, hugging a cream bowl of popcorn; mop and bucket already stand beside her stool. The toast lies at her stool, so the trail runs RIGHT to LEFT, in front of the table, towards the door. ONE THING TO FOLLOW: the red prints. Nothing else is red except the jam toast they come from. Every step he takes in the whole Short leaves a new one (same soft SPLAT). 0-2 s he steps off the toast and walks to the door. 2-9 s Mom stops in the doorway behind a laundry basket piled up to her eyes: over the top she sees the prints out in the room; Squint is directly below the basket, so she cannot see him. She gives the sentence and goes back out the same door. 9-15 s Squint swaps Wren's popcorn for the mop and dismisses the footprints. 15-20 s he turns, sees fresh prints at his own heels and runs from them round the table; the trail chases him. 20-28 s [REHOOK] Wren drops the mop and picks him up at chest height: the trail stops. She stamps him down once: a print. Up again. 28-34 s Mom is back in the doorway with no basket; his red soles dangle in front of her. 34-37 s the mop goes into his hands. 37-42 s hard cut, THE PICTURE: Wren and Mom side by side on the stools, socks up, sharing the popcorn like a cinema; in front of them one strip is already mopped and shining, and Squint is walking down it with the mop, printing it red. He turns and shouts. No separate mopping beat. END on 'FLOOR'. LOOK-TEST RULE (brand thread, 22 Dec): the squashed jam toast must be in the same picture as the first red prints, and stay in frame or return within a second whenever prints are shown without Squint's shoes; with the toast out of frame cold viewers read the red as blood for a moment.",
+  "music": {
+    "note": "Tiptoe pizzicato that starts and stops with his feet; silence while he is held in the air. One identical SPLAT for every print."
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "mom",
+      "tts": "[outraged] who walked on my clean floor?!",
+      "caption": "WHO walked on my CLEAN floor?!",
+      "note": "2-4 s, after a silent 2 s in which Squint steps off the squashed toast at Wren's stool and walks to the door. Mom stops in the doorway on the left, laundry piled up to her eyes. Over the top she sees the red prints out in the room. Squint is directly below the basket, too close and too low for her to see. PLANT for the last line.",
+      "key": {
+        "who": "gold",
+        "clean": "gold"
+      }
+    },
+    {
+      "id": "L02",
+      "speaker": "squint",
+      "tts": "[triumphant whisper] wren did! i have proof!",
+      "caption": "WREN did! I have PROOF!",
+      "note": "4-6 s. Still below the basket, he hops one step onto clean floor (two new SPLATS) and points back across the room at the squashed jam toast under Wren's stool: her toast, so her crime. His own footprint is pressed into it.",
+      "key": {
+        "wren": "gold",
+        "proof": "gold"
+      }
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "tts": "[brisk] whoever did it mops. no movie night.",
+      "caption": "Whoever did it MOPS. No MOVIE night.",
+      "note": "6-9 s. She talks over the basket and accuses nobody. Her hands stay on the basket: she turns it towards the mop that already stands by Wren's stool, then carries the laundry back out of the door. As she turns, Wren hugs her popcorn and Squint marches back across the floor to her, SPLAT SPLAT. PLANT: the sentence is for whoever did it."
+    },
+    {
+      "id": "L04",
+      "speaker": "squint",
+      "tts": "[grand] your toast. your mop.",
+      "caption": "YOUR toast. Your MOP.",
+      "note": "[LOOP 1: it is her toast -> she has lost movie night] Wren has climbed down in clean socks. He points at the toast, takes the popcorn bowl out of her arms, sets it on the second stool and pushes the mop from beside it into her hands."
+    },
+    {
+      "id": "L05",
+      "speaker": "wren",
+      "tts": "[annoyed] and the footprints?",
+      "caption": "And the FOOTPRINTS?",
+      "note": "She points the mop handle at the trail, all the way along to where it ends: under his shoes. This is her telling him; he will not hear it."
+    },
+    {
+      "id": "L06",
+      "speaker": "squint",
+      "tts": "[patient] too big to be a clue.",
+      "caption": "Too BIG to be a clue.",
+      "note": "He looks straight at the prints, waves them away and walks off along them towards the table, leaving a second row. Do not wait for the full length: the next line starts on the walk."
+    },
+    {
+      "id": "L07",
+      "speaker": "squint",
+      "tts": "[alarmed] your helper! he's behind me!",
+      "caption": "Your HELPER! He's BEHIND me!",
+      "note": "[LOOP 2: he ignored the prints -> now they are after him] At the table he turns, and fresh prints stop exactly at his heels. He runs round the table; they follow him, SPLAT SPLAT SPLAT. 2.5 s of chase.",
+      "key": {
+        "helper": "gold",
+        "behind": "gold"
+      }
+    },
+    {
+      "id": "L08",
+      "speaker": "wren",
+      "tts": "[calm] squint. hold still.",
+      "caption": "Squint. Hold STILL.",
+      "note": "[REHOOK] About 20 s. She lets the mop drop beside the table, steps into his path and picks him up under the arms at chest height. His legs keep running in the air. The trail stops dead."
+    },
+    {
+      "id": "L09",
+      "speaker": "squint",
+      "tts": "[whispering] he's gone!",
+      "caption": "He's GONE!",
+      "note": "[LOOP 3] In her arms, eye huge, searching the floor. Red soles hang in full view.",
+      "key": {
+        "gone": "gold"
+      }
+    },
+    {
+      "id": "L10",
+      "speaker": "squint",
+      "tts": "[shouting] he's back!",
+      "caption": "He's BACK!",
+      "note": "She stamps him down on a clean tile: one perfect pair of red prints. She lifts him again at once.",
+      "key": {
+        "back": "gold"
+      }
+    },
+    {
+      "id": "L11",
+      "speaker": "wren",
+      "tts": "[calling out] mom! i caught him!",
+      "caption": "Mom! I CAUGHT him!",
+      "note": "She turns to the door on the left and holds him out like a parcel, soles towards the door.",
+      "key": {
+        "caught": "gold"
+      }
+    },
+    {
+      "id": "L12",
+      "speaker": "squint",
+      "tts": "[excited] where?!",
+      "caption": "WHERE?!",
+      "note": "His lens swings left and right, looking for the culprit past his own feet. Mom steps back into the doorway, hands free now, his red soles right in front of her.",
+      "key": {
+        "where": "gold"
+      }
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[warm, dry] squint. look down.",
+      "caption": "Squint. Look DOWN.",
+      "note": "She points at his shoes. His eye drops and swells across the lens; the red soles fill it."
+    },
+    {
+      "id": "L14",
+      "speaker": "squint",
+      "tts": "[outraged] he's wearing my shoes!",
+      "caption": "He's wearing MY shoes!",
+      "note": "Wren still holds him up. He points at his own feet. He has solved nothing.",
+      "key": {
+        "my": "gold"
+      }
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[brisk] then your shoes can mop.",
+      "caption": "Then your shoes can MOP.",
+      "note": "VERDICT. Mom picks up the mop Wren dropped by the table and puts it in his hands as Wren sets him down. Splat. Wren takes her popcorn back off the stool. Hard cut on the last word."
+    },
+    {
+      "id": "L16",
+      "speaker": "squint",
+      "tts": "[outraged] who walked on my clean floor?!",
+      "caption": "WHO walked on MY clean FLOOR?!",
+      "note": "THE ONE FLIP. Hard cut into the finished picture: Wren and Mom on the stools, feet up, eating popcorn and watching; one strip already mopped and shining; Squint walking down it with the mop, red prints landing behind him. About 1 s, then he turns round, sees them and throws his arm out at the prints. No shot of him mopping first. Cut on 'FLOOR'; it runs straight into frame 1.",
+      "key": {
+        "who": "gold",
+        "my": "gold",
+        "floor": "gold"
+      }
+    }
+  ],
+  "final_edit": "22 Dec 2026, after the second blind panel: all three readers asked to drop the hair clue, so Squint's 'proof' is now the jam toast he stepped in (one caption word changed: hair -> toast). Not re-read by a panel.",
+  "graphics": {
+    "version": 2,
+    "fx": false
+  },
+  "style_note_captions": "Only the evidence is red: shouted words are gold here (key: gold on every line with a shout), never the engine's red."
+}
