@@ -6,6 +6,7 @@ import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
 import { makeWhen } from './engine/when.js';
 import { compileTracks } from './engine/tracks.js';
 import { compileCamera } from './engine/cam.js';
+import { createActing } from './engine/acting.js';
 import { QUALITY as Q, WIDE } from './quality.js';
 
 const params = new URLSearchParams(location.search), ep = params.get('ep') || 'ep01';
@@ -44,16 +45,18 @@ function runAct(t) {
   const ctx = { id: bt.id, t: tl, u: tl / dur, dur, T: t, tm: when, vt: tl - (bt.vo ?? 0), vdur: bt.vdur ?? dur, level,
     w: (word, nth = 0) => { const ws = (bt.words || []).filter(x => x.text.toLowerCase().replace(/[^a-z0-9]/g, '') === word.toLowerCase()); return ws[nth] ? ws[nth].start : 0; } };
   episode.base?.(stage, ctx); def.act?.(stage, ctx);
-  for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n));
+  for (const [n, c] of Object.entries(stage.chars)) if (c.group.visible) c.finish(t, level(n), !ACT.enabled);
   return { bt, def };
 }
+const ACT = createActing({ stage, timeline, episode, tracks: TRACKS });      // springs, life, gaze, speech, reactions, planted feet (engine/acting.js); `export const acting = false` = the old look
 // Natural motion (Mads 2026-12-10): blend each character's joints with where they were a moment ago, so pose switches ease in,
 // the head leads a turn and the arms follow through. Samples are clamped to the start of the shot (no slides across cuts, and the
 // same weights on every frame: dropping samples near a cut made motion that starts there stutter).
 // Smoothing window per joint kind (frames back). Hann-shaped weights (tiny weight on the current frame) turn any hard pose switch
 // into a smooth S-curve over the window instead of a pop. v2 used exponential weights: the current frame kept ~36 % so snaps still popped.
 const N_LAG = 10, LAG = Object.fromEntries(Object.entries({ head: 7, body: 10, arm: 10, leg: 8 }).map(([k, n]) => [k, Array.from({ length: N_LAG + 1 }, (_, i) => i > n ? 0 : Math.sin(Math.PI * (i + 1) / (n + 2)) ** 2)]));   // samples 1 frame apart (no aliasing)
-function runActSmooth(t, t0) {
+function runActSmooth(t, t0, t1 = timeline.shots.find(s => t < s.end)?.end ?? timeline.duration) {
+  if (ACT.enabled) return ACT.smooth(runAct, t, t0, t1);
   if (episode.smooth === false || window.NOSMOOTH) return runAct(t);
   const dt = 1 / fps, snaps = [];
   for (let k = N_LAG; k >= 1; k--) { const ts = Math.max(t0, t - k * dt); if (t - t0 < 0.5 / fps) break; runAct(ts); const sn = {}; for (const [n, c] of Object.entries(stage.chars)) sn[n] = c.snapshot(); snaps.push({ k, sn }); }
@@ -79,7 +82,7 @@ function setFrameBase(f) {
   const t = (f + 0.5) / fps;
   const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat] || {};
   if (CAM && !shot.legacy) {                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
-    runActSmooth(t, shot.start);
+    runActSmooth(t, shot.start); if (ACT.enabled) ACT.life(t);
     const fr = CAM.at(t); applyFraming(stage.camera, fr, t, fr.seg.i);
     const fp = new V(...fr.focus);
     return { shot, focusDist: fp.distanceTo(stage.camera.position), focus: fp, res: { look: new V(...fr.look) }, cam: fr };
@@ -88,6 +91,7 @@ function setFrameBase(f) {
   let res;
   if (spec.track) { runActSmooth(t, shot.start); res = resolveShot(spec, stage); }
   else { runAct((spec.anchor != null ? beatTimes[shot.beat].start + spec.anchor : shot.start) + 0.5 / fps); res = resolveShot(spec, stage); runActSmooth(t, shot.start); }
+  if (ACT.enabled) ACT.life(t);                      // after the shot is framed, so a nod or a breath never moves the camera
   applyShot(stage.camera, res, (t - shot.start) / (shot.end - shot.start), t, shot.i, shot.rep);
   let focusName = res.focus ?? def.focus ?? def.speaker ?? beatTimes[shot.beat].speaker, fp;
   if (Array.isArray(focusName)) fp = new V(...focusName); else if (stage.chars[focusName]) fp = stage.chars[focusName].headPos(new V()); else fp = res.look;
