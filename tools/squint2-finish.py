@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Finishing steps for the Inspector Squint v2 look test (PIL + numpy only).
   python3 tools/squint2-finish.py aa <in dir> <out dir> <first> <last>    smooth stair-stepped edges (FXAA 1), f_00075.png -> f_00000.png ...
+  python3 tools/squint2-finish.py down <in dir> <out dir> <first> <last>  frames drawn larger (?ss=1.5) scaled down to 1080x1920 (Lanczos)
   python3 tools/squint2-finish.py sheets <panel dir> <deliver dir>        sheet-squint-v2.png and v1-vs-v2.png from tools/squint2-sheets.mjs
 """
 import sys, os
@@ -22,6 +23,8 @@ def fxaa(im):
     out = a.copy(); out[y, x] = np.where(((lb < g(lo)) | (lb > g(hi)))[:, None], A, B); return Image.fromarray((out * 255 + 0.5).clip(0, 255).astype(np.uint8))
 
 def one(j): fxaa(Image.open(j[0])).save(j[1], compress_level=1)
+
+def small(j): Image.open(j[0]).convert('RGB').resize((1080, 1920), Image.LANCZOS).save(j[1], compress_level=1)
 
 def font(n):
     for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'):
@@ -45,9 +48,9 @@ def grid(src, rows, w, box, title, head=90):
 
 if __name__ == '__main__':
     cmd, src, dst = sys.argv[1:4]; os.makedirs(dst, exist_ok=True)
-    if cmd == 'aa':
+    if cmd in ('aa', 'down'):
         a, b = int(sys.argv[4]), int(sys.argv[5])
-        with ProcessPoolExecutor(4) as ex: list(ex.map(one, [(f'{src}/f_{f:05d}.png', f'{dst}/f_{f - a:05d}.png') for f in range(a, b + 1)]))
+        with ProcessPoolExecutor(4) as ex: list(ex.map(one if cmd == 'aa' else small, [(f'{src}/f_{f:05d}.png', f'{dst}/f_{f - a:05d}.png') for f in range(a, b + 1)]))
     elif cmd == 'sheets':
         body, close = (0.12, 0.07, 0.88, 0.93), (0.0, 0.20, 1.0, 0.86)
         grid(src, [[('front', 'front'), ('three', 'three-quarter'), ('side', 'side'), ('black_front', 'silhouette'), ('black_three', 'silhouette'), ('black_side', 'silhouette'), ('black_clear', 'silhouette, glass clear')],

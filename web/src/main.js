@@ -84,7 +84,7 @@ function setFrameBase(f) {
   const t = (f + 0.5) / fps;
   const shot = timeline.shots.find(s => t < s.end) || timeline.shots.at(-1), def = beatDefs[shot.beat] || {};
   if (CAM && !shot.legacy) {                         // one-scene episode: a camera take (shot = camera seg; smoothing never crosses a cut)
-    runActSmooth(t, shot.start); if (ACT.enabled) ACT.life(t);
+    runActSmooth(t, shot.start); if (ACT.enabled) ACT.life(t); episode.afterActing?.(stage, t);      // afterActing (opt-in, 22 Dec 2026): one body carrying another is solved on the finished poses, so the lint and overlap checks see it too
     const fr = CAM.at(t); applyFraming(stage.camera, fr, t, fr.seg.i);
     const fp = new V(...fr.focus);
     return { shot, focusDist: fp.distanceTo(stage.camera.position), focus: fp, res: { look: new V(...fr.look) }, cam: fr };
