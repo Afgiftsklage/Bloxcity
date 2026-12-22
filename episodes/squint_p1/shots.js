@@ -78,7 +78,7 @@ export const scene = {
     ],
     mom: [
       { t: 0, at: MD, face: 26, pose: {}, hide: true },
-      { t: 'w:who:walked', hide: false },
+      { t: 'b:who+0.29', hide: false },
       { t: 'w:rule:movie+0.35', face: 172, turn: 0.55 },
       { t: 'e:rule', at: [-0.98, -2.55], leave: 'w:rule:night', speed: 1.0, face: 180 },
       { t: 'b:swap', hide: true },
@@ -115,7 +115,7 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['stamp', 'b:back+0.12', F([-0.66, 0.46, 1.08], [-0.18, 0.24, -0.04], 38, [-0.24, 0.2, -0.06]), null, null],
   ['up', 'w:back:back+0.38', F([-0.70, 1.04, 1.74], [0.0, 0.68, 0.12], 36, [-0.1, 0.8, 0.12]), F([-0.68, 1.03, 1.64], [0.0, 0.68, 0.12], 36, [-0.1, 0.8, 0.12]), 'wren'],
   ['call', 'b:caught', F([-0.52, 1.10, 1.26], [-0.08, 0.93, 0.05], 36, 'wren'), F([-0.50, 1.10, 1.18], [-0.08, 0.93, 0.05], 36, 'wren'), 'wren'],
-  ['where', 'b:where-0.25', F([0.02, 1.16, 2.10], [-0.44, 1.00, -0.10], 42, [-0.2, 1.0, 0.1]), null, null],
+  ['where', 'b:where-0.24', F([0.02, 1.16, 2.10], [-0.44, 1.00, -0.10], 42, [-0.2, 1.0, 0.1]), null, null],
   ['look', 'b:down', F([0.00, 1.30, 0.84], [-0.66, 1.29, 0.02], 34, 'mom'), F([-0.03, 1.30, 0.78], [-0.66, 1.29, 0.02], 34, 'mom'), 'mom'],
   ['soles', 'w:down:down+0.05', F([-1.02, 0.70, 1.34], [-0.18, 0.72, 0.06], 41, [-0.22, 0.75, 0.08]), F([-0.98, 0.70, 1.26], [-0.18, 0.72, 0.06], 41, [-0.22, 0.75, 0.08]), 'squint'],
   ['mine', 'b:shoes', F([-0.40, 0.94, 1.12], [-0.20, 0.90, 0.06], 34, 'squint'), F([-0.40, 0.94, 1.02], [-0.20, 0.90, 0.06], 34, 'squint'), 'squint'],
@@ -141,8 +141,8 @@ export function setup(s) {
   s.strip.position.set(-0.05, 0.0004, STRIP.z); s.strip.renderOrder = -200; s.strip.receiveShadow = true; s.strip.visible = false; s.scene.add(s.strip); s.floor.hide.push(s.strip); s.look2fx.seen.add(s.strip.material);
 }
 export function base(s, c) {
-  s.c = c; s.now = c.T; const M = s.M ??= marks(c.tm), t = c.T, near = t < M.mops && t > M.walked ? [-0.75, 0.70, -1.10] : t > M.film ? [-0.05, 0.55, 0.05] : t < M.walked ? [0.0, 0.45, -0.35] : t < M.swap ? [0.1, 0.55, -0.55] : [0.05, 0.55, -0.10];
-  kitchenLight(s, { at: near }); const inDoor = t > M.walked - 0.3 && t < M.swap; s.hallL.intensity = inDoor ? 1.1 : 0.35;
+  s.c = c; s.now = c.T; const M = s.M ??= marks(c.tm), t = c.T, near = t < M.mops && t > M.door ? [-0.75, 0.70, -1.10] : t > M.film ? [-0.05, 0.55, 0.05] : t < M.door ? [0.0, 0.45, -0.35] : t < M.swap ? [0.1, 0.55, -0.55] : [0.05, 0.55, -0.10];
+  kitchenLight(s, { at: near }); const inDoor = t > M.door && t < M.swap; s.hallL.intensity = inDoor ? 1.1 : 0.35;
 }
 
 // ==================================================================== the performance.  All times come from words and beats
@@ -150,7 +150,8 @@ const V = THREE.Vector3, E = (x, y, z) => new THREE.Quaternion().setFromEuler(ne
 const yawOf = q => new THREE.Euler().setFromQuaternion(q, 'YXZ').y * 180 / Math.PI, wrap = a => ((a % 360) + 540) % 360 - 180;
 export function marks(w) {
   const G = w('w:hold:hold') - 0.04, P = w('w:back:hes') - 0.07, Z = w('w:verdict:shoes');
-  return { walked: w('w:who:walked'), on: w('w:who:on'), proof: w('b:proof'), have: w('w:proof:have'), point: w('w:proof:proof'), rule0: w('b:rule'), mops: w('w:rule:mops'), movie: w('w:rule:movie'), swap: w('b:swap'), toast: w('w:swap:toast'), your: w('w:swap:your#2'), give: w('w:swap:mop') + 0.12, prints: w('b:prints'), foot: w('w:prints:footprints'), big: w('b:big'), bigw: w('w:big:big'), walk: w('w:big:to'), helper: w('b:helper'), run: w('w:helper:behind'), hold: w('b:hold'),
+  const cut = x => Math.round(x * 30) / 30;          // the frame a cut really lands on: anything that changes ON a cut uses this, or it shows one frame early
+  return { door: cut(w('b:who') + 0.30) - 0.005, mopCut: cut(w('w:swap:your#2')), walked: w('w:who:walked'), on: w('w:who:on'), proof: w('b:proof'), have: w('w:proof:have'), point: w('w:proof:proof'), rule0: w('b:rule'), mops: w('w:rule:mops'), movie: w('w:rule:movie'), swap: w('b:swap'), toast: w('w:swap:toast'), your: w('w:swap:your#2'), give: w('w:swap:mop') + 0.12, prints: w('b:prints'), foot: w('w:prints:footprints'), big: w('b:big'), bigw: w('w:big:big'), walk: w('w:big:to'), helper: w('b:helper'), run: w('w:helper:behind'), hold: w('b:hold'),
     grab: G, off: G + 0.13, high: G + 0.70, still: w('w:hold:still'), gone: w('w:gone:gone'), goneB: w('b:gone'), step: P - 1.17, wind: P - 0.45, stamp: P, free: P + 0.30, up: P + 0.75, caught: w('b:caught'), caughtw: w('w:caught:caught'), where: w('w:where:where'), whereB: w('b:where'), down: w('b:down'), downw: w('w:down:down'), shoes: w('b:shoes'), my: w('w:shoes:my'), verdict: w('b:verdict'), set: Z, setOff: Z + 0.30, mop2: w('w:verdict:mop'), film: w('b:film'), again: w('b:again'), who2: w('w:again:who'), floor: w('w:again:floor') };
 }
 const dirOf = a => [Math.sin(rad(a)), Math.cos(rad(a))], at = (a, d, y, st = [0, 0]) => { const f = dirOf(a); return [W2[0] + st[0] + f[0] * d, y, W2[1] + st[1] + f[1] * d]; };
@@ -161,7 +162,7 @@ export function afterActing(s, t) { s.now = t; const M = s.M; if (!M) return; if
 // ---- where the mop, bowl and basket are: [bottom point, top direction]
 function mopAt(s, t, M) {          // foot of the mop head on the floor .. direction of the pole
   const lean = [[1.18, 0, -0.40], [1.38, 1.12, -0.74]], his = [[0.465, 0.02, -0.215], [0.465, 1.15, -0.215]], hers = [[0.68, 0.02, -0.06], [0.67, 1.15, -0.04]], far = [[1.12, 1.10, -0.16], [-0.08, 0.02, -0.26]], shoe = [[1.06, 1.08, -0.10], [0.49, 0.04, -0.19]], up = [[1.00, 0.02, -0.02], [0.98, 1.15, -0.06]], table = [[0.42, 0, -0.42], [0.38, 1.12, -0.68]], moms = [[-0.46, 0.03, 0.24], [-0.50, 1.18, 0.20]], sq = [[-0.37, 0.02, -0.17], [-0.37, 1.16, -0.18]];
-  const flat = p => [...p[0], ...p[1]], v = key(t, [[M.your - 0.03, flat(lean)], [M.your - 0.01, flat(his)], [M.your + 0.10, flat(his)], [M.give, flat(hers), { settle: 0.05 }], [M.foot - 0.004, flat(hers)], [M.foot + 0.004, flat(far)], [M.foot + 0.35, flat(shoe)], [M.big - 0.03, flat(shoe)], [M.big - 0.01, flat(up)], [M.run + 0.35, flat(up)], [M.hold - 0.25, flat(table)], [M.verdict - 0.03, flat(table)], [M.verdict - 0.01, flat(moms)], [M.set + 0.05, flat(moms)], [M.mop2 + 0.10, flat(sq)], [M.film - 0.01, flat(sq)]]);
+  const flat = p => [...p[0], ...p[1]], v = key(t, [[M.mopCut - 0.010, flat(lean)], [M.mopCut - 0.004, flat(his)], [M.mopCut + 0.09, flat(his)], [M.give, flat(hers), { settle: 0.05 }], [M.foot - 0.004, flat(hers)], [M.foot + 0.004, flat(far)], [M.foot + 0.35, flat(shoe)], [M.big - 0.010, flat(shoe)], [M.big - 0.004, flat(up)], [M.run + 0.35, flat(up)], [M.hold - 0.25, flat(table)], [M.verdict - 0.010, flat(table)], [M.verdict - 0.004, flat(moms)], [M.set + 0.05, flat(moms)], [M.mop2 + 0.10, flat(sq)], [M.film - 0.01, flat(sq)]]);
   return [new V(...v.slice(0, 3)), new V(...v.slice(3))];
 }
 function setMop(s, a, b) { const m = s.mop, film = s.now >= s.M.film; m.scale.setScalar(film ? 0.8 : 1);          // in the finale it is a little shorter, or the pole crosses their faces
@@ -188,15 +189,15 @@ function wrenAct(s, t, M) {
   const pts = { sq: lens, soles, toast: [TOAST[0], 0.02, TOAST[1]], bowl: [0.6, 0.6, 0.1], door: [-0.98, 1.3, -1.7], trail: [-0.1, 0, -0.25], shoe: [S1[0], 0.02, S1[1]], you: [-0.5, 1.15, 2.2], mom: [-0.80, 1.45, 0.0], pr: [SPOT[0], 0, SPOT[2]], ahead: [-0.4, 0.45, 0.3], prints: [0.45, 0, STRIP.z] };
   const lk = u => lookPath(t + u, [[-9, 'sq'], [M.walked, 'door'], [M.have, 'toast'], [M.rule0, 'door'], [M.movie - 0.1, 'sq'], [M.swap + 0.3, 'toast'], [M.your, 'sq'], [M.prints + 0.1, 'sq'], [M.foot - 0.1, 'trail'], [M.foot + 0.45, 'shoe'], [M.big + 0.1, 'sq'], [M.run + 0.2, 'sq'], [M.high + 0.15, 'trail'], [M.high + 0.95, 'sq'], [M.step + 0.2, 'pr'], [M.up - 0.1, 'sq'], [M.up + 0.45, 'soles'], [M.caught, 'mom'], [M.where + 0.2, 'sq'], [M.down, 'mom'], [M.downw + 0.1, 'soles'], [M.shoes + 0.6, 'mom'], [M.verdict + 0.1, 'sq'], [M.film, 'sq'], [M.again + 0.5, 'prints'], [M.floor, 'you']], pts);
   const cheat = film ? 0.12 : key(t, [[M.swap, 0.12], [M.off, 0.10], [M.high, 0.22], [M.stamp, 0.42], [M.up + 0.2, 0.18], [M.caught, 0.26], [M.down, 0.18]]);
-  aim(w, lk(-0.05).map((x, i) => mix(x, [-0.05, 0.85, 1.8][i], cheat)), { w: 0.78, yaw: 72, pitch: 38, tilt: key(t, [[M.swap, 0], [M.your + 0.3, 5], [M.prints + 0.2, 0], [M.big + 0.4, 6], [M.run, 0], [M.high + 0.6, 6], [M.stamp, 0], [M.up + 0.6, 4], [M.shoes + 0.7, 7], [M.film, 3]]) });
+  aim(w, lk(-0.05).map((x, i) => mix(x, [-0.05, 0.85, 1.8][i], cheat)), { w: 0.78, yaw: 72, pitch: 38, around: t > M.run && t < M.off, tilt: key(t, [[M.swap, 0], [M.your + 0.3, 5], [M.prints + 0.2, 0], [M.big + 0.4, 6], [M.run, 0], [M.high + 0.6, 6], [M.stamp, 0], [M.up + 0.6, 4], [M.shoes + 0.7, 7], [M.film, 3]]) });
   // hands
   const B = s.bowl, chest = (x, y, z) => w.torso.localToWorld(new V(x, y, z)).toArray(), inArms = () => chest(0, 0.055, 0.145), seatB = [STOOL[0], 0.503, STOOL[1]];
   if (t < M.swap) { B.position.set(...inArms()); B.quaternion.copy(w.group.quaternion); hugBowl(w, B); }
   else if (!film) {
     const k = sm(M.give + 0.15, M.give + 0.75, t), a = inArms(), p = mix3(a, seatB, k); p[1] += 0.10 * Math.sin(Math.PI * k); B.position.set(...p); B.rotation.set(0, 0, 0);
-    if (t < M.give + 0.95) { const back = 1 - sm(M.give + 0.70, M.give + 0.95, t); hugBowl(w, B, ['R'], back); if (t < M.give - 0.08) hugBowl(w, B, ['L']); }
-    if (t >= M.give - 0.08 && t < M.hold - 0.12) { const left = M.foot - 0.1 > t ? 0.78 : 0.62, lk2 = sm(M.give - 0.08, M.give + 0.05, t); pole(w, 'L', pose, mopHand(t, M, 0), lk2); }
-    if (t > M.off - 0.75) { const letGo = 1 - sm(M.setOff, M.setOff + 0.30, t), hold = key(t, [[M.off - 0.73, 0], [M.grab, 1]]) * letGo; if (t >= M.off) nearer(s, w, q, t); if (hold > 0) under(w, q, hold, { spread: 0.075 * (1 - sm(M.grab - 0.16, M.grab + 0.02, t)) }); }
+    if (t < M.give + 0.95) { const back = 1 - sm(M.give + 0.70, M.give + 0.95, t); hugBowl(w, B, ['R'], back); if (t < M.give + 0.06) hugBowl(w, B, ['L']); }
+    if (t >= M.give - 0.08 && t < M.hold - 0.12) { const left = M.foot - 0.1 > t ? 0.78 : 0.62, lk2 = sm(M.give - 0.08, M.give + 0.05, t) * (1 - sm(M.hold - 0.36, M.hold - 0.13, t)); pole(w, 'L', pose, mopHand(t, M, 0), lk2); }
+    if (t > M.off - 0.75) { const letGo = 1 - sm(M.setOff, M.setOff + 0.30, t), hold = key(t, [[M.off - 0.37, 0], [M.grab, 1]]) * letGo; if (t >= M.off) nearer(s, w, q, t); if (hold > 0) under(w, q, hold, { spread: 0.075 * (1 - sm(M.grab - 0.16, M.grab + 0.02, t)) }); }
   } else { const m = s.mom.torso, p = [(SEATS.wren[0] + SEATS.mom[0]) / 2 + 0.03, 0.60, SEATS.wren[1] + 0.24]; B.position.set(...p); B.rotation.set(0, 0, 0); const eat = 0.5 - 0.5 * Math.cos(Math.max(0, t - M.film - 0.1) * 4.2); s.eat = eat;
     grab(w, 'R', [p[0] + 0.105, p[1] + 0.045, p[2] + 0.01], { hand: 'hold', fingers: [-0.5, -0.5, 0.5], palm: [-1, 0, 0], pole: [0.6, -0.6, -0.2] }); const mouth = w.head.localToWorld(new V(0.02, 0.045, 0.115)).toArray(), dip = [p[0] + 0.02, p[1] + 0.17, p[2]]; grab(w, 'L', mix3(dip, mouth, t > M.again + 0.2 ? 0.35 : eat), { hand: 'grip', fingers: [-0.7, 0.2, 0.2], palm: [-0.2, -0.6, -0.6], pole: [0.8, -0.5, 0.2] }); }
   // face
@@ -249,7 +250,7 @@ function momAct(s, t, M) {
   } else if (!film) {
     const hip = sm(M.down - 0.5, M.down - 0.1, t), pt = sm(M.downw - 0.30, M.downw, t) * (1 - sm(M.shoes + 0.1, M.shoes + 0.5, t)); if (hip > 0) armTo(m, 'L', hip, () => grab(m, 'L', m.torso.localToWorld(new V(0.098, 0.055, 0.005)).toArray(), { hand: 'relax', fingers: f.clone().multiplyScalar(0.5).add(new V(0, -0.8, 0)).toArray(), palm: r.clone().multiplyScalar(-1).toArray(), pole: r.clone().multiplyScalar(1).addScaledVector(f, -0.5).toArray() }));
     if (pt > 0) armTo(m, 'R', pt, () => { const sh = m.armR.getWorldPosition(new V()), d = new V(...soles).sub(sh).normalize(); grab(m, 'R', sh.addScaledVector(d, 0.40).toArray(), { hand: 'point', fingers: d.toArray(), palm: [0, -1, 0], pole: [0, -1, 0.3] }); });
-    const mopK = t > M.verdict - 0.03 ? 1 - sm(M.mop2 + 0.15, M.mop2 + 0.45, t) : 0; if (mopK > 0) armTo(m, 'R', mopK, () => pole(m, 'R', MOP(s, t, M), 0.93, 1));
+    const mopK = t > M.verdict - 0.007 ? 1 - sm(M.mop2 + 0.15, M.mop2 + 0.45, t) : 0; if (mopK > 0) armTo(m, 'R', mopK, () => pole(m, 'R', MOP(s, t, M), 0.93, 1));
   } else { const p = s.bowl.position, eat = 0.5 - 0.5 * Math.cos(Math.max(0, t - M.film + 0.55) * 4.0), mouth = m.head.localToWorld(new V(0.01, 0.045, 0.10)).toArray(), dip = [p.x - 0.02, p.y + 0.17, p.z]; grab(m, 'L', mix3(dip, mouth, t > M.again + 0.1 ? 0.25 : eat), { hand: 'grip', fingers: [0.5, 0.1, 0.3], palm: [0.2, -0.6, -0.6], pole: [0.7, -0.6, 0.2] }); grab(m, 'R', [SEATS.mom[0] - 0.13, 0.66, SEATS.mom[1] + 0.20], { hand: 'relax', fingers: [0.3, -0.2, 1], palm: [0, -1, 0], pole: [-0.9, -0.3, -0.3] }); }
   const e = eyesTo(m, lk(0.08)), fc = faceAt(t, [[0, 'shock'], [M.rule0 + 0.1, 'cross'], [M.caught, 'dry'], [M.down, 'dry'], [M.shoes, 'dry'], [M.verdict, 'warm'], [M.film, 'warm'], [M.again + 0.4, 'dry']], MOM); fc.look = [e[0], e[1]]; talk(fc, speak(s, 'mom', t), t); m.face.shape(fc, blinks(t, 0.81, 2.9));
 }
@@ -274,7 +275,8 @@ function carried(s, t, M) {
   q.group.updateWorldMatrix(true, true);
   const mk = sm(M.mop2 - 0.10, M.mop2 + 0.12, t); if (mk > 0) holdPole(s, mk, 0.20, 0.33);
 }
-function takeoff(s, M) { const n = Math.round(M.off * 30 - 0.5) - 1, st = s.tracks.state('squint', (n + 0.5) / 30); s.phase0 = 0.6; return [st.x, PIT, st.z, st.face]; }
+const LAGF = 4.3;          // the picture shows him about four frames behind his path (motion smoothing), so she takes him from where he is SEEN
+function takeoff(s, M) { const n = Math.round(M.off * 30 - 0.5) - 1 - LAGF, st = s.tracks.state('squint', (n + 0.5) / 30); s.phase0 = 0.6; return [st.x, PIT, st.z, st.face]; }
 function holdPole(s, k, lo, hi) { const q = s.squint, at = MOP(s, s.now, s.M); for (const [S, u] of [['L', lo], ['R', hi]]) { const J = [q['arm' + S], q['elbow' + S]], old = J.map(o => o.quaternion.clone()); q.torso.updateWorldMatrix(true, true); reach(q, S, q.torso.worldToLocal(at(u)).toArray()); J.forEach((o, i) => o.quaternion.copy(old[i].slerp(o.quaternion.clone(), k))); } q.group.updateWorldMatrix(true, true); }
 function stripMop(s, t, M) { const q = s.squint, st = s.tracks.state('squint', t), turn = sm(M.again - 0.02, M.again + 0.28, t), wig = 0.05 * Math.sin((t - M.film) * 9) * (1 - turn), a = new V(st.x - 0.15 + 0.04 * turn, 0.012, st.z + 0.03 + wig * 0.7 + 0.02 * turn), b = new V(st.x - 0.10 - 0.17 * turn, 1.05, st.z + 0.03 + 0.02 * turn); return [a, b]; }
 
@@ -288,7 +290,8 @@ function squintHead(s, t, M) {
     [M.swap + 0.15, [40, -8, -6]], [M.toast, [30, -14, 6]], [M.your, [58, 26, 0]], [M.give, [60, 30, 8]], [M.prints + 0.2, [54, 26, 4]], [M.foot + 0.45, [30, 4, 0]], [M.big + 0.05, [10, -26, -4]], [M.bigw - 0.02, [18, -24, 6]], [M.walk, [24, 6, -8]], [M.walk + 0.4, [-34, 12, 6]], [M.helper + 0.02, [-40, 10, 4]], [M.helper + 0.36, [30, -26, 0]], [M.run - 0.35, [18, -14, 0]], [M.run - 0.05, [-10, 2, -8]], [M.run + 0.4, [-60, 0, 0]],
     [M.off + 0.10, [6, -10, 0]], [M.high, [-22, 4, 7]], [M.high + 0.6, [-26, -14, -7]], [M.gone - 0.35, [-44, -24, 6]], [M.gone, [-8, -24, -6]], [M.gone + 0.5, [-20, -20, 4]], [M.stamp - 0.35, [-14, 2, 0]], [M.stamp + 0.05, [-14, -26, 0]], [M.free + 0.1, [-12, -10, 0]], [M.up + 0.1, [-26, -26, -4]], [M.caught, [-26, -20, -6]], [M.caughtw, [-40, 6, 6]], [M.where - 0.1, [-10, 2, 0]], [M.where + 0.15, [24, 2, -8]], [M.where + 0.55, [-56, -2, 6]], [M.down, [-58, 10, 4]], [M.downw, [-50, 12, 0]], [M.downw + 0.35, [-34, -30, 0]], [M.shoes, [-34, -30, 0]], [M.my - 0.15, [-44, 4, 6]], [M.my + 0.1, [-30, -8, -6]], [M.verdict, [-46, 8, 0]], [M.set, [-24, 0, 0]], [M.mop2, [-14, 10, 0]], [M.film - 0.01, [-8, 4, 0]],
     [M.film, [-40, 12, 6]], [M.again - 0.05, [-40, 12, 6]], [M.again + 0.22, [36, -10, 0]], [M.who2 + 0.35, [30, -14, 5]], [M.floor - 0.1, [14, 2, -6]], [M.floor + 0.2, [8, 6, -4]]]);
-  const by = yawOf(q.group.quaternion), hy = Math.max(-88, Math.min(88, wrap(head[0] - by))); const tx = new THREE.Euler().setFromQuaternion(q.torso.quaternion, 'YXZ').x * 180 / Math.PI;
+  // while he runs circles his face passes through straight ahead instead of flipping sides
+  const by = yawOf(q.group.quaternion), d0 = wrap(head[0] - by), hy = t > M.run && t < M.off && Math.abs(d0) > 88 ? Math.sign(d0) * 88 * (180 - Math.abs(d0)) / 92 : Math.max(-88, Math.min(88, d0)); const tx = new THREE.Euler().setFromQuaternion(q.torso.quaternion, 'YXZ').x * 180 / Math.PI;
   q.head.quaternion.copy(E(-head[1] - tx, hy, -head[2])).multiply(QI.clone().identity().slerp(q.head.quaternion, 0.18));
   // ---- arms on the ground
   const arm = (S, a, k) => { if (k <= 0) return; const m = S === 'L' ? 1 : -1; q['arm' + S].quaternion.slerp(E(-a[0], 0, m * a[1]), k); q['elbow' + S].quaternion.slerp(E(-a[3], 0, 0), k); };
