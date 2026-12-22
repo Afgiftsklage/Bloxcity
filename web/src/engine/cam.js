@@ -18,6 +18,7 @@
 //   at   when it starts (seconds | 'b:beat+0.2' | 'e:beat' | 'w:beat:word', see when.js)    dur  seconds (or end: a time)    ease  'io5' (default) | 'io' | 'out' | 'in' | 'lin'
 // A new seg = a CUT. Cut only for a change of place or time; inside one place hand over with a camera move (check() fails it otherwise).
 import { lerp } from './util.js';
+import { compileEdit } from './grammar.js';       // grammar v2 (edit(...) instead of a list of takes)
 
 const sat = x => Math.min(1, Math.max(0, x));
 export const EASE = { io: u => u * u * (3 - 2 * u), io5: u => u * u * u * (u * (6 * u - 15) + 10), out: u => 1 - (1 - u) ** 3, in: u => u ** 3, lin: u => u };
@@ -52,6 +53,7 @@ export function blend(A, B, k) {
 
 // compile the camera timeline against the timeline (when) and the character tracks (tracks.head(name, t) -> [x, y, z])
 export function compileCamera(segsRaw, when, tracks, { lag = 0.1, duration = null } = {}) {
+  if (segsRaw.grammar === 2) return compileEdit(segsRaw, when, tracks, { duration });
   const head = (name, t) => tracks?.head(name, t - lag) ?? (() => { throw new Error(`camera: no track for "${name}" (give the character a track to aim at them)`); })();
   const point = (p, t) => typeof p === 'string' ? head(p, t) : p?.on ? add(head(p.on, t), [p.side ?? 0, p.up ?? 0, 0]) : p;
   const resolve = (spec, t) => {

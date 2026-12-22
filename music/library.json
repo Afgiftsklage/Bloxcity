@@ -1,5 +1,5 @@
 {
-  "about": "Shared music cues for voice-free gags and episodes. Generated with ElevenLabs music (eleven_music_v2_5, 900 credits per 2-minute cue), instrumental (a transcription pass found no words). Use them from script.json: \"music\": { \"cues\": { \"name\": { \"track\": \"christmas-comedy\", \"from\": \"jolly\" } } }. Section times are bar starts measured with tools/music-info.mjs (loudness and spectrum per bar). The owner listened to the test clip (episodes/cardtest) on 2026-12-01 and approved the sound, so both cues are cleared for reuse.",
+  "about": "Shared music cues for voice-free gags and episodes. Generated with ElevenLabs music (eleven_music_v2_5, 900 credits per 2-minute cue), instrumental (a transcription pass found no words). Use them from script.json: \"music\": { \"cues\": { \"name\": { \"track\": \"christmas-comedy\", \"from\": \"jolly\" } } }. Section times are bar starts measured with tools/music-info.mjs (loudness and spectrum per bar). The owner listened to the test clip (episodes/cardtest) on 2026-12-01 and approved the sound, so both cues are cleared for reuse. Added 2026-12-22: the cues that so far lived inside one episode's folder (their `file` points there, so nothing is stored twice) and the roast-battle beat. Their section times come from loudness per second, not from bars; synth-audio moves every start to the nearest note attack.",
   "tracks": {
     "christmas-comedy": {
       "file": "christmas-comedy.mp3",
@@ -12,7 +12,13 @@
       "beat": 0.501,
       "bar": 2.004,
       "firstBeat": 0.33,
-      "sections": { "sneak": 0.33, "bells": 8.35, "jolly": 24.38, "jolly2": 40.41, "outro": 115.07 },
+      "sections": {
+        "sneak": 0.33,
+        "bells": 8.35,
+        "jolly": 24.38,
+        "jolly2": 40.41,
+        "outro": 115.07
+      },
       "end": 119.0,
       "notes": "Sparse tiptoe groove for the first 4 bars, bells join at 8.35 s, full band from 24.38 s to the end. The ending is four hits on the beat at 115.07, 116.07, 117.07 and 118.07 s, silent by 119.0: { \"endAt\": \"end\" } on a 2 s last beat puts the last two hits 0.07 s and 1.07 s into that beat. Cut on multiples of 0.5 s and every cut lands on a beat."
     },
@@ -27,9 +33,86 @@
       "beat": 0.667,
       "bar": 2.667,
       "firstBeat": 0.35,
-      "sections": { "musicbox": 0.35, "bells": 11.02, "full": 32.35, "break": 48.35, "bright": 51.02 },
+      "sections": {
+        "musicbox": 0.35,
+        "bells": 11.02,
+        "full": 32.35,
+        "break": 48.35,
+        "bright": 51.02
+      },
       "end": 119.06,
       "notes": "Music box alone for 4 bars (quiet: about 5 dB under the rest), bells and sparkle from 11.02 s, bass and the full arrangement from 32.35 s, a one-bar break at 48.35 s, brighter from 51.02 s. The last chord starts at about 115 s and has faded by 119 s."
+    },
+    "mischief": {
+      "file": "../episodes/ep05/audio/music_src.mp3",
+      "title": "Mischief (the EP05 cue, not Christmas)",
+      "model": "eleven_music_v2_5",
+      "duration": 70.0,
+      "sections": {
+        "sneak": 0,
+        "spooky": 25,
+        "comedy": 44
+      },
+      "end": 67.3,
+      "used": "ep05-ep08, dec08, dec11, dec12, dec14, kg: the most reused cue on the channel, pick another when it fits",
+      "notes": "Tempo not reliable from the detector. The sections are the cue points dec12 uses."
+    },
+    "xmas-playful": {
+      "file": "../episodes/dec02c/audio/music_src.mp3",
+      "title": "Playful Christmas",
+      "model": "eleven_music_v2_5",
+      "duration": 60.0,
+      "bpm": 119.75,
+      "beat": 0.501,
+      "firstBeat": 0.48,
+      "sections": {
+        "soft": 0.48,
+        "full": 40.0
+      },
+      "end": 58.3,
+      "used": "dec02b, dec02c, dec03, ep09",
+      "notes": "Starts about 7 dB quieter than it ends."
+    },
+    "secret-puppy": {
+      "file": "../episodes/sp01/audio/music_src.mp3",
+      "title": "Secret Puppy theme (tiptoe pizzicato)",
+      "duration": 85.0,
+      "bpm": 100,
+      "beat": 0.6,
+      "sections": {
+        "theme": 0
+      },
+      "end": 84.99,
+      "used": "the Secret Puppy season only"
+    },
+    "clocktower": {
+      "file": "../episodes/hour/audio/music_src.mp3",
+      "title": "Clock tower (tick pizzicato, celesta, tender ending)",
+      "model": "eleven_music_v2",
+      "duration": 150.0,
+      "bpm": 100,
+      "beat": 0.6,
+      "sections": {
+        "play": 0,
+        "night": 60,
+        "hush": 96,
+        "tender": 115
+      },
+      "end": 143.6,
+      "used": "hour",
+      "notes": "From 97 s on the file is about 24 dB quieter than before and silent at 105-115 s; synth-audio lifts such a passage when a cue plays it."
+    },
+    "battle-beat": {
+      "file": "battle-beat.mp3",
+      "title": "Roast battle beat (hip hop)",
+      "duration": 60.0,
+      "bpm": 96,
+      "beat": 0.625,
+      "sections": {
+        "beat": 0
+      },
+      "end": 59.5,
+      "used": "dec07"
     }
   }
 }

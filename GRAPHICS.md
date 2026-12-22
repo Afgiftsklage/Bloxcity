@@ -5,6 +5,10 @@ that produced two approved story shorts (cozy haunted-house interior, storm nigh
 (sunset street, garage interior, night chase). Everything here is plain numbers and techniques, so it can be
 ported into `web/src/quality.js` / `shots.js` / `tools/*` as needed. Original designs only — no third-party assets.
 
+
+**Bloxcity's own look since December 2026 is "look 2": see `docs/upgrade/look.md` and `quality.js` `look2`.** The numbers below are the sister
+pipeline's; use them as starting points, not as our settings.
+
 ---
 
 ## 1. Post stack (approved "cozy" look)

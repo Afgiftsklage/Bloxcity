@@ -1,9 +1,11 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Blocky Tales</title>
+<html><head><meta charset="utf-8"><title>Blocky Tales</title><link rel="icon" href="data:,">
 <style>html,body{margin:0;background:#111;color:#ddd;font:13px system-ui;overflow:hidden}
 #c{display:block;width:1080px;height:1920px}
 body.preview #c{height:100vh;width:calc(100vh*9/16);margin:0 auto}
 #ui{position:fixed;left:10px;top:10px;display:none}body.preview #ui{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <div id="ui"><input id="scrub" type="range" min="0" max="1" value="0" style="width:300px"><br><span id="info"></span><br><button id="play">play</button></div>
+<script>/* same random numbers in every browser: each render worker otherwise gets its own ambient-occlusion noise, which flickers from frame to frame */
+{ let a = 0x9e3779b9; Math.random = () => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }</script>
 <script type="module" src="/src/main.js"></script></body></html>

@@ -23,6 +23,8 @@
 //   pose    a pose object (rig.pose degrees) or a function ({ t, T, k }) => pose (t = seconds since this key). {} = relaxed. Blended from the last pose.
 //   blend   seconds for the pose blend (default 0.45)      poseAt  when the pose starts changing (default t)
 //   expr    face state, e.g. { eyes: 'wide', mouth: 'o' } (from t on, replaces the last one)
+//   do      a named reaction on top of the pose, with its timing built in: 'gasp' | 'nod' | ... (acting.js GESTURES), starts at t.
+//           Also { name: 'nod', at: 'w:beat:word', amp: 0.7 } or a list of them.
 //   hide    true = off screen from t on (false brings them back)
 //   swing   arm swing while walking (default 1; 0 for a character carrying something)
 import { lerp } from './util.js';
@@ -35,7 +37,7 @@ const lerpA = (a, b, k) => a + wrap(b - a) * k;
 const faceTo = (from, to) => Math.atan2(to[0] - from[0], to[1] - from[1]) * DEG;
 const dist2 = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 export const HEAD_Y = 0.725;                          // head centre above the floor for scale 1 (leg 0.30 + torso 0.30 + half the head)
-export const GAIT = { walk: { name: 'walk', speed: 0.8, amp: 26, step: 0.3 }, run: { name: 'run', speed: 1.9, amp: 44, step: 0.46 }, tiptoe: { name: 'tiptoe', speed: 0.45, amp: 14, step: 0.18 }, stomp: { name: 'stomp', speed: 0.7, amp: 34, step: 0.28 } };
+export const GAIT = { walk: { name: 'walk', speed: 0.8, amp: 26, step: 0.27 }, run: { name: 'run', speed: 1.9, amp: 44, step: 0.46 }, tiptoe: { name: 'tiptoe', speed: 0.45, amp: 14, step: 0.18 }, stomp: { name: 'stomp', speed: 0.7, amp: 34, step: 0.28 } };
 
 // ---- a few ready poses (degrees; bendy rig fields are ignored on rigid characters)
 export const POSES = {
@@ -95,7 +97,8 @@ export function compileTracks(defs = {}, when, charDefs = {}) {
         const pts = [prev.at, ...(r.via || []), k.at], cum = [0];
         for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + dist2(pts[i - 1], pts[i]));
         const len = cum.at(-1), speed = r.speed ?? k.g.speed, need = len / speed + 0.3;
-        k.path = { pts, cum, len, y0: prev.y };
+        const N = Math.max(1, Math.round(len / (k.g.step * (charDefs[name]?.scale ?? 1))));
+        k.path = { pts, cum, len, y0: prev.y, N, s: len / N };      // a whole number of steps, so both feet land under the body
         k.w1 = k.t; k.w0 = r.leave != null ? when(r.leave) : Math.max(prev.t, k.t - need);
         if (k.w1 - k.w0 < need * 0.6) k.warn = `${name}: walk to [${k.at}] at ${k.t.toFixed(2)} s is rushed (${(k.w1 - k.w0).toFixed(2)} s for ${len.toFixed(2)} m)`;
         if (r.face == null) { const a = pts.at(-2), b = pts.at(-1); k.face = faceTo(a, b); }
@@ -106,7 +109,8 @@ export function compileTracks(defs = {}, when, charDefs = {}) {
       k.expr = r.expr === undefined ? prev?.expr ?? null : r.expr;
       k.hide = r.hide === undefined ? prev?.hide ?? false : r.hide;
       k.swing = r.swing ?? prev?.swing ?? 1;
-      keys.push(k); prev = k;
+      k.do = r.do == null ? [] : [].concat(r.do).map(d => typeof d === 'string' ? { name: d, at: k.t } : { ...d, at: d.at != null ? when(d.at) : k.t });
+      k.lookSet = r.look !== undefined; keys.push(k); prev = k;
     }
     keys.sort((a, b) => a.t - b.t);
     tracks[name] = { keys, scale: charDefs[name]?.scale ?? 1, headY: charDefs[name]?.headY };
@@ -149,14 +153,14 @@ export function compileTracks(defs = {}, when, charDefs = {}) {
       const a = floor(name, t - 0.12), b = floor(name, t + 0.12), sp = Math.hypot(b.x - a.x, b.z - a.z) / 0.24;
       mv = sat(sp / (0.55 * fl.walk.vnom)); g = fl.walk.k.g; swing = fl.walk.k.swing;
       if (sp > 0.02) face = lerpA(face, Math.atan2(b.x - a.x, b.z - a.z) * DEG, mv);
-      phase = fl.walk.d / (g.step * tr.scale) * Math.PI;
+      phase = fl.walk.d / fl.walk.k.path.s * Math.PI;
     }
     // pose: blend from the previous key's pose to this one's
     const ev = (k, T) => { const p = typeof k.pose === 'function' ? k.pose({ t: T - k.poseAt, T, k }) : k.pose; return norm(p || {}); };
     let cur = 0; for (let i = 0; i < ks.length; i++) if (t >= ks[i].poseAt) cur = i;
     const K = ks[cur], P = ks[cur - 1];
     let pose = P && K.pose !== P.pose ? lerpPose(ev(P, t), ev(K, t), io5((t - K.poseAt) / K.blend)) : ev(K, t);
-    pose = { ...pose };
+    pose = { ...pose }; const still = v => Math.abs(v ?? 0) < 0.5, walkOnly = still(pose.legL) && still(pose.legR) && still(pose.kneeL) && still(pose.kneeR) && !(pose.lift < -0.004);
     if (mv > 0) {                                      // walk cycle on top, faded by speed so the feet stop with the body
       const s = Math.sin(phase), sw = s * g.amp * mv;
       pose.legL = lerp(pose.legL ?? 0, sw, mv); pose.legR = lerp(pose.legR ?? 0, -sw, mv);
@@ -170,10 +174,30 @@ export function compileTracks(defs = {}, when, charDefs = {}) {
     for (const k of ks) { if (t < k.t) break; if (k.look === undefined) continue; const to = lookAngles(k.look, pos, face, t, headY); const u = io5((t - k.t) / 0.4); la = [lerp(la[0], to[0], u), lerp(la[1], to[1], u)]; }
     if (la[0] || la[1]) { addTo(pose, 'head', 0, la[0]); addTo(pose, 'head', 1, la[1]); }
     let expr = null, hide = false; for (const k of ks) { if (t < k.t) break; expr = k.expr; hide = k.hide; }
-    return { x: fl.x, z: fl.z, y: fl.y, face, pose, expr, hide, walking: mv, headY };
+    return { x: fl.x, z: fl.z, y: fl.y, face, pose, expr, hide, walking: mv, headY, walkOnly };
   }
 
+  // ---- for the acting layer (acting.js)
+  // the walk a character is in (it lasts 0.36 s past the arrival, because the drawn body trails the track a little)
+  function walkOf(name, t) {
+    const tr = tracks[name]; if (!tr) return null; let k = null; for (const x of tr.keys) if (x.path && t >= x.w0 && t < x.w1 + 0.36) k = x; if (!k) return null;
+    const { pts, cum, len, N, s } = k.path, D = k.w1 - k.w0, dAt = T => trapezoid(T - k.w0, D, 0.32) * len;
+    const raw = d => { d = Math.max(0, Math.min(len, d)); let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const f = cum[i] > cum[i - 1] ? (d - cum[i - 1]) / (cum[i] - cum[i - 1]) : 1; return [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]; };
+    const e = 0.12, a = floor(name, t - 0.2), b = floor(name, t - 0.1), mv = sat(Math.hypot(b.x - a.x, b.z - a.z) / 0.1 / (0.55 * len / (D - Math.min(0.32, D / 2))));
+    const endFace = resolveFace(k.face, k.at, t) / DEG;
+    return { mv, len, N, s, t0: k.w0, t1: k.w1, gait: k.g.name, run: k.g.name === 'run', dAt, pathAt: d => { const p = raw(d), p0 = raw(d - e), p1 = raw(d + e); let h = Math.atan2(p1[0] - p0[0], p1[1] - p0[1]); if (d > len - 1e-3) h = endFace; else if (len < 1e-3) h = endFace; return [p[0], p[1], h]; } };
+  }
+  // where a character is looking: { p: [x,y,z] | null, name, since: s since the last change, turn: how far the look jumped (deg) }
+  function gaze(name, t) {
+    const tr = tracks[name]; if (!tr) return null; let K = tr.keys[0], P = null; for (const k of tr.keys) { if (t < k.t) break; if (k !== K && k.look !== K.look) { P = K; K = k; } }
+    const pt = l => l == null ? null : typeof l === 'string' ? (() => { const o = floor(l, t); return o ? [o.x, (tracks[l].headY ?? HEAD_Y * tracks[l].scale) + o.y, o.z] : null; })() : l;
+    const f = floor(name, t), p = pt(K.look), q = P && pt(P.look), dir = x => x ? faceTo([f.x, f.z], [x[0], x[2]]) : 0;
+    return { p, name: typeof K.look === 'string' ? K.look : null, since: P ? t - K.t : null, turn: p && q ? Math.abs(wrap(dir(p) - dir(q))) : 40, fresh: P && t - K.t < 0.8 };
+  }
+  const gestures = (name, t) => (tracks[name]?.keys ?? []).flatMap(k => k.do).filter(d => t >= d.at && t < d.at + 3).map(d => ({ name: d.name, u: t - d.at, amp: d.amp ?? 1 }));
+
   return {
+    walkOf, gaze, gestures, has: n => !!tracks[n],
     names: Object.keys(tracks),
     warnings: Object.values(tracks).flatMap(tr => tr.keys.map(k => k.warn).filter(Boolean)),
     floor, state,
@@ -184,7 +208,7 @@ export function compileTracks(defs = {}, when, charDefs = {}) {
         const c = stage.chars[name]; if (!c) continue;
         const s = state(name, t);
         if (s.hide) { c.hide(); continue; }
-        c.at(s.x, s.z, s.face, s.y); c.pose(s.pose); if (s.expr) c.expr(s.expr);
+        c.at(s.x, s.z, s.face, s.y); c.pose(s.pose); c.walkOnly = s.walkOnly; if (s.expr) c.expr(s.expr);
       }
     },
   };

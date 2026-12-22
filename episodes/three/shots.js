@@ -7,6 +7,8 @@
 // Depth stack for 9:16: crayons on the rug (z 0.35) < pillows + kids on the couch (z -0.8) < Mom behind the couch (z -1.7) < open door.
 import { seg, smooth, easeOut, easeIn, easeInOut, backOut, lerp, lerp3, sat, rad } from '../../web/src/engine/util.js';
 
+// Delivered 22 Dec 2026 on the engine as it was that morning: a re-render keeps that picture and movement (frame 0 and the last frame match exactly, and the 2.5 s of silence after "THREE" is the joke).
+export const look = 1, acting = false;
 export const characters = {
   bean:   { scale: 1.0,  skin: '#F7C59A', bend: true },
   dottie: { scale: 1.12, skin: '#F2B890', bend: true },
