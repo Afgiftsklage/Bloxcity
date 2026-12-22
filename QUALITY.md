@@ -217,6 +217,8 @@ indoor walls are bare next to the reference, and nobody has measured these chang
    Run `npm run audio -- <ep>` again after every retime: the video plays `audio/mix.wav`, the finished master.
 4. **Draft** → `npm run make -- <ep> --draft` gives a half-size video with sound and captions in about 5 minutes. Watch it at full speed, with and without sound.
    Fix every FAIL and every shot without a clear face, and repeat until the draft works on its own.
+   The draft draws every card, the series badge and the end line as a yellow box with its text, at the time and place the full video shows it, so judge card timing here.
+   The scene check looks at every frame for a head whose top pops out of the picture for a few frames (`HEAD OUT`): lower that pose's `lift` or reaction, or frame looser.
 5. **Render** → `npm run make -- <ep>` (frames, video, checks). After a crash or an edit, run the same command: it carries on where it stopped
    and never overwrites a finished MP4. Renders run in the cloud or on the Mac, never on the Windows PC (Mads, 12 Dec).
 6. **Gate** → it must end with `QA PASSED` (`npm run qa -- <ep>` runs it alone). Open `qa/review.jpg`, `qa/first.jpg` and `qa/flags.jpg` and look at them.
