@@ -1,5 +1,7 @@
 # Studio VFX switches: motion blur, film finish, impact frame, hit-stop (22 Dec 2026)
 
+> **Default since 22 Dec (Mads said yes to film finish + impact frames for new Shorts, motion blur off):** every episode that is not in `BEFORE_VFX` (web/src/engine/fx-list.mjs) gets the film finish without asking; `export const vfx = { film: false }` turns it off. `check-graphics` adds a note when a new episode has no `impactframe`: put one (with a `hitstop`) on the story's biggest hit. Episodes in `BEFORE_VFX` (delivered, booked or being built on 22 Dec) render exactly as before; opt one in with `vfx = { film: true }`. Motion blur stays opt-in.
+
 Why: the 22 Dec study of the "studio-level" Roblox animations (project files `research/2026-12-22-roblox-vfx/`) ranked the cheapest gaps between their
 picture and ours: no motion blur (fast moves stutter), no anime hit timing (impact frames, freeze-on-hit), and no film finish (grain, lens edge).
 Code: `web/src/engine/vfx.js`. **Everything is OFF by default.** Nothing changes for an episode that doesn't ask.

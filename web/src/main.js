@@ -37,7 +37,7 @@ stage.tracks = TRACKS;
 const CAM = SC?.camera ? compileCamera(SC.camera, when, TRACKS, { duration: timeline.duration }) : null;
 let EFFECTS = await makeEffects(stage, episode, timeline, { wide: WIDE });      // `export const fx = [...]` / a beat's `fx: [...]` in shots.js (engine/fx-list.mjs); null = none
 for (const w of TRACKS?.warnings ?? []) console.warn('track:', w);
-const VFX = makeVfx(stage, episode, timeline, { params, wide: WIDE });      // motion blur, film finish, impact frames, hit-stop: all off unless the episode or the URL asks (engine/vfx.js)
+const VFX = makeVfx(stage, episode, timeline, { params, wide: WIDE });      // film finish on for new episodes; motion blur, impact frames, hit-stop only when the episode or the URL asks (engine/vfx.js)
 
 function runAct(t) {
   stage.reset();

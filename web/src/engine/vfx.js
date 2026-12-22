@@ -11,6 +11,7 @@
 //      They need no `on:`. Use them together on the one big hit of a Short, not on every beat (one impact frame per second at most).
 //
 // How an episode switches 1 and 2 on (shots.js):  export const vfx = { blur: 8, film: true };
+// New episodes get the film finish by default (see BEFORE_VFX below); motion blur stays opt-in.
 //   blur: true = 8 sub-renders, or a number (4 is a quick look, 8 the default, 12 for very fast moves); shutter: 0.5 (share of a frame).
 //   film: true, or { grain: 0.035, fringe: 0.0016, impact: true }.
 // For an A/B without touching the episode: page URL `&blur=8&film=1` (and `&blur=0&film=0` forces both off), or render-frames `--blur 8 --film`.
@@ -18,7 +19,7 @@
 import * as THREE from 'three';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { fxList } from './fx-list.mjs';
+import { fxList, BEFORE_VFX } from './fx-list.mjs';
 
 const quadVert = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
@@ -76,7 +77,8 @@ const FilmShader = {
 const HOLD_IMPACT = 2;    // frames
 export function makeVfx(stage, episode, timeline, { params = new URLSearchParams(), wide = false } = {}) {
   const fps = timeline.fps, num = (k, d) => params.has(k) ? +(params.get(k) || 1) : d;
-  const E = episode.vfx ?? {}, film0 = E.film === true ? {} : E.film || null;
+  const E = episode.vfx ?? {}, filmDefault = !BEFORE_VFX.has(timeline.ep) && E.film === undefined;
+  const film0 = E.film === true || filmDefault ? {} : E.film || null;
   const blurN = Math.round(num('blur', E.blur === true ? 8 : +E.blur || 0)), filmOn = num('film', film0 ? 1 : 0) > 0, film = { grain: 0.035, fringe: 0.0016, ...(film0 ?? {}) };
   const shutter = +(params.get('shutter') ?? E.shutter ?? 0.5);
   let hits = [];
