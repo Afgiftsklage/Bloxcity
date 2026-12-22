@@ -122,12 +122,14 @@ export const Episode: React.FC<EpisodeProps> = ({ base, timeline, script, v = ''
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <style>{fontCss}</style>
       <Img src={`${base}/frames${wide ? '_wide' : ''}/f_${String(frame).padStart(5, '0')}.png`} style={wide ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }} />
+      {timeline.master ? <Audio src={`${base}/${timeline.master}?v=${v}`} /> : <>{/* the finished master from synth-audio; without one, the old separate layers */}
       <Audio src={`${base}/audio/bed.wav?v=${v}`} volume={MASTER} />
       {timeline.voices.map((c: any) => (
         <Sequence key={c.line} from={Math.round(c.start * fps)} durationInFrames={Math.ceil(c.dur * fps) + 3} layout="none">
           <Audio src={`${base}/${c.file}?v=${v}`} volume={MASTER} />
         </Sequence>
       ))}
+      </>}
       {timeline.hook?.text ? <Sequence from={0} durationInFrames={Math.round((timeline.hook.seconds ?? 2.5) * fps)}><Hook text={timeline.hook.text} frames={Math.round((timeline.hook.seconds ?? 2.5) * fps) >= timeline.frames ? 1e9 : Math.round((timeline.hook.seconds ?? 2.5) * fps)} /></Sequence> : null}
       {P.badge ? (P.v2 ? <Badge name={P.badge.name} no={P.badge.no} /> : <SeriesTag name={P.badge.name} no={P.badge.no} />) : null}
       {P.cards.map((c: any, i: number) => <Sequence key={'card' + i} from={c.from} durationInFrames={c.dur}>{KIT_STYLES.has(c.style) || (P.v2 && c.style === 'label') ? <KitCard card={c} frames={c.dur} toEnd={c.from + c.dur >= timeline.frames} /> : <Card card={c} frames={c.dur} />}</Sequence>)}
