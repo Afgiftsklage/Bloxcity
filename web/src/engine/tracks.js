@@ -147,7 +147,7 @@ export function compileTracks(defs = {}, when, charDefs = {}) {
     const tr = tracks[name], ks = tr.keys, fl = floor(name, t), pos = [fl.x, fl.z], headY = (tr.headY ?? HEAD_Y * tr.scale) + fl.y;
     // facing: the keys' facing (turns blended), overridden by the travel direction while walking
     let face = resolveFace(ks[0].face, pos, t);
-    for (const k of ks) { if (t < k.turnAt) break; const to = resolveFace(k.face, pos, t), dur = k.path ? 0.4 : (k.turn ?? 0.5); face = lerpA(face, to, io5((t - k.turnAt) / dur)); }
+    for (const k of ks) { if (t < k.turnAt) break; const to = resolveFace(k.face, pos, t), dur = k.path ? 0.4 : (k.turn ?? 0.5); face = lerpA(face, to, dur < 0.01 ? 1 : io5((t - k.turnAt) / dur)); }          // turn / blend under 0.01 s = at once, also exactly on the cut
     let mv = 0, phase = 0, g = GAIT.walk, swing = 1;
     if (fl.walk) {
       const a = floor(name, t - 0.12), b = floor(name, t + 0.12), sp = Math.hypot(b.x - a.x, b.z - a.z) / 0.24;
@@ -159,7 +159,7 @@ export function compileTracks(defs = {}, when, charDefs = {}) {
     const ev = (k, T) => { const p = typeof k.pose === 'function' ? k.pose({ t: T - k.poseAt, T, k }) : k.pose; return norm(p || {}); };
     let cur = 0; for (let i = 0; i < ks.length; i++) if (t >= ks[i].poseAt) cur = i;
     const K = ks[cur], P = ks[cur - 1];
-    let pose = P && K.pose !== P.pose ? lerpPose(ev(P, t), ev(K, t), io5((t - K.poseAt) / K.blend)) : ev(K, t);
+    let pose = P && K.pose !== P.pose ? lerpPose(ev(P, t), ev(K, t), K.blend < 0.01 ? 1 : io5((t - K.poseAt) / K.blend)) : ev(K, t);
     pose = { ...pose }; const still = v => Math.abs(v ?? 0) < 0.5, walkOnly = still(pose.legL) && still(pose.legR) && still(pose.kneeL) && still(pose.kneeR) && !(pose.lift < -0.004);
     if (mv > 0) {                                      // walk cycle on top, faded by speed so the feet stop with the body
       const s = Math.sin(phase), sw = s * g.amp * mv;

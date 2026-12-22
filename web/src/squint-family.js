@@ -15,6 +15,9 @@ export const FAMILY = {
   wren: { model: 'lib/char_wren', scale: 1.40, skin: '#C9A06A', leg: 0.565, height: 1.20, head: { type: 'box', w: 0.17, h: 0.22, d: 0.17 } },
   // the second Wren (blender/library/squint_wren2.py): three options, `look` = opt-in face and clothes settings read by sculpt()
   ...Object.fromEntries(['a', 'b', 'c'].map(v => ['wren2' + v, { model: 'lib/char_wren2_' + v, scale: 1.40, skin: '#C9A06A', leg: 0.530, height: 1.16, look: 'wren2' + v, head: { type: 'box', w: 0.17, h: 0.22, d: 0.17 } }])),
+  // pilot 1 (22 Dec 2026): the same two models with warmer, livelier skin; Wren's puff is smaller than her head, Mom's head a little larger
+  wren3: { model: 'lib/char_wren2_a', scale: 1.40, skin: '#C9A06A', leg: 0.530, height: 1.16, look: 'wren3', head: { type: 'box', w: 0.17, h: 0.22, d: 0.17 } },
+  mom3: { model: 'lib/char_mom2', scale: 1.62, skin: '#C9A06A', leg: 0.79, height: 1.64, look: 'mom3', head: { type: 'box', w: 0.14, h: 0.20, d: 0.15 } },
   mom2: { model: 'lib/char_mom2', scale: 1.62, skin: '#C9A06A', leg: 0.79, height: 1.62, look: 'mom2', head: { type: 'box', w: 0.14, h: 0.20, d: 0.15 } },
   mom: { model: 'lib/char_mom', scale: 1.62, skin: '#C9A06A', leg: 0.79, height: 1.62, head: { type: 'box', w: 0.14, h: 0.20, d: 0.15 } },
 };
@@ -75,10 +78,14 @@ export const FACES = {
   unimpressed: { look: [0, -0.06], lid: [6, 6], low: 58, browY: [-0.12, 0.26], browT: [-0.04, 0.02], mouth: { w: 0.34, c: -0.10, s: -0.04 } },
 };
 // per character, opt-in (spec.look): eyes = degrees each eye turns outward front on, brow = [height, width, thickness] in eye radii, lash = colour of the soft line on the lid's rim (it also draws the closed eye)
+const WARM = { k: 0.42, b: 0.22, cool: 0.10 };          // coolSkin() limits for a warmer brown: hue never under about 30 degrees, so still far from the evidence red
+// skin = its colour, skinClay = share of the clothes' dents and thumb prints it gets, puff = size of the hair puff, headScale
 export const LOOKS = {
   wren2a: { eyes: 10, brow: [1.75, 1.62, 0.34], lash: '#3A3226', browColor: '#3A3226', drop: 0.0500, hem: true, cool: true },
   wren2b: { eyes: 10, brow: [1.72, 1.55, 0.32], lash: '#4A3D2B', browColor: '#54452F', drop: 0.0530, hem: true, cool: true },
   wren2c: { eyes: 10, brow: [1.75, 1.60, 0.30], lash: '#5A4E3A', browColor: '#85785C', drop: 0.0460, hem: true, cool: true },
+  wren3: { eyes: 10, brow: [1.75, 1.62, 0.34], lash: '#3A3226', browColor: '#3A3226', drop: 0.0500, hem: true, cool: WARM, skin: '#B07A4C', skinClay: { dents: 0.30, prints: 0.35, colour: 0.12 }, puff: 0.70 },
+  mom3: { eyes: 6, brow: [1.75, 1.55, 0.30], lash: '#3A3226', browColor: '#3A3226', cool: WARM, skin: '#B07A4C', skinClay: { dents: 0.30, prints: 0.35, colour: 0.12 }, headScale: 1.13 },
   mom2: { eyes: 6, brow: [1.75, 1.55, 0.30], lash: '#3A3226', browColor: '#3A3226', cool: true },
 };
 export const FACES2 = {          // the second Wren: one lid, one brow, a mouth that never shows a row of teeth
@@ -91,7 +98,7 @@ export class ClayFace {
   constructor(ch, { skin, brow = '#37322C', line = '#37392B', eye = 1 } = {}) {
     const g = n => ch.group.getObjectByName(n), H = ch.head, lidM = mat('clay_lid', skin, 0.84, ch.look ? { ...ch.clayOpts, dents: 0, prints: 0, colour: 0.04 } : ch.clayOpts); this.ch = ch; this.mesh = new THREE.Object3D(); this.hold = null;
     this.surf = reliefOf(g('HeadMesh')); const browM = mat('clay_brow', brow, 0.85, ch.clayOpts), lineM = mat('clay_line', line, 0.9, { dents: 0.0004, prints: 0.0001 });
-    this.wall = rad(ch.look?.eyes ?? 0); this.br = ch.look?.brow ?? [1.62, 1.18, ch.browThick ?? 0.24]; if (ch.look?.cool) coolSkin(lidM);
+    this.wall = rad(ch.look?.eyes ?? 0); this.br = ch.look?.brow ?? [1.62, 1.18, ch.browThick ?? 0.24]; if (ch.look?.cool) coolSkin(lidM, ch.look.cool === true ? {} : ch.look.cool);
     const lashM = ch.lash || ch.look?.lash ? mat('clay_lash', ch.look?.lash ?? '#2E2A2A', 0.9, { dents: 0, prints: 0 }) : null; this.eyes = ['L', 'R'].map((n, i) => { const o = g('Eye' + n), d = o.userData, r = this.r = d.r, piv = new THREE.Group(), spin = new THREE.Group(); o.rotation.set(0, 0, 0); piv.scale.set(1, d.tall, d.squash); piv.rotation.y = rad(d.yaw); o.add(piv); piv.add(spin);
       const white = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), new THREE.MeshStandardMaterial({ name: 'eye_white', color: '#EFEBDC', roughness: 0.38 })), iris = cap(r * 1.012, 0.60 * eye, new THREE.MeshStandardMaterial({ name: 'eye_iris', map: irisTex(d.iris), roughness: 0.35 })), pupil = cap(r * 1.03, 0.30 * eye, new THREE.MeshStandardMaterial({ name: 'eye_pupil', color: '#0f1214', roughness: 0.25 }));
       const glint = new THREE.Mesh(new THREE.SphereGeometry(r * 0.095, 14, 10), new THREE.MeshBasicMaterial({ color: '#fff4dc' })); glint.name = 'CatchLight'; piv.add(white, glint); spin.add(iris, pupil); for (const m of [white, iris, pupil]) m.receiveShadow = true;
@@ -158,6 +165,7 @@ function skin(ch, m, G, nodes) {
   sk.bind(new THREE.Skeleton(nodes, bind.map(b => b.invert())), new THREE.Matrix4()); return sk;
 }
 
+const skinClay = ch => { const k = ch.look.skinClay ?? { dents: 0.03, prints: 0, colour: 0.05 }; return { ...ch.clayOpts, colour: k.colour, dents: ch.clayOpts.dents * k.dents, prints: ch.clayOpts.prints * k.prints }; };
 export const HANDS = ['relax', 'open', 'point', 'grip', 'hold'];
 export function sculpt(ch, o = {}) {
   const g = n => ch.group.getObjectByName(n), root = g('Root'), f = root.userData.family, G = { hip: f[0], hx: f[1], kn: f[2], an: f[3], sx: f[4], sy: f[5], sz: f[6], up: f[7], low: f[8], a: f[9], S: f[10] }; G.k = G.up / 0.158; ch.dim = G;
@@ -166,8 +174,11 @@ export function sculpt(ch, o = {}) {
   ch.elbowL = g('LeftElbow'); ch.elbowR = g('RightElbow'); ch.kneeL = g('LeftKnee'); ch.kneeR = g('RightKnee'); ch.handL = g('LeftHand'); ch.handR = g('RightHand'); ch.bend = true; ch.legA = (G.hip - G.kn) / G.S; ch.legB = G.kn / G.S; ch._joints = null;
   const base = ch.joints(); base.push([ch.handL, 'arm'], [ch.handR, 'arm']);                        // wrists are smoothed with the arms
   const nodes = BONES.map(g), skins = []; if (ch.look?.hem) { ch.hem = new THREE.Object3D(); ch.hem.name = 'HemPivot'; ch.hem.position.y = 0.075 / G.S; g('TorsoMesh').add(ch.hem); nodes.push(ch.hem); } ch.group.traverse(m => { if (m.isMesh && /Skin$/.test(m.name)) skins.push(m); }); for (const m of skins) skin(ch, m, G, nodes);
-  ch.group.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; for (const x of [].concat(m.material)) if (/^clay_/.test(x.name)) clay(x, ch.look && /skin/.test(x.name) ? { ...ch.clayOpts, colour: 0.05, dents: ch.clayOpts.dents * 0.03, prints: 0 } : /skin/.test(x.name) ? { ...ch.clayOpts, colour: 0.07 } : /hair/.test(x.name) ? { ...ch.clayOpts, colour: 0.2 } : ch.clayOpts); } });
-  if (ch.look?.cool) coolSkin(mats(ch, 'clay_skin'));
+  ch.group.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; for (const x of [].concat(m.material)) if (/^clay_/.test(x.name)) clay(x, ch.look && /skin/.test(x.name) ? skinClay(ch) : /skin/.test(x.name) ? { ...ch.clayOpts, colour: 0.07 } : /hair/.test(x.name) ? { ...ch.clayOpts, colour: 0.2 } : ch.clayOpts); } });
+  if (ch.look?.skin) mats(ch, 'clay_skin').color.set(ch.look.skin);
+  if (ch.look?.cool) coolSkin(mats(ch, 'clay_skin'), ch.look.cool === true ? {} : ch.look.cool);
+  if (ch.look?.puff) { const p = g('PuffMesh'), k = ch.look.puff; p.scale.setScalar(k); p.position.y += 0.212 * (1 - k); p.position.z += -0.034 * (1 - k); ch.rest.get(p).s.copy(p.scale); ch.rest.get(p).p.copy(p.position); }          // shrinks toward the band it grows out of
+  if (ch.look?.headScale) { ch.head.scale.setScalar(ch.look.headScale); ch.rest.get(ch.head).s.copy(ch.head.scale); }
   ch.face.mesh.removeFromParent(); ch.face = new ClayFace(ch, { ...(ch.look?.browColor && { brow: ch.look.browColor }), skin: '#' + mats(ch, 'clay_skin').color.getHexString(), ...o.face });
   // hands
   const parts = { L: {}, R: {} }; for (const [s, side] of [['L', 'Left'], ['R', 'Right']]) for (const h of HANDS) parts[s][h] = g(`${side}Hand_${h}`);

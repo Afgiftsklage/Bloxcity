@@ -149,18 +149,28 @@ export function jamMaterial3() {
       { float t = 1.0 - saturate(dot(normal, geometryViewDir)); reflectedLight.indirectDiffuse += vec3(0.060, 0.0016, 0.006) * t; }`); };
   m.customProgramCacheKey = () => 'jam3'; return m;
 }
+// Distance to the outline of a boot sole (shoe units, toes +z, x = toward the little toe), negative inside; the tread grooves are outside too.
+function solePrint(x, z) {
+  const ell = (cx, cz, rx, rz) => (Math.hypot((x - cx) / rx, (z - cz) / rz) - 1) * Math.min(rx, rz), join = (a, b, k) => { const h = Math.max(0, k - Math.abs(a - b)) / k; return Math.min(a, b) - h * h * k * 0.25; };
+  const front = Math.max(join(ell(0.003, 0.046, 0.043, 0.046), ell(-0.002, 0.084, 0.036, 0.040), 0.020), 0.010 + 0.10 * x - z), heel = Math.max(ell(0, -0.058, 0.033, 0.038), z + 0.034);
+  let d = Math.min(front, heel); const bend = z + 2.2 * x * x;
+  for (const g of [0.036, 0.062, 0.088]) d = Math.max(d, Math.min(-front - 0.0085, 0.0040 - Math.abs(bend - g)));          // a groove stops short of the edge, so the outline stays closed
+  return Math.max(d, Math.min(-heel - 0.0085, 0.0038 - Math.abs(bend + 0.060)));
+}
 // A FLAT smear instead of a raised blob: one quad lying on the floor with a painted shoe print (thin and see-through where the sole pressed, a little thicker at the
 // rim where the jam was squeezed out, dragged a short way to the back, a few seeds) and a normal map from the same thickness.  sx +1 left, -1 right.
-export function jamPrint(sx, seed, { size = 0.150, sc = 0.46, clean = false, n = 384, wet = false } = {}) {          // wet: for close views: no scratchy streaks, deeper pools, more and larger seeds, more gloss
+// sole: true = a boot print you can name at phone size (pilot 1): a closed forefoot with three tread grooves, a gap under the arch, a heel with one groove; clean edges, no drag streaks.
+export function jamPrint(sx, seed, { size = 0.150, sc = 0.46, clean = false, n = 384, wet = false, sole = false } = {}) {          // wet: for close views: no scratchy streaks, deeper pools, more and larger seeds, more gloss
   let sd = seed * 7919 + 13; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, cl = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const nz = f => { const g = Array.from({ length: (f + 2) * (f + 2) }, rnd); return (u, v) => { const x = cl(u) * f, y = cl(v) * f, i = Math.min(f, Math.floor(x)), j = Math.min(f, Math.floor(y)), a = ss(0, 1, x - i), b = ss(0, 1, y - j), at = (p, q) => g[q * (f + 2) + p]; return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b; }; };
   const A = nz(9), B = nz(26), C = nz(70), T = new Float32Array(n * n), O = new Float32Array(n * n), k = sc * 1.06;
   const E = [[sx * 0.003, 0.040, 0.040, 0.048], [-sx * 0.002, 0.080, 0.033, 0.040], [sx * 0.007, 0.004, 0.024, 0.026], [0, -0.062, 0.030, 0.031]];       // ball, toe, waist, heel: x, forward, half sizes (shoe units)
-  const drips = Array.from({ length: clean ? 3 : 7 }, () => { const a = rnd() * 6.283, h = rnd() < 0.35; return [Math.cos(a) * (h ? 0.038 : 0.050), (h ? -0.062 : 0.050) + Math.sin(a) * (h ? 0.040 : 0.066), 0.0035 + rnd() * 0.0050]; });
+  const drips = Array.from({ length: sole ? (clean ? 1 : 3) : clean ? 3 : 7 }, () => { const a = rnd() * 6.283, h = rnd() < 0.35; return [Math.cos(a) * (h ? 0.038 : 0.050), (h ? -0.062 : 0.050) + Math.sin(a) * (h ? 0.040 : 0.066), 0.0035 + rnd() * 0.0050]; });
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const u = x / n, v = y / n, X = (u - 0.5) * size / k, Z = (v - 0.5) * size / k; let d = 9; const w = (A(u, v) - 0.5) * 0.016 + (B(u, v) - 0.5) * 0.008;
     for (const [cx, cz, rx, rz] of E) { const q = Math.hypot((X - cx) / rx, (Z - cz) / rz), e = (q - 1) * Math.min(rx, rz) + w * (clean ? 0.45 : 1); const h = Math.max(0, 0.012 - Math.abs(d - e)) / 0.012; d = Math.min(d, e) - h * h * 0.003; }
-    const drag = clean ? 9 : (() => { const q = Math.hypot((X - E[0][0]) / 0.034, (Z - 0.004) / 0.060) - 1; return q * 0.03 + 0.012 + (C(u, v * 0.16) - 0.42) * 0.075; })();            // streaks behind the ball of the foot
+    if (sole) d = solePrint(X * sx, Z) + w * (clean ? 0.10 : 0.22);
+    const drag = clean || sole ? 9 : (() => { const q = Math.hypot((X - E[0][0]) / 0.034, (Z - 0.004) / 0.060) - 1; return q * 0.03 + 0.012 + (C(u, v * 0.16) - 0.42) * 0.075; })();            // streaks behind the ball of the foot
     let o = ss(0.0014, -0.0014, d), t = o * (0.42 + 0.46 * Math.exp(-(((d + 0.0045) / 0.0034) ** 2)) + (B(u, v) - 0.5) * (wet ? 0.50 : 0.34) + (wet ? (A(v, u) - 0.5) * 0.55 : (C(u * 0.5, v) - 0.5) * 0.30 + 0.05 * Math.sin((Z + X * 0.22 * sx) * 520) * ss(-0.004, -0.014, d)));
     const o2 = ss(0.0030, -0.0040, drag) * 0.72; if (o2 > o) { t = Math.max(t, 0.18 * o2); o = o2; }
     for (const [cx, cz, r] of drips) { const e = Math.hypot(X - cx, Z - cz) - r + w * 0.2, q = ss(0.0010, -0.0010, e); if (q > 0) { o = Math.max(o, q); t = Math.max(t, q * 0.7 * Math.sqrt(cl(-e / r))); } }

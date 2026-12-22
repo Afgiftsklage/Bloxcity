@@ -33,7 +33,7 @@ export function F(pos, look, { fov = 38, focus = null, shake = 0 } = {}) { retur
 // a framing near a character that moves with them: dist metres away at world azimuth az (0 = from +z, the viewer's side), h above their head
 export function near(who, { dist = 1.2, az = 0, h = 0.12, up = -0.05, fov = 38 } = {}) { return { near: who, dist, az, h, up, fov, focus: who, shake: 0 }; }
 export function take(start, steps = []) { return { start, steps }; }
-export function seg(place, a, b, body, { subject = null, name = null } = {}) { return { place, a, b, body, subject, name }; }
+export function seg(place, a, b, body, { subject = null, name = null, cut = false } = {}) { return { place, a, b, body, subject, name, cut }; }          // cut: true = this seg starts with a planned hard cut inside the place (an edited scene)
 // an INSERT: a short hard cut-in on top of the takes (Reel study 12 Dec 2026: a new shot every 1-1.5 s, mostly faces). The take under it
 // keeps running on the video clock, so cutting back lands where the long take would be anyway. A cut into or out of an insert is allowed
 // inside one place. who: a face close-up, from the front of the character (side = degrees off their facing, dist m, push = fraction the
@@ -90,7 +90,7 @@ export function compileCamera(segsRaw, when, tracks, { lag = 0.1, duration = nul
       segs.push({ place: sg.place, a: xa, b: xb, insert: x, face, steps: [], body: null, subject: x.who ?? [], cut: true, name: `insert ${x.who ?? 'frame'} ${x.a.toFixed(2)}` });
       t0 = xb; first = false;
     }
-    if (sg.b - t0 > 1e-6) segs.push({ ...sg, a: t0, piece: !first, later: !first, cut: !first });
+    if (sg.b - t0 > 1e-6) segs.push({ ...sg, a: t0, piece: !first, later: !first, cut: !first || !!sg.cut });
   }
   segs.forEach((sg, i) => { sg.i = i; });
   function evalInsert(sg, t) {
