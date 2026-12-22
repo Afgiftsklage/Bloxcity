@@ -46,7 +46,7 @@ export const both = (who, o = {}) => ({ kind: 'both', who, ...o });             
 export const ots = (over, who, o = {}) => ({ kind: 'ots', over, who, ...o });                  // over a shoulder; o: share, shoulder (+1 / -1), back (m)
 export const prop = (at, w = 0.3, o = {}) => ({ kind: 'prop', at, w, ...o });                  // an object: point | name | { on, fwd, side, up } | { hand: 'mom' (+ left: true) } = what she holds; w = its width in m; o: share, az, pitch, y
 export const free = (pos, look, o = {}) => ({ kind: 'free', pos, look, ...o });                // by hand, like cam.F; o: fov, subject
-// a shot: from `at` until the next shot. o: move 'creep' (default) | 'push' | 'pull' | 'arc' | 'hold'; to + when + dur: one real move; punch: a time;
+// a shot: from `at` until the next shot. o: move 'creep' (default) | 'push' | 'pull' | 'arc' | 'hold'; to + when (+ dur; default: as long as the distance needs): one real move; punch: a time;
 // focus: who / point; rack: { to, at, dur }; follow: false = tripod (pans, doesn't travel); trace: false = don't match the last shot's eye position;
 // place + bounds + avoid: a shot in another place (bounds: null = outdoors); fill: false = no automatic cut-ins in this shot
 export const shot = (at, frame, o = {}) => ({ at, frame, ...o });
@@ -157,6 +157,7 @@ export function compileEdit(E, when, tracks, { duration = null } = {}) {
         const bg = room(hs[1].p, mul(dir, -1), 2); v += 0.25 * sat(1 - bg / 1.2);                                          // depth behind the subject
         const pos = at3(hs[1], d); if (mate) { const a = axis.get(key(f.who, mate)); if (a && a !== sideOf(f.who, mate, pos, ts[1])) v += 0.35; }
         if (s.prev?.who === f.who && s.prev.az != null && Math.abs(wrap(az - s.prev.az)) < 28 && Math.max(z.share / s.prev.share, s.prev.share / z.share) < 1.35) v += 0.9;   // 30-degree rule
+        if (s.near) v += Math.abs(wrap(az - s.near)) / 35;                                                                  // the end of a move: stay on this side, don't swing round the subject
         cands.push({ az, d, v, why: n > 1 ? why : null, mate, pos });
       }
       const c = cands.sort((a, b) => a.v - b.v)[0]; if (c.mate && !s.dry) axis.set(key(f.who, c.mate), axis.get(key(f.who, c.mate)) ?? sideOf(f.who, c.mate, c.pos, ts[1]));
@@ -211,7 +212,9 @@ export function compileEdit(E, when, tracks, { duration = null } = {}) {
     const s = { ...x, i, place: x.place ?? E.place, steps: [], insert: x.frame.kind === 'prop' ? { frame: x.frame } : null, cut: i > 0, subject: subjectsOf(x.frame), name: x.name ?? `${x.frame.kind} ${[].concat(x.frame.who ?? 'prop').filter(n => typeof n === 'string').join('+')}` };
     s.prev = prev?.frame.kind === 'on' ? { who: prev.frame.who, az: prev.plan.az, share: prev.plan.share } : null;
     s.plan = decide(x.frame, s, prev ? prev.endX : null);
-    if (x.to) { s.t0 = x.when != null ? when(x.when) : s.a; s.t1 = s.t0 + (x.dur ?? 0.9); s.plan2 = decide(x.to, { ...s, a: Math.min(s.t0, s.b - 0.3), prev: null }, null); s.subject2 = subjectsOf(x.to); }
+    if (x.to) { s.t0 = x.when != null ? when(x.when) : s.a; s.t1 = s.b; s.subject2 = subjectsOf(x.to); const g0 = solve(x.frame, s.t0, s.plan, s);
+      s.plan2 = decide(x.to, { ...s, a: Math.min(s.t0, s.b - 0.3), prev: null, near: azOf(sub(g0.pos, g0.look)) || 0.01 }, null); const g1 = solve(x.to, s.t0, s.plan2, s), v0 = sub(g0.look, g0.pos), v1 = sub(g1.look, g1.pos);
+      s.turn = Math.acos(Math.max(-1, Math.min(1, (v0[0] * v1[0] + v0[1] * v1[1] + v0[2] * v1[2]) / len(v0) / len(v1)))) * DEG; s.t1 = s.t0 + (x.dur ?? Math.min(1.6, Math.max(0.6, s.turn / 45, dist(g0.pos, g1.pos) / 1.5))); }
     if (x.punch != null) s.tp = when(x.punch);
     if (x.rack) s.r0 = when(x.rack.at);
     const e = frameAt(s, s.b - 0.04), who = (s.to ? s.subject2 : s.subject)[0], p = who ? head(who, s.b - 0.04).p : e.focus, q = project(e, p, ASPECT); s.endX = q ? q[0] : null;
@@ -244,7 +247,7 @@ export function compileEdit(E, when, tracks, { duration = null } = {}) {
   function check() {
     const out = [], start = segs[0].a, events = [start]; let fails = 0, warns = 0; const F = m => { out.push('       FAIL: ' + m); fails++; }, W = m => { out.push('       WARN: ' + m); warns++; };
     let last = null, close = 0, props = 0, travel = 0, faceT = 0;
-    const face = (n, t) => { const g = at(t), fr = segAt(t).frame, own = fr.kind === 'on' && fr.who === n, h = own ? { ...rawHead(n, t), p: target(fr, t, segAt(t)).p } : rawHead(n, t), HW = own && fr.w ? fr.w / h.sc : HEAD_W, q = project(g, h.p, ASPECT); if (!q) return null; const d = dist(g.pos, h.p), th = Math.tan(g.fov / 2 / DEG), hh = HW * h.sc / 2 / d / th; return { x: q[0], y: q[1], hh, share: hh / ASPECT, vis: faceVis(h, g.pos), by: blocked(g.pos, h.p, t, [n, ...(segAt(t).frame.over ? [segAt(t).frame.over] : [])]), hide: h.hide }; };
+    const face = (n, t) => { const g = at(t), sg = segAt(t), fr = sg.to && t > sg.t1 ? sg.to : sg.frame, own = fr.kind === 'on' && fr.who === n, h = own ? { ...rawHead(n, t), p: target(fr, t, segAt(t)).p } : rawHead(n, t), HW = own && fr.w ? fr.w / h.sc : HEAD_W, q = project(g, h.p, ASPECT); if (!q) return null; const d = dist(g.pos, h.p), th = Math.tan(g.fov / 2 / DEG), hh = HW * h.sc / 2 / d / th; return { x: q[0], y: q[1], hh, share: hh / ASPECT, vis: faceVis(h, g.pos), by: blocked(g.pos, h.p, t, [n, ...(segAt(t).frame.over ? [segAt(t).frame.over] : [])]), hide: h.hide }; };
     for (const s of segs) {
       const D = s.b - s.a, m = s.to ? Math.min(s.b - 0.05, s.t1 + 0.05) : (s.a + s.b) / 2, subs = subjectAt(m), fs = subs.map(n => face(n, m)).filter(Boolean), main = fs[0], az = main ? azOf(sub(at(m).pos, rawHead(subs[0], m).p)) : null;
       out.push(`  ${String(s.i + 1).padStart(2)} ${s.a.toFixed(2).padStart(6)}-${s.b.toFixed(2).padEnd(6)} ${D.toFixed(1)} s  ${s.name.padEnd(20)} ${main ? `face ${Math.round(100 * main.share)} %`.padEnd(10) : 'insert    '} fov ${at(m).fov.toFixed(0)}  ${s.to ? `move at ${s.t0.toFixed(2)}` : s.move ?? 'creep'}${s.auto ? '  (automatic cut-in)' : ''}`);
@@ -260,6 +263,7 @@ export function compileEdit(E, when, tracks, { duration = null } = {}) {
       }
       if (last && main && last.sub === subs.join() && subs.length === 1 && Math.abs(wrap(az - last.az)) < 25 && Math.max(main.share / last.share, last.share / main.share) < 1.3) (Math.max(main.share / last.share, last.share / main.share) < 1.12 && Math.abs(wrap(az - last.az)) < 10 ? F : W)(`almost the same picture as the shot before (${subs[0]}, ${Math.abs(wrap(az - last.az)).toFixed(0)}° apart): change the size a full step or the angle by 30°`);
       last = main ? { sub: subs.join(), az, share: main.share } : null;
+      if (s.to && s.turn / (s.t1 - s.t0) > 75) W(`the move at ${s.t0.toFixed(2)} s turns ${s.turn.toFixed(0)}° in ${(s.t1 - s.t0).toFixed(1)} s: a blur. Give it ${(s.turn / 45).toFixed(1)} s or cut`);
       if (s.to) { const g0 = at(s.t0 + 0.001), g1 = at(Math.min(s.t1, s.b - 0.02)); const mv = dist(g0.pos, g1.pos) + dist(g0.look, g1.look) / 2; if (mv > 0.5) travel += Math.min(s.t1, s.b) - s.t0; if (mv > 2.6 && s.t1 - s.t0 < 1.5) W(`the move at ${s.t0.toFixed(2)} s crosses ${mv.toFixed(1)} m: nothing to read on the way, cut instead`); }
       { const p = at(m).pos; if (!inRoom(p, 0)) F('camera outside the set'); else if (inBox(p, 0)) F('camera inside the furniture'); }
     }

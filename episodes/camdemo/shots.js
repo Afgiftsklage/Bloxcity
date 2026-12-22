@@ -12,7 +12,7 @@ export const scene = { tracks: dec18.scene.tracks, camera: edit('room', [
   shot('w:hook:moms', both(['dottie', TIN])),                      // ...and this is what he saw
   shot('b:shh', on('dottie', 'cu')),
   shot('w:shh:dog', pepper('mcu')),
-  shot('b:plant', both(['dottie', [0.24, 0.17, -0.85]]), { to: pepper('cu'), when: 'b:plant+0.6', dur: 0.8 }),       // one real move: from the culprit to the scapegoat
+  shot('b:plant', both(['dottie', [0.24, 0.17, -0.85]]), { to: pepper('cu'), when: 'b:plant+0.5' }),       // one real move: from the culprit to the scapegoat
   shot('b:mom', on('mom', 'ms')),
   shot('w:mom:candy', on('dottie', 'cu')),
   shot('w:point:pepper', both(['dottie', 'mom'])),
