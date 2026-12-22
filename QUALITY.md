@@ -212,6 +212,10 @@ indoor walls are bare next to the reference, and nobody has measured these chang
 0. **Title first** → pick the title format from [PUBLISHING.md](PUBLISHING.md) (relatable POV / "When your…", or an "In this world" rule) and make sure the story delivers it.
 1. **Script** → `episodes/<ep>/script.json` (lines, speaker, TTS text with tags, caption text).
    **Script gate before any voice credits** → [STORY.md](STORY.md) section 8 (premises, plan block, scorecard, blind panel) + `npm run preflight -- <ep>`.
+**Fast path (22 Dec 2026): `npm run quick -- <ep>`** does steps 2-6 in one command for a cast and set it knows (Bean, Dottie, Mom in the cozy room): it writes the
+   voice jobs for Claude's ElevenLabs calls, then timings, a cleared music cue, the staging and camera from the script (`tools/autostage.mjs`, self-repairing against the
+   framing lint and the scene check), the draft, the render and the qa gate. About 26 min from voice takes to a QA-PASSED 28 s video. The story's props and physical gags
+   are still added by hand after the first draft. How it works and its limits: [docs/upgrade/quick.md](docs/upgrade/quick.md).
 2. **Voices** → ElevenLabs, one take per line → `voices_raw/` → `npm run voices -- <ep>` → `npm run captions -- <ep>`.
 3. **Timing and sound** → `npm run make -- <ep> --to audio` (voices, retime, audio, mix check in the right order; it skips what is up to date).
    Word timings: `npm run words -- <ep>`, then fix first words and shouts by hand. Never run `npm run captions` on a hand-fixed words.json.

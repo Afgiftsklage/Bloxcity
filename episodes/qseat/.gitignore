@@ -1,0 +1,3 @@
+# test episode: rebuilt by npm run quick -- qseat (copies of seat media), not stored twice
+audio/
+voices/
