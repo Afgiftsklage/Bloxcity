@@ -4,21 +4,21 @@
 // 2-3 frames, and the old pop needed 3 frames to reach full size, so they were never readable), the words around them share the squeeze:
 // the smallest possible shifts that give every word MIN frames (least squares with a minimum gap = isotonic regression), never more than MAX_SHIFT.
 export const TIMING = { min: 5, maxShift: 3, holdMs: 250, minHoldMs: 160 };
-const even = (on, min) => {                               // smallest shifts (least squares) that leave at least `min` frames between words
+const even = (on, min, w) => {                               // smallest shifts (least squares) that leave at least `min` frames between words
   const st = [], out = [];
-  on.forEach((o, i) => { let b = { v: o - i * min, n: 1 }; while (st.length && st.at(-1).v >= b.v) { const a = st.pop(); b = { v: (a.v * a.n + b.v * b.n) / (a.n + b.n), n: a.n + b.n }; } st.push(b); });
+  on.forEach((o, i) => { let b = { v: o - i * min, n: 1, w: w[i] }; while (st.length && st.at(-1).v >= b.v) { const a = st.pop(); b = { v: (a.v * a.w + b.v * b.w) / (a.w + b.w), n: a.n + b.n, w: a.w + b.w }; } st.push(b); });
   let i = 0; for (const b of st) for (let k = 0; k < b.n; k++, i++) out.push(Math.round(b.v) + i * min);
   return out;
 };
-export function schedule(captions, fps, total = Infinity, T = TIMING) {
+export function schedule(captions, fps, total = Infinity, T = TIMING, key = []) {                 // key[i] true = a key word: it stays on its sound and the small words around it move
   const n = captions.length, on = captions.map(c => Math.round(c.startMs / 1000 * fps)), from = [...on];
   for (let i = 0, j; i < n; i = j + 1) {                  // per run of fast words, so one fast phrase never moves the rest of the video
     j = i; while (j + 1 < n && on[j + 1] - on[j] < T.min * 2) j++;
     if (j === i) continue;
-    const sub = on.slice(i, j + 1), lo = i ? from[i - 1] + 2 : 0, hi = j + 1 < n ? on[j + 1] : Infinity;
+    const sub = on.slice(i, j + 1), wt = sub.map((_, k) => key[i + k] ? 12 : 1), lo = i ? from[i - 1] + 2 : 0, hi = j + 1 < n ? on[j + 1] : Infinity;
     // longest minimum that stays within maxShift; the last tries allow a bigger shift (several words with the SAME start time in words.json)
     for (const [min, shift] of [...Array.from({ length: T.min - 2 }, (_, k) => [T.min - k, T.maxShift]), [4, 6], [3, 6], [2, 9]]) {
-      const s = even(sub, min);
+      const s = even(sub, min, wt);
       if (s.every((x, k) => Math.abs(x - sub[k]) <= shift) && s[0] >= Math.min(lo + min - 2, sub[0]) && s.at(-1) + min <= hi) { s.forEach((x, k) => { from[i + k] = x; }); break; }
     }
   }
@@ -39,7 +39,7 @@ export const shake = f => { const k = Math.max(0, 1 - f / 10); return k ? [Math.
 //   no "key": numbers in digits ("200") and the words written in CAPS in the caption (our scripts already do that), at most two runs per sentence so it stays special.
 //   TTS tags set the voice of the line: [whispers] = small and soft, [shouting] / [angry] / a CAPS word with "!" = red and rattling.
 export const EMPH = {
-  gold: { color: '#ffd23c', scale: 1.24, pop: 'key' }, shout: { color: '#ff5b45', scale: 1.3, pop: 'shout', shake: true }, blue: { color: '#6fd6ff', scale: 1.2, pop: 'key' },
+  gold: { color: '#ffd23c', scale: 1.24, pop: 'key' }, shout: { color: '#ff4d38', scale: 1.3, pop: 'shout', shake: true }, blue: { color: '#6fd6ff', scale: 1.2, pop: 'key' },
   green: { color: '#7bef7a', scale: 1.22, pop: 'key' }, pink: { color: '#ff8fd0', scale: 1.22, pop: 'key' }, white: { color: '#ffffff', scale: 1.24, pop: 'key' },
 };
 const NOT_LOUD = new Set(['I', 'A', 'TV', 'OK', 'DJ', 'AM', 'PM', 'PC', 'UFO', 'CEO', 'DIY', 'VIP']);

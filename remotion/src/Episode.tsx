@@ -20,13 +20,13 @@ export const MASTER = 0.89;        // -1 dB safety trim on every audio layer so 
 // One caption word. Size, timing, emphasis and place come from plan.mjs; the pop curves from captions.mjs.
 const Word: React.FC<{ w: any; wide?: boolean }> = ({ w, wide }) => {
   const f = useCurrentFrame(), C = wide ? CAPTION_WIDE : CAPTION, E = w.kind ? EMPH[w.kind as keyof typeof EMPH] : null, k = w.stroke / C.stroke;
-  const [dx, dy, rot] = E && 'shake' in E ? shake(f) : [0, 0, 0];
+  const rim = !!E && 'shake' in E, [dx, dy, rot] = rim ? shake(f) : [0, 0, 0];          // a shout also gets a white rim, so the red holds on red and orange sets
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', top: `${C.y * 100}%`, left: 0, width: '100%', textAlign: 'center', whiteSpace: 'pre', transform: `translate(${dx}px, ${dy}px) translateY(-50%) rotate(${rot}deg) scale(${popAt(E?.pop ?? (w.soft ? 'soft' : 'word'), f)})`,
-        fontFamily: 'Fredoka', fontWeight: 700, fontSize: w.size, lineHeight: 1, color: E?.color ?? '#fff', letterSpacing: 1,
-        WebkitTextStroke: `${w.stroke}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${(wide ? 7 : 10) * k}px 0 rgba(0,0,0,0.45)` }}>
-        {w.text}
+        fontFamily: 'Fredoka', fontWeight: 700, fontSize: w.size, lineHeight: 1, letterSpacing: 1 }}>
+        <div style={{ color: E?.color ?? '#fff', WebkitTextStroke: `${w.stroke + (rim ? 11 * k : 0)}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${(wide ? 7 : 10) * k}px 0 rgba(0,0,0,0.45)` }}>{w.text}</div>
+        {rim ? <div style={{ position: 'absolute', inset: 0, color: E?.color, WebkitTextStroke: `${11 * k}px #fff`, paintOrder: 'stroke fill' }}>{w.text}</div> : null}
       </div>
     </AbsoluteFill>
   );

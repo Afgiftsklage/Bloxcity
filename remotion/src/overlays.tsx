@@ -1,3 +1,4 @@
+// (plan.mjs hands a card's own from / to over as v0 / v1; from / dur are its frames.)
 // The overlay kit: series badge, counter, timer, ticket, label and end line. One family: ink panel, white rim, gold accent, hard toy shadow.
 // Places and sizes are decided in plan.mjs (which also keeps them out of the platforms' buttons); this file only draws.
 import React from 'react';
@@ -20,7 +21,7 @@ export const Badge: React.FC<{ name: string; no?: number }> = ({ name, no }) => 
 );
 
 const Counter: React.FC<{ c: any }> = ({ c }) => {                 // { style: 'counter', icon: '⭐', text: 'STARS', from: 2, to: 1, changeAt: 0.6, count: 0 }
-  const f = useCurrentFrame(), { fps } = useVideoConfig(), s = c.size ?? KIT.counter.size, a = c.from ?? c.value ?? 0, b = c.to ?? a, t0 = Math.round((c.changeAt ?? 0.5) * fps), n = Math.max(1, Math.round((c.count ?? 0) * fps));
+  const f = useCurrentFrame(), { fps } = useVideoConfig(), s = c.size ?? KIT.counter.size, a = c.v0 ?? 0, b = c.v1 ?? a, t0 = Math.round((c.changeAt ?? 0.5) * fps), n = Math.max(1, Math.round((c.count ?? 0) * fps));
   const k = f < t0 ? 0 : clamp((f - t0 + 1) / n), v = Math.round(a + (b - a) * (1 - (1 - k) ** 2)), done = f - (t0 + n - 1), hit = a === b ? 0 : Math.max(bump(done), k > 0 && k < 1 ? 0.3 : 0), tint = b < a ? RED : '#7bef7a', d = b - a;
   return <div style={{ ...panel, borderRadius: 30, padding: '12px 27px 14px', display: 'flex', flexDirection: 'column', gap: s * 0.06, transform: `scale(${1 + 0.16 * hit})`, transformOrigin: 'left center', position: 'relative' }}>
     {c.text ? <div style={text(s * 0.42, GOLD)}>{c.text}</div> : null}
@@ -30,7 +31,7 @@ const Counter: React.FC<{ c: any }> = ({ c }) => {                 // { style: '
 };
 
 const Timer: React.FC<{ c: any; frames: number }> = ({ c, frames }) => {      // { style: 'timer', from: 10, to: 0, text: 'MOM IS BACK IN' }: seconds; runs over the card's length, red and shaking in the last 3
-  const f = useCurrentFrame(), s = c.size ?? KIT.timer.size, a = c.from ?? 10, b = c.to ?? 0, v = a + (b - a) * clamp(f / Math.max(1, frames - 1)), down = b < a, sec = down ? Math.ceil(v - 1e-6) : Math.floor(v + 1e-6), hot = down && v <= 3;
+  const f = useCurrentFrame(), s = c.size ?? KIT.timer.size, a = c.v0 ?? 10, b = c.v1 ?? 0, v = a + (b - a) * clamp(f / Math.max(1, frames - 1)), down = b < a, sec = down ? Math.ceil(v - 1e-6) : Math.floor(v + 1e-6), hot = down && v <= 3;
   const frac = clamp(down ? (v - b) / (a - b) : (v - a) / (b - a)), beat = hot ? 1 - (v % 1 === 0 ? 0 : 1 - v % 1) : 0, r = s * 0.31, L = 2 * Math.PI * r;
   return <div style={{ ...panel, borderColor: hot ? RED : WHITE, borderRadius: 30, padding: '12px 27px 14px', display: 'flex', flexDirection: 'column', gap: s * 0.06, transform: `scale(${1 + 0.07 * beat ** 3}) rotate(${hot ? Math.sin(f * 2.3) * 1.2 : 0}deg)`, transformOrigin: 'left center' }}>
     {c.text ? <div style={text(s * 0.42, GOLD)}>{c.text}</div> : null}
@@ -73,7 +74,7 @@ const End: React.FC<{ c: any }> = ({ c }) => {
 
 export const KitCard: React.FC<{ card: any; frames: number; toEnd?: boolean }> = ({ card: c, frames, toEnd }) => {
   const f = useCurrentFrame(), hud = c.style === 'counter' || c.style === 'timer', K: any = (KIT as any)[c.style], out = toEnd ? 1 : clamp((frames - f) / 4);
-  const place: React.CSSProperties = hud ? { left: `${c.x ?? HUD.x * 100}%`, top: `${c.y ?? HUD.y * 100}%`, transformOrigin: 'left center', transform: `translateY(-50%) rotate(${c.rot ?? 0}deg) scale(${popAt('word', f) * (0.7 + 0.3 * out)})` }
+  const place: React.CSSProperties = hud ? { left: `${c.x ?? HUD.x * 100}%`, top: `${c.y ?? HUD.top * 100}%`, transformOrigin: 'left center', transform: `translateY(${c.y != null ? -50 : 0}%) rotate(${c.rot ?? 0}deg) scale(${popAt('word', f) * (0.7 + 0.3 * out)})` }
     : { left: `${c.x ?? K.x}%`, top: `${c.y ?? K.y}%`, transform: `translate(-50%, -50%) rotate(${c.rot ?? (c.style === 'ticket' ? -3 : 0)}deg) scale(${c.style === 'end' ? 1 : popAt('word', f) * (0.7 + 0.3 * out)})` };
   return <AbsoluteFill><div style={{ position: 'absolute', opacity: out, ...place }}>{c.style === 'counter' ? <Counter c={c} /> : c.style === 'timer' ? <Timer c={c} frames={frames} /> : c.style === 'ticket' ? <Ticket c={c} /> : c.style === 'end' ? <End c={c} /> : <Label c={c} />}</div></AbsoluteFill>;
 };

@@ -11,7 +11,7 @@ const FINISHED = new Set(['cardtest', 'onescene', 'hour', 'kg', 'dec02', 'dec02b
 export const graphicsVersion = (timeline, script = {}) => script.graphics?.version ?? (typeof script.graphics === 'number' ? script.graphics : FINISHED.has(timeline.ep) ? 1 : 2);
 
 export const CAPTION = { y: 0.68, fontSize: 136, stroke: 28, soft: 0.8 }, CAPTION_WIDE = { y: 0.86, fontSize: 92, stroke: 19, soft: 0.85 };
-export const HUD = { x: 0.05, y: 0.175 };                 // counters and timers stack under the series badge, top left
+export const HUD = { x: 0.05, top: 0.157 };               // counters and timers hang under the series badge, top left
 export const KIT = {                                      // default place (% of the frame) and text size per card style
   pop: { x: 50, y: 68, size: 136, min: 70 }, label: { x: SAFE_CX, y: 24, size: 56 }, bubble: { x: SAFE_CX, y: 27, size: 60 }, ticket: { x: SAFE_CX, y: 22, size: 72 },
   counter: { size: 84 }, timer: { size: 84 }, end: { x: 50, y: 69, size: 128 },
@@ -27,8 +27,8 @@ export const counterText = v => Number(v).toLocaleString('en-US');
 function cardBox(c, F) {
   const K = KIT[c.style], size = c.style === 'pop' ? popSize(c) : c.size ?? K.size, at = (w, h) => box((c.x ?? K.x) / 100 * F.w, (c.y ?? K.y) / 100 * F.h, w, h), lines = cardLines(c), w = Math.max(...lines.map(l => textWidth(l, size)));
   if (c.style === 'counter' || c.style === 'timer') {
-    const n = c.style === 'timer' ? textWidth('0:00', size) + size * 0.9 : Math.max(textWidth(counterText(c.from ?? c.value ?? 0), size), textWidth(counterText(c.to ?? c.from ?? c.value ?? 0), size)) + (c.icon ? size * 1.45 : 0), W = Math.max(n, c.text ? textWidth(c.text, size * 0.42) : 0) + 64, H = size * (c.text ? 1.62 : 1.16) + 30;
-    const l = (c.x != null ? c.x / 100 : HUD.x) * F.w, t = (c.y != null ? c.y / 100 : HUD.y) * F.h - H / 2; return { l, r: l + W, t, b: t + H + 9 };
+    const n = c.style === 'timer' ? textWidth('0:00', size) + size * 0.9 : Math.max(textWidth(counterText(c.v0 ?? 0), size), textWidth(counterText(c.v1 ?? c.v0 ?? 0), size)) + (c.icon ? size * 1.45 : 0), W = Math.max(n, c.text ? textWidth(c.text, size * 0.42) : 0) + 64, H = size * (c.text ? 1.62 : 1.16) + 30;
+    const l = (c.x != null ? c.x / 100 : HUD.x) * F.w, t = c.y != null ? c.y / 100 * F.h - H / 2 : HUD.top * F.h; return { l, r: l + W, t, b: t + H + 9 };
   }
   if (c.style === 'ticket') return at(w + 150, lines.length * size * 1.08 + (c.sub ? size * 0.62 : 0) + 66);
   if (c.style === 'label') return at(w + 86, lines.length * size * 1.08 + 42);
@@ -39,7 +39,7 @@ function cardBox(c, F) {
 
 export function plan(timeline, script = {}, { wide = false } = {}) {
   const v2 = graphicsVersion(timeline, script) >= 2, fps = timeline.fps, total = timeline.frames, F = wide ? FRAME_WIDE : FRAME, C = wide ? CAPTION_WIDE : CAPTION, caps = timeline.captions ?? [];
-  const times = schedule(caps, fps, total), em = v2 ? emphasis(caps, script.lines) : caps.map(() => ({ kind: null, soft: false })), hard = [], soft = [];
+  const em = v2 ? emphasis(caps, script.lines) : caps.map(() => ({ kind: null, soft: false })), times = schedule(caps, fps, total, undefined, em.map(e => !!e.kind)), hard = [], soft = [];
   const say = (b, what, from) => { const o = outside(b, wide); if (o.length) (v2 ? hard : soft).push(`${what} at ${(from / fps).toFixed(1)} s is in the ${o.join(' and ')}`); };
 
   // captions: centred at 68 %; anything wider than the safe area shrinks to fit
@@ -54,7 +54,7 @@ export function plan(timeline, script = {}, { wide = false } = {}) {
 
   let cards = (timeline.cards ?? []).filter(c => !(wide && (c.wide === false || /\bep\s*\d+\s+tomorrow/i.test(String(c.text))))).map(c => {
     const from = Math.round(c.start * fps), dur = Math.max(2, Math.round(c.end * fps) - from), end = v2 && !wide && c.style === 'pop' && /^(follow for more|ep\s*\d+\s+tomorrow)/i.test(c.text);
-    return end ? { style: 'end', text: c.text, from, dur: total - from } : { ...c, from, dur };              // the old "pop at 81 %" end texts sat under the platform's own text
+    return end ? { style: 'end', text: c.text, from, dur: total - from } : { ...c, v0: c.from ?? c.value, v1: c.to, from, dur };              // the old "pop at 81 %" end texts sat under the platform's own text
   });
   // the spoken "Follow for more!" builds up word by word and stays to the last frame, instead of flashing by one word at a time
   if (v2 && !wide && !cards.some(c => c.style === 'end') && script.graphics?.end !== false && words.length >= 3 && words.slice(-3).map(w => norm(w.text)).join(' ') === 'follow for more') {
