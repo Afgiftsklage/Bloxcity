@@ -317,7 +317,7 @@ export function applyTown(s, T, root, moodName = 'day', opts = {}) {
         // a gathered crowd is lit from the thing they look at: warm faces across the ring, dark outlines in front
         if (opts.crowd?.gather) { const [gx, gz] = opts.crowd.gather; pool[1].position.set(gx, (opts.crowd.y ?? 1.4) + 1.6, gz); pool[1].intensity = M.pool * 3.2; }
         // the third one is the face light: lamp-coloured, always three-quarter from the camera's side, on the side of the nearest lantern
-        const c = s.camera.position, dx = c.x - focus.x, dz = c.z - focus.z, L = Math.hypot(dx, dz) || 1, sd = Math.sign(dz * (near[0].l.x - focus.x) - dx * (near[0].l.z - focus.z)) || 1, q = Math.min(2.1, L * 0.95);
+        const c = s.camera.position, dx = c.x - focus.x, dz = c.z - focus.z, L = Math.hypot(dx, dz) || 1, sd = Math.sign(dz * (near[0].l.x - focus.x) - dx * (near[0].l.z - focus.z)) || 1, q = Math.min(3.8, Math.max(Math.min(2.1, L * 0.95), L * 0.5));   // further back in wide shots, so it never burns a spot into something big
         pool[2].position.set(focus.x + (dx / L * 0.72 + sd * dz / L * 0.7) * q, focus.y + 0.75, focus.z + (dz / L * 0.72 - sd * dx / L * 0.7) * q); pool[2].intensity = M.pool * 0.85 * (q / 2.1) ** 2; }
       if (focus) life?.aim(focus, s.camera.position); life?.update(lt, t, shot, samples, own);
     } };
