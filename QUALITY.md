@@ -202,6 +202,7 @@ Seven parts of the engine were rebuilt in one pass after the views drop. New epi
 | Captions and effects | frame-accurate captions, gold key words, red shouts, safe zones for the platform buttons, gold Follow end line, 14 named 3D effects (`export const fx`) | `"graphics": 1` or `{ "version": 2, "fx": false }` | [graphics.md](docs/upgrade/graphics.md) |
 | Sound | cleaner voice chain, phrase ducking, room tone, automatic footsteps, -14 LUFS master at -1.5 dBTP, sound muxed in sync | `"sound": { "version": 1 }` = old chain | [sound.md](docs/upgrade/sound.md) |
 | Production | `npm run make`, `npm run draft`, `npm run qa` (one PASS/FAIL gate with a review sheet), `tools/compare.mjs`, faster reproducible frames, upload-ready encode | | [pipeline.md](docs/upgrade/pipeline.md) |
+| Studio VFX (opt-in, 22 Dec) | nothing: OFF by default. `export const vfx = { blur: 8, film: true }` = motion blur + film grain/lens edge; fx kinds `impactframe` + `hitstop` for the one big hit | `--blur 8 --film` on render-frames for an A/B | [vfx.md](docs/upgrade/vfx.md) |
 
 Episodes delivered before the upgrade keep their captions and overlays (list `FINISHED` in `remotion/src/plan.mjs`). They do get look 2, the acting layer and the new sound
 when re-rendered, unless they set the switches above (as `three` does). Known gaps: every hand is still a fist, the sound effects are still synthesized,

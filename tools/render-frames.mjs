@@ -6,6 +6,7 @@
 //   --lint: the framing lint of --contact on 5 frames per shot, without drawing anything (episodes/<ep>/lint.json)
 //   --stale: after an edit, re-render only what changed: frames made by older shots/engine code are probed (every 8th frame) and only shots that differ are redrawn
 //   --draft: quick look, half size, no AO / depth of field, every 2nd frame -> episodes/<ep>/frames_draft/*.jpg (see `npm run draft`)
+//   --blur 8 / --film / --nohit: switch engine/vfx.js motion blur (sub-renders per frame), film finish, impact frames + hit-stop for this render (--blur 0 --film 0 = force off)
 //   --wide: the 16:9 version (1920x1080, Mads 2026-12-18) -> episodes/<ep>/frames_wide/, contact_sheet_wide.jpg, contact_wide/
 //   PC jobs: --status <file.json> writes progress every ~2 min (job, stage, frames done/total, started, ETA, note) for the owner to watch.
 //            Pause: create a file named STOP in the episode folder (or next to the status file); workers finish their frame and exit.
@@ -16,7 +17,8 @@ const args = process.argv.slice(2), ep = args.find(a => !a.startsWith('--') && !
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 const dir = `episodes/${ep}`, workers = +opt('workers', 3), wide = !!opt('wide'), W = wide ? 1920 : 1080, H = wide ? 1080 : 1920, sfx = wide ? '_wide' : '';
 const draft = !!opt('draft'), { server, port } = await startVite(5173);
-const url = `http://localhost:${port}/?ep=${ep}${draft ? '&draft' : ''}${wide ? '&wide' + (typeof opt('wide') === 'string' ? '=' + opt('wide') : '') : ''}`;
+const vfxArgs = (opt('blur') !== undefined ? `&blur=${opt('blur') === true ? 8 : opt('blur')}` : '') + (opt('film') !== undefined ? `&film=${opt('film') === true ? 1 : opt('film')}` : '') + (opt('nohit') ? '&nohit' : '');   // A/B of engine/vfx.js without editing the episode
+const url = `http://localhost:${port}/?ep=${ep}${draft ? '&draft' : ''}${wide ? '&wide' + (typeof opt('wide') === 'string' ? '=' + opt('wide') : '') : ''}${vfxArgs}`;
 const browsers = [];
 async function openPage() {            // one browser process per worker: software GL is single-process, so this is what scales across cores
   const browser = await launchChromium(); browsers.push(browser);

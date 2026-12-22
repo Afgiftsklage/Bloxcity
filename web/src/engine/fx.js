@@ -6,7 +6,7 @@
 //   import { makeFx } from '../../web/src/engine/fx.js';
 //   setup: s.fx = makeFx(s, 220);   per frame (base): s.fx.update(T, [{ at: tm('w:beat:word'), pos: [x, y, z], kind: 'gold' }, ...]);
 // kinds: gold (sparkle burst that floats up), frost (blue-white shards that fly out and hang), sparks (warm, fast, fall), glint (one star flash)
-import { fxList } from './fx-list.mjs';
+import { fxList, SCREEN } from './fx-list.mjs';
 import { FREDOKA_BOLD } from '../../../remotion/src/font.ts';
 const KIND = {
   gold: { color: ['#ffe08a', '#ffc94a', '#fff6d0'], n: 34, speed: 1.1, life: 1.4, size: 0.07, grav: -0.35, drag: 2.2 },
@@ -151,12 +151,13 @@ export async function makeEffects(stage, episode, timeline, { wide = false } = {
     splash(E) { const { k, u, r, col } = E, c = col ?? '#6fd0ff', g = E.at(E.p.x, E.p.y + 0.01, E.p.z); for (const j of [0, 0.22]) { const q = clamp((k - j) / 0.7); if (q > 0 && q < 1) put('ring', g.x, g.y, (0.8 + 2.9 * eo(q)) * u, (0.8 + 2.9 * eo(q)) * u * 0.3, 0, '#ffffff', 0.75 * (1 - q), { z: g.z - 0.1, occ: 1 }); }
       for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + (i - 6.5) * 0.17, v = (5 + 3.5 * r(i, 1)) * u, x = g.x + Math.cos(a) * v * k * 0.85, vy = Math.sin(a) * v, y = g.y + vy * k + 6.2 * u * k * k, s = (0.24 + 0.2 * r(i, 2)) * u * Math.min(1, (1 - k) * 4); if (y < g.y + 0.3 * u) put('drop', x, y, s, s, Math.atan2(vy + 12.4 * u * k, Math.cos(a) * v) - Math.PI / 2, c, 1, { z: g.z - 0.06, occ: 1 }); } },
     speed(E) { const { f, k, col } = E, on2 = Math.floor(f / 2), e = Math.min(1, 0.6 + f / 3) * (1 - clamp((k - 0.6) / 0.4)), cx = clamp(E.X, W * 0.3, W * 0.7), cy = clamp(E.Y, H * 0.25, H * 0.55), R0 = 0.44 * W; for (let i = 0; i < 34; i++) { const a = (i + 0.7 * E.r(i, on2)) / 34 * TAU, ca = Math.cos(a), sa = Math.sin(a), edge = Math.min(ca > 0 ? (W - cx) / ca : -cx / (ca || 1e-6), sa > 0 ? (H - cy) / sa : -cy / (sa || 1e-6)), in0 = Math.max(R0, edge * (0.5 + 0.34 * E.r(i, on2 + 9))), len = edge + 60 - in0; if (len < 30) continue; put('wedge', cx + ca * (in0 + len / 2), cy + sa * (in0 + len / 2), len / 2, (8 + 17 * E.r(i, on2 + 5)) * (W / 1080), a, col ?? '#ffffff', 0.92 * e, { cap: 1 }); } },
+    impactframe() {}, hitstop() {},                         // whole-frame kinds: engine/vfx.js draws them
     flash(E) { put('full', W / 2, H / 2, W / 2 + 4, H / 2 + 4, 0, E.col ?? '#ffffff', [0.72, 0.5, 0.32, 0.18, 0.08, 0.03][E.f] ?? 0, { face: 0, cap: 0 }); },
   };
 
   function draw(info, frame) {
     const cam = stage.camera, fps = timeline.fps, T = frame / fps, shot = info.shot; stage.fxT = (frame + 0.5) / fps; n = 0; let occ = false;
-    const on = list.filter(e => { const f0 = Math.round(e.t * fps), s0 = Math.round(shot.start * fps); if (frame < f0 || frame >= f0 + Math.round(e.dur * fps)) return false; return e.through || f0 >= s0 - 3; });     // over at the cut (an effect up to 3 frames before a cut belongs to the new shot)
+    const on = list.filter(e => { if (SCREEN.has(e.do) && e.do !== 'flash') return false; const f0 = Math.round(e.t * fps), s0 = Math.round(shot.start * fps); if (frame < f0 || frame >= f0 + Math.round(e.dur * fps)) return false; return e.through || f0 >= s0 - 3; });     // over at the cut (an effect up to 3 frames before a cut belongs to the new shot)
     if (!on.length) return 0;
     cam.updateMatrixWorld(); const pr = cam.projectionMatrix.elements[5] * H / 2, q0 = new V(), at = (x, y, z) => { q0.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); const zz = -q0.z; q0.applyMatrix4(cam.projectionMatrix); return { x: (q0.x + 1) / 2 * W, y: (1 - q0.y) / 2 * H, z: zz }; };
     // the faces that look at the camera

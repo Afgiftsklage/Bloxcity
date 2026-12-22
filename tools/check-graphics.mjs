@@ -10,10 +10,11 @@ const mod = await import(`${dir}/shots.js`); let list = [];
 try { list = fxList(mod, tl); bad.push(...fxProblems(list, mod, tl)); } catch (e) { bad.push(e.message); }
 if (v2 && script.graphics?.fx !== false) {
   const need = Math.max(3, Math.round(tl.duration / 12));
-  if (list.length < need) {                                 // every impact, reveal, shout and magic moment already has a sound cue: suggest the picture for it
+  const seen = list.filter(e => e.do !== 'hitstop');         // a hit-stop is timing, not a picture
+  if (seen.length < need) {                                 // every impact, reveal, shout and magic moment already has a sound cue: suggest the picture for it
     const MAP = { sting: 'pop', boing: 'impact', boom: 'impact', thud: 'impact', crash: 'impact', knock: 'impact', sparkle: 'sparkle', shimmer: 'glow', ding: 'sparkle', whoosh: 'speed', splash: 'splash', gurgle: 'splash', freeze: 'pop', kaching: 'confetti', pop: 'dust' }, who = Object.keys(mod.characters ?? {});
     const tips = (tl.cues ?? []).filter(c => MAP[c.name]).slice(0, 12).map(c => { const b = tl.beats.find(x => x.id === c.beat); return `  { at: 'b:${c.beat}+${(c.t - b.start).toFixed(2)}', do: '${MAP[c.name]}', on: '${who.includes(b.speaker) ? b.speaker : who[0]}' },      // the "${c.name}" sound`; });
-    bad.push(`only ${list.length} visual effect(s) in ${tl.duration.toFixed(0)} s; this length needs at least ${need} (or "graphics": { "fx": false } in script.json for a story that has none).\n  Add to shots.js  export const fx = [ ... ]  (kinds: ${FX_KINDS.join(', ')}). Moments that already have a sound:\n${tips.join('\n')}`);
+    bad.push(`only ${seen.length} visual effect(s) in ${tl.duration.toFixed(0)} s; this length needs at least ${need} (or "graphics": { "fx": false } in script.json for a story that has none).\n  Add to shots.js  export const fx = [ ... ]  (kinds: ${FX_KINDS.join(', ')}). Moments that already have a sound:\n${tips.join('\n')}`);
   }
 }
 const d = P.words.map(w => w.dur).sort((a, b) => a - b), late = P.words.map(w => Math.abs(w.from - w.onset));
