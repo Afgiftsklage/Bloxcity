@@ -1,0 +1,151 @@
+{
+  "id": "w3-room-smaller",
+  "title": "When your sister makes your room SMALLER every night",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow",
+  "story": {
+    "format": "sister",
+    "engine": "her-own-rule",
+    "game": "the one where Dottie keeps stealing Bean's floor",
+    "question": "Who ends up with the small room?",
+    "viewer_knows": "Dottie is shoving the wall; from the middle on, that Bean is pulling it to help her",
+    "evidence": "the wall that moves",
+    "opening": "C",
+    "trap": "sideways-question",
+    "ending": "F8",
+    "recognition": 2,
+    "level": 4,
+    "hero_acts": true,
+    "callback": "relax"
+  },
+  "style_note": "FRAME 1: Bean in bed in a room the size of a cupboard, bed folding under him, while on the other side of the wall his sister shoves it from inside a room like a ballroom. STAGING: one set, a dollhouse cutaway of two bedrooms with one sliding wall; her room runs away from camera in depth so 9:16 can hold it. ONE THING TO FOLLOW: the wall. 0-5 s wall jumps, the lie, Bean believes it [LOOP 1]. 5-20 s night 2: scrape, bed on end, he is thrilled; next scrape he looks round his door and catches her pushing; Mom comes down the hall with a hopping washing machine and says where it goes; Bean picks up a sink plunger [LOOP 2]. 20-24 s night 3: she pushes, he pulls from his side, the wall glides [REHOOK]. 24-37 s morning: Mom asks, Dottie lies from the middle of an enormous floor, Bean opens her door wide; in go the washing machine, the ironing board and Mom with her chair and mug [LOOP 3]. 37-46 s the one flip: Dottie shoves the wall back herself, Bean's room unrolls, hers folds up round everything in it, and Bean gives her own line back. END. THE VIEWER SEES, CHARACTERS DON'T: Dottie pushing (Bean doesn't know, 0-11 s); Bean pulling (Dottie doesn't know, 20-24 s). The wall stops a hand's width from everyone and never touches or squeezes anybody. The washing machine door stays shut and nobody climbs on or in it; the iron itself is never shown. Music: a non-Christmas cue, to be picked.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[outraged] [shouting] [high voice] who shrank my room?!",
+      "caption": "WHO shrank my ROOM?!",
+      "note": "0.0 s. On frame 0 the wall jumps one step and his bed folds up under him. She is on her side with her back against the wall, shoving. [LOOP 1: why is my room small? -> a compliment he believes]"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[calm, smug] [high voice] relax. you're growing.",
+      "caption": "Relax. You're GROWING.",
+      "note": "She pokes her head round his door. PLANT for the last line."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[amazed, delighted] [high voice] ...i am?",
+      "caption": "...I AM?",
+      "note": "Angry decal swaps to happy. The viewer has seen her push, so by about 4.5 s he is wrong out loud. [LOOP 1 payoff]"
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[thrilled] [high voice] i'm gonna be a giant!",
+      "caption": "I'm gonna be a GIANT!",
+      "note": "Before it, 2 s: lights off, SCRAPE, lights on. Night 2: his bed stands on end. He stretches up; his head is still far below the door handle. [LOOP 2: is he growing? -> he catches her]"
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[slowly realizing] [high voice] that's not growing. that's dottie.",
+      "caption": "That's not growing. That's DOTTIE.",
+      "note": "Before it, 2 s: SCRAPE again, he opens his door, looks round it into her room: Dottie, back to the wall, pushing. He points at her. She doesn't see him. [LOOP 2 payoff]"
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "tts": "[calm] this goes in the biggest room.",
+      "caption": "This goes in the BIGGEST room.",
+      "note": "THUMP THUMP. A fat old washing machine hops down the hall behind her; she pats it. Says it to Bean, in his cupboard of a room. PLANT and the reason for everything after. After the line he picks up a sink plunger."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[whispering, pleased] [high voice] ooh. it's easy tonight!",
+      "caption": "Ooh. It's EASY tonight!",
+      "note": "[REHOOK] [why is he helping her?] Night 3, cutaway. She pushes; on the other side Bean has the plunger on the wall and is PULLING it onto himself. [LOOP 3: her room is the biggest -> so she gets the machine]"
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[sweetly] who's got the most room?",
+      "caption": "Who's got the most ROOM?",
+      "note": "Morning, hall, one hand on the washing machine. Bean stands in a room exactly as wide as he is, beaming."
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[quickly, sweet] [high voice] not me! mine's tiny, mommy!",
+      "caption": "Not me! Mine's TINY, Mommy!",
+      "note": "She has half closed her door and talks through the gap. She has seen the machine."
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[happily] [high voice] eleven steps. i counted.",
+      "caption": "Eleven steps. I COUNTED.",
+      "note": "He pulls her door wide open on the first word: an enormous empty floor. One true number; nothing to add up."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[pleased] lovely. room for me, too.",
+      "caption": "Lovely. Room for ME, too.",
+      "note": "[LOOP 3 payoff] VERDICT. Before it, 2.5 s: the washing machine hops in, the ironing board trots in after it. Mom carries her chair and mug in and sits on 'too'."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[panicking] [high voice] now bean's is the biggest!",
+      "caption": "Now BEAN'S is the biggest!",
+      "note": "THE ONE FLIP. She puts her back to the wall, exactly as in frame 1, and shoves it the other way. After the line: her room folds up, his unrolls to a hall."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[calm, content] and it still fits.",
+      "caption": "And it still FITS.",
+      "note": "The wall stops. Her sliver holds the machine, the ironing board, Mom in her chair, a bed on end and Dottie. Mom sips."
+    },
+    {
+      "id": "L14",
+      "speaker": "bean",
+      "tts": "[calm] [high voice] relax. you're growing.",
+      "caption": "Relax. You're GROWING.",
+      "note": "BUTTON, last story line. He looks round her door in her exact pose from L02, his own enormous room behind him. Cut on the last word."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[quick, cheerful] follow for more!",
+      "caption": "Follow for more!",
+      "cta": true,
+      "note": "CTA, about 1 s, over action: Dottie turns round, puts her back to the wall and shoves it at Bean again; it flies across and his bed starts to fold = frame 1."
+    }
+  ]
+}

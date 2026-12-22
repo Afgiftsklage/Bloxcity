@@ -1,0 +1,160 @@
+{
+  "id": "w1-bean-plan",
+  "title": "When your sister steals your SEAT every single TIME",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow",
+  "story": {
+    "format": "sister",
+    "engine": "bean-plan-works-too-well",
+    "game": "the one where the couch keeps answering back",
+    "question": "Will Bean ever get his seat back?",
+    "viewer_knows": "six whoopee cushions are hidden under the seat Dottie keeps stealing",
+    "evidence": "six flat whoopee cushions in a row on the rug",
+    "opening": "A",
+    "trap": "planted-prank",
+    "ending": "F1",
+    "recognition": 2,
+    "level": 2,
+    "hero_acts": true
+  },
+  "style_note": "FRAME 1: Bean is half a second out of his couch spot, still bent, and Dottie is already sliding into it, bumping him off with her hip. One set: the cozy family room at night, couch facing us, curtains, lamp, Duchess asleep on the floor. ONE THING TO FOLLOW: pink rubber discs (whoopee cushions, generic). 0-3 s two lightning-fast steals under line 1. 3-5.5 s later, alone: Bean lifts the seat cushion and shows us six pink discs in a row. THE VIEWER KNOWS; Dottie doesn't. 5.5-15 s LOOP 1: he stands up loudly, she dives in, small toot. 15-20 s LOOP 2: she won't leave, so she renames the noise; medium toot. 20-28 s [REHOOK] Mom in the doorway: Dottie tells the truth and nobody believes her. She jumps off the seat to prove it and Mom sits. 28-34 s LOOP 3, THE PICTURE: every cushion left goes at once (2.5 s). Curtains stand out flat, the lampshade spins, both kids' hair blows back, Duchess slides asleep out of frame, and all six discs shoot out and land flat in one row on the rug at Bean's feet. HOLD 1 s of total silence, Mom upright, mug unspilled. Then ONE tiny toot, and a 0.7 s hold. 34-38 s Bean points at the row of flat discs; Mom answers with Dottie's line. END. No line, sip or reveal after it. The ask then runs over the next steal = frame 1. Toots are sound effects, comic and rubbery: small, medium, enormous, tiny.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "note": "sneaky comedy cue under the first 12 s; music OUT completely for the big one, the silence and the tiny one. Toots are SFX, not voice."
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[fed up, to the viewer] [high voice] my sister always steals my seat.",
+      "caption": "My sister always steals my SEAT.",
+      "note": "0-3 s. Two steals in one line, both visible."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[whispers] [sneaky] [high voice] so i hid these. six.",
+      "caption": "So I hid these. SIX.",
+      "note": "By 5.5 s the viewer is ahead. He lifts the seat cushion: six pink discs in a row. PLANT of the number."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[loud, bad acting] [high voice] oh no. i'm standing up.",
+      "caption": "Oh no. I'm standing UP.",
+      "note": "[LOOP 1: will she take it again? -> yes, instantly, and it toots] Dottie's head snaps round."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[singsong, smug] [high voice] moved your feet, lost your seat.",
+      "caption": "Moved your feet, lost your SEAT.",
+      "note": "She dives in and lands on 'seat'. SFX: small toot. HOLD 0.8 s; her smirk decal swaps to flat."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[calm] [high voice] that was the couch.",
+      "caption": "That was the COUCH.",
+      "note": "[LOOP 1 payoff] PLANT of the last line."
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[quietly, counting] [high voice] one.",
+      "caption": "ONE.",
+      "note": "One arm, one dip, at us."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] it's happy to see me.",
+      "caption": "It's HAPPY to see me.",
+      "note": "[LOOP 2: will she leave? -> no, she'd rather explain it] She bounces deeper into the seat. SFX: medium toot on the last word; her hair lifts."
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "tts": "[quietly, counting] [high voice] two.",
+      "caption": "TWO.",
+      "note": "[LOOP 2 payoff] She still has the seat."
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "tts": "[from the doorway] who was that?",
+      "caption": "Who was THAT?",
+      "note": "Mom steps in with her mug. Both kids freeze."
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[honest, urgent] [high voice] the couch did it!",
+      "caption": "The COUCH did it!",
+      "note": "[REHOOK] [the one time Dottie tells the truth, it sounds like her worst lie. How does she prove it?] She points down at the cushion."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[dry] try again.",
+      "caption": "Try AGAIN.",
+      "note": "Mom does not move from the doorway."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[outraged] [high voice] then you sit on it!",
+      "caption": "Then YOU sit on it!",
+      "note": "She jumps off and points at the empty seat: she has given it away herself. Mom walks over and turns to sit."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "tts": "[panicking] [high voice] mom. wait.",
+      "caption": "Mom. WAIT.",
+      "note": "[LOOP 3: the seat is free at last -> but Mom is on her way down] He reaches out, one step too late."
+    },
+    {
+      "id": "L14",
+      "speaker": "bean",
+      "tts": "[slowly] [high voice] that was seven.",
+      "caption": "That was SEVEN.",
+      "note": "[LOOP 3 payoff] BEFORE the line, about 5 s without words: the big one, six flat discs land in a row on the rug, 1 s of silence, ONE tiny toot, hold. Then he points at the six flat discs. The proof lies in the picture, so nobody has to have counted."
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[calm] that was the couch.",
+      "caption": "That was the COUCH.",
+      "note": "BUTTON, last story line. Dottie's lie, word for word, from Mom, who sips and stays put. Cut on the last word."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[quick, cheerful] follow for more!",
+      "caption": "Follow for more!",
+      "cta": true,
+      "note": "CTA, about 1 s, over action: Mom gets up with her mug, Bean drops into his seat, rises half a second to wave at us, and Dottie is already sliding in = frame 1. If the spoken line is dropped the same picture runs in 0.8 s."
+    }
+  ]
+}

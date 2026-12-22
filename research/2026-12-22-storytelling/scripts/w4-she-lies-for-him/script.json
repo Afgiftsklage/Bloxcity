@@ -1,0 +1,183 @@
+{
+  "id": "w4-she-lies-for-him",
+  "title": "When your sister lies FOR you",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow",
+  "story": {
+    "format": "sister",
+    "engine": "she-lies-for-him",
+    "game": "the one where Dottie keeps enjoying Bean's disaster from the front row",
+    "question": "What happens to Bean when Mom finds the sweater?",
+    "viewer_knows": "Mom thanks Bean for washing the sweater he has just ruined",
+    "opening": "C",
+    "trap": "none",
+    "ending": "F6",
+    "recognition": 2,
+    "level": 3
+  },
+  "style_note": "FRAME 1: kitchen, washing machine open behind him, Bean holds out a red sweater the size of a doll's, shaking; on the wall beside it a photo of Mom, beaming, in the same red sweater at full size; Dottie, in her own yellow star sweater, leans in delighted. STAGING, seconds approximate. 0-3 the tiny sweater. 3-7 Mom's voice from the hall thanks him: she has no idea, we do. 7-12 LOOP 1: Dottie twirls in her star sweater (plant), Bean pulls one sleeve and it stretches like chewing gum, two metres, the body still doll-size. 12-19 LOOP 2: he does the other arm because she says so; now it is worse. Dottie has fetched a chair and sits front row. 19-25 REHOOK: Bean crams it behind his back, sure it is hidden. We see one sleeve running from him right across the floor to the door, where Mom's slipper stops on it. Mom picks up the end and reels it in, unhurried, walking along it: door, table, Dottie (who leans in to watch), Bean. No words. 25-30 LOOP 3: nose to nose. Bean tries to tell the truth and gets out four words. THE LOOK: Dottie's grin goes flat, one second, no music. She gets off the chair. 30-40 she takes the sleeve out of Mom's hand and renames it. Mom looks at Bean, at Dottie, one brow up: she knows. Smash cut: Mom, straight-faced, in Dottie's star sweater, sleeves at her elbows; Dottie in a plain white T-shirt. Mom leaves and, where only we see, smiles. 40-43 the warm beat, two short lines, Dottie facing the other way. 43-50 she puts the sleeve end in his hand. The other end is tied to the washing machine door. Cut: window dark, Bean turning, Dottie hopping, bored. END: Bean stops dead on 'COUNT'; the rope flops. The washing machine dings and he pulls out a doll-size yellow star sweater, holds it out, shaking = frame 1 in a new colour, except that this time Dottie is not smiling. BUILD: the sweater is a small body plus two sleeve strips that scale along their length; the rope is the same strip on a curve. The sleeve stays on the floor or in hands, never near a neck. Mom's star sweater is a torso band and two short sleeve rings. Nobody comments on how anyone looks. SOUND: rubbery stretch per pull, slow zip-zip as Mom reels, music out from 'Who did THIS?' until 'jump rope'.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "dottie",
+      "tts": "[gasps] [delighted] [high voice] bean! you shrank mom's favorite sweater!",
+      "caption": "Bean! You shrank Mom's favorite SWEATER!",
+      "note": "Opening type C, the absurd end state, in the hands of the one who did it. Names whose thing it is; the picture can't."
+    },
+    {
+      "id": "L02",
+      "speaker": "mom",
+      "tts": "[cheerful] [calling from another room] bean! thanks for washing my sweater!",
+      "caption": "Bean! Thanks for washing my SWEATER!",
+      "note": "From the hall. She says something wrong and the viewer is ahead by second 6. Bean meant well."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[nervous] [slowly] [high voice] you're... welcome.",
+      "caption": "You're... WELCOME.",
+      "note": "To the door, tiny sweater behind his back."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] my favorite still fits.",
+      "caption": "MY favorite still FITS.",
+      "note": "Plant: she twirls in the yellow star sweater and hugs it. It is what she will lose."
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[straining] [high voice] it was a large!",
+      "caption": "It was a LARGE!",
+      "note": "[LOOP 1: make it big again -> he pulls and only ONE SLEEVE grows, two metres] Planted for L11."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[encouraging] [high voice] do the other arm.",
+      "caption": "Do the other ARM.",
+      "note": "[LOOP 1 payoff: worse] [LOOP 2: even it out -> two endless arms on a doll-size body] She is having the best day of her life."
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "tts": "[desperate] [high voice] help me!",
+      "caption": "HELP me!",
+      "note": "He is wound up in sleeve to the elbows."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[proudly] [high voice] i brought a chair.",
+      "caption": "I brought a CHAIR.",
+      "note": "[LOOP 2 payoff: she is not going to help] Chair slides into frame, she sits, front row."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[whispers] [high voice] she'll never find it.",
+      "caption": "She'll never FIND it.",
+      "note": "[REHOOK] It is behind his back. One sleeve runs across the whole floor to the door; Mom's slipper stops on it. She reels it in, hand over hand, all the way to Bean. Dottie leans in. No words."
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[quiet] who did this?",
+      "caption": "Who did THIS?",
+      "note": "[LOOP 3: Bean must answer -> he can't lie and can't say it] Mom holds one end, Bean the other. Music out."
+    },
+    {
+      "id": "L11",
+      "speaker": "bean",
+      "tts": "[small voice] [high voice] it was... a large.",
+      "caption": "It was... a LARGE.",
+      "note": "He answers the detail, not the question. Eyes sad, mouth wobble. THEN THE LOOK: Dottie's grin goes flat, held one second. She gets off the chair."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[calm] [high voice] relax. it's my jump rope.",
+      "caption": "Relax. It's my JUMP rope.",
+      "note": "[LOOP 3 payoff, reversed: the one who loved every second of it takes the blame] She takes the sleeve out of Mom's hand."
+    },
+    {
+      "id": "L13",
+      "speaker": "dottie",
+      "tts": "[calm] [high voice] i needed a long one.",
+      "caption": "I needed a LONG one.",
+      "note": "Mom says nothing and waits, so she has to add this. Never 'Mommy'. Mom looks at Bean, back at Dottie, one brow up."
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[sweetly] lovely. then i'm wearing yours.",
+      "caption": "Lovely. Then I'm wearing YOURS.",
+      "note": "The cost. Smash cut on the last word: Mom in the star sweater, sleeves at her elbows; Dottie in a plain T-shirt. In the doorway Mom smiles where only we see it."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[quietly] [high voice] that was your favorite.",
+      "caption": "That was your FAVORITE.",
+      "note": "The one warm beat starts. He looks at her; she looks at the wall."
+    },
+    {
+      "id": "L16",
+      "speaker": "dottie",
+      "tts": "[flat] [high voice] it was itchy.",
+      "caption": "It was ITCHY.",
+      "note": "The warm line: a rename that costs her something. No look, no hug, no thank-you. Straight on."
+    },
+    {
+      "id": "L17",
+      "speaker": "dottie",
+      "tts": "[businesslike] [high voice] that'll be a hundred jumps.",
+      "caption": "That'll be a hundred JUMPS.",
+      "note": "She collects. She puts the sleeve end in his hand; the other end is tied to the washing machine door."
+    },
+    {
+      "id": "L18",
+      "speaker": "bean",
+      "tts": "[exhausted] [high voice] ninety-eight. ninety-nine.",
+      "caption": "Ninety-eight. Ninety-NINE.",
+      "note": "Hard cut: window dark, Bean turning, Dottie hopping with half-closed eyes."
+    },
+    {
+      "id": "L19",
+      "speaker": "dottie",
+      "tts": "[innocent] [high voice] you lost count.",
+      "caption": "You lost COUNT.",
+      "note": "Last STORY line. To the boy who never loses count. Bean's arm stops, wide eyes, the rope flops."
+    },
+    {
+      "id": "L20",
+      "speaker": "bean",
+      "tts": "[quick, cheerful] follow for more!",
+      "caption": "Follow for more!",
+      "note": "About 1 s, over the next mischief: the washing machine dings, Bean reaches in and holds out a doll-size YELLOW STAR sweater, shaking = frame 1 in a new colour, only now it is HER sweater and Dottie is not smiling.",
+      "cta": true
+    }
+  ]
+}

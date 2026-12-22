@@ -1,0 +1,162 @@
+{
+  "id": "w3-your-pick",
+  "title": "When your sister won't let the SUN go down",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow",
+  "story": {
+    "format": "sister",
+    "engine": "own-worst-enemy",
+    "game": "the one where Dottie keeps the sun up so bedtime can't come",
+    "question": "When will this day end?",
+    "viewer_knows": "tomorrow is Dottie's own birthday party, hidden behind her",
+    "opening": "D",
+    "trap": "reward-out-of-reach",
+    "ending": "F5",
+    "recognition": 2,
+    "level": 5
+  },
+  "style_note": "FRAME 1: Dottie leaning back on a rope tied to a yawning sun that is trying to set, and Bean in pyjamas, horrified, next to a tower of dirty plates. STAGING: one set, the front yard with the Snow and Xmas layers off, the street behind the fence. 0-13 s golden light that never changes, rope, bedtime, plate ten [LOOP 1]. 13-23 s the sleeping street, the present [LOOP 2]. 23-27 s 'So when's TOMORROW?' and the silent look at the rope [REHOOK]. 27-36 s she tries to rename it, plate eleven, lets go, night drops [LOOP 3]. 36-48 s birthday, every guest asleep, the sun goes back to bed, button. THE VIEWER SEES, DOTTIE DOESN'T: the party being hidden behind her back from 3 s. Nobody ever asks how a rope can hold the sun. The sun is a toy with a sleepy face, no glare, sitting at hill height at the end of the street. The rope only ever touches her hands, the fence post and the sun, never a neck or a waist. Sleepers snore, twitch and smile so they read as asleep. The party table has balloons and presents, no cake. Music: a non-Christmas cue, to be picked.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[shocked] [shouting] [high voice] dottie! let go of the sun!",
+      "caption": "Dottie! Let GO of the SUN!",
+      "note": "0.0 s. Garden fence, golden evening. A rope runs from Dottie's hands to a big round toy sun with a sleepy face, straining to get behind the hill. Frame 0: it yawns and drags her one step; she digs in. Bean in pyjamas beside her, a tower of dirty plates next to him. [LOOP 1: will bedtime come? -> not while she holds the rope]"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[calm, smug] [high voice] relax. who needs tomorrow?",
+      "caption": "Relax. Who needs TOMORROW?",
+      "note": "Behind her back, Mom, half asleep, tiptoes past with balloons, party hats and a present, and hides them behind the hedge. Viewer ahead by ~4.5 s: tomorrow is a party with Dottie's bow on it."
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "tts": "[tired, calm] bedtime, dottie.",
+      "caption": "BEDTIME, Dottie.",
+      "note": "Mom steps out empty-handed and yawns. The sun yawns with her."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[sweet, wheedling] [high voice] five more minutes, mommy!",
+      "caption": "Five more MINUTES, Mommy!",
+      "note": "PLANT for the last line. She loops the rope round the fence post."
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[exhausted] [high voice] she said that nine dinners ago!",
+      "caption": "She said that nine DINNERS ago!",
+      "note": "He leans on the plates. There are nine."
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "tts": "[flat] lovely. dinner ten.",
+      "caption": "Lovely. Dinner TEN.",
+      "note": "She looks at the sun, sips, and puts plate ten on the tower. CLINK. [LOOP 1 payoff: Dottie wins, the day goes on]"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[excited] [high voice] who wants to play?",
+      "caption": "Who wants to PLAY?",
+      "note": "She spins round with a ball. New picture: the whole street asleep on its feet. The postie sleeps with a letter in the slot, the baker on his broom, a kid on a still swing. The ball bounces softly off the postie's hat and rolls back. A snore answers. [LOOP 2: she has all the daylight -> and nobody to play with]"
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[gasps, greedy] [high voice] my birthday present! gimme!",
+      "caption": "My BIRTHDAY present! Gimme!",
+      "note": "1 s hold on her alone first. Then Bean shuffles through frame dragging the huge box with her bow on it, slowly, on purpose. [LOOP 2 payoff: Bean has something she wants]"
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[sleepy] [high voice] tomorrow.",
+      "caption": "TOMORROW.",
+      "note": "He sits down on the lid."
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[impatient] [high voice] so when's tomorrow?",
+      "caption": "So when's TOMORROW?",
+      "note": "[REHOOK] Nobody answers. Bean looks at the rope. She looks at the rope. The sun looks at the rope. Held, 1.5 s. [LOOP 3: how does she get tomorrow? -> only by letting go]"
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[quickly, bossy] [high voice] fine. it's tomorrow now.",
+      "caption": "Fine. It's tomorrow NOW.",
+      "note": "She jams a party hat on her head."
+    },
+    {
+      "id": "L12",
+      "speaker": "bean",
+      "tts": "[deadpan] [high voice] that's not tomorrow.",
+      "caption": "That's not TOMORROW.",
+      "note": "He doesn't open his eyes."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[flat, sleepy] dinner eleven.",
+      "caption": "Dinner ELEVEN.",
+      "note": "Only her arm comes into frame. CLINK. The tower leans."
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[giving up, bossy] [high voice] okay, okay! go to bed!",
+      "caption": "Okay, okay! Go to BED!",
+      "note": "She shouts it at the SUN and drops the rope. The rope whips away, the sun falls behind the hill like a stone, boing, the light goes blue. One big sigh from the street; everybody slides down gently into a heap of snoring. [LOOP 3 payoff: she says the parents' line herself, and night comes]"
+    },
+    {
+      "id": "L15",
+      "speaker": "dottie",
+      "tts": "[thrilled] [shouting] [high voice] it's my birthday! wake up!",
+      "caption": "It's my BIRTHDAY! Wake UP!",
+      "note": "Cut, first grey light. Balloons, bunting, a set table, Dottie in the hat blowing a party horn, and every guest asleep. Bean sleeps hugging her present; she tugs it and he rolls over on top of it. She turns to the hill: the sun lifts one eyelid, pulls a cloud up over its face like a blanket and sinks again."
+    },
+    {
+      "id": "L16",
+      "speaker": "mom",
+      "tts": "[fast asleep, mumbling] five more minutes.",
+      "caption": "Five more MINUTES.",
+      "note": "BUTTON. Mom, cheek on the table, party hat, eyes shut. Dottie's own words. Held on Dottie's face, 0.8 s."
+    },
+    {
+      "id": "L17",
+      "speaker": "bean",
+      "tts": "[quick, cheerful] follow for more!",
+      "caption": "Follow for more!",
+      "note": "1 s, over action (Bean's eyes stay shut; he says it into the present). Dottie marches past with the rope, throws the loop over the hill and hauls. The sun pops up on the end of it, startled: that is frame 1.",
+      "cta": true
+    }
+  ]
+}

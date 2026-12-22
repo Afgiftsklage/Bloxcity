@@ -2,7 +2,8 @@
 //   node tools/preflight.mjs dec11            (npm run preflight -- dec11)
 // Speaking speed per voice is measured from every episode in this checkout that already has voices.json (words / seconds),
 // so the estimate gets better with every episode. Unknown voices fall back to 2.1 words/s (our kid voices measure ~2.0-2.1).
-// It only times; it can't tell a hit from a miss. The hook score in QUALITY.md ("Preflight") is done by hand.
+// It only times and lints; it can't tell a hit from a miss. The judging is done by readers: STORY.md section 8 (script gate).
+// Story lint (STORY.md): the `story` plan block, the word budget, long lines, worn words, and engine/trap rotation.
 import fs from 'node:fs';
 const ep = process.argv[2]; if (!ep) { console.log('usage: node tools/preflight.mjs <ep>'); process.exit(1); }
 const words = t => (t.replace(/\[[^\]]*\]/g, ' ').match(/[A-Za-z0-9']+/g) || []).length;
@@ -43,4 +44,37 @@ if (puppy && /follow for more/i.test(end)) flags.push(`${last.id}: Secret Puppy 
 if (!puppy && last && !/follow/i.test(end) && !/send this/i.test(end)) flags.push('no ending CTA: end on "Follow for more!" (version A) or a send line with "Follow for more!" as on-screen text (version B)');
 if (/send this/i.test(end)) console.log('ending: send line (version B): put "Follow for more!" on screen in the last 1.5 s and tag publish.md "ending: send"');
 if (!s.series) console.log('no series tag: add "series": { "name": "Sister Stories", "no": N } if this Short belongs to a series');
+// 3. story lint (STORY.md). Flags are things to fix before voices; notes are things to look at.
+const notes = [], st = s.story || {}, format = st.format || (puppy ? 'serial' : 'sister');
+const NEED = ['format', 'engine', 'game', 'question', 'viewer_knows', 'evidence', 'opening', 'ending'];
+const missing = NEED.filter(k => st[k] === undefined || st[k] === '');
+if (!s.story) flags.push('no "story" plan block in script.json (STORY.md section 8, step 2): ' + NEED.join(', '));
+else if (missing.length) flags.push(`story plan block is missing: ${missing.join(', ')}`);
+const isAsk = r => /follow for more|send this/i.test(String(r.text));
+const story = rows.filter(r => !isAsk(r)), spoken = story.reduce((a, r) => a + r.words, 0);
+const BUDGET = { sister: [50, 75, 85], town: [90, 110, 120] }[format];   // [low, high, hard cap]; gags and the serial have none
+console.log(`\nstory: ${format}, ${spoken} spoken words in ${story.length} lines (the ask not counted)` + (BUDGET ? `, budget ${BUDGET[0]}-${BUDGET[1]}` : ''));
+if (BUDGET && spoken > BUDGET[2]) flags.push(`${spoken} words: over the ${BUDGET[2]}-word cap for a ${format} Short. Cut lines that say what the picture shows`);
+else if (BUDGET && (spoken > BUDGET[1] || spoken < BUDGET[0])) notes.push(`${spoken} words is outside the ${BUDGET[0]}-${BUDGET[1]} budget`);
+if (format !== 'town') {
+  for (const r of story) if (r.words > 10) flags.push(`${r.id}: ${r.words} words in one line (cap 10): split it or cut it`);
+  const long = story.filter(r => r.words > 8 && r.words <= 10); if (long.length > 2) notes.push(`${long.length} lines over 8 words (${long.map(r => r.id).join(', ')}): at most two`);
+}
+const all = story.map(r => String(r.text)).join(' \n '), count = re => (all.match(re) || []).length;
+if (/\boops\b/i.test(all) && /\bbusted\b/i.test(all)) flags.push('"Oops" and "BUSTED" are both in the script: one or neither (15 of 26 sister scripts ended on that pair)');
+for (const [w, re] of [['Relax.', /\brelax\b/gi], ['Interesting.', /\binteresting\b/gi]])
+  if (count(re) > (w === 'Relax.' && st.callback === 'relax' ? 2 : 1)) notes.push(`"${w}" is said ${count(re)} times: a signature word is used once, where it is the joke (twice only as a planted call-back: "callback": "relax")`);
+const ask = rows.find(isAsk);
+if (ask && ask.dur > 1.5) notes.push(`${ask.id}: the ask takes ~${ask.dur.toFixed(1)} s as its own beat. Our one hit with a 4 s spoken ask lost 17 % of its remaining viewers there; hits with no spoken ask lost 1-8 %. Keep it under 1.5 s over action (STORY.md section 9)`);
+// rotation against the other scripts in this checkout that carry a plan block and a number in the same series
+if (s.series?.no && st.engine) for (const d of fs.readdirSync('episodes')) {
+  const o = d === ep ? null : read(`episodes/${d}/script.json`); if (!o?.story || o.series?.name !== s.series.name || !o.series?.no) continue;
+  const gap = s.series.no - o.series.no; if (gap < 1) continue;
+  if (gap === 1 && o.story.engine === st.engine) flags.push(`same engine ("${st.engine}") as the previous Short (${d}): never twice in a row`);
+  if (gap <= 5 && st.trap && o.story.trap === st.trap) flags.push(`same trap type ("${st.trap}") as ${d}, ${gap} Short${gap > 1 ? 's' : ''} ago: not within five`);
+  if (gap === 1 && st.opening && o.story.opening === st.opening) notes.push(`same opening type (${st.opening}) as the previous Short (${d}): fine once, not three in a row`);
+}
+if (notes.length) console.log('\nNOTES\n- ' + notes.join('\n- '));
 console.log(flags.length ? '\nFLAGS\n- ' + flags.join('\n- ') : '\nPREFLIGHT OK');
+if (!flags.length) console.log('Next: scorecard by someone who did not write it, then the blind panel (STORY.md section 8, steps 5-6).');
+

@@ -177,6 +177,7 @@ The owner's YouTube metadata rule (tags in the title, empty description) still a
 - Part cards (item 5 above) go only at chapter breaks, not between every episode.
 
 ## Title rules
+Premise and title are tested together before a script is written: [STORY.md](STORY.md) section 2 (recognition, level, ten questions; a category, not a case).
 1. **Lead with a relatable situation**, in this order of preference: `POV: you …` → `When your sister/brother/mom …` → `In this world/town, <one rule>` → `He/She …` story line.
 2. Keep it short: ≤ 8 words before the emoji is the sweet spot (≤ 6 words: median 25K vs 15K for longer titles).
 3. One CAPS word for the key idea, 1–2 emoji at the end (😭 💀 😳 + one topic emoji). Ellipsis `…` is fine but not magic.
