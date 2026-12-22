@@ -173,18 +173,24 @@ silhouettes pop in the dark room. If colours look off under ACES, test Khronos P
   Series names: "Sister Stories" (When your sister…), "In This Town" (town Shorts). Preview: project files `afgiftsklage-lessons/series-tag-preview.jpg`.
 - **No AI label** on screen or in captions (Mads' decision; the cartoon voices are not realistic). Revisit only if a platform asks for one.
 
-**Preflight before voicing.** Write **3 hooks** in 3 different shapes (cold open mid-action, a stake first, the familiar person: "the sister who
+**Story rules and the script gate live in [STORY.md](STORY.md)** (22 Dec 2026): premise test, opening method, engines, dialogue, the scorecard and
+the blind panel a script passes before voices. Where this file and STORY.md disagree on writing, STORY.md wins, except for the owner rules it lists
+as unchanged. The cast bible is [CHARACTERS.md](CHARACTERS.md).
+
+**Preflight before voicing.** (STORY.md section 3 replaces the hook score below with a picture-first check; the timing tool is unchanged.) Write **3 hooks** in 3 different shapes (cold open mid-action, a stake first, the familiar person: "the sister who
 always..."). Score each 0-2 on: the stake in the first 4 words · one concrete thing (the LAST slice, a million gems) · something at stake for a kid ·
 talks to one viewer · said in 2.5 s or less. Drop any with a greeting, "wait for it", "in this video", or a setup that turns out to be a dream or a joke.
 The score only removes weak hooks; it can't predict a hit (the method's own author measured almost coin-flip accuracy on real hooks).
 Then `npm run preflight -- <ep>` estimates every line from our voices' measured speed and flags a hook over 3 s, a line over 4 s, a premise
 later than 4 s, a missing `[REHOOK]` or one outside 45-55 %, and a missing follow ending (a spoken send line with the follow as on-screen text counts). Fix length by cutting words, never by speeding up the voice.
+Since 22 Dec it also lints the story: the `story` plan block, the word budget (sister 50-75, town 90-110), lines over 10 words, "Oops" with "BUSTED",
+repeated signature words, and the same engine or trap as recent Shorts in the series (STORY.md section 8).
 Test each line for a 10-year-old: if they would ask "what does that mean?", rewrite it.
 
 ## Episode workflow
 0. **Title first** → pick the title format from [PUBLISHING.md](PUBLISHING.md) (relatable POV / "When your…", or an "In this world" rule) and make sure the story delivers it.
 1. **Script** → `episodes/<ep>/script.json` (lines, speaker, TTS text with tags, caption text).
-   **Preflight before any voice credits** → hook score by hand + `npm run preflight -- <ep>` (see "Preflight" below).
+   **Script gate before any voice credits** → [STORY.md](STORY.md) section 8 (premises, plan block, scorecard, blind panel) + `npm run preflight -- <ep>`.
 2. **Voices** → ElevenLabs, one take per line → `voices_raw/` → `npm run voices -- <ep>` → `npm run captions -- <ep>`.
 3. **Retime** → `npm run retime -- <ep>` fits every beat and cut to the real voice lengths (prints any shot outside 1–2 s).
 4. **Audio** → `npm run audio -- <ep>` then `npm run check -- <ep>` (must print `MIX CHECK PASSED`).

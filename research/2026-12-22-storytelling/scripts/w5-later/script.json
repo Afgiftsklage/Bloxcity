@@ -1,0 +1,226 @@
+{
+  "id": "w5-later",
+  "title": "In This Town, Grown-Ups Who Say LATER Shrink",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "story": {
+    "format": "town",
+    "engine": "one-word-habit",
+    "game": "the one where Grandma keeps saying the one word that shrinks her",
+    "question": "Who will play ball with Poppy before the laters run out?",
+    "viewer_knows": "Grandma is about to say the word again; and Max, whose trousers no longer fit, thinks he is still a kid",
+    "opening": "E",
+    "trap": "none",
+    "ending": "T3",
+    "recognition": 2,
+    "level": 5
+  },
+  "style_note": "FRAME 1: a child-sized Grandma on a normal park bench, feet dangling, glasses slipping, still shrinking, while Poppy, now taller than she is, holds out a red beach ball. PLACE: the park corner of the town square in daylight, town hall step behind; one place throughout. COUNTER: five dots over the head of whoever says it (no reading needed); two are red at frame 1, five = gone. 0-10 s rule, Max ducks the ask, third later. 10-22 s Grandma says it while promising to stop, thimble size. 22-32 s the mayor's matchbox shows what five looks like. Middle: the 'La...' stop. Then the ball, ten times her size, hides her and rises as she grows under it. Last 8 s: same ask to Max as line 2, and he shrinks. WHAT THE VIEWER SEES THAT THEY DON'T: thimble Grandma on her wool while Poppy looks for her; the mayor's hat walking off (he is tiny, not gone) and being rescued by the boy with the marble; Max's too-short trousers in every shot from frame 1. SAFETY: soft beach ball, it stops against her and never rolls over her. SOUND: one identical POP per later, the pitch rising with each size; silence before 'DON'T!'. Each LATER is captioned in red. Last picture: Poppy rolls the ball at tiny Max on the bench, the frame 1 composition with Max in Grandma's place.",
+  "characters": {
+    "narrator": {
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "voice_name": "George",
+      "pitch_semitones": 0
+    },
+    "max": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "poppy": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.5
+    },
+    "grandma": {
+      "voice_id": "vFLqXa8bgbofGarf6fZh",
+      "voice_name": "Grandma Muffins Oxley",
+      "pitch_semitones": 1.0
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "narrator",
+      "tts": "[storyteller, brisk] in this town, grown-ups who say later shrink. five laters? gone.",
+      "caption": "In this town, grown-ups who say LATER shrink. Five laters? GONE.",
+      "note": "t~0.0 s. Rule + cost. Frame 0: Grandma is mid-pop, already down to child size on the park bench, glasses slipping, feet dangling; Poppy, now taller than she is, holds out a red beach ball. The second of five dots above Grandma turns red."
+    },
+    {
+      "id": "L02",
+      "speaker": "poppy",
+      "tts": "[hopeful] [high voice] max! play ball?",
+      "caption": "Max! Play BALL?",
+      "note": "t~5.2 s. Max leans on the bench with a comic. His trousers stop well above his ankles in every shot (the plant nobody mentions)."
+    },
+    {
+      "id": "L03",
+      "speaker": "max",
+      "tts": "[bored] [high voice] ask a grown-up.",
+      "caption": "Ask a GROWN-UP.",
+      "note": "t~6.7 s. PLANT for the ending: he puts himself on the kids' side. Never looks up."
+    },
+    {
+      "id": "L04",
+      "speaker": "poppy",
+      "tts": "[hopeful] [high voice] grandma? play ball?",
+      "caption": "Grandma? Play BALL?",
+      "note": "t~8.1 s. She turns the ball to Grandma, who is knitting and does not look up."
+    },
+    {
+      "id": "L05",
+      "speaker": "grandma",
+      "tts": "[warm, distracted] later, sweetheart.",
+      "caption": "LATER, sweetheart.",
+      "note": "t~9.6 s. POP: she drops to teacup size, dot 3 goes red. [LOOP 1: Poppy asks Grandma to play -> Grandma says the word out of habit and shrinks]"
+    },
+    {
+      "id": "L06",
+      "speaker": "max",
+      "tts": "[alarmed] [high voice] that's three! stop saying it!",
+      "caption": "That's THREE! Stop SAYING it!",
+      "note": "t~11.2 s. Comic thrown down. He and Poppy lean over the bench, two huge faces."
+    },
+    {
+      "id": "L07",
+      "speaker": "grandma",
+      "tts": "[cheerful] i'll stop later.",
+      "caption": "I'll stop LATER.",
+      "note": "t~13.6 s. A held half second, needles stop. POP: dot 4 goes red, the bench looks empty. Accident 1. [LOOP 1 payoff: told to stop, she does it again]"
+    },
+    {
+      "id": "L08",
+      "speaker": "poppy",
+      "tts": "[worried] [high voice] where'd she go?",
+      "caption": "Where'd she GO?",
+      "note": "t~15.9 s. The viewer sees her already: thimble-sized, standing on top of her own ball of wool."
+    },
+    {
+      "id": "L09",
+      "speaker": "grandma",
+      "tts": "[tiny, dignified] i'm not small. this bench is big.",
+      "caption": "I'm not small. This bench is BIG.",
+      "note": "t~17.5 s. Same voice pitched up about 5 more semitones. Close-up at wool height."
+    },
+    {
+      "id": "L10",
+      "speaker": "max",
+      "tts": "[shouting] [high voice] mayor! we need help!",
+      "caption": "Mayor! We need HELP!",
+      "note": "t~20.9 s. Two steps to a matchbox with a front door on the town hall step. A small boy waits beside it with a marble. [LOOP 2: fetch a grown-up]"
+    },
+    {
+      "id": "L11",
+      "speaker": "narrator",
+      "tts": "[dry] the mayor's on four, too.",
+      "caption": "The mayor's on FOUR, too.",
+      "note": "t~22.8 s. The matchbox slides open: a tiny mayor at a tiny desk, four red dots. He taps his watch and holds up a card, LATER. The watch tap carries it without reading. POP. His top hat lands empty... then scuttles away on its own. Accident 2: we have seen what five looks like."
+    },
+    {
+      "id": "L12",
+      "speaker": "max",
+      "tts": "[flat] [high voice] ...never mind.",
+      "caption": "...Never MIND.",
+      "note": "t~27.1 s. [REHOOK] Held look at the hat first: now we have seen five, Grandma is on four, and the help is gone. [LOOP 2 payoff: the helper has it worse]"
+    },
+    {
+      "id": "L13",
+      "speaker": "narrator",
+      "tts": "[quicker] to grow back, do what you put off.",
+      "caption": "To grow back, do what you put OFF.",
+      "note": "t~28.2 s. The loophole. Under it Poppy is already carrying the ball to the grass; Max sets Grandma down on his open palm."
+    },
+    {
+      "id": "L14",
+      "speaker": "poppy",
+      "tts": "[firm] [high voice] grandma. play ball. now.",
+      "caption": "Grandma. Play ball. NOW.",
+      "note": "t~32.0 s. Low angle past Grandma: the ball is a red moon over her. [LOOP 3: she has to do it at the size of a thimble]"
+    },
+    {
+      "id": "L15",
+      "speaker": "grandma",
+      "tts": "[slowly, starting a word] lay...",
+      "caption": "La...",
+      "note": "t~34.1 s. Second suspense peak. Her mouth opens on the word. The fifth dot flickers. Everything stops. Hold."
+    },
+    {
+      "id": "L16",
+      "speaker": "max",
+      "tts": "[screaming] [high voice] don't!",
+      "caption": "DON'T!",
+      "note": "t~35.5 s. Both kids lunge into frame."
+    },
+    {
+      "id": "L17",
+      "speaker": "grandma",
+      "tts": "[polite] ladies first.",
+      "caption": "...LADIES first.",
+      "note": "t~36.2 s. The dot goes dark again. Poppy breathes out and rolls the ball, gently."
+    },
+    {
+      "id": "L18",
+      "speaker": "poppy",
+      "tts": "[small voice] [high voice] ...grandma?",
+      "caption": "...GRANDMA?",
+      "note": "t~39.3 s. Before it: the ball rolls to Grandma, she sets both hands on it, it slides her backwards through the grass and stops. Nobody is visible behind it. After it: silence, then the ball trembles and rises."
+    },
+    {
+      "id": "L19",
+      "speaker": "grandma",
+      "tts": "[low, triumphant] my turn.",
+      "caption": "My TURN.",
+      "note": "t~42.2 s. POP, POP, POP: she grows under the ball, wearing it on her head, the dots going out one by one, until she is full size. She heads it over the kids. The pitch falls to normal here. [LOOP 3 payoff: she plays, she grows]"
+    },
+    {
+      "id": "L20",
+      "speaker": "poppy",
+      "tts": "[amazed] [high voice] you're good at this!",
+      "caption": "You're GOOD at this!",
+      "note": "t~44.0 s. Ball comes back; Grandma stops it dead under one shoe."
+    },
+    {
+      "id": "L21",
+      "speaker": "grandma",
+      "tts": "[smug] sweetheart, i invented this.",
+      "caption": "Sweetheart, I INVENTED this.",
+      "note": "t~45.9 s. In the background the boy rolls his marble to the scuttling hat; the hat lifts on a teacup-sized mayor. The scare is resolved without a word."
+    },
+    {
+      "id": "L22",
+      "speaker": "poppy",
+      "tts": "[hopeful] [high voice] max! play ball?",
+      "caption": "Max! Play BALL?",
+      "note": "t~48.1 s. The same three words as line 2, same framing. Max has sat down in Grandma's place with his comic."
+    },
+    {
+      "id": "L23",
+      "speaker": "max",
+      "tts": "[smug] [high voice] later. i'm a kid.",
+      "caption": "LATER. I'm a KID.",
+      "note": "t~49.6 s. His first LATER of the story. Half a second of nothing. One dot appears over HIS head and goes red."
+    },
+    {
+      "id": "L24",
+      "speaker": "max",
+      "tts": "[tiny, horrified] [high voice] i'm a grown-up?!",
+      "caption": "I'm a GROWN-UP?!",
+      "note": "t~51.9 s. POP on the first word: child to teacup size on the bench, cap over his eyes. The short trousers explain themselves. The reveal."
+    },
+    {
+      "id": "L25",
+      "speaker": "grandma",
+      "tts": "[fond] sweetheart. it happens fast.",
+      "caption": "Sweetheart. It happens FAST.",
+      "note": "t~53.4 s. Last story line. Shadow of the ball slides over tiny Max."
+    },
+    {
+      "id": "L26",
+      "speaker": "poppy",
+      "tts": "[quick, cheerful] [high voice] follow for more!",
+      "caption": "Follow for more!",
+      "note": "t~55.2 s. Over the action, not a beat of its own: from tiny Max's eye level the red ball rolls towards him and fills the frame, which match-cuts to the red ball in Poppy's hands in frame 1. The ball is the last new thing seen. If the spoken ask is dropped, Grandma's line plays over this picture.",
+      "cta": true
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "id": "w5-race",
+  "title": "In This Town, NEVER Win a Race",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "story": {
+    "format": "town",
+    "engine": "villains-own-rule",
+    "game": "the one where everybody keeps trying not to win",
+    "question": "How does Poppy stop having to race It?",
+    "viewer_knows": "Poppy is walking into a win while everyone else fights to lose",
+    "opening": "F",
+    "trap": "own-rule",
+    "ending": "T1",
+    "recognition": 2,
+    "level": 5
+  },
+  "style_note": "FRAME 1: four kids in sprint poses, in slow motion, leaning back from a finish tape as if it were a cliff; small Poppy behind them, knees together, wanting to get past. PLACE: Main Street with the town clock at the end of it, same street by day and by night. CLOCK: the tower clock turns red and starts running when Poppy wins (~8 s) and strikes twelve in the middle. THE TROPHY always flies to the newest winner; it is the whole mechanic and needs no words: postie -> Poppy -> It. 0-10 s Poppy wins by accident. 10-19 s the win can't be given back, night falls. 19-27 s nobody ever loses, and that is the trap. 27-38 s the start line, It in close-up, 'You should have gone BEFORE'. 38-47 s the run and the stop. 47-55 s It wins, is overjoyed, and learns the rule. WHAT THE VIEWER SEES THAT THEY DON'T: the exhausted postie holding the tape and hoping (he is the last winner), then asleep the instant the trophy leaves him. IT: tall soft shadow, white lamp eyes, wide grin, red sweatband; no claws, no teeth, never touches a child; dances like a toddler when it wins. Nobody is chased alone: Max holds Poppy's hand and Grandma is on the street the whole time. LAST PICTURE: next morning, the frame 1 line of slow-motion runners at the tape, with It in the middle, leaning back harder than anyone.",
+  "characters": {
+    "narrator": {
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "voice_name": "George",
+      "pitch_semitones": 0
+    },
+    "max": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "poppy": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.5
+    },
+    "grandma": {
+      "voice_id": "vFLqXa8bgbofGarf6fZh",
+      "voice_name": "Grandma Muffins Oxley",
+      "pitch_semitones": 1.0
+    },
+    "it": {
+      "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+      "voice_name": "Callum",
+      "pitch_semitones": -4
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "narrator",
+      "tts": "[storyteller, low] in this town, never win a race. the winner races it.",
+      "caption": "In this town, never win a race. The winner races IT.",
+      "note": "t~0.0 s. Rule + cost. Frame 0: four kids in full sprint pose, in slow motion, leaning BACK from the finish tape, faces terrified. A snail overtakes them. The postie holds one end of the tape, grey with tiredness, a gold trophy stuck to his arms, nodding hopefully."
+    },
+    {
+      "id": "L02",
+      "speaker": "poppy",
+      "tts": "[polite] [high voice] excuse me. i need to pee.",
+      "caption": "Excuse me. I need to PEE.",
+      "note": "t~5.1 s. Accident 1. Poppy walks between the frozen runners at normal speed and straight through the tape. Bell. The trophy flies out of the postie's arms into hers; he falls asleep standing up, smiling."
+    },
+    {
+      "id": "L03",
+      "speaker": "max",
+      "tts": "[horrified whisper] [high voice] poppy. you won.",
+      "caption": "Poppy. You WON.",
+      "note": "t~8.3 s. Every other child steps away from her. The town clock lights up red and its hands start running towards twelve (clock on screen from here)."
+    },
+    {
+      "id": "L04",
+      "speaker": "poppy",
+      "tts": "[small voice] [high voice] can i give it back?",
+      "caption": "Can I give it BACK?",
+      "note": "t~10.1 s. Accident 2. Max throws the trophy over the fountain. It curves round the clock tower and lands back in her arms, THUNK. [LOOP 1: give the win back -> it sticks]"
+    },
+    {
+      "id": "L05",
+      "speaker": "poppy",
+      "tts": "[puzzled] [high voice] it likes me.",
+      "caption": "It likes ME.",
+      "note": "t~14.4 s. Flat, straight after the THUNK, trophy bigger than her head."
+    },
+    {
+      "id": "L06",
+      "speaker": "narrator",
+      "tts": "[quiet] it comes at midnight.",
+      "caption": "It comes at MIDNIGHT.",
+      "note": "t~16.1 s. Time jump: day drains to blue night over the same square. Clock 11:50. Grandma ties Poppy's laces on the start line."
+    },
+    {
+      "id": "L07",
+      "speaker": "grandma",
+      "tts": "[comforting] sweetheart, nobody's ever lost to it.",
+      "caption": "Sweetheart, nobody's ever LOST to It.",
+      "note": "t~18.2 s. Sounds like good news. [LOOP 2: can she beat It? -> yes, everybody does]"
+    },
+    {
+      "id": "L08",
+      "speaker": "max",
+      "tts": "[relieved] [high voice] so she's safe?",
+      "caption": "So she's SAFE?",
+      "note": "t~21.2 s."
+    },
+    {
+      "id": "L09",
+      "speaker": "grandma",
+      "tts": "[gentle] the winner races again tomorrow. and tomorrow. and tomorrow.",
+      "caption": "The winner races again TOMORROW. And tomorrow. And TOMORROW.",
+      "note": "t~22.8 s. [REHOOK] She nods at the postie, asleep upright beside a wall of old trophies, his legs still jogging. Winning is the trap. [LOOP 2 payoff: the good news is the bad news]"
+    },
+    {
+      "id": "L10",
+      "speaker": "poppy",
+      "tts": "[upset] [high voice] but i have school!",
+      "caption": "But I have SCHOOL!",
+      "note": "t~27.3 s."
+    },
+    {
+      "id": "L11",
+      "speaker": "it",
+      "tts": "[deep, slow whisper] on your marks.",
+      "caption": "On your MARKS.",
+      "note": "t~29.4 s. The clock strikes twelve. The lamps go out one by one towards us. It leans into frame beside Poppy's cheek, CLOSE: a tall soft shadow, two white lamp eyes, a wide grin, and a red sweatband."
+    },
+    {
+      "id": "L12",
+      "speaker": "max",
+      "tts": "[brave whisper] [high voice] hold my hand.",
+      "caption": "Hold my HAND.",
+      "note": "t~31.4 s. He steps onto the line with her. He does not have to."
+    },
+    {
+      "id": "L13",
+      "speaker": "it",
+      "tts": "[deep, slow whisper] get set.",
+      "caption": "Get SET.",
+      "note": "t~33.0 s. Breath fogs the lens."
+    },
+    {
+      "id": "L14",
+      "speaker": "poppy",
+      "tts": "[tiny] [high voice] i need to pee again.",
+      "caption": "I need to pee AGAIN.",
+      "note": "t~34.4 s. Callback."
+    },
+    {
+      "id": "L15",
+      "speaker": "it",
+      "tts": "[deep, stern like a parent] you should have gone before.",
+      "caption": "You should have gone BEFORE.",
+      "note": "t~37.3 s. Its head tilts. The scariest thing in town is a tired parent."
+    },
+    {
+      "id": "L16",
+      "speaker": "max",
+      "tts": "[shouting] [high voice] run!",
+      "caption": "RUN!",
+      "note": "t~39.9 s. [LOOP 3: outrun It without winning] Main Street, camera at knee height, two kids hand in hand, long shadow legs behind them; lamps pop out as It passes. It grins, one step behind."
+    },
+    {
+      "id": "L17",
+      "speaker": "max",
+      "tts": "[excited, out of breath] [high voice] we're winning!",
+      "caption": "We're WINNING!",
+      "note": "t~43.4 s. The tape is ahead. The postie opens one eye and starts holding it tighter."
+    },
+    {
+      "id": "L18",
+      "speaker": "poppy",
+      "tts": "[realising] [high voice] ...uh-oh.",
+      "caption": "...UH-OH.",
+      "note": "t~44.6 s. She digs in both heels. They stop one step from the tape, on one leg, exactly the frame 1 pose. It looms over them. Hold."
+    },
+    {
+      "id": "L19",
+      "speaker": "poppy",
+      "tts": "[sweet, polite] [high voice] after you.",
+      "caption": "After YOU.",
+      "note": "t~46.1 s. She steps aside. It cannot stop: it goes by, through the tape, into a heap. Bell. [LOOP 3 payoff: manners]"
+    },
+    {
+      "id": "L20",
+      "speaker": "max",
+      "tts": "[delighted] [high voice] you won!",
+      "caption": "You WON!",
+      "note": "t~48.7 s. The line 3 words again, now happy. The trophy leaves Poppy's arms and lands in Its. The postie throws his cap."
+    },
+    {
+      "id": "L21",
+      "speaker": "it",
+      "tts": "[astonished, childlike joy] i won? i never win!",
+      "caption": "I won? I NEVER win!",
+      "note": "t~49.9 s. It hugs the trophy and hops. For two seconds we like It."
+    },
+    {
+      "id": "L22",
+      "speaker": "grandma",
+      "tts": "[kind] and the winner races...",
+      "caption": "And the winner RACES...",
+      "note": "t~52.3 s. She pats Its elbow. The clock behind them turns red again."
+    },
+    {
+      "id": "L23",
+      "speaker": "it",
+      "tts": "[tiny, horrified] ...me?",
+      "caption": "...ME?!",
+      "note": "t~54.5 s. Hops stop. Slow head turn to camera. LAST STORY LINE."
+    },
+    {
+      "id": "L24",
+      "speaker": "poppy",
+      "tts": "[quick, cheerful] [high voice] follow for more!",
+      "caption": "Follow for more!",
+      "note": "t~55.2 s. Over the last new picture, hard cut on the end of 'ME?!': morning, frame 1 again, the same slow-motion runners at the tape, but It is in the row, sweatband on, leaning back in terror while Poppy strolls up behind. Cuts straight into frame 1. Needs about 1.5 s of picture; if the spoken ask is dropped, keep the picture silent.",
+      "cta": true
+    }
+  ]
+}

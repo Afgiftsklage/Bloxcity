@@ -1,0 +1,183 @@
+{
+  "id": "w2-lie-mom-agrees",
+  "title": "When your sister won't put her laundry AWAY",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow",
+  "story": {
+    "format": "sister",
+    "engine": "lie-mom-agrees",
+    "game": "the one where Mom keeps making Dottie's mountain bigger",
+    "question": "How big does it get before Dottie calls it laundry?",
+    "viewer_knows": "Mom is in the doorway with a full laundry basket, hearing every word",
+    "opening": "C",
+    "trap": "agree-with-lie",
+    "ending": "F1",
+    "recognition": 2,
+    "level": 3
+  },
+  "style_note": "FRAME 1: kids' bedroom, day; a heap of dresses and socks exactly as tall as Bean sits on his bed with only a corner of his pillow sticking out, Bean pulling at that corner, Dottie beside it putting one more sock on top. WHAT THE VIEWER SEES THAT DOTTIE DOESN'T: Mom in the doorway behind her with a full laundry basket and a mug, from 2 s. Dottie's teddy sits at the foot of the heap. 0-6 s the wrong, the rename, Mom's sip, 'Interesting.' Dottie spins round, then smirks: it worked. 6-14 s LOOP 1: Bean stands back to back with the heap to measure it; that gives Mom the idea; she empties the basket. Two Beans tall. The heap buries the teddy. 14-20 s LOOP 2: Dottie pulls at a teddy ear; Mom plants a small sign with a tree drawing (nobody has to read it), climbs to a ledge halfway up, sits down with her mug and shuts her eyes: the first sit-down of her life. 20-29 s [REHOOK] LOOP 3: the bedroom door opens and the town walks in, mayor first, all with backpacks and full laundry baskets. They climb and tip their washing on top. THE PICTURE: a laundry mountain up to the bedroom ceiling, a line of townspeople hiking up it, Mom having tea on a ledge. 29-37 s the turn: Dottie begs to fold; Mom refuses; Dottie shouts the true word. HELD SHOT 1.2 s: everybody on the mountain stops and turns to look at her. The question, the day, Bean's correction. 37-42 s verdict and price: jump-cut montage 3 s of Dottie folding, mountain sinking step by step with Mom riding it down, eyes shut; the town queues for folded piles, mayor first, arms out for his trousers (he is fully dressed all the time). Teddy is back on Dottie's arm. 42-46 s button: neat stacks all round, Bean's bed is bare at last, and Mom is lying on it with her mug. Then the ask over the loop picture (see L20). STAGING: heap is one solid cloth-textured shell with loose dresses and socks on the surface, scaled up in three steps; townspeople climb the OUTSIDE only; no child is ever on, in or under it. Hide the ceiling and film from the foot of the bed in the last step.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] dottie! your laundry ate my bed!",
+      "caption": "Dottie! Your laundry ATE my bed!",
+      "note": "Type C opening. He pulls at the last corner of his pillow. PLANT for the button."
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[calm, smug] [high voice] relax, bean. it's a mountain.",
+      "caption": "Relax, Bean. It's a MOUNTAIN.",
+      "note": "The rename (also the only place the viewer learns his name before L04 needs it). Behind her Mom is already in the doorway, full basket on her hip: the viewer is ahead. PLANT for L19."
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "tts": "[flat] interesting.",
+      "caption": "Interesting.",
+      "note": "Sip first. Dottie jumps, then smirks: Mom bought it. [LOOP 1: will the lie work? -> too well]"
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[factual] [high voice] it's one bean tall.",
+      "caption": "It's one Bean TALL.",
+      "note": "Back to back with the heap, hand flat from his head to the top sock. He means: too small for a mountain. That is the mistake."
+    },
+    {
+      "id": "L05",
+      "speaker": "mom",
+      "tts": "[thoughtful] too small.",
+      "caption": "Too SMALL.",
+      "note": "She empties her basket on it. Whoomp. The teddy disappears."
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[measuring] [high voice] two beans.",
+      "caption": "Two BEANS.",
+      "note": "[LOOP 1 payoff: it doubled, and his counting did it] A pencil mark on the wall."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[worried] [high voice] wait. where's my teddy?",
+      "caption": "Wait. Where's my TEDDY?",
+      "note": "One ear sticks out at the bottom. First step of the smirk down. [LOOP 2: get the teddy out -> not allowed]"
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[calm] no digging. it's a national park.",
+      "caption": "No digging. It's a national PARK.",
+      "note": "She plants the little tree sign, climbs to a ledge, sits. Shoulders drop. [LOOP 2 payoff: the lie now has rules, and they are Mom's]"
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[outraged] [high voice] why is the mayor climbing my pants?!",
+      "caption": "Why is the mayor climbing my PANTS?!",
+      "note": "[REHOOK] The door is open and the town is hiking in. [LOOP 3: visitors -> they brought their own laundry]"
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[measuring] [high voice] two and a half. and a mayor.",
+      "caption": "Two and a half. And a MAYOR.",
+      "note": "The town has tipped its baskets on top; heap touches the ceiling. Bean reads the wall marks. [LOOP 3 payoff: the third size, with people on it]"
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[begging] [high voice] let me fold it!",
+      "caption": "Let me FOLD it!",
+      "note": "Said by a child, about laundry. Mom opens one eye."
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[calm] you can't fold a mountain.",
+      "caption": "You can't fold a MOUNTAIN.",
+      "note": "Shuts the eye. Sip."
+    },
+    {
+      "id": "L13",
+      "speaker": "dottie",
+      "tts": "[shouting] [high voice] it's laundry!",
+      "caption": "It's LAUNDRY!",
+      "note": "The truth. Held shot, 1.2 s: the whole mountain turns its heads. Music out."
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[calm] since when?",
+      "caption": "Since WHEN?",
+      "note": "Dull, sideways, deadly."
+    },
+    {
+      "id": "L15",
+      "speaker": "dottie",
+      "tts": "[small voice] [high voice] ...tuesday.",
+      "caption": "...TUESDAY.",
+      "note": "Mouth to small o."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[factual] [high voice] three tuesdays.",
+      "caption": "Three TUESDAYS.",
+      "note": "One small dip of the arm for each pencil mark by the door."
+    },
+    {
+      "id": "L17",
+      "speaker": "mom",
+      "tts": "[sweet] lovely. the mayor needs his pants.",
+      "caption": "Lovely. The mayor needs his PANTS.",
+      "note": "Verdict: she folds the whole town's. The mayor holds out both arms, waiting. Montage 3 s: she folds, the mountain sinks, Mom rides it down."
+    },
+    {
+      "id": "L18",
+      "speaker": "bean",
+      "tts": "[flat] [high voice] mom. that's my bed.",
+      "caption": "Mom. That's my BED.",
+      "note": "Everything is folded, his bed is free, and Mom is on it. Callback to L01."
+    },
+    {
+      "id": "L19",
+      "speaker": "mom",
+      "tts": "[sleepy] relax, bean. it's an island.",
+      "caption": "Relax, Bean. It's an ISLAND.",
+      "note": "BUTTON. Eyes shut, mug on her tummy, stacks of clothes all round like a coast. Dottie's word and Dottie's trick, now Mom's."
+    },
+    {
+      "id": "L20",
+      "speaker": "bean",
+      "tts": "[quick, cheerful] follow for more!",
+      "caption": "Follow for more!",
+      "cta": true,
+      "note": "Over the mischief, about 1 s: Dottie, choosing an outfit, throws dress after dress over her shoulder; they land on Bean's bed and bury Mom until only a pillow corner is left, with Dottie putting the last sock on top: frame 1 again. Drop the line if the ask goes on screen only."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "w6-gag-mom-sits-down",
+  "title": "When Mom finally SITS DOWN",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "gag",
+    "engine": "mom-sits-down",
+    "game": "the one where the house keeps going off every time Mom touches the couch",
+    "question": "Will Mom ever get to sit down?",
+    "viewer_knows": "the kids are behind the couch holding up a tower of pans so she can rest",
+    "opening": "A",
+    "trap": "none",
+    "ending": "F8",
+    "recognition": 2,
+    "level": 2
+  },
+  "style_note": "FRAME 1: Mom, mug in hand, eyes half closed, a hand's width above the couch cushion and going down. Shot TIGHT = one locked medium shot of Mom and one couch seat; what is behind the couch cannot be seen in it. 0.0-0.9 TIGHT. She comes down with a sigh. The cushion dents. 0.9-2.2 L01 from off screen, on the dent. She is standing before the word is over, mug level, not a drop spilled. 2.2-4.3 TIGHT. Slower. Looks left, looks right. Dent. CRASH of pans, off screen. Up. Three pan lids roll through the background on their edges. 4.3-6.6 TIGHT. The fake: she drops fast and stops dead just above the cushion. Hovers, knees shaking. Nothing. Down the last bit. Dent. SPLASH, off screen. Up. 6.6-7.6 HALLWAY DOOR. Bean and Dottie peek round it, soaked, one pan each. They see Mom's shoulders drop. They look at each other. (This is why it goes quiet: they want her to have it.) 7.6-9.8 TIGHT. She sits. All the way. Nothing. Clock ticks. She leans back. Steam off the mug. The smile arrives. 9.8-12.6 The camera rises slowly over the back of the couch. Behind it, in total silence: Bean and Dottie on tiptoe either side of a swaying tower of cushions and tin pans as tall as Mom, arms round it, cheeks puffed, sweat drops, and Duchess lying on the very top beside the last pan. Mom, in front, sees none of it. 12.6-14.0 MOM, close. One eye opens. L02. 14.0-15.0 BEHIND THE COUCH. Bean and Dottie shake their heads at Duchess, tiny and fast. She looks at them, looks at us, and puts one paw on the last pan. 15.0-15.9 TIGHT. CRASH. Mom is already on her feet, in the 2.2 s pose, facing us. She does not turn round. One pan lid rolls past. 15.9-17.0 TIGHT. She breathes out, eyes half close, and starts down again. The last frame IS frame 1. CTA: on-screen text only, 'Follow for more!', 15.9-16.8 s, gone 0.2 s before the cut. A spoken line would be a third of what is said in the whole video and would break the loop. SAFETY: the tower is soft cushions with light tin pans, it falls away from the kids, off screen; nobody is hit, nobody climbs. Music: none under the sits, one lullaby phrase that starts from the top each time and gets one note further.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[shouting from another room] [high voice] mom!",
+      "caption": "MOOOM!",
+      "note": "0.9 s, off screen, on the exact frame the cushion dents. The second and third interruptions are sound effects only (crash, splash), so this is the one time anybody calls."
+    },
+    {
+      "id": "L02",
+      "speaker": "mom",
+      "tts": "[slowly, suspicious] it's too quiet.",
+      "caption": "It's too QUIET.",
+      "note": "12.6 s. She is right, and it is the one time the kids were being kind. The pan is the answer."
+    }
+  ]
+}

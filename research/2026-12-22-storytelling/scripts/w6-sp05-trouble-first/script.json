@@ -1,0 +1,196 @@
+{
+  "id": "w6-sp05-trouble-first",
+  "title": "When your sister says the HOWLING is ME singing",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Secret Puppy ⭐ 1/20",
+    "no": 5
+  },
+  "ending": "none",
+  "story": {
+    "format": "secret-puppy",
+    "engine": "lie-mom-agrees-with",
+    "game": "the one where Dottie keeps finding somebody else to be the howl",
+    "question": "Who is going to be the one singing?",
+    "viewer_knows": "there is a puppy in the closet Dottie is guarding",
+    "evidence": "the closet door that howls",
+    "opening": "B",
+    "trap": "elimination-test",
+    "ending": "F5",
+    "recognition": 1,
+    "level": 2
+  },
+  "style_note": "FRAME 1: Dottie flattened across her closet door, pointing with her whole arm at Bean, who has a sandwich halfway to his open mouth, while Grandma's knitting needles stop and a howl comes out of the closet. PLACE: Dottie's bedroom only (set_bedroom, the same closet as sp01). Grandma moved in at the end of Ep 4 and has been given Dottie's bed, two metres from the closet. VIEWER KNOWS, characters don't: Grandma and Mom are told it is Bean; we have seen the puppy. Later only we see Grandma feed it. STAR TAG: opens at 1/20 (Ep 4's own on-screen card went 2 -> 1) and drops to 0/20 on Mom's verdict. Waffles' howl is a new sound effect, one take used four times, not a voice line. Bedroom is narrow: singles and two-shots, reverse angles as hard cut-ins (sp04 method). BEATS (about 50 s): 0-4 the howl, the blame, 'I never said dog' | 4.1-6.8 secret in one breath, 1.8 s closet flash | 7-17.4 LOOP 1 Bean is made to sing, the closet harmonises, Grandma applauds | 17.9-27.8 LOOP 2 Mom wants to hear it; Bean fills his mouth; the song goes on [REHOOK, 22.4-26.0 = 45-52 %] | 28-39.8 LOOP 3 Mom moves Bean away, the howl stays; hand on the handle; Dottie says it was her; the lie is caught, the puppy is not | 40.3-43.3 the concert, Bean's button | 43.3-46.5 Grandma's biscuit | 46.6-50 tease, 'Ep 6 tomorrow!' on screen, nose breathes in, cut to the frame-1 howl.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    },
+    "grandma": {
+      "voice_id": "vFLqXa8bgbofGarf6fZh",
+      "voice_name": "Grandma Muffins Oxley",
+      "pitch_semitones": 0
+    }
+  },
+  "music": {
+    "file": "audio/music_src.mp3",
+    "source": "Secret Puppy series theme, reused from sp01. Stops dead on the bite (re-hook) and returns on L14.",
+    "cues": {
+      "theme": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "dottie",
+      "tts": "[panicked, too fast] [high voice] that's not a dog! that's bean singing!",
+      "caption": "That's not a DOG! That's Bean SINGING!",
+      "note": "0.4-2.6 s. Frame 1. Waffles' howl is already sounding from the closet; Dottie has both arms spread across its door and is looking at Bean, who sits with a sandwich halfway to his mouth. Nobody had asked her anything."
+    },
+    {
+      "id": "L02",
+      "speaker": "grandma",
+      "tts": "[calm, dry] i never said dog.",
+      "caption": "I never said DOG.",
+      "note": "2.8-4.0 s. Grandma on Dottie's bed, needles stopped mid-stitch. PLANT for the thread beat: the same four words come back whispered in L19."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[whispers] [high voice] she's hiding a puppy. mom says no pets.",
+      "caption": "She's hiding a PUPPY. Mom says NO pets.",
+      "note": "4.1-6.8 s. THE SECRET IN ONE BREATH, over a 1.8 s flash of sp01's beat rc3 (Waffles peeks out of the closet); the last words run over Bean's face, looking at us."
+    },
+    {
+      "id": "L04",
+      "speaker": "grandma",
+      "tts": "[brightly] well? sing, bean.",
+      "caption": "Well? SING, Bean.",
+      "note": "7.0-8.2 s. [LOOP 1: the howl needs a singer -> Bean is made to be one]"
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[flat] [high voice] i'm eating a sandwich.",
+      "caption": "I'm eating a SANDWICH.",
+      "note": "8.3-9.7 s. He holds it up as evidence. PLANT: the sandwich is how he gets out of this at the re-hook."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[whispers] [urgent] [high voice] sing. or mom finds out.",
+      "caption": "Sing. Or Mom finds OUT.",
+      "note": "9.8-11.5 s. Out of the side of her mouth; smile held for Grandma."
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "tts": "[unsure] [high voice] ...awoo?",
+      "caption": "...Awoo?",
+      "note": "11.8-12.8 s. Tiny. Sandwich still in his hand."
+    },
+    {
+      "id": "L08",
+      "speaker": "grandma",
+      "tts": "[like a music teacher] again. with feeling.",
+      "caption": "Again. With FEELING.",
+      "note": "13.0-14.4 s. One needle comes up like a conductor's baton. PLANT: Bean takes this line from her in L18."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[howling loudly, off key] [high voice] awoooo!",
+      "caption": "AWOOOO!",
+      "note": "14.5-17.4 s. Waffles joins in from the closet, higher and better. Grandma taps her needles together: applause. [LOOP 1 payoff: the lie works, and Bean pays for it. Dottie is winning.]"
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[sugary] [high voice] it's bean, mommy. he's singing.",
+      "caption": "It's Bean, Mommy. He's SINGING.",
+      "note": "17.9-19.9 s. Mom is in the doorway with her mug. She has not asked anything either. [LOOP 2: a harder audience -> will Bean cover once more?]"
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[quiet] interesting. again.",
+      "caption": "Interesting. AGAIN.",
+      "note": "20.8-22.4 s. Sip first, then the words. Then the HELD LOOK: Bean looks at Mom, at Dottie, at the sandwich, and takes one enormous bite. Chews. Music out. Two seconds with nothing. Then the closet howls."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[proud, too quick] [high voice] he sings through his nose.",
+      "caption": "He sings through his NOSE.",
+      "note": "26.0-27.8 s. [REHOOK] Bean's mouth is full and shut and the song goes on. Everybody looks at him; he chews. [LOOP 2 payoff: Bean wins by keeping quiet for once. The lie is broken.]"
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[calm] bean. come over here.",
+      "caption": "Bean. Come over HERE.",
+      "note": "28.0-29.2 s. [LOOP 3: Mom's trap is something people DO -> take the singer away from the song.] He walks the width of the room to her, still chewing. HOWL. It has not moved. Only Dottie is standing there."
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[softly, curious] so what's in the closet?",
+      "caption": "So what's in the CLOSET?",
+      "note": "33.0-34.8 s. Her free hand is on the door handle. Dottie's smirk drops one step at a time: smirk, flat, small o. This is where a viewer expects the puppy to be found."
+    },
+    {
+      "id": "L15",
+      "speaker": "dottie",
+      "tts": "[bursting out] [high voice] nothing! that was me singing!",
+      "caption": "Nothing! That was ME singing!",
+      "note": "35.1-37.0 s. Her own first line turned on herself. The puppy or the lie: she gives up the lie."
+    },
+    {
+      "id": "L16",
+      "speaker": "mom",
+      "tts": "[quiet, firm] blaming your brother? then sing it yourself.",
+      "caption": "Blaming your brother? Then sing it YOURSELF.",
+      "note": "37.3-39.8 s. [LOOP 3 payoff: MOM CATCHES THE LIE, NOT THE PUPPY.] She lets go of the handle and goes. Corner tag drops 1/20 -> 0/20 on YOURSELF, no words about it."
+    },
+    {
+      "id": "L17",
+      "speaker": "dottie",
+      "tts": "[tiny, humiliated, off key] [high voice] ...awoo.",
+      "caption": "...awoo.",
+      "note": "40.3-41.6 s. THE PICTURE: Dottie alone in front of the closet like a talent show; on the bed three judges in a row: Grandma, Bean with his sandwich, Duchess."
+    },
+    {
+      "id": "L18",
+      "speaker": "bean",
+      "tts": "[pleased, like a music teacher] [high voice] again. with feeling.",
+      "caption": "Again. With FEELING.",
+      "note": "41.8-43.3 s. BUTTON of today's story. Grandma's line, Bean's now. Swallowed before he speaks."
+    },
+    {
+      "id": "L19",
+      "speaker": "grandma",
+      "tts": "[whispers] [fondly] i never said dog.",
+      "caption": "I never said DOG.",
+      "note": "44.6-45.8 s. THREAD BEAT, one new fact: Grandma knows. Dottie howls on with her eyes shut, Bean watches her. Behind them Grandma tips a bone-shaped biscuit out of her knitting bag and slides it under the closet door with one slipper. Crunch. Only the viewer (and Duchess, one eye) sees it."
+    },
+    {
+      "id": "L20",
+      "speaker": "bean",
+      "tts": "[whispers] [high voice] and tomorrow... it finds the candy shop.",
+      "caption": "And tomorrow... it finds the CANDY shop.",
+      "note": "46.6-49.2 s. TEASE, one line, to us. The closet opens a hand's width: Waffles' nose, with a lollipop stuck to it. On-screen text \"Ep 6 tomorrow!\" for the last 1.5 s. No spoken follow line. He breathes in to howl: cut."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "w2-mom-on-trial",
+  "title": "When Mom throws away your drawings",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow",
+  "story": {
+    "format": "sister",
+    "engine": "mom-on-trial",
+    "game": "the one where Mom keeps getting caught by the drawings she threw away",
+    "question": "Will Mom have to put the drawings back?",
+    "viewer_knows": "Mom is pushing a drawing into the bin with her foot while Bean blames Dottie",
+    "evidence": "the drawing under Mom's foot in the bin",
+    "opening": "B",
+    "trap": "sideways-question",
+    "ending": "F2",
+    "recognition": 2,
+    "level": 2,
+    "hero_acts": true
+  },
+  "style_note": "FRAME 1: kitchen; Bean in front holds up a crumpled crayon drawing with a banana peel on it and glares at Dottie at the table, while right behind him, big and bright, Mom pushes another drawing down into a bulging bin with her foot. ONE THING TO FOLLOW: the foot on the bin. DRAWING DESIGN (needed for the joke): crayon figure, round smiling head at one end of a long body, four stick limbs pointing down, one long line of hair at the other end that reads as a tail. All of them are the same figure; not shown clearly before L07. 0-3 s wrong blame, the foot still pushing. 3-9 s LOOP 1: Dottie points her toy cup past him at the foot; Bean turns; Mom slams the lid down with the same foot; her lie; the peel. 9-16 s LOOP 2: Grandma, knitting at the table since the first wide, is shocked; Mom presses harder, the lid bulges and bursts, drawings rain down and one lands flat on Mom's face. 16-26 s LOOP 3 [REHOOK]: Dottie peels it off and holds it up to Mom. HOLD 1 s. Mom gets it wrong. Bean takes the paper and holds it beside her face: same smile. Cut wide: every paper on the floor is the same figure. 26-32 s sentence: Bean puts the tape in Mom's hand; jump-cut montage 2 s, THE PICTURE: a kitchen papered with crayon Moms and the real Mom in the middle, tape stuck all over her. 32-38 s the one flip: Mom turns; Grandma's needles stop; Grandma's foot pushes an old yellow drawing down into her knitting bag, the same move and the same wide eyes as Mom in frame 1. END on her line.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    },
+    "grandma": {
+      "voice_id": "vFLqXa8bgbofGarf6fZh",
+      "voice_name": "Grandma Muffins Oxley (from episodes/hour; needs a listen for this family)",
+      "pitch_semitones": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] dottie! you threw away my drawing!",
+      "caption": "Dottie! You threw away my DRAWING!",
+      "note": "Type B opening, wrong blame. Behind him Mom's foot is pushing a drawing into the bin: the viewer knows at once, he doesn't. [LOOP 1: who did it? -> the foot]"
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[calm] [high voice] look at her foot.",
+      "caption": "Look at her FOOT.",
+      "note": "NEW bridging line, replaces the sock line. She points her toy cup past him at the bin. He turns round."
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "tts": "[nervous] ...they fell.",
+      "caption": "...They FELL.",
+      "note": "[LOOP 1 payoff: Dottie is cleared, Mom is caught] The foot slams the lid shut on 'fell'. PLANT for the last line."
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[puzzled] [high voice] under the banana?",
+      "caption": "Under the BANANA?",
+      "note": "He holds the peel up to her. [LOOP 2: will her lie hold? -> the bin bursts]"
+    },
+    {
+      "id": "L05",
+      "speaker": "grandma",
+      "tts": "[shocked, kind] sweetheart. who throws away a child's drawing?",
+      "caption": "Sweetheart. Who throws away a child's DRAWING?",
+      "note": "PLANT for the flip. During the line Mom presses harder and the lid bulges. After it: BURST, papers rain, one lands on Mom's face. [LOOP 2 payoff]"
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "tts": "[muffled, pleading] i love your drawings!",
+      "caption": "I LOVE your drawings!",
+      "note": "From under the paper. [LOOP 3: does she? -> the test]"
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[suspicious] [high voice] then what is it?",
+      "caption": "Then what IS it?",
+      "note": "[REHOOK] She peels it off Mom's face and holds it up in front of her. First clear look for us too. HOLD 1 s after it."
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[hopeful] ...a lovely dog.",
+      "caption": "...A lovely DOG.",
+      "note": "It really does look like a dog. Happy decal."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[quiet] [high voice] that's you.",
+      "caption": "That's YOU.",
+      "note": "He takes the paper and holds it beside Mom's face: same smile. Mom's decal swaps from smile to small o. Music out."
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[quiet] [high voice] they're all you.",
+      "caption": "They're ALL you.",
+      "note": "Cut wide: the floor is covered in the same figure. [LOOP 3 payoff]"
+    },
+    {
+      "id": "L11",
+      "speaker": "grandma",
+      "tts": "[firmly] guilty.",
+      "caption": "Guilty.",
+      "note": "VERDICT. She plants one needle in the ball of wool."
+    },
+    {
+      "id": "L12",
+      "speaker": "bean",
+      "tts": "[firmly] [high voice] back where you found them.",
+      "caption": "Back where you FOUND them.",
+      "note": "He puts the tape in Mom's hand. Montage 2 s: the kitchen fills with crayon Moms."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "tts": "[strict] [high voice] that one's crooked.",
+      "caption": "That one's CROOKED.",
+      "note": "He points at one; Mom, covered in tape, straightens it."
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[slowly] mother? where are my drawings?",
+      "caption": "Mother? Where are MY drawings?",
+      "note": "THE ONE FLIP. Mom turns to Grandma, holding the last drawing. The needles stop. HOLD 1 s: Grandma's foot pushes an old yellow drawing down into her knitting bag."
+    },
+    {
+      "id": "L15",
+      "speaker": "grandma",
+      "tts": "[small voice] ...they fell.",
+      "caption": "...They FELL.",
+      "note": "BUTTON, last story line. Mom's words, Mom's wide eyes, Mom's foot. Cut on the last word."
+    },
+    {
+      "id": "L16",
+      "speaker": "bean",
+      "tts": "[quick, cheerful] follow for more!",
+      "caption": "Follow for more!",
+      "cta": true,
+      "note": "CTA, about 1 s, over the mischief: Bean snatches a crumpled drawing off the floor and swings it up at the camera while behind him the foot keeps pushing paper down. Same composition as frame 1; Mom's foot replaces Grandma's on the cut. Drop the line if the ask goes on screen only."
+    }
+  ]
+}

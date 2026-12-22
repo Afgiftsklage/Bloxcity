@@ -1,0 +1,195 @@
+{
+  "id": "w4-sixty-seconds",
+  "title": "When Mom is home in 30 SECONDS",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow",
+  "story": {
+    "format": "sister",
+    "engine": "get-the-story-straight",
+    "game": "the one where two guilty kids keep failing to agree on one story while the clock runs",
+    "question": "Will they have one story before Mom opens the door?",
+    "viewer_knows": "Grandma is awake, eating the evidence and hearing every word",
+    "opening": "C",
+    "trap": "none",
+    "ending": "F2",
+    "recognition": 2,
+    "level": 3
+  },
+  "style_note": "FRAME 1: the cozy family room is waist-deep in popcorn; Bean stands in it with wide eyes, pointing at Grandma, who snores in her armchair with popcorn up to her chin (face always clear, comfy, under a red-and-white striped 'blanket'), and Dottie is caught with one hand on the popper, which is still spitting. STAGING, seconds approximate. 0-2 Bean points, popcorn rains. 2-4 Dottie turns to camera, chin up; BEHIND her Grandma opens one eye, eats one piece, shuts the eye. This is what the viewer sees and the kids don't. 4-6 the phone on the lamp table lights up with Mom's face, then a big on-screen clock lands: 0:30. It runs in REAL seconds to 0:00 (check on the final cut), top of frame, clear of the captions. 6-15 LOOP 1, burglars; popcorn reaches ribs. 15-24 LOOP 2, 'nobody'; Bean's cup count makes them both guilty. 24-29 REHOOK: Bean counts the room, 'That's not TWO cups.' Grandma's armchair lifts off the floor and drifts between them like a boat, still snoring, chewing. 29-36 LOOP 3: at 0:05 each gives in to the OTHER's story, so they swap. 0:00 door. Popcorn pours out past Mom's knees; the level drops to the kids' ankles and the armchair settles with a bump. 36-43 two answers at once, Mom repeats Bean's own question, both kids go blank (held look). 43-46 Grandma, eyes shut, gives Dottie's answer from second 13. The kids turn slowly: she heard everything. 46-51 Mom lifts the striped blanket. It is an empty popcorn sack taller than Bean (planted in frame 1; the picture on it is one big popped kernel, no text needed). Bean asks; Grandma answers; cut to the CTA. END: Mom holds out three brooms, the biggest to Grandma. Grandma's slipper is resting on the popper pedal. Pop. Pop. Popcorn climbs back to the waist = frame 1. BUILD: popcorn = one lumpy surface with instanced kernels on top, raised by one value; bodies simply cut through it, so no legs are needed until the door opens. Never above anybody's chin. The popper is a toy-red cart with a pedal, no flame or hot parts shown. SOUND: ticking from 0:30, music cut dead at 0:00 and during the blank look, one crunch from Grandma after 'asleep'.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    },
+    "grandma": {
+      "voice_id": "vFLqXa8bgbofGarf6fZh",
+      "voice_name": "Grandma Muffins Oxley",
+      "pitch_semitones": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie! you buried grandma!",
+      "caption": "Dottie! You buried GRANDMA!",
+      "note": "Opening type C, the absurd end state. Names a wrong done to a person. Grandma snores happily, face clear."
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[calm] [high voice] relax. she's asleep.",
+      "caption": "Relax. She's ASLEEP.",
+      "note": "Wrong, and the viewer knows it: behind Dottie, Grandma opens one eye, eats a piece, shuts it. One crunch."
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "tts": "[cheerful] [on the phone] home in thirty seconds!",
+      "caption": "Home in thirty SECONDS!",
+      "note": "Phone on the lamp table lights up. The clock lands on screen: 0:30, real seconds from here."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[calm] [high voice] okay. it was burglars.",
+      "caption": "Okay. It was BURGLARS.",
+      "note": "[LOOP 1: they need one story -> Dottie's has a hole in it] Popcorn at the ribs."
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[urgent] [high voice] what did they steal?",
+      "caption": "What did they STEAL?",
+      "note": "Planted: Mom asks the same question at the end."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[thinking] [slowly] [high voice] ...the floor.",
+      "caption": "...The FLOOR.",
+      "note": "[LOOP 1 payoff: they both look down. There is no floor.] Grandma's shoulders shake once, then she snores louder. Dottie is ahead. Clock about 0:22."
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "tts": "[urgent] [high voice] say nobody made popcorn. after lunch. twice.",
+      "caption": "Say nobody made popcorn. After lunch. TWICE.",
+      "note": "[LOOP 2: Bean's story -> his lie is an exact confession] Sweat drop."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[suspicious] [slowly] [high voice] why twice?",
+      "caption": "Why TWICE?",
+      "note": "She stops moving. Head turn to Bean. Now he is in trouble."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[small voice] [high voice] one cup was yours. one was mine.",
+      "caption": "One cup was yours. One was MINE.",
+      "note": "He points at her, then at himself. Popper spits at each count."
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[delighted] [high voice] we buried grandma.",
+      "caption": "WE buried Grandma.",
+      "note": "[LOOP 2 payoff: the blame from line 1 is now shared; first time they are on the same side] Callback to L01."
+    },
+    {
+      "id": "L11",
+      "speaker": "bean",
+      "tts": "[slowly, worried] [high voice] that's not two cups.",
+      "caption": "That's not TWO cups.",
+      "note": "[REHOOK] He counts the room with small dips of his arm, chest-deep. Grandma's armchair drifts between them like a boat, chewing. Clock 0:11 to 0:06. The contradiction is answered only by the last line."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[quickly] [high voice] fine. we use yours.",
+      "caption": "Fine. We use YOURS.",
+      "note": "[LOOP 3: pick one, NOW -> each gives in to the other] Clock 0:05."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "tts": "[quickly] [high voice] no. we use yours.",
+      "caption": "No. We use YOURS.",
+      "note": "Nearly on top of her line. 0:02, headlights in the window, 0:00, door."
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "tts": "[quiet] who did this?",
+      "caption": "Who did THIS?",
+      "note": "Door opens, popcorn pours past her knees, the clock stops. No shouting: she gets quieter."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[shouting] [high voice] burglars!",
+      "caption": "BURGLARS!",
+      "note": "He tells HER story. Clips land together or 0.3 s apart; the two captions one after the other."
+    },
+    {
+      "id": "L16",
+      "speaker": "dottie",
+      "tts": "[shouting] [high voice] nobody!",
+      "caption": "NOBODY!",
+      "note": "She tells HIS. [LOOP 3 payoff: they swapped] They look at each other."
+    },
+    {
+      "id": "L17",
+      "speaker": "mom",
+      "tts": "[calm] interesting. what did they steal?",
+      "caption": "Interesting. What did they STEAL?",
+      "note": "Bean's own question from L05. Both kids open their mouths; nothing. Music out, held look."
+    },
+    {
+      "id": "L18",
+      "speaker": "grandma",
+      "tts": "[sleepy] [warmly] the floor.",
+      "caption": "The FLOOR.",
+      "note": "Eyes still shut. The kids turn round slowly: she heard everything. Then Mom lifts the striped blanket off her: an empty popcorn sack, taller than Bean."
+    },
+    {
+      "id": "L19",
+      "speaker": "bean",
+      "tts": "[slowly] [high voice] grandma. how many cups did you use?",
+      "caption": "Grandma. How many cups did YOU use?",
+      "note": "Bean's count solves the case. Everyone looks at Grandma. One eye opens."
+    },
+    {
+      "id": "L20",
+      "speaker": "grandma",
+      "tts": "[innocent] ...what's a cup?",
+      "caption": "...What's a CUP?",
+      "note": "[Rehook payoff] Last STORY line, and the button. Cut on the last syllable, no reaction line."
+    },
+    {
+      "id": "L21",
+      "speaker": "bean",
+      "tts": "[quick, cheerful] follow for more!",
+      "caption": "Follow for more!",
+      "note": "About 1 s, over the next mischief: Mom hands out three brooms, the biggest to Grandma, whose slipper is on the popper pedal. Pop, pop, popcorn climbs to the waist, Bean turns and points = frame 1.",
+      "cta": true
+    }
+  ]
+}
