@@ -311,7 +311,7 @@ export function createActing({ stage, timeline, episode, tracks }) {
     let o = st0.open;
     if (o == null) {
       if (st0.mouth === 'chew') { const ph = (t * 2.6 + c.seed) % 1; o = 0.5 + 0.5 * sin(ph * 2 * PI); P.vis = Math.floor(t * 2.6) % 2 ? 0.25 : 0.75; }
-      else { const e = (lvl(n, t - dt) + 2 * level + lvl(n, t + dt)) / 4; o = e > 0.05 && c.auto.talk ? Math.pow(e, 0.7) : 0; if (o > 0 && cfg.speech) { const v = mouthShape(words, t); const w = words.find(x => t > x.t0 - 0.02 && t < x.t1), big = w && w.stress === 1 ? 1 : 0; P.vh = lerp(1, v[1], big ? 0.45 : 0.8) * (big ? 1.12 : 1); P.vw = lerp(v[0], 1, big ? 0.45 : 0) * (big ? 1.12 : 1); P.round = v[2]; P.word = big ? 2 : w ? 1 : 0; if (big) o = Math.pow(o, 0.75); } else { P.vw = 0.72 + 0.5 * (0.5 + 0.32 * sin(t * 5.3 + c.seed * 7)); } P.speaking = !!mine; }
+      else { const e = (lvl(n, t - dt) + 2 * level + lvl(n, t + dt)) / 4; o = e > 0.05 && c.auto.talk ? Math.pow(e, 0.7) : 0; if (o > 0 && cfg.speech) { const v = mouthShape(words, t); const w = words.find(x => t > x.t0 - 0.02 && t < x.t1), big = w && w.stress === 1 ? 1 : 0; P.vh = lerp(1, v[1], big ? 0.45 : 0.8) * (big ? 1.12 : 1); P.vw = lerp(v[0], 1, big ? 0.45 : 0) * (big ? 1.12 : 1); P.round = v[2]; P.word = w?.shout ? 3 : big ? 2 : w ? 1 : 0; if (big) o = Math.pow(o, 0.75); } else { P.vw = 0.72 + 0.5 * (0.5 + 0.32 * sin(t * 5.3 + c.seed * 7)); } P.speaking = !!mine; }
     } else P.speaking = false;
     P.open = o; P.t = t; c.face.setParams(P);
   }
