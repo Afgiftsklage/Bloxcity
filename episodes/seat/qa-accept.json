@@ -1,0 +1,5 @@
+{
+  "motion": [
+    { "match": "27.50 s", "why": "Looked at frame by frame: the speed lines around \"WAIT.\" change every frame on purpose while Mom sits down; the picture under them moves smoothly and the lines fade out by 27.8 s." }
+  ]
+}

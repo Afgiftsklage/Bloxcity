@@ -10,7 +10,7 @@ if (what === 'timing') {                             // run retime in place, com
 }
 if (what === 'words') {
   const script = JSON.parse(fs.readFileSync(`${dir}/script.json`)), C = tl.captions; let n = 0;
-  for (const v of tl.voices) { const l = script.lines.find(x => x.id === v.line), want = (l?.caption ?? l?.tts ?? '').replace(/\[[^\]]*\]/g, ' ').split(/\s+/).map(clean).filter(Boolean), a = v.start * 1000 - 30, z = (v.start + v.dur) * 1000, got = C.filter(c => (c.startMs + c.endMs) / 2 >= a && c.startMs < z + 200); n += got.length;
+  for (const v of tl.voices) { const l = script.lines.find(x => x.id === v.line), want = (l?.caption ?? l?.tts ?? '').replace(/\[[^\]]*\]/g, ' ').split(/\s+/).map(clean).filter(Boolean), a = v.start * 1000 - 30, z = (v.start + v.dur) * 1000, got = C.filter(c => c.line ? c.line === v.line : (c.startMs + c.endMs) / 2 >= a && c.startMs < z + 200); n += got.length;
     const g = got.map(c => clean(c.text)).filter(Boolean).join(''); if (want.join('') !== g) (Math.abs(want.join('').length - g.length) > 2 ? fail : note)(`${v.start.toFixed(1)} s ${v.line}: captions "${got.map(c => c.text).join(' ')}", script "${l?.caption ?? l?.tts}"`);
     const lastW = got.at(-1); if (lastW && lastW.startMs > z) fail(`${(lastW.startMs / 1000).toFixed(1)} s ${v.line}: "${lastW.text}" starts after the voice clip has ended`); }
   for (let i = 1; i < C.length; i++) if (C[i].startMs < C[i - 1].startMs + 30) note(`${(C[i].startMs / 1000).toFixed(1)} s "${C[i - 1].text}" and "${C[i].text}" start together: one of them is never seen`);
