@@ -1,0 +1,183 @@
+{
+  "id": "squint_blink",
+  "title": "Why Does Your Cat SQUINT at You?",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Inspector Squint"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "squint",
+    "engine": "no-crime",
+    "game": "the pet-mystery test: a pet does something odd, Squint reads it as a crime, Wren shows the real reason",
+    "question": "Why does the cat keep squinting at Squint?",
+    "viewer_knows": "before Squint speaks, the viewer sees Pebble trade the same slow blink with Wren, so it is friendly",
+    "evidence": "the cat's slow blink (fact: Humphrey et al. 2020, Scientific Reports 10:16503, University of Sussex)",
+    "opening": "B",
+    "ending": "flip: the suspect lies down on him, he slow-blinks back and still calls her suspicious",
+    "hero_acts": true,
+    "stand_in": "Wren",
+    "recognition": 2,
+    "level": 2,
+    "fact_check": "Cats narrowed their eyes back more after their owner slow-blinked at them, and approached a stranger's hand more after the stranger slow-blinked (Humphrey, Proops, Forman, Spooner, McComb 2020). The authors call the slow blink a positive signal and compare it with a human smile. We say 'a slow blink is a cat's smile' (simplified, like the researchers' own press line) and the card names the study."
+  },
+  "cast": [
+    "squint",
+    "wren"
+  ],
+  "characters": {
+    "squint": {
+      "voice_id": "gp2rSbqxEecjPRwvTPCw",
+      "voice_name": "Inspector Squint (designed)",
+      "pitch_semitones": 0
+    },
+    "wren": {
+      "voice_id": "dmWfLQZJq7wNPv9WmtiM",
+      "voice_name": "Emma - Wry, Gritty Hero (library)",
+      "pitch_semitones": 3.5
+    }
+  },
+  "room": "kitchen",
+  "style_note": "FRAME 1: Wren on her stool looks down at Pebble, a blue-grey clay cat with a white chest, sitting on the cream floor; the two trade a slow blink. Squint stands a cat's length away. Pebble turns her head to him and gives him the same slow blink as the first word lands. One room, one cat, no red (nothing in this story is evidence of a crime: the format test keeps the frame free of red). The fact card sits at the top of the frame over L07.",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "squint",
+      "tts": "[gasps] [loud whisper] she squinted at me.",
+      "caption": "She SQUINTED at me.",
+      "key": {
+        "squinted": "gold"
+      },
+      "note": "Pebble's slow blink lands on him as he speaks."
+    },
+    {
+      "id": "L02",
+      "speaker": "squint",
+      "tts": "[offended] nobody squints in this house but me.",
+      "caption": "Nobody squints in this house but ME.",
+      "key": {
+        "me": "gold"
+      }
+    },
+    {
+      "id": "L03",
+      "speaker": "squint",
+      "tts": "[gasps] again! a rival detective!",
+      "caption": "AGAIN! A rival DETECTIVE!",
+      "key": {
+        "again": "gold",
+        "detective": "gold"
+      },
+      "note": "She does it again, slower. His eye swells."
+    },
+    {
+      "id": "L04",
+      "speaker": "wren",
+      "tts": "[flat] pebble's a cat.",
+      "caption": "Pebble's a CAT.",
+      "key": {
+        "cat": "gold"
+      }
+    },
+    {
+      "id": "L05",
+      "speaker": "squint",
+      "tts": "[grand] under the basket. you're under arrest.",
+      "caption": "Under the BASKET. You're under ARREST.",
+      "key": {
+        "basket": "gold",
+        "arrest": "gold"
+      },
+      "note": "THREAT: he drags the upturned laundry basket towards her, bigger than he is."
+    },
+    {
+      "id": "L06",
+      "speaker": "wren",
+      "tts": "[calm] wait. watch.",
+      "caption": "Wait. WATCH.",
+      "key": {
+        "watch": "gold"
+      },
+      "note": "Her socked foot stops the basket. She looks down at Pebble and slow-blinks."
+    },
+    {
+      "id": "L07",
+      "speaker": "wren",
+      "tts": "a slow blink is a cat's smile.",
+      "caption": "A SLOW BLINK is a cat's SMILE.",
+      "key": {
+        "slow": "gold",
+        "blink": "gold",
+        "smile": "gold"
+      },
+      "note": "[REHOOK] Pebble blinks back, gets up and rubs her head against Wren's socks. FACT CARD at the top."
+    },
+    {
+      "id": "L08",
+      "speaker": "squint",
+      "tts": "[stunned] [loud whisper] so she... likes me?",
+      "caption": "So she... LIKES me?",
+      "key": {
+        "likes": "gold"
+      }
+    },
+    {
+      "id": "L09",
+      "speaker": "wren",
+      "tts": "[dry] you squint at her all day.",
+      "caption": "You squint at her ALL DAY.",
+      "key": {
+        "all": "gold",
+        "day": "gold"
+      }
+    },
+    {
+      "id": "L10",
+      "speaker": "squint",
+      "tts": "[horrified] i've been smiling at a suspect!",
+      "caption": "I've been SMILING at a SUSPECT!",
+      "key": {
+        "smiling": "gold",
+        "suspect": "gold"
+      }
+    },
+    {
+      "id": "L11",
+      "speaker": "squint",
+      "tts": "[muffled] [dignified] still suspicious.",
+      "caption": "STILL suspicious.",
+      "key": {
+        "still": "gold"
+      },
+      "note": "FLIP: hard cut, Pebble lies on top of him, purring; only his lens shows. She slow-blinks at him; he slow-blinks back, then says it."
+    }
+  ],
+  "graphics": {
+    "version": 2,
+    "fx": false
+  },
+  "style_note_captions": "Shouted words gold (key), never red.",
+  "sound": {
+    "ambience": {
+      "default": "kitchen"
+    }
+  },
+  "music": {
+    "note": "The pilot's tiptoe cue (reused, no new credits). Silent while Wren shows the slow blink.",
+    "cues": {
+      "sneak": {
+        "track": "squint-tiptoe",
+        "from": "tiptoe"
+      },
+      "return": {
+        "track": "squint-tiptoe",
+        "from": "return"
+      },
+      "finale": {
+        "track": "squint-tiptoe",
+        "endAt": "end"
+      }
+    }
+  }
+}

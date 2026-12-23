@@ -1,0 +1,52 @@
+{
+ "framing": [
+  {
+   "match": "TeeSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "CollarSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "TowelSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "ButtonsSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "TrousersSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "squint head cut off",
+   "why": "Squint's head is the magnifying-glass lens; in the close-ups (again, nobody) the lens rim fills the frame on purpose. The wide opening keeps the whole lens in frame."
+  },
+  {
+   "match": "wren head cut off",
+   "why": "Wren's close-ups crop the top of her hair on purpose; eyes and mouth are in frame."
+  },
+  {
+   "match": "inside squint's head",
+   "why": "The last shot has Pebble lying on Squint with her chin resting on his lens rim; checked in stills, her face stays in front of the rim and does not cut through the eye."
+  }
+ ],
+ "overlaps": [
+  {
+   "match": "TeeSkin inside",
+   "why": "Wren's tee neckline sits under her chin; the round-head test always counts it as inside. Checked in stills: no cloth through her face."
+  }
+ ],
+ "shots": [
+  {
+   "match": "opening frame: no readable face",
+   "why": "The opening is a wide shot of Squint, Pebble and Wren so the cat squinting at Squint reads at once; Squint's lens eye is the face and his first word lands at 0.6 s."
+  },
+  {
+   "match": "nothing new on screen",
+   "why": "From 29.5 s Pebble flops onto Squint, he slow-blinks back, and there is a cut to a closer shot at 31.6 s for his last line; the lint counts the same two characters as nothing new."
+  }
+ ]
+}
