@@ -24,7 +24,8 @@
     "framecheck": "python3 -I tools/framecheck.py",
     "shotlint": "node tools/shotlint.mjs",
     "tastebook": "python3 -I tools/tastebook.py",
-    "preflight": "node tools/preflight.mjs"
+    "preflight": "node tools/preflight.mjs",
+    "retention": "python3 -I tools/shorts-retention.py"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.290",
