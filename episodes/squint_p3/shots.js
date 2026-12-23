@@ -110,7 +110,7 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['flip', 'b:flip', A([0.40, 1.34, -0.16], [0.86, 0.96, -0.85], 46, 'bo'), null, 'bo'],
   ['plop', 'w:flip:cake+0.35', A([0.05, 1.12, 0.78], [0.05, 0.84, -0.88], 46, [0, 0.8, -0.8]), null, 'squint'],
   ['why4', 'b:why4', A([0.12, 1.02, -0.32], [-0.40, 0.74, -0.86], 44, 'squint'), A([0.10, 1.02, -0.35], [-0.40, 0.74, -0.86], 44, 'squint'), 'squint'],
-  ['so', 'b:so', A([-1.05, 1.30, -0.30], [0.55, 0.86, -0.92], 46, [0.3, 0.9, -0.9]), A([-1.00, 1.29, -0.32], [0.55, 0.86, -0.92], 46, [0.3, 0.9, -0.9]), 'bo'],
+  ['so', 'b:so', A([-1.30, 1.38, -0.02], [0.45, 0.80, -0.92], 50, [0.3, 0.9, -0.9]), A([-1.26, 1.37, -0.05], [0.45, 0.80, -0.92], 50, [0.3, 0.9, -0.9]), 'bo'],
 ];
 const POV = name => ['pov1', 'pov2', 'pov3'].includes(name);
 scene.camera = CUTS.map(([name, a, p, q, subject], i) => { const b = CUTS[i + 1]?.[1] ?? 'end'; if (typeof p === 'string') p = F([0, 0.9, 0], [0, 0.8, -1], 40); return cam.seg('kitchen', a, b, cam.take(p, q ? [{ move: 'push', to: q, at: a, end: b === 'end' ? 'e:so' : b, ease: 'out' }] : []), { subject, name, cut: true }); });
