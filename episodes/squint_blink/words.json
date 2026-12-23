@@ -1,1 +1,279 @@
-{"L01":[{"text":"She","start":0.06,"end":0.265},{"text":"SQUINTED","start":0.285,"end":0.74},{"text":"at","start":0.76,"end":0.965},{"text":"me.","start":0.985,"end":1.27}],"L02":[{"text":"Nobody","start":0.06,"end":0.565},{"text":"squints","start":0.585,"end":0.79},{"text":"in","start":0.81,"end":1.015},{"text":"this","start":1.035,"end":1.24},{"text":"house","start":1.26,"end":1.465},{"text":"but","start":1.485,"end":1.69},{"text":"ME.","start":1.71,"end":2.095}],"L03":[{"text":"AGAIN!","start":0.06,"end":0.595},{"text":"A","start":0.835,"end":1.04},{"text":"rival","start":1.06,"end":1.415},{"text":"DETECTIVE!","start":1.435,"end":2.12}],"L04":[{"text":"Pebble's","start":0.06,"end":0.415},{"text":"a","start":0.435,"end":0.64},{"text":"CAT.","start":0.66,"end":1.045}],"L05":[{"text":"Under","start":0.06,"end":0.415},{"text":"the","start":0.435,"end":0.64},{"text":"BASKET.","start":0.66,"end":1.195},{"text":"You're","start":1.435,"end":1.64},{"text":"under","start":1.66,"end":2.015},{"text":"ARREST.","start":2.035,"end":2.57}],"L06":[{"text":"Wait.","start":0.06,"end":0.345},{"text":"WATCH.","start":0.585,"end":0.97}],"L07":[{"text":"A","start":0.06,"end":0.265},{"text":"SLOW","start":0.285,"end":0.59},{"text":"BLINK","start":0.61,"end":0.915},{"text":"is","start":0.935,"end":1.14},{"text":"a","start":1.16,"end":1.365},{"text":"cat's","start":1.385,"end":1.59},{"text":"SMILE.","start":1.61,"end":1.995}],"L08":[{"text":"So","start":0.06,"end":0.265},{"text":"she...","start":0.285,"end":0.57},{"text":"LIKES","start":0.81,"end":1.265},{"text":"me?","start":1.285,"end":1.57}],"L09":[{"text":"You","start":0.06,"end":0.265},{"text":"squint","start":0.285,"end":0.49},{"text":"at","start":0.51,"end":0.715},{"text":"her","start":0.735,"end":0.94},{"text":"ALL","start":0.96,"end":1.265},{"text":"DAY.","start":1.285,"end":1.67}],"L10":[{"text":"I've","start":0.06,"end":0.265},{"text":"been","start":0.285,"end":0.49},{"text":"SMILING","start":0.51,"end":0.965},{"text":"at","start":0.985,"end":1.19},{"text":"a","start":1.21,"end":1.415},{"text":"SUSPECT!","start":1.435,"end":1.97}],"L11":[{"text":"STILL","start":0.06,"end":0.365},{"text":"suspicious.","start":0.385,"end":0.97}]}
+{
+ "L01": [
+  {
+   "text": "She",
+   "start": 0.72,
+   "end": 1.02
+  },
+  {
+   "text": "SQUINTED",
+   "start": 1.04,
+   "end": 1.66
+  },
+  {
+   "text": "at",
+   "start": 1.68,
+   "end": 1.9
+  },
+  {
+   "text": "me.",
+   "start": 1.92,
+   "end": 2.43
+  }
+ ],
+ "L02": [
+  {
+   "text": "Nobody",
+   "start": 0.1,
+   "end": 0.28
+  },
+  {
+   "text": "squints",
+   "start": 0.3,
+   "end": 0.58
+  },
+  {
+   "text": "in",
+   "start": 0.6,
+   "end": 0.68
+  },
+  {
+   "text": "this",
+   "start": 0.7,
+   "end": 0.947
+  },
+  {
+   "text": "house",
+   "start": 0.967,
+   "end": 1.28
+  },
+  {
+   "text": "but",
+   "start": 1.3,
+   "end": 1.547
+  },
+  {
+   "text": "ME.",
+   "start": 1.567,
+   "end": 2.17
+  }
+ ],
+ "L03": [
+  {
+   "text": "AGAIN!",
+   "start": 0.54,
+   "end": 1.12
+  },
+  {
+   "text": "A",
+   "start": 1.4,
+   "end": 1.48
+  },
+  {
+   "text": "rival",
+   "start": 1.48,
+   "end": 1.97
+  },
+  {
+   "text": "DETECTIVE!",
+   "start": 1.98,
+   "end": 2.69
+  }
+ ],
+ "L04": [
+  {
+   "text": "Pebble's",
+   "start": 0.067,
+   "end": 0.213
+  },
+  {
+   "text": "a",
+   "start": 0.233,
+   "end": 0.513
+  },
+  {
+   "text": "CAT.",
+   "start": 0.533,
+   "end": 1.11
+  }
+ ],
+ "L05": [
+  {
+   "text": "Under",
+   "start": 0.03,
+   "end": 0.3
+  },
+  {
+   "text": "the",
+   "start": 0.31,
+   "end": 0.43
+  },
+  {
+   "text": "BASKET.",
+   "start": 0.44,
+   "end": 1.15
+  },
+  {
+   "text": "You're",
+   "start": 1.41,
+   "end": 1.74
+  },
+  {
+   "text": "under",
+   "start": 1.75,
+   "end": 2.01
+  },
+  {
+   "text": "ARREST.",
+   "start": 2.02,
+   "end": 2.65
+  }
+ ],
+ "L06": [
+  {
+   "text": "Wait.",
+   "start": 0,
+   "end": 0.47
+  },
+  {
+   "text": "WATCH.",
+   "start": 1.09,
+   "end": 1.74
+  }
+ ],
+ "L07": [
+  {
+   "text": "A",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "text": "SLOW",
+   "start": 0.08,
+   "end": 0.51
+  },
+  {
+   "text": "BLINK",
+   "start": 0.52,
+   "end": 1.02
+  },
+  {
+   "text": "is",
+   "start": 1.03,
+   "end": 1.25
+  },
+  {
+   "text": "a",
+   "start": 1.26,
+   "end": 1.34
+  },
+  {
+   "text": "cat's",
+   "start": 1.31,
+   "end": 1.84
+  },
+  {
+   "text": "SMILE.",
+   "start": 1.85,
+   "end": 2.38
+  }
+ ],
+ "L08": [
+  {
+   "text": "So",
+   "start": 0.09,
+   "end": 0.38999999999999996
+  },
+  {
+   "text": "she...",
+   "start": 0.41,
+   "end": 1.1099999999999999
+  },
+  {
+   "text": "LIKES",
+   "start": 1.13,
+   "end": 1.51
+  },
+  {
+   "text": "me?",
+   "start": 1.53,
+   "end": 2.02
+  }
+ ],
+ "L09": [
+  {
+   "text": "You",
+   "start": 0,
+   "end": 0.15
+  },
+  {
+   "text": "squint",
+   "start": 0.16,
+   "end": 0.7
+  },
+  {
+   "text": "at",
+   "start": 0.71,
+   "end": 0.81
+  },
+  {
+   "text": "her",
+   "start": 0.82,
+   "end": 1.07
+  },
+  {
+   "text": "ALL",
+   "start": 1.08,
+   "end": 1.3
+  },
+  {
+   "text": "DAY.",
+   "start": 1.31,
+   "end": 1.86
+  }
+ ],
+ "L10": [
+  {
+   "text": "I've",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "text": "been",
+   "start": 0.21,
+   "end": 0.41
+  },
+  {
+   "text": "SMILING",
+   "start": 0.42,
+   "end": 1.03
+  },
+  {
+   "text": "at",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "text": "a",
+   "start": 1.13,
+   "end": 1.21
+  },
+  {
+   "text": "SUSPECT!",
+   "start": 1.22,
+   "end": 1.98
+  }
+ ],
+ "L11": [
+  {
+   "text": "STILL",
+   "start": 0,
+   "end": 0.52
+  },
+  {
+   "text": "suspicious.",
+   "start": 0.53,
+   "end": 1.61
+  }
+ ]
+}

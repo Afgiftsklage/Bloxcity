@@ -29,7 +29,7 @@ export const beats = [
   { id: 'arrest', line: 'L05', pad: [0.15, 0.3], min: 2.8, sfx: [{ at: 'w:arrest:basket', name: 'scratch', gain: 0.35 }, { at: 'w:arrest:arrest', name: 'scratch', gain: 0.3 }], shots: [] },
   { id: 'wait', line: 'L06', pad: [0.1, 0.15], shots: [] },
   { id: 'demo', dur: 1.9, music: 'stop', sfx: [{ at: 1.05, name: 'purr', gain: 0.45 }], shots: [] },
-  { id: 'smile', line: 'L07', pad: [0.15, 0.6], music: 'return', sfx: [{ at: 0.1, name: 'purr', gain: 0.5 }], shots: [], cards: [{ style: 'label', text: 'Scientists tested it (2020):\ncats slow-blink back,\nthen come closer', at: 0.2, dur: 3.6, y: 17, size: 46 }] },
+  { id: 'smile', line: 'L07', pad: [0.15, 0.6], music: 'return', sfx: [{ at: 0.1, name: 'purr', gain: 0.5 }], shots: [], cards: [{ style: 'label', text: 'Scientists tested it (2020):\ncats slow-blink back,\nthen come closer', at: 0.2, dur: 3.6, y: 27, size: 46 }] },
   { id: 'likes', line: 'L08', pad: [0.15, 0.3], shots: [] },
   { id: 'allday', line: 'L09', pad: [0.1, 0.25], shots: [] },
   { id: 'smiling', line: 'L10', pad: [0.1, 0.3], sfx: [{ at: 'w:smiling:suspect', name: 'sting', gain: 0.2 }], shots: [] },
@@ -61,7 +61,7 @@ export const scene = {
 const F = (pos, look, fov = 34, focus = null) => cam.F(pos, look, { fov, focus });
 const CH = [0.44, 0.34, -0.30];
 const CUTS = [          // [name, from, first framing, last framing (a slow push, or null), subject]
-  ['trio', 0, F([0.62, 0.70, 1.55], [0.36, 0.44, -0.48], 42, CH), F([0.60, 0.68, 1.45], [0.36, 0.42, -0.46], 42, CH), 'squint'],
+  ['trio', 0, F([0.50, 0.66, 1.58], [0.26, 0.42, -0.48], 44, CH), F([0.48, 0.64, 1.48], [0.26, 0.40, -0.46], 44, CH), 'squint'],
   ['nobody', 'b:nobody', F([0.40, 0.50, 0.28], [0.02, 0.44, -0.28], 36, 'squint'), F([0.38, 0.50, 0.22], [0.02, 0.44, -0.28], 36, 'squint'), 'squint'],
   ['blinkcu', 'b:slow', F([0.06, 0.38, 0.22], [0.42, 0.30, -0.32], 34, CH), F([0.08, 0.38, 0.16], [0.42, 0.30, -0.32], 34, CH), null],
   ['again', 'b:again', F([0.36, 0.48, 0.18], [0.02, 0.44, -0.28], 32, 'squint'), F([0.34, 0.48, 0.12], [0.02, 0.44, -0.28], 32, 'squint'), 'squint'],
@@ -74,6 +74,7 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['allday', 'b:allday', F([0.40, 1.00, -0.18], [0.80, 0.88, -0.82], 36, 'wren'), null, 'wren'],
   ['smiling', 'b:smiling', F([0.34, 0.48, 0.14], [0.02, 0.44, -0.28], 30, 'squint'), F([0.32, 0.48, 0.10], [0.02, 0.44, -0.28], 30, 'squint'), 'squint'],
   ['flop', 'b:flop', F([0.20, 0.27, 0.42], [0.17, 0.20, -0.24], 36, [0.17, 0.22, -0.2]), F([0.20, 0.27, 0.36], [0.17, 0.20, -0.24], 36, [0.17, 0.22, -0.2]), null],
+  ['still', 'b:still', F([0.17, 0.21, 0.34], [0.16, 0.14, -0.22], 36, [0.16, 0.22, -0.2]), F([0.17, 0.21, 0.29], [0.16, 0.14, -0.22], 36, [0.16, 0.22, -0.2]), null],
 ];
 scene.camera = CUTS.map(([name, a, p, q, subject], i) => { const b = CUTS[i + 1]?.[1] ?? 'end'; return cam.seg('kitchen', a, b, cam.take(p, q ? [{ move: 'push', to: q, at: a, end: b === 'end' ? 'e:still' : b, ease: 'out' }] : []), { subject, name, cut: true }); });
 
