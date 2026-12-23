@@ -1,0 +1,34 @@
+{
+ "framing": [
+  {
+   "match": "TeeSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "CollarSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "TowelSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "ButtonsSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "TrousersSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "Tube_armL inside squint's body",
+   "why": "his own left sleeve tube brushes his coat while he walks (same coat, nothing shows). The one shot where it counts (shot 'pack') has him off screen; looked at frame 630."
+  }
+ ],
+ "overlaps": [
+  {
+   "match": "Skin inside",
+   "why": "collars, tees and the cardigan sit right under the chin; the check measures a round head, so the neckline counts as inside. Looked at on the contact sheets: no cloth goes through a face."
+  }
+ ]
+}
