@@ -24,16 +24,20 @@ const ON_TABLE = { Pendant: [-0.16, -1.18, 0, 1.52], JamJar: [0.20, -1.02, -20, 
 export function kitchenLook() {          // once, at the top of the episode file (before any material exists)
   QUALITY.look2.shadow.taps = 26; Object.assign(QUALITY.look2.night.rim2, { color: '#ffd9a0', intensity: 1.1 }); clayHouse({ v3: true });          // look 2's orange edge light would turn skin red on the shadow side
 }
+// the family's looks and Squint's face, for any room (the kitchen and the bedroom both call it)
+export function dressFamily(s, { looks = {}, squint = {} } = {}) {
+  for (const [n, look] of Object.entries(looks)) { const ch = s[n], S = ch.scale, kid = n === 'wren';
+    if (kid) ch.group.traverse(m => { if (m.isMesh && /^Tee/.test(m.name)) { const P = m.geometry.attributes.position; m.geometry.computeBoundingBox(); const top = m.geometry.boundingBox.max.y; for (let i = 0; i < P.count; i++) { const k = 1 - 0.30 * sm(0.045, 0.10, top - P.getY(i)) * Math.max(sm(0.030, 0.060, Math.abs(P.getX(i))), sm(0.02, -0.02, P.getZ(i))); P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k); } P.needsUpdate = true; } });          // the shirt stays inside the cardigan when she reaches
+    sculpt(ch, { look, clay: { tile: 0.40 / S, dents: (kid ? 0.0068 : 0.0062) / S, prints: 0.00010 / S, colour: 0.13 } }); ch.group.traverse(m => { if (m.isMesh && m.material.name === 'clay_trousers') s.look2fx.seen.add(m.material); }); }          // the look's blue edge light paints a hard patch on a bent thigh
+  if (s.squint) { s.sq = new Squint2(s, { lips: true, jaw: true, ...squint }); s.sq.uMilk.value.set(0.66, 0.08, 0.186); }
+}
 export function dressKitchen(s, { table = [-0.24, 0], put = {}, looks = {}, squint = {} } = {}) {
   { const C = s.THREE.ShaderChunk; C.shadowmap_pars_fragment = C.shadowmap_pars_fragment.replace('i < 8; i++', 'i < 16; i++').replace('(float(i) + 0.5) / 8.0', '(float(i) + 0.5) / 16.0'); }
   const o = s.thing = n => s.lib.sq.getObjectByName(n) ?? s.lib.dress.getObjectByName(n) ?? s.lib.fam.getObjectByName(n);
   const place = s.place = (n, x, z, ry = 0, y = 0, sc = 1) => { const m = o(n); m.position.set(x, y, z); m.rotation.set(0, rad(ry), 0); m.scale.setScalar(sc); return m; };
   // the family
   const CL = { tile: 0.24, dents: 0.0050, prints: 0.00055, colour: 0.15 };
-  for (const [n, look] of Object.entries(looks)) { const ch = s[n], S = ch.scale, kid = n === 'wren';
-    if (kid) ch.group.traverse(m => { if (m.isMesh && /^Tee/.test(m.name)) { const P = m.geometry.attributes.position; m.geometry.computeBoundingBox(); const top = m.geometry.boundingBox.max.y; for (let i = 0; i < P.count; i++) { const k = 1 - 0.30 * sm(0.045, 0.10, top - P.getY(i)) * Math.max(sm(0.030, 0.060, Math.abs(P.getX(i))), sm(0.02, -0.02, P.getZ(i))); P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k); } P.needsUpdate = true; } });          // the shirt stays inside the cardigan when she reaches
-    sculpt(ch, { look, clay: { tile: 0.40 / S, dents: (kid ? 0.0068 : 0.0062) / S, prints: 0.00010 / S, colour: 0.13 } }); ch.group.traverse(m => { if (m.isMesh && m.material.name === 'clay_trousers') s.look2fx.seen.add(m.material); }); }          // the look's blue edge light paints a hard patch on a bent thigh
-  if (s.squint) { s.sq = new Squint2(s, { lips: true, jaw: true, ...squint }); s.sq.uMilk.value.set(0.66, 0.08, 0.186); }
+  dressFamily(s, { looks, squint });
   // furniture and small things
   for (const [n, m] of s.props) if (/^Table/.test(n) && m.parent === s.room) { m.position.x += table[0]; m.position.z += table[1]; s.rest.get(m).p.copy(m.position); }
   const dx = table[0] + 0.24, dz = table[1], P = { ...PLACES, ...Object.fromEntries(Object.entries(ON_TABLE).map(([n, a]) => [n, [a[0] + dx, a[1] + dz, ...a.slice(2)]])), ...put }; for (const [n, a] of Object.entries(P)) if (a) place(n, ...a); else o(n).visible = false;
@@ -86,7 +90,7 @@ export class Prints {
   }
 }
 // dusk outside: blue falling to a pale band behind rooftops
-function duskSky() {
+export function duskSky() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 420; const g = c.getContext('2d'), k = g.createLinearGradient(0, 0, 0, 420);
   for (const [p, q] of [[0, '#16324f'], [0.40, '#2a5877'], [0.70, '#5c8fa3'], [0.88, '#a9bfb0'], [1, '#c9c8a2']]) k.addColorStop(p, q); g.fillStyle = k; g.fillRect(0, 0, 512, 420);
   g.filter = 'blur(3px)'; g.fillStyle = '#1b3644'; g.beginPath(); for (const [x, y] of [[-10, 430], [-10, 330], [70, 280], [150, 335], [190, 335], [190, 372], [300, 372], [300, 340], [385, 292], [470, 345], [530, 345], [530, 430]]) g.lineTo(x, y); g.fill();
