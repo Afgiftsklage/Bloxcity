@@ -40,7 +40,7 @@ const MOM_SIT = [-0.72, -1.22], MOM_UP = [-0.74, -0.82], MOM_END = [-0.02, -0.80
 const BASKET0 = [-1.16, -0.64], BASKET_DOWN = [-0.98, -0.60], JAR_BED = [-0.20, DUV, -1.45];
 const MOSS_IN = [0.44, -1.62], MOSS_OUT = [0.92, -0.78], MOSS_DOOR = [1.22, -0.90], MOSS_SQ = 0.30;
 const SUIT_IN = [0.16, -1.20], SUIT_OPEN = [0.52, -0.40];
-const W_HALL = [1.70, -2.90], W_JAR = [0.10, -0.95], W_BACK = [1.18, -1.22], W_GUARD = [0.78, -0.24], W_PICK = [-0.22, -0.42], W_SHOW = [0.55, -0.42], W_HUG = [0.36, -0.58], W_TAKE = [0.66, -0.56];
+const W_HALL = [1.70, -2.90], W_JAR = [0.10, -0.95], W_BACK = [1.18, -1.22], W_GUARD = [0.78, -0.24], W_PICK = [-0.22, -0.42], W_SHOW = [0.42, -0.36], W_HUG = [0.36, -0.58], W_TAKE = [0.66, -0.56];
 const SQ_OUT = [-0.72, -0.48], SQ_FEET = [0.06, -0.36];
 const TRAIL = [[-0.62, -0.74], [-0.47, -0.76], [-0.33, -0.74], [-0.19, -0.77], [-0.06, -0.80]];
 const LAST_W = [-0.11, -0.84];          // the trail's last wrapper, at Mom's heel
@@ -60,7 +60,7 @@ export const scene = {
       { t: 'e:hall-0.3', at: [SUIT_OPEN[0] - 0.24, SUIT_OPEN[1] + 0.06], leave: 'w:hall:sleeps', speed: 0.55, face: 20, pose: STILL, turn: 0.3 },
       { t: 'e:hall', face: 90, pose: STILL },
       { t: 'e:socks', at: [-0.45, -0.35], leave: 'b:socks+0.1', speed: 0.6, face: 60, pose: STILL },
-      { t: 'b:helpful+1.2', at: SQ_FEET, leave: 'b:helpful+0.05', speed: 0.6, face: 150, pose: STILL },
+      { t: 'b:tight+1.0', at: SQ_FEET, leave: 'b:tight', speed: 0.6, face: 150, pose: STILL },
       { t: 'b:framed', face: 10, pose: STILL },
     ],
     mom: [
@@ -107,14 +107,15 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['suit', 'e:hall-1.0', F([0.20, 0.75, 0.60], [0.70, 0.45, -0.62], 44, [0.55, 0.3, -0.45]), null, null],
   ['socks', 'b:socks', F([-0.40, 1.10, 1.20], [0.70, 0.85, -0.40], 46, 'wren'), F([-0.38, 1.10, 1.14], [0.70, 0.85, -0.40], 46, 'wren'), 'wren'],
   ['pack', 'b:pack', F([0.20, 1.35, 1.60], [0.30, 0.95, -0.55], 50, 'mom'), null, 'mom'],
-  ['heel', 'e:pack-0.75', F([-0.70, 0.95, -1.05], [-0.15, 0.55, -0.45], 52, 'wren'), null, 'wren'],
-  ['match', 'b:helpful', F([-0.25, 1.05, 0.60], [0.45, 0.92, -0.50], 46, 'wren'), F([-0.23, 1.05, 0.55], [0.45, 0.92, -0.50], 46, 'wren'), 'wren'],
+  ['heel', 'e:pack-0.75', F([-1.25, 1.05, 0.45], [-0.30, 0.68, -0.55], 50, 'wren'), null, 'wren'],
+  ['match', 'b:helpful+0.3', F([0.10, 1.05, 1.35], [0.12, 0.70, -0.45], 50, 'wren'), null, 'wren'],
+  ['ots', 'b:helpful+0.9', F([-0.85, 1.05, -0.22], [0.42, 0.86, -0.36], 44, 'wren'), null, 'wren'],
   ['hug', 'b:tight', F([0.10, 1.30, 1.30], [0.18, 1.05, -0.62], 46, 'mom'), null, 'mom'],
-  ['squeeze', 'w:tight:tight-0.2', F([0.75, 1.45, 0.40], [0.10, 1.40, -0.62], 40, 'mom'), null, 'mom'],
+  ['squeeze', 'w:tight:tight-0.2', F([0.85, 1.48, 0.60], [0.12, 1.44, -0.62], 42, 'mom'), null, 'mom'],
   ['burst', 'e:tight-2.6', F([0.10, 1.10, 1.45], [0.15, 0.80, -0.62], 54, [0.15, 0.9, -0.6]), F([0.10, 1.12, 1.55], [0.15, 0.80, -0.62], 54, [0.15, 0.9, -0.6]), null],
   ['framed', 'b:framed', F([0.05, 0.75, 0.95], [0.08, 0.52, -0.50], 50, 'squint'), null, 'squint'],
-  ['last', 'b:last', F([0.45, 1.25, 1.25], [0.30, 1.00, -0.65], 48, 'mom'), F([0.45, 1.25, 1.20], [0.30, 1.00, -0.65], 48, 'mom'), 'mom'],
-  ['case', 'w:last:pack-0.5', F([0.10, 1.25, 0.85], [0.10, 1.10, -0.62], 44, 'mom'), null, 'mom'],
+  ['last', 'b:last', F([0.86, 1.38, 1.58], [0.35, 0.99, -0.62], 46, 'mom'), null, 'mom'],
+  ['wide', 'w:last:pack-0.5', F([0.30, 1.50, 2.35], [0.20, 0.78, -0.70], 50, 'mom'), null, 'mom'],
 ];
 scene.camera = CUTS.map(([name, a, p, q, subject], i) => { const b = CUTS[i + 1]?.[1] ?? 'end'; return cam.seg('bedroom', a, b, cam.take(p, q ? [{ move: 'push', to: q, at: a, end: b === 'end' ? 'e:last' : b, ease: 'out' }] : []), { subject, name, cut: true }); });
 
