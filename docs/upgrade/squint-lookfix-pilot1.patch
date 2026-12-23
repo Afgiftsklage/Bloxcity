@@ -1,0 +1,58 @@
+--- episodes/squint_p1/shots.js	2026-12-22 19:13:56.538144527 +0000
++++ episodes/squint_p1/shots.js	2026-12-22 19:53:33.004207814 +0000
+@@ -7,7 +7,7 @@
+ import * as THREE from 'three';
+ import * as cam from '../../web/src/engine/cam.js';
+ import { SQUINT2 } from '../../web/src/squint2.js';
+-import { FAMILY, FACES, FACES2, grab, drape } from '../../web/src/squint-family.js';
++import { FAMILY, FACES, FACES2, grab, drape, soften } from '../../web/src/squint-family.js';
+ import { key, lower, aim, eyesTo, under, stance } from '../../web/src/squint-carry.js';
+ import { KITCHEN, kitchenLook, dressKitchen, kitchenLight, kitchenDraw, Prints } from '../../web/src/squint-kitchen.js';
+ import { reach } from '../../web/src/squint-cast.js';
+@@ -130,7 +130,7 @@
+ 
+ // ==================================================================== props, light
+ export function setup(s) {
+-  dressKitchen(s, { looks: { wren: 'wren3', mom: 'mom3' }, table: [-0.24, 0.25], put: { Toast: [TOAST[0], TOAST[1], 24, 0, 1.42], Stool: [...STOOL, 12], Stool2: [...STOOL2, 40], PopBowl: [...STOOL, 0, 0.503], Bucket: [0.98, -1.24, 0, 0, 0.95], Mop: [1.18, -0.40, 0], JamJar: [0.27, -0.70, 24, 0.66, 1.35], Knife: [0.08, -0.72, 28, 0.66, 1.15] } });
++  dressKitchen(s, { squint: { point: true }, looks: { wren: 'wren3', mom: 'mom4' }, table: [-0.24, 0.25], put: { Toast: [TOAST[0], TOAST[1], 24, 0, 1.42], Stool: [...STOOL, 12], Stool2: [...STOOL2, 40], PopBowl: [...STOOL, 0, 0.503], Bucket: [0.98, -1.24, 0, 0, 0.95], Mop: [1.18, -0.40, 0], JamJar: [0.27, -0.70, 24, 0.66, 1.35], Knife: [0.08, -0.72, 28, 0.66, 1.15] } });
+   { const T = s.thing('Toast'); T.scale.y *= 0.70; T.rotation.order = 'XYZ'; T.rotation.x = rad(5); s.toastAt = T.position.clone(); }
+   for (const n of ['LeftSole', 'RightSole']) { const m = s.squint.group.getObjectByName(n); m.scale.set(0.98, 0.70, 0.98); s.squint.rest.get(m).s.copy(m.scale); }
+   if (DRAFT) s.sq.bg.setSize(135, 240);          // quick look: the picture inside his glass is small there
+@@ -157,7 +157,7 @@
+ const dirOf = a => [Math.sin(rad(a)), Math.cos(rad(a))], at = (a, d, y, st = [0, 0]) => { const f = dirOf(a); return [W2[0] + st[0] + f[0] * d, y, W2[1] + st[1] + f[1] * d]; };
+ const STEP = [-0.035, -0.23], SPOT = at(-74, 0.385, PIT, STEP), HI = at(-62, 0.335, 0.765), HIb = at(-62, 0.325, 0.76, STEP), TOP = at(-62, 0.31, 0.83, STEP), HI2 = at(-60, 0.33, 0.73, STEP), HI3 = at(-62, 0.365, 0.775, STEP), OUT = at(-94, 0.375, 0.80, STEP), SETD = at(-96, 0.390, PIT, STEP);
+ 
+-export function afterActing(s, t) { s.now = t; const M = s.M; if (!M) return; if (s.scanning) { if (t < M.off || t >= M.film) squintHead(s, t, M); else carried(s, t, M); return; } if (t < M.off || t >= M.film) squintHead(s, t, M); wrenAct(s, t, M); if (t >= M.off && t < M.film) squintHead(s, t, M); momAct(s, t, M); things(s, t, M); }
++export function afterActing(s, t) { s.now = t; const M = s.M; if (!M) return; if (s.scanning) { if (t < M.off || t >= M.film) squintHead(s, t, M); else carried(s, t, M); return; } if (t < M.off || t >= M.film) squintHead(s, t, M); wrenAct(s, t, M); if (t >= M.off && t < M.film) squintHead(s, t, M); soften(s.mom); momAct(s, t, M); things(s, t, M); }
+ 
+ // ---- where the mop, bowl and basket are: [bottom point, top direction]
+ function mopAt(s, t, M) {          // foot of the mop head on the floor .. direction of the pole
+@@ -248,7 +248,7 @@
+     const sway = 0.006 * Math.sin(t * 5.2), turn = key(t, [[M.mops - 0.35, 0], [M.mops, 20], [M.movie, 16], [M.movie + 0.4, 0]]); const p = m.group.position.clone().addScaledVector(f, 0.315); B.position.set(p.x, 0.90 + sway, p.z); B.quaternion.copy(m.group.quaternion).multiply(E(0, turn, 0)); B.updateWorldMatrix(true, true);
+     for (const [k, q] of [['L', 1], ['R', -1]]) { const h = B.localToWorld(new V(q * 0.262, 0.15, -0.01)); grab(m, k, h.toArray(), { hand: 'hold', fingers: f.clone().addScaledVector(r, -q * 0.2).add(new V(0, -0.15, 0)).toArray(), palm: r.clone().multiplyScalar(-q).toArray(), pole: r.clone().multiplyScalar(q * 0.7).add(new V(0, -0.8, 0)).addScaledVector(f, -0.3).toArray() }); }
+   } else if (!film) {
+-    const hip = sm(M.down - 0.5, M.down - 0.1, t), pt = sm(M.downw - 0.30, M.downw, t) * (1 - sm(M.shoes + 0.1, M.shoes + 0.5, t)); if (hip > 0) armTo(m, 'L', hip, () => grab(m, 'L', m.torso.localToWorld(new V(0.098, 0.055, 0.005)).toArray(), { hand: 'relax', fingers: f.clone().multiplyScalar(0.5).add(new V(0, -0.8, 0)).toArray(), palm: r.clone().multiplyScalar(-1).toArray(), pole: r.clone().multiplyScalar(1).addScaledVector(f, -0.5).toArray() }));
++    const hip = sm(M.where - 0.6, M.where - 0.2, t),          /* look fix: she walks in with a hand on her hip, not a swinging mannequin arm */ pt = sm(M.downw - 0.30, M.downw, t) * (1 - sm(M.shoes + 0.1, M.shoes + 0.5, t)); if (hip > 0) armTo(m, 'L', hip, () => grab(m, 'L', m.torso.localToWorld(new V(0.098, 0.055, 0.005)).toArray(), { hand: 'relax', fingers: f.clone().multiplyScalar(0.5).add(new V(0, -0.8, 0)).toArray(), palm: r.clone().multiplyScalar(-1).toArray(), pole: r.clone().multiplyScalar(1).addScaledVector(f, -0.5).toArray() }));
+     if (pt > 0) armTo(m, 'R', pt, () => { const sh = m.armR.getWorldPosition(new V()), d = new V(...soles).sub(sh).normalize(); grab(m, 'R', sh.addScaledVector(d, 0.40).toArray(), { hand: 'point', fingers: d.toArray(), palm: [0, -1, 0], pole: [0, -1, 0.3] }); });
+     const mopK = t > M.verdict - 0.007 ? 1 - sm(M.mop2 + 0.15, M.mop2 + 0.45, t) : 0; if (mopK > 0) armTo(m, 'R', mopK, () => pole(m, 'R', MOP(s, t, M), 0.93, 1));
+   } else { const p = s.bowl.position, eat = 0.5 - 0.5 * Math.cos(Math.max(0, t - M.film + 0.55) * 4.0), mouth = m.head.localToWorld(new V(0.01, 0.045, 0.10)).toArray(), dip = [p.x - 0.02, p.y + 0.17, p.z]; grab(m, 'L', mix3(dip, mouth, t > M.again + 0.1 ? 0.25 : eat), { hand: 'grip', fingers: [0.5, 0.1, 0.3], palm: [0.2, -0.6, -0.6], pole: [0.7, -0.6, 0.2] }); grab(m, 'R', [SEATS.mom[0] - 0.13, 0.66, SEATS.mom[1] + 0.20], { hand: 'relax', fingers: [0.3, -0.2, 1], palm: [0, -1, 0], pole: [-0.9, -0.3, -0.3] }); }
+@@ -275,6 +275,10 @@
+   q.group.updateWorldMatrix(true, true);
+   const mk = sm(M.mop2 - 0.10, M.mop2 + 0.12, t); if (mk > 0) holdPole(s, mk, 0.20, 0.33);
+ }
++// look fix 22 Dec: on "WREN did!" his point lands on the red prints at his feet (in frame), not at the blurred room off to the side
++function pointFloor(s, t, M) { const k = sm(M.proof + 0.02, M.proof + 0.22, t) * (1 - sm(M.have - 0.20, M.have - 0.02, t)); if (k <= 0) return; const q = s.squint, c = s.camera; q.group.updateWorldMatrix(true, true);
++  const r = new V(1, 0, 0).transformDirection(c.matrixWorld); r.y = 0; r.normalize(); const tw = new V(0, 0, 1).transformDirection(c.matrixWorld); tw.y = 0; tw.normalize(); const sh = q.armL.getWorldPosition(new V()), p = q.group.getWorldPosition(new V()).addScaledVector(r, 0.10).addScaledVector(tw, 0.12); p.y = 0.005;
++  const J = [q.armL, q.elbowL], old = J.map(o => o.quaternion.clone()); q.torso.updateWorldMatrix(true, true); reach(q, 'L', q.torso.worldToLocal(sh.clone().addScaledVector(p.sub(sh).normalize(), 0.5)).toArray()); J.forEach((o, i) => o.quaternion.copy(old[i].slerp(o.quaternion.clone(), k))); q.group.updateWorldMatrix(true, true); s.sq.points(); }
+ const LAGF = 4.3;          // the picture shows him about four frames behind his path (motion smoothing), so she takes him from where he is SEEN
+ function takeoff(s, M) { const n = Math.round(M.off * 30 - 0.5) - 1 - LAGF, st = s.tracks.state('squint', (n + 0.5) / 30); s.phase0 = 0.6; return [st.x, PIT, st.z, st.face]; }
+ function holdPole(s, k, lo, hi) { const q = s.squint, at = MOP(s, s.now, s.M); for (const [S, u] of [['L', lo], ['R', hi]]) { const J = [q['arm' + S], q['elbow' + S]], old = J.map(o => o.quaternion.clone()); q.torso.updateWorldMatrix(true, true); reach(q, S, q.torso.worldToLocal(at(u)).toArray()); J.forEach((o, i) => o.quaternion.copy(old[i].slerp(o.quaternion.clone(), k))); } q.group.updateWorldMatrix(true, true); }
+@@ -314,7 +318,7 @@
+ export function beforeRender(s, info) {
+   const f = Math.round(s.now * 30 - 0.5), M = s.M;
+   if (!s.jamPrints) {          // the two stamped pairs land on clean floor: older prints under them are left out
+-    const inFilm = p => p.f / 30 >= M.film - 0.05; s.jamPrints = new Prints(s, { size: 0.20, sc: 0.58, pair: p => Math.abs(p.f / 30 - M.stamp) < 0.2 || Math.abs(p.f / 30 - M.set) < 0.2, keep: p => { const T = p.f / 30; if (T > M.off - 0.05 && T < M.stamp - 0.2) return false; for (const [t, q] of [[M.stamp, SPOT], [M.set, SETD]]) if (T < t - 0.2 && Math.hypot(p.x - q[0], p.z - q[2]) < 0.15) return false; return true; } }); BT.pose(f); }
++    const inFilm = p => p.f / 30 >= M.film - 0.05; s.jamPrints = new Prints(s, { tone: 'berry', size: 0.20, sc: 0.58, pair: p => Math.abs(p.f / 30 - M.stamp) < 0.2 || Math.abs(p.f / 30 - M.set) < 0.2, keep: p => { const T = p.f / 30; if (T > M.off - 0.05 && T < M.stamp - 0.2) return false; for (const [t, q] of [[M.stamp, SPOT], [M.set, SETD]]) if (T < t - 0.2 && Math.hypot(p.x - q[0], p.z - q[2]) < 0.15) return false; return true; } }); BT.pose(f); }
+   s.jamPrints.show(f); squintFace(s, s.now, M);
+   { s.caster ??= (() => { const a = []; s.squint.group.traverse(m => { if (m.isMesh && m.castShadow) a.push(m); }); return a; })(); const cast = !(s.now > M.off && s.now < M.set); for (const m of s.caster) m.castShadow = cast; }          // while she holds him up his shadow would fall as hard black patches on her face and sleeve
+   if (globalThis.P1?.hook) globalThis.P1.hook(s, info, THREE);

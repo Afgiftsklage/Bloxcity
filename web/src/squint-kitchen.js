@@ -24,7 +24,7 @@ const ON_TABLE = { Pendant: [-0.16, -1.18, 0, 1.52], JamJar: [0.20, -1.02, -20, 
 export function kitchenLook() {          // once, at the top of the episode file (before any material exists)
   QUALITY.look2.shadow.taps = 26; Object.assign(QUALITY.look2.night.rim2, { color: '#ffd9a0', intensity: 1.1 }); clayHouse({ v3: true });          // look 2's orange edge light would turn skin red on the shadow side
 }
-export function dressKitchen(s, { table = [-0.24, 0], put = {}, looks = {} } = {}) {
+export function dressKitchen(s, { table = [-0.24, 0], put = {}, looks = {}, squint = {} } = {}) {
   { const C = s.THREE.ShaderChunk; C.shadowmap_pars_fragment = C.shadowmap_pars_fragment.replace('i < 8; i++', 'i < 16; i++').replace('(float(i) + 0.5) / 8.0', '(float(i) + 0.5) / 16.0'); }
   const o = s.thing = n => s.lib.sq.getObjectByName(n) ?? s.lib.dress.getObjectByName(n) ?? s.lib.fam.getObjectByName(n);
   const place = s.place = (n, x, z, ry = 0, y = 0, sc = 1) => { const m = o(n); m.position.set(x, y, z); m.rotation.set(0, rad(ry), 0); m.scale.setScalar(sc); return m; };
@@ -33,7 +33,7 @@ export function dressKitchen(s, { table = [-0.24, 0], put = {}, looks = {} } = {
   for (const [n, look] of Object.entries(looks)) { const ch = s[n], S = ch.scale, kid = n === 'wren';
     if (kid) ch.group.traverse(m => { if (m.isMesh && /^Tee/.test(m.name)) { const P = m.geometry.attributes.position; m.geometry.computeBoundingBox(); const top = m.geometry.boundingBox.max.y; for (let i = 0; i < P.count; i++) { const k = 1 - 0.30 * sm(0.045, 0.10, top - P.getY(i)) * Math.max(sm(0.030, 0.060, Math.abs(P.getX(i))), sm(0.02, -0.02, P.getZ(i))); P.setX(i, P.getX(i) * k); P.setZ(i, P.getZ(i) * k); } P.needsUpdate = true; } });          // the shirt stays inside the cardigan when she reaches
     sculpt(ch, { look, clay: { tile: 0.40 / S, dents: (kid ? 0.0068 : 0.0062) / S, prints: 0.00010 / S, colour: 0.13 } }); ch.group.traverse(m => { if (m.isMesh && m.material.name === 'clay_trousers') s.look2fx.seen.add(m.material); }); }          // the look's blue edge light paints a hard patch on a bent thigh
-  if (s.squint) { s.sq = new Squint2(s, { lips: true, jaw: true }); s.sq.uMilk.value.set(0.66, 0.08, 0.186); }
+  if (s.squint) { s.sq = new Squint2(s, { lips: true, jaw: true, ...squint }); s.sq.uMilk.value.set(0.66, 0.08, 0.186); }
   // furniture and small things
   for (const [n, m] of s.props) if (/^Table/.test(n) && m.parent === s.room) { m.position.x += table[0]; m.position.z += table[1]; s.rest.get(m).p.copy(m.position); }
   const dx = table[0] + 0.24, dz = table[1], P = { ...PLACES, ...Object.fromEntries(Object.entries(ON_TABLE).map(([n, a]) => [n, [a[0] + dx, a[1] + dz, ...a.slice(2)]])), ...put }; for (const [n, a] of Object.entries(P)) if (a) place(n, ...a); else o(n).visible = false;
@@ -68,8 +68,8 @@ export function kitchenDraw(s, info, { draft = false } = {}) {
 // ---- every print is found from the soles themselves: the whole film is posed once (nothing is drawn) and each frame where a shoe that was in the air is down again gets a print there.
 // before = prints he made before the film starts, read from his walk at time 0;   drop(p) = false leaves one out;   pair(p) = true: a clean, stamped one;   scale = size against the shoe
 export class Prints {
-  constructor(s, { size = 0.185, sc = 0.56, pair = () => false, keep = () => true, until = () => 1e9 } = {}) {
-    this.s = s; const mk = (sx, seed, o) => { const m = jamPrint(sx, seed, { size, sc, sole: true, n: 512, ...o }); s.look2fx.seen.add(m.material); return m; };
+  constructor(s, { size = 0.185, sc = 0.56, pair = () => false, keep = () => true, until = () => 1e9, tone = null } = {}) {
+    this.s = s; const mk = (sx, seed, o) => { const m = jamPrint(sx, seed, { size, sc, sole: true, n: 512, tone, ...o }); s.look2fx.seen.add(m.material); return m; };
     const art = { L: [1, 2, 3].map(i => mk(1, i)), R: [4, 5, 6].map(i => mk(-1, i)), pair: { L: mk(1, 11, { clean: true }), R: mk(-1, 12, { clean: true }) } };
     this.list = [...this.before(), ...this.find()].filter(keep).map((p, i) => { const m = (pair(p) ? art.pair[p.k] : art[p.k][Math.floor(i / 2) % 3]).clone(); m.position.set(p.x, 0.0006 + (i % 40) * 0.00005, p.z); m.rotation.y = p.yaw; m.renderOrder = -120 + i; s.scene.add(m); s.floor.hide.push(m); return { ...p, m, end: until(p) }; });
   }
