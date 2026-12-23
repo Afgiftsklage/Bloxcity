@@ -84,33 +84,33 @@ const F = (pos, look, fov = 34, focus = null) => cam.F(pos, look, { fov, focus }
 const CX = 0.30, CZ = -0.86;
 const A = (pos, look, fov = 36, focus = null) => F(pos, look, fov, focus);
 const CUTS = [          // [name, from, first framing, last framing (a slow push, or null), subject].  Squint's lens is ~0.40 m above his feet; Bo's head ~0.85 seated low, ~1.15 on the stool
-  ['open', 0, A([0.12, 1.26, -0.16], [0.78, 0.86, -0.92], 44, [0.6, 0.85, -0.9]), A([0.14, 1.25, -0.20], [0.78, 0.86, -0.92], 44, [0.6, 0.85, -0.9]), 'squint'],
-  ['blame', 'w:smash:you', A([1.36, 1.42, -0.66], [0.10, 0.88, -0.92], 46, [0.8, 1.0, -0.88]), null, 'squint'],
-  ['bo', 'w:smash:birthday', A([0.24, 0.98, -0.48], [-0.46, 0.80, -0.90], 34, 'bo'), A([0.21, 0.98, -0.50], [-0.46, 0.80, -0.90], 34, 'bo'), 'bo'],
-  ['hop', 'b:nocake', A([0.30, 1.14, 0.62], [0.30, 0.90, -0.80], 46, [0.3, 1.0, -0.72]), null, 'squint'],
-  ['take', 'e:nocake-1.0', A([-0.62, 1.22, -0.06], [-0.25, 0.98, -0.82], 44, 'squint'), A([-0.60, 1.22, -0.10], [-0.25, 0.98, -0.82], 44, 'squint'), 'squint'],
-  ['why1', 'b:why1', A([-0.16, 0.96, -0.30], [-0.46, 0.74, -0.92], 38, 'bo'), A([-0.17, 0.96, -0.33], [-0.46, 0.74, -0.92], 38, 'bo'), 'bo'],
+  ['open', 0, A([0.30, 1.16, -0.38], [0.70, 0.82, -0.92], 40, [0.6, 0.85, -0.9]), A([0.31, 1.15, -0.41], [0.70, 0.82, -0.92], 40, [0.6, 0.85, -0.9]), 'squint'],
+  ['blame', 'w:smash:you', A([1.36, 1.42, -0.66], [0.10, 0.72, -0.92], 46, [0.8, 1.0, -0.88]), null, 'squint'],
+  ['bo', 'w:smash:birthday', A([0.24, 0.98, -0.48], [-0.46, 0.64, -0.90], 36, 'bo'), A([0.21, 0.98, -0.50], [-0.46, 0.64, -0.90], 36, 'bo'), 'bo'],
+  ['hop', 'b:nocake', A([-0.45, 1.20, 0.30], [0.25, 0.95, -0.75], 46, [0.3, 1.0, -0.72]), null, 'squint'],
+  ['take', 'e:nocake-1.0', A([-0.78, 1.26, -0.42], [-0.15, 1.00, -0.72], 44, 'squint'), A([-0.76, 1.26, -0.45], [-0.15, 1.00, -0.72], 44, 'squint'), 'squint'],
+  ['why1', 'b:why1', A([-0.16, 0.96, -0.30], [-0.46, 0.60, -0.92], 40, 'bo'), A([-0.17, 0.96, -0.33], [-0.46, 0.60, -0.92], 40, 'bo'), 'bo'],
   ['pov1', 'w:covered:covered-0.1', 'POV', null, null],
   ['drip', 'w:covered:jam', A([-0.56, 1.28, -0.24], [-0.10, 1.12, -0.72], 34, 'squint'), A([-0.54, 1.28, -0.28], [-0.10, 1.12, -0.72], 34, 'squint'), 'squint'],
-  ['palms', 'b:sticky', A([-0.10, 1.10, -0.20], [-0.40, 0.76, -0.84], 40, 'bo'), A([-0.11, 1.08, -0.24], [-0.40, 0.76, -0.84], 40, 'bo'), 'bo'],
-  ['spin', 'b:moon', A([-0.10, 1.34, -0.10], [-0.10, 1.20, -0.76], 42, 'squint'), null, 'squint'],
+  ['palms', 'b:sticky', A([-0.10, 1.10, -0.20], [-0.40, 0.62, -0.84], 42, 'bo'), A([-0.11, 1.08, -0.24], [-0.40, 0.62, -0.84], 42, 'bo'), 'bo'],
+  ['spin', 'b:moon', A([-0.10, 1.30, -0.06], [-0.10, 1.00, -0.76], 44, 'squint'), null, 'squint'],
   ['pov2', 'w:moon:moon-0.1', 'POV', null, null],
   ['moon', 'w:moon:moon+0.75', A([0.20, 1.02, -0.40], [0.72, 1.40, -2.25], 30, [0.7, 1.4, -2.2]), null, null],
   ['back', 'e:moon-1.30', A([0.45, 1.18, 0.58], [0.50, 0.92, -0.85], 44, [0.6, 1.0, -0.8]), null, 'squint'],
-  ['why2', 'b:why2', A([0.10, 1.14, -0.20], [-0.28, 0.80, -0.92], 46, 'bo'), null, 'bo'],
+  ['why2', 'b:why2', A([0.10, 1.14, -0.20], [-0.28, 0.66, -0.92], 46, 'bo'), null, 'bo'],
   ['lean', 'b:close', A([0.30, 1.28, -0.28], [0.80, 1.04, -0.90], 40, 'squint'), A([0.31, 1.27, -0.32], [0.80, 1.04, -0.90], 40, 'squint'), 'squint'],
-  ['splat', 'w:close:this', A([0.48, 1.16, 0.34], [0.60, 0.84, -0.92], 42, [0.62, 0.85, -0.92]), null, 'squint'],
+  ['splat', 'w:close:this', A([0.48, 1.16, 0.34], [0.60, 0.70, -0.92], 42, [0.62, 0.85, -0.92]), null, 'squint'],
   ['two', 'e:close-0.45', A([0.48, 1.48, -0.42], [0.52, 0.74, -0.96], 38, [0.55, 0.76, -0.96]), null, 'squint'],
   ['climb', 'b:why3', A([0.35, 1.18, 0.98], [0.35, 0.90, -0.90], 48, [0.4, 0.9, -0.8]), A([0.35, 1.17, 0.92], [0.35, 0.90, -0.90], 48, [0.4, 0.9, -0.8]), 'bo'],
-  ['arms', 'b:det', A([-0.10, 1.36, -0.06], [-0.10, 1.20, -0.72], 44, 'squint'), null, 'squint'],
+  ['arms', 'b:det', A([-0.10, 1.30, 0.20], [-0.10, 1.04, -0.72], 46, 'squint'), null, 'squint'],
   ['gone', 'w:det:detective+0.5', A([0.40, 1.32, -0.30], [0.42, 0.76, -0.94], 42, [0.45, 0.76, -0.94]), null, null],
-  ['scrub', 'b:still', A([0.36, 1.34, -0.20], [0.84, 1.12, -0.82], 42, 'squint'), A([0.37, 1.33, -0.24], [0.84, 1.12, -0.82], 42, 'squint'), 'bo'],
+  ['scrub', 'b:still', A([0.82, 1.34, 0.08], [0.84, 0.98, -0.82], 40, 'squint'), A([0.82, 1.33, 0.03], [0.84, 0.98, -0.82], 40, 'squint'), 'bo'],
   ['pov3', 'e:still-0.95', 'POV', null, null],
   ['fit', 'b:face', A([0.40, 1.22, -0.34], [0.60, 0.86, -0.92], 40, [0.6, 0.8, -0.94]), A([0.41, 1.20, -0.38], [0.60, 0.86, -0.92], 40, [0.6, 0.8, -0.94]), 'squint'],
-  ['flip', 'b:flip', A([0.40, 1.34, -0.16], [0.86, 1.10, -0.85], 44, 'bo'), null, 'bo'],
+  ['flip', 'b:flip', A([0.40, 1.34, -0.16], [0.86, 0.96, -0.85], 46, 'bo'), null, 'bo'],
   ['plop', 'w:flip:cake+0.35', A([0.05, 1.12, 0.78], [0.05, 0.84, -0.88], 46, [0, 0.8, -0.8]), null, 'squint'],
-  ['why4', 'b:why4', A([-0.02, 1.10, -0.10], [0.20, 0.92, -0.90], 50, 'squint'), A([-0.03, 1.10, -0.13], [0.20, 0.92, -0.90], 50, 'squint'), 'squint'],
-  ['so', 'b:so', A([0.26, 1.30, 0.62], [0.26, 0.90, -0.90], 64, [0.3, 0.9, -0.9]), A([0.26, 1.29, 0.58], [0.26, 0.90, -0.90], 64, [0.3, 0.9, -0.9]), 'bo'],
+  ['why4', 'b:why4', A([0.12, 1.02, -0.32], [-0.40, 0.74, -0.86], 44, 'squint'), A([0.10, 1.02, -0.35], [-0.40, 0.74, -0.86], 44, 'squint'), 'squint'],
+  ['so', 'b:so', A([-1.05, 1.30, -0.30], [0.55, 0.86, -0.92], 46, [0.3, 0.9, -0.9]), A([-1.00, 1.29, -0.32], [0.55, 0.86, -0.92], 46, [0.3, 0.9, -0.9]), 'bo'],
 ];
 const POV = name => ['pov1', 'pov2', 'pov3'].includes(name);
 scene.camera = CUTS.map(([name, a, p, q, subject], i) => { const b = CUTS[i + 1]?.[1] ?? 'end'; if (typeof p === 'string') p = F([0, 0.9, 0], [0, 0.8, -1], 40); return cam.seg('kitchen', a, b, cam.take(p, q ? [{ move: 'push', to: q, at: a, end: b === 'end' ? 'e:so' : b, ease: 'out' }] : []), { subject, name, cut: true }); });
@@ -242,7 +242,7 @@ function squintAct(s, t, M) {
   if (dive > 0) { const k = t < M.close ? dive : lean, pitch = t < M.close ? 98 : mix(40, 98, sm(M.tip - 0.15, M.tip + 0.05, t));
     q.torso.quaternion.slerp(E(pitch, 0, 0), k); q.head.quaternion.slerp(E(20, 0, 0), k);
     const kick = Math.sin(t * 17), kk = k * (t < M.close ? 1 : sm(M.tip, M.tip + 0.15, t)); leg('L', -40 + 30 * kick, 50, kk); leg('R', -40 - 30 * kick, 50, kk);
-    arm('L', [80, 26, 0, 20], k); arm('R', [80, 26, 0, 20], k); G.position.y -= 0.01 * k; }
+    arm('L', [60, 42, 0, 4], k); arm('R', [60, 42, 0, 4], k); G.position.y -= 0.01 * k; }
   // L01: he points down at Bo (one finger, Bo in the same picture); L02: the plate goes under his left arm
   arm('R', [60, 6, 0, 8], pulse(t, M.you1, M.nocake + 0.1, 0.12));
   const hug = pulse(t, M.take + 0.12, M.give + 0.05, 0.12); arm('L', [36, 18, 0, 100], hug);
@@ -256,7 +256,7 @@ function squintAct(s, t, M) {
     G.position.set(mix(-0.10, HOLE_A - 0.30, u), mix(TOP, CTOP - 0.035, u), mix(STRIP, CAKE.z, u)); q.torso.quaternion.identity(); q.head.quaternion.identity(); arm('L', [10, 85, 0, 10], 1); arm('R', [10, 85, 0, 10], 1); leg('L', 0, -100, 1); leg('R', 0, -100, 1); G.updateWorldMatrix(true, true); }
   // L11: Bo holds him up by the rim and scrubs his lens; L12 he bends to fit the hole
   if (t > M.up && t < M.face) { q.head.quaternion.slerp(E(-10 + 6 * Math.sin(t * 22) * pulse(t, M.up + 0.25, M.pov3 - 0.1), 0, 4 * Math.sin(t * 22)), 0.8); }
-  const bend = pulse(t, M.face + 0.55, M.flip - 0.05, 0.25); if (bend > 0) { q.torso.quaternion.slerp(E(78, 0, 0), bend); q.head.quaternion.slerp(E(12, 0, 0), bend); arm('L', [30, 30, 0, 60], bend); arm('R', [30, 30, 0, 60], bend); }
+  const bend = pulse(t, M.face + 0.55, M.flip - 0.05, 0.25); if (bend > 0) { q.torso.quaternion.slerp(E(78, 0, 0), bend); q.head.quaternion.slerp(E(12, 0, 0), bend); arm('L', [20, 40, 0, 8], bend); arm('R', [20, 40, 0, 8], bend); }
   // L13 .. L15: in the low chair, chin on the table
   if (t > M.plop) { q.head.quaternion.slerp(E(-12, 0, 0), 0.8); arm('L', [74, 16, 0, 40], 1); arm('R', [74, 16, 0, 40], 1); }
   G.updateWorldMatrix(true, true);

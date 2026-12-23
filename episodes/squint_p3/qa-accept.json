@@ -1,0 +1,82 @@
+{
+ "framing": [
+  {
+   "match": "TeeSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "CollarSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "TowelSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "ButtonsSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "TrousersSkin inside",
+   "why": "collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face."
+  },
+  {
+   "match": "head cut off",
+   "why": "planned close-up: the crown is cropped, the face is whole"
+  },
+  {
+   "match": "GlassGlint inside wren's head",
+   "why": "Wren leans in and her cheek passes close in front of the lens while she sets him down (under half a second); looked at frame by frame, reads as leaning in"
+  },
+  {
+   "match": "EyeR inside squint's head",
+   "why": "Squint is stamped down fast here; the brow and lid squash into the rim for a few frames, not visible at speed"
+  },
+  {
+   "match": "LidUpR inside squint's head",
+   "why": "Squint is stamped down fast here; the brow and lid squash into the rim for a few frames, not visible at speed"
+  },
+  {
+   "match": "BrowR inside squint's head",
+   "why": "Squint is stamped down fast here; the brow and lid squash into the rim for a few frames, not visible at speed"
+  },
+  {
+   "match": "cm inside bo's head",
+   "why": "Bo's paper party hat sits on his head; looked at in every shot (fork and plate never reach his head)"
+  },
+  {
+   "match": "pop        squint head behind captions",
+   "why": "frame 1 picture: his head is down in the cake, below the words by design"
+  }
+ ],
+ "overlaps": [
+  {
+   "match": "inside",
+   "why": "looked at all 32 shots, 22 Dec: collar, tee and towel sit right under the chin; the check measures a round head, so the neckline always counts as inside. Looked at in every shot: no cloth goes through a face. The others (lens glint against Wren's cheek in shots 16, 19, 27, 28; bowl and popcorn at chest height in shot 8; Squint's own brow in the stamp) are short and read fine."
+  }
+ ],
+ "shots": [
+  {
+   "match": "shot 16 (19.57 s): a face sits in the caption band",
+   "why": "Squint is low because he is being picked up from the floor. Looked at in the finished video from 20.3 to 21.4 s: he is beside the words, never under them (the scene check agrees)."
+  },
+  {
+   "match": "opening frame: no readable face",
+   "why": "frame 1 is the script's picture: Squint face-first in the cake, legs kicking; his face is in the cake by design and Bo's face follows at 0.9 s"
+  }
+ ],
+ "scene": [
+  {
+   "match": "squint says L08",
+   "why": "the gag: on 'THIS' he splats his own face into the cake; his face is in the cake by design (script L08)"
+  },
+  {
+   "match": "squint says L10",
+   "why": "he has just slipped into the cake face down; only shoes and plate stick out by design (script L10)"
+  },
+  {
+   "match": "squint says L12",
+   "why": "the confession: he bends his lens down over the Squint-shaped hole to show the fit (script L12)"
+  }
+ ]
+}
