@@ -1,0 +1,112 @@
+{
+ "version": 2,
+ "sig": "15650688",
+ "lufs": -14,
+ "ceiling": -1.5,
+ "places": [
+  {
+   "kind": "kitchen",
+   "start": 0,
+   "end": 34.333333333333336
+  }
+ ],
+ "narrated": null,
+ "walks": [
+  {
+   "name": "squint",
+   "start": 12.37,
+   "end": 14.73,
+   "steps": 3,
+   "on": true
+  }
+ ],
+ "events": [
+  {
+   "t": 5.983,
+   "name": "tick",
+   "dur": 0.05,
+   "loud": -19.3,
+   "beat": "slow"
+  },
+  {
+   "t": 7.12,
+   "name": "sting",
+   "dur": 0.9,
+   "loud": -20.2,
+   "beat": "again"
+  },
+  {
+   "t": 11.767,
+   "name": "scratch",
+   "dur": 0.32,
+   "loud": -17,
+   "beat": "arrest"
+  },
+  {
+   "t": 11.767,
+   "name": "scratch",
+   "dur": 0.32,
+   "loud": -19.2,
+   "beat": "arrest"
+  },
+  {
+   "t": 12.867,
+   "name": "step",
+   "dur": 0.2,
+   "loud": -27.4,
+   "auto": "squint",
+   "surface": "tile"
+  },
+  {
+   "t": 13.525,
+   "name": "step",
+   "dur": 0.2,
+   "loud": -28.8,
+   "auto": "squint",
+   "surface": "tile"
+  },
+  {
+   "t": 14.183,
+   "name": "step",
+   "dur": 0.2,
+   "loud": -27.5,
+   "auto": "squint",
+   "surface": "tile"
+  },
+  {
+   "t": 18.05,
+   "name": "purr",
+   "dur": 1.6,
+   "loud": -15.3,
+   "beat": "demo"
+  },
+  {
+   "t": 19,
+   "name": "purr",
+   "dur": 1.65,
+   "loud": -14.9,
+   "beat": "smile"
+  },
+  {
+   "t": 26.967,
+   "name": "sting",
+   "dur": 0.91,
+   "loud": -21.4,
+   "beat": "smiling"
+  },
+  {
+   "t": 29.483,
+   "name": "thud",
+   "dur": 0.4,
+   "loud": -14.5,
+   "beat": "flop"
+  },
+  {
+   "t": 29.633,
+   "name": "purr",
+   "dur": 1.6,
+   "loud": -13.8,
+   "beat": "flop"
+  }
+ ]
+}
