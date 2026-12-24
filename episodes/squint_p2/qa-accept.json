@@ -30,5 +30,11 @@
    "match": "Skin inside",
    "why": "collars, tees and the cardigan sit right under the chin; the check measures a round head, so the neckline counts as inside. Looked at on the contact sheets: no cloth goes through a face."
   }
+ ],
+ "frames": [
+  {
+   "match": "come from older shots",
+   "why": "24 Dec: after the full render the only change was the camera of the Moss sock shot ('slurp', frames 649-696), which was re-rendered. The other frames come from the same shots and timing; --stale only found byte-level noise differences, so it would have redrawn 20 shots (~100 min) for no visible change. Stills across the video were looked at."
+  }
  ]
 }

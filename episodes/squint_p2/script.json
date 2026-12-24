@@ -105,7 +105,7 @@
    "caption": "I'll HELP you look!",
    "note": "[LOOP 1: Mom helps -> the trail points at Moss] She puts the basket down, Squint hops out, and she walks along the bed to the right end. One red wrapper drops from her pocket with every step, behind her back. Wren is looking at the bed, not at Mom. At the right end Moss squeezes out from under the bed in full view, a grey sock hanging from his mouth.",
    "key": {
-    "i'": "gold",
+    "i'll": "gold",
     "help": "gold"
    }
   },
@@ -146,7 +146,7 @@
    "caption": "I'll help him PACK!",
    "note": "[LOOP 2: Mom helps again -> it gets worse] [REHOOK, about 19 s] PLANT for the last line. One quick move: she bends over the open suitcase and a clump of red wrappers slides out of her pocket into it. That is all she packs. Moss shuts the case, picks it up and takes one step towards the door. At the same moment Wren sees the trail stop at Mom's heel and picks up its last wrapper. What will she do?",
    "key": {
-    "i'": "gold",
+    "i'll": "gold",
     "pack": "gold"
    }
   },
@@ -187,7 +187,7 @@
    "caption": "I'll help you PACK.",
    "note": "LAST LINE. Wren takes the tiny suitcase from Moss and puts it in Mom's hands as she speaks. Moss, hands free, is already sliding back under his bed behind them. The text card is up during the line. Cut as the line ends.",
    "key": {
-    "i'": "gold",
+    "i'll": "gold",
     "pack": "gold"
    }
   }
@@ -200,7 +200,7 @@
  "style_note_captions": "Only the evidence is red: shouted words are gold here (key: gold on every line with a shout), never the engine's red.",
  "sound": {
   "ambience": {
-   "default": "bedroom"
+   "default": "room"
   }
  }
 }

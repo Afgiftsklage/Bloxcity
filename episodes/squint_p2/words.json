@@ -1,1 +1,311 @@
-{"L01":[{"text":"Somebody","start":0.06,"end":0.715},{"text":"ate","start":0.735,"end":0.94},{"text":"ALL","start":0.96,"end":1.265},{"text":"my","start":1.285,"end":1.49},{"text":"candy!","start":1.51,"end":1.945}],"L02":[{"text":"What","start":0.06,"end":0.265},{"text":"kind","start":0.285,"end":0.49},{"text":"of","start":0.51,"end":0.715},{"text":"MONSTER","start":0.735,"end":1.19},{"text":"would","start":1.21,"end":1.415},{"text":"do","start":1.435,"end":1.64},{"text":"that?","start":1.66,"end":1.945}],"L03":[{"text":"A","start":0.06,"end":0.265},{"text":"monster!","start":0.285,"end":0.72},{"text":"Under","start":0.96,"end":1.315},{"text":"the","start":1.335,"end":1.54},{"text":"BED!","start":1.56,"end":1.945}],"L04":[{"text":"I'll","start":0.06,"end":0.265},{"text":"HELP","start":0.285,"end":0.59},{"text":"you","start":0.61,"end":0.815},{"text":"look!","start":0.835,"end":1.12}],"L05":[{"text":"They","start":0.06,"end":0.265},{"text":"lead","start":0.285,"end":0.49},{"text":"straight","start":0.51,"end":0.715},{"text":"to","start":0.735,"end":0.94},{"text":"HIM!","start":0.96,"end":1.345}],"L06":[{"text":"Tonight,","start":0.06,"end":0.415},{"text":"he","start":0.535,"end":0.74},{"text":"sleeps","start":0.76,"end":0.965},{"text":"in","start":0.985,"end":1.19},{"text":"the","start":1.21,"end":1.415},{"text":"HALL!","start":1.435,"end":1.82}],"L07":[{"text":"Moss","start":0.06,"end":0.265},{"text":"only","start":0.285,"end":0.64},{"text":"eats","start":0.66,"end":0.865},{"text":"SOCKS!","start":0.885,"end":1.27}],"L08":[{"text":"I'll","start":0.06,"end":0.265},{"text":"help","start":0.285,"end":0.49},{"text":"him","start":0.51,"end":0.715},{"text":"PACK!","start":0.735,"end":1.12}],"L09":[{"text":"You're","start":0.06,"end":0.265},{"text":"SO","start":0.285,"end":0.59},{"text":"helpful,","start":0.61,"end":0.965},{"text":"Mom.","start":1.085,"end":1.37}],"L10":[{"text":"Careful!","start":0.06,"end":0.645},{"text":"Not","start":0.885,"end":1.09},{"text":"so","start":1.11,"end":1.315},{"text":"TIGHT!","start":1.335,"end":1.72}],"L11":[{"text":"This","start":0.06,"end":0.265},{"text":"poor","start":0.285,"end":0.49},{"text":"woman","start":0.51,"end":0.865},{"text":"was","start":0.885,"end":1.09},{"text":"FRAMED!","start":1.11,"end":1.645}],"L12":[{"text":"I'll","start":0.06,"end":0.265},{"text":"help","start":0.285,"end":0.49},{"text":"you","start":0.51,"end":0.715},{"text":"PACK.","start":0.735,"end":1.12}]}
+{
+ "L01": [
+  {
+   "text": "Somebody",
+   "start": 0.51,
+   "end": 1.11
+  },
+  {
+   "text": "ate",
+   "start": 1.12,
+   "end": 1.33
+  },
+  {
+   "text": "ALL",
+   "start": 1.34,
+   "end": 1.5
+  },
+  {
+   "text": "my",
+   "start": 1.51,
+   "end": 1.65
+  },
+  {
+   "text": "candy!",
+   "start": 1.66,
+   "end": 2.47
+  }
+ ],
+ "L02": [
+  {
+   "text": "What",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "text": "kind",
+   "start": 0.19,
+   "end": 0.43
+  },
+  {
+   "text": "of",
+   "start": 0.44,
+   "end": 0.54
+  },
+  {
+   "text": "MONSTER",
+   "start": 0.55,
+   "end": 1.15
+  },
+  {
+   "text": "would",
+   "start": 1.16,
+   "end": 1.39
+  },
+  {
+   "text": "do",
+   "start": 1.4,
+   "end": 1.65
+  },
+  {
+   "text": "that?",
+   "start": 1.66,
+   "end": 2.23
+  }
+ ],
+ "L03": [
+  {
+   "text": "A",
+   "start": 0.03,
+   "end": 0.13
+  },
+  {
+   "text": "monster!",
+   "start": 0.14,
+   "end": 0.89
+  },
+  {
+   "text": "Under",
+   "start": 1.32,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.61,
+   "end": 1.73
+  },
+  {
+   "text": "BED!",
+   "start": 1.74,
+   "end": 2.38
+  }
+ ],
+ "L04": [
+  {
+   "text": "I'll",
+   "start": 0.02,
+   "end": 0.18
+  },
+  {
+   "text": "HELP",
+   "start": 0.19,
+   "end": 0.43
+  },
+  {
+   "text": "you",
+   "start": 0.44,
+   "end": 0.57
+  },
+  {
+   "text": "look!",
+   "start": 0.58,
+   "end": 1.09
+  }
+ ],
+ "L05": [
+  {
+   "text": "They",
+   "start": 0,
+   "end": 0.21
+  },
+  {
+   "text": "lead",
+   "start": 0.22,
+   "end": 0.48
+  },
+  {
+   "text": "straight",
+   "start": 0.49,
+   "end": 0.94
+  },
+  {
+   "text": "to",
+   "start": 0.95,
+   "end": 1.33
+  },
+  {
+   "text": "HIM!",
+   "start": 1.34,
+   "end": 1.7
+  }
+ ],
+ "L06": [
+  {
+   "text": "Tonight,",
+   "start": 0,
+   "end": 0.62
+  },
+  {
+   "text": "he",
+   "start": 0.63,
+   "end": 0.86
+  },
+  {
+   "text": "sleeps",
+   "start": 0.87,
+   "end": 1.4
+  },
+  {
+   "text": "in",
+   "start": 1.41,
+   "end": 1.52
+  },
+  {
+   "text": "the",
+   "start": 1.53,
+   "end": 1.62
+  },
+  {
+   "text": "HALL!",
+   "start": 1.63,
+   "end": 2.29
+  }
+ ],
+ "L07": [
+  {
+   "text": "Moss",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "only",
+   "start": 0.49,
+   "end": 0.9
+  },
+  {
+   "text": "eats",
+   "start": 0.91,
+   "end": 1.34
+  },
+  {
+   "text": "SOCKS!",
+   "start": 1.35,
+   "end": 1.83
+  }
+ ],
+ "L08": [
+  {
+   "text": "I'll",
+   "start": 0.02,
+   "end": 0.2
+  },
+  {
+   "text": "help",
+   "start": 0.21,
+   "end": 0.42
+  },
+  {
+   "text": "him",
+   "start": 0.43,
+   "end": 0.62
+  },
+  {
+   "text": "PACK!",
+   "start": 0.63,
+   "end": 1.18
+  }
+ ],
+ "L09": [
+  {
+   "text": "You're",
+   "start": 0,
+   "end": 0.15
+  },
+  {
+   "text": "SO",
+   "start": 0.16,
+   "end": 0.48
+  },
+  {
+   "text": "helpful,",
+   "start": 0.49,
+   "end": 1.07
+  },
+  {
+   "text": "Mom.",
+   "start": 1.08,
+   "end": 1.51
+  }
+ ],
+ "L10": [
+  {
+   "text": "Careful!",
+   "start": 0,
+   "end": 0.88
+  },
+  {
+   "text": "Not",
+   "start": 1.38,
+   "end": 1.54
+  },
+  {
+   "text": "so",
+   "start": 1.55,
+   "end": 1.74
+  },
+  {
+   "text": "TIGHT!",
+   "start": 1.75,
+   "end": 2.58
+  }
+ ],
+ "L11": [
+  {
+   "text": "This",
+   "start": 0,
+   "end": 0.23
+  },
+  {
+   "text": "poor",
+   "start": 0.24,
+   "end": 0.69
+  },
+  {
+   "text": "woman",
+   "start": 0.7,
+   "end": 1.03
+  },
+  {
+   "text": "was",
+   "start": 1.04,
+   "end": 1.27
+  },
+  {
+   "text": "FRAMED!",
+   "start": 1.28,
+   "end": 2.12
+  }
+ ],
+ "L12": [
+  {
+   "text": "I'll",
+   "start": 0.03,
+   "end": 0.17
+  },
+  {
+   "text": "help",
+   "start": 0.18,
+   "end": 0.42
+  },
+  {
+   "text": "you",
+   "start": 0.43,
+   "end": 0.52
+  },
+  {
+   "text": "PACK.",
+   "start": 0.53,
+   "end": 1.03
+  }
+ ]
+}

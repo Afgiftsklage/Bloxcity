@@ -93,7 +93,7 @@ export const scene = {
 const F = (pos, look, fov = 36, focus = null) => cam.F(pos, look, { fov, focus });
 const CUTS = [          // [name, from, first framing, last framing (a slow push, or null), subject].  Squint's lens ~0.45 m above his feet; Wren's face ~1.05; Mom's ~1.50 standing, ~1.10 sitting
   ['open', 0, F([0.05, 1.00, 0.60], [-0.62, 0.80, -1.20], 50, 'mom'), F([0.03, 1.00, 0.54], [-0.62, 0.80, -1.20], 50, 'mom'), 'mom'],
-  ['tip', 'w:open:candy-0.2', F([-0.55, 1.15, -1.70], [0.10, 0.90, -0.80], 52, 'wren'), null, 'wren'],
+  ['tip', 'w:open:candy-0.2', F([-0.55, 1.15, -1.70], [0.10, 0.93, -0.80], 60, 'wren'), null, 'wren'],
   ['monster', 'b:monster', F([0.25, 1.25, 1.05], [-0.50, 1.00, -0.80], 46, 'mom'), null, 'mom'],
   ['mon2', 'w:monster:monster', F([-0.10, 1.35, 0.55], [-0.62, 1.30, -0.82], 40, 'mom'), null, 'mom'],
   ['popup', 'b:bed', F([0.60, 1.30, 0.30], [-0.55, 1.10, -0.75], 46, 'squint'), null, 'squint'],
@@ -106,12 +106,13 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['drag2', 'w:hall:sleeps', F([0.35, 0.75, 0.55], [0.25, 0.40, -0.70], 44, 'squint'), null, 'squint'],
   ['suit', 'e:hall-1.0', F([0.20, 0.75, 0.60], [0.70, 0.45, -0.62], 44, [0.55, 0.3, -0.45]), null, null],
   ['socks', 'b:socks', F([-0.40, 1.10, 1.20], [0.70, 0.85, -0.40], 46, 'wren'), F([-0.38, 1.10, 1.14], [0.70, 0.85, -0.40], 46, 'wren'), 'wren'],
+  ['slurp', 'w:socks:socks', F([1.15, 0.60, 0.00], [0.90, 0.45, -0.78], 64, [0.92, 0.45, -0.70]), null, null],
   ['pack', 'b:pack', F([0.20, 1.35, 1.60], [0.30, 0.95, -0.55], 50, 'mom'), null, 'mom'],
   ['heel', 'e:pack-0.75', F([-1.25, 1.05, 0.45], [-0.30, 0.68, -0.55], 50, 'wren'), null, 'wren'],
   ['match', 'b:helpful+0.3', F([0.10, 1.05, 1.35], [0.12, 0.70, -0.45], 50, 'wren'), null, 'wren'],
   ['ots', 'b:helpful+0.9', F([-0.85, 1.05, -0.22], [0.42, 0.86, -0.36], 44, 'wren'), null, 'wren'],
   ['hug', 'b:tight', F([0.10, 1.30, 1.30], [0.18, 1.05, -0.62], 46, 'mom'), null, 'mom'],
-  ['squeeze', 'w:tight:tight-0.2', F([0.85, 1.48, 0.60], [0.12, 1.44, -0.62], 42, 'mom'), null, 'mom'],
+  ['squeeze', 'w:tight:tight-0.2', F([0.32, 0.95, 0.45], [0.14, 0.84, -0.52], 46, [0.08, 0.86, -0.52]), null, null],
   ['burst', 'e:tight-2.6', F([0.10, 1.10, 1.45], [0.15, 0.80, -0.62], 54, [0.15, 0.9, -0.6]), F([0.10, 1.12, 1.55], [0.15, 0.80, -0.62], 54, [0.15, 0.9, -0.6]), null],
   ['framed', 'b:framed', F([0.05, 0.75, 0.95], [0.08, 0.52, -0.50], 50, 'squint'), null, 'squint'],
   ['last', 'b:last', F([0.86, 1.38, 1.58], [0.35, 0.99, -0.62], 46, 'mom'), null, 'mom'],
