@@ -185,6 +185,25 @@ Premise and title are tested together before a script is written: [STORY.md](STO
 5. Don't spoil the reveal *image*, but it's fine to name the situation: the top titles describe the setup and let the animation deliver the joke.
 6. No third-party names, logos or brands (QUALITY.md). **Do not use #roblox / #robloxanimation / "Roblox" in titles or tags.**
    They are everywhere in the top results, but our characters are original, and YouTube's spam policy counts tags that don't match the video as misleading metadata.
+7. **Rotate title shapes (Mads, 25 Dec 2026).** Never let one template carry the channel. Over any 10 uploads, use at least 5 of
+   the shapes below; the same shape at most 2 uploads in a row and at most 4 of the last 10. Rule 1's order picks the best option
+   *within* what the rotation allows. Why: YouTube's "inauthentic content" monetization rule (renamed from "repetitious content"
+   in July 2025) targets channels built on one template with little variation, and the YPP review judges the whole channel.
+   Our sister titles were almost all "When your sister …", which is exactly that pattern.
+
+   | Shape | Example |
+   |---|---|
+   | POV | `POV: your sister sells you online 💀` |
+   | When your … | `When your sister blames the DOG 😭` |
+   | In this town / world + one rule | `In This Town, Gravity Turns Off at Noon 🙃` |
+   | 2-4 words + emoji naming the thing | `The Last Slice 🍕😭` |
+   | Question | `Who ate ALL the candy canes? 🍬` |
+   | Quote from the story | `"It wasn't ME!" 😳` |
+   | He / She story line | `She traded her brother for gems 💎` |
+   | Show / case title | `Inspector Squint: The Missing Candy 🔍` |
+
+   `publish.md` names the shape of each title option, and the person posting checks the last 10 titles on the channel first.
+   The YouTube rule of hashtags in the title (owner, 3 Dec) is unchanged; a hashtag tail doesn't change the shape.
 
 ## Descriptions and tags
 Most Shorts views come from the feed, so the first 2 seconds and the title matter far more than the description. Keep the description small and accurate.
@@ -271,10 +290,10 @@ repeating the same call picks up the same pull. To keep data older than 30 days,
 # EPxx — <working title>
 Test tags: ending: follow-text (on-screen only since 22 Dec; older Shorts: follow | send) · series: <name> #<no> (QUALITY.md, "Endings, CTA wording, series tag")
 Testing: <one question> · compare with: <baseline> · pass if: <number>   (answer after 72 h: yes / no / unclear + numbers)
-## Titles (best first)
-1. …
-2. …
-3. …
+## Titles (best first, with shape; see title rule 7)
+1. … (shape: …)
+2. … (shape: …)
+3. … (shape: …)
 ## YouTube
 Title: …
 Description:
