@@ -139,7 +139,7 @@ explained by the picture, and whoever misuses the power loses by that same power
 | 3 | Does frame 1 show what is wrong with the sound off? No reading, no arithmetic. |
 | 4 | Kid-safe: nothing a child could copy and get hurt, no parent abandoning a child, the scare is resolved, the liar loses, no brands. |
 | 5 | Is there a picture nobody has seen? Describe it in 12 words with no plot. |
-| 6 | Is it a category, not a case? Does the title survive if you swap the object? |
+| 6 | Is it a category, not a case? Does the title survive if you swap the object? (The *title* may; the *story* may not: a past Short with one object swapped is rejected, see gate G8.) |
 | 7 | Does one named person lose something, and do we see it within 5 s? |
 | 8 | Is there a third step? "It starts as __, then __, then __", each a new picture. |
 | 9 | Does the ending turn the premise on whoever used it, by a mechanism not used in our last 10 Shorts? |
@@ -313,7 +313,8 @@ Awaiting Mads (section 9): today's trouble first with the recap as a 3 s flash, 
 A script goes to voices only when all seven steps are done. It costs model time and no voice or render credits; the first full
 run (14 scripts, 12 readers and writers) took about an hour.
 
-1. **Premise:** 10 written, scored R and L, top three through the ten questions (section 2).
+1. **Premise:** 10 written, scored R and L, top three through the ten questions (section 2). Drop any premise that is a past
+   Short with one thing swapped (gate G8) before scoring it.
 2. **Plan block** in `script.json` (`npm run preflight` checks it is filled in):
    ```json
    "story": { "format": "sister", "engine": "her-own-rule", "game": "the one where Dottie keeps calling dibs",
@@ -346,7 +347,7 @@ gates passed 0.78; a reader's gut score with no card 0.75), and the card was wri
 scripts and to make two readers talk about the same things. It does not forecast views.** Version 2 keeps the items that
 separated, rewords the ones readers applied differently, and moves the ones that are bets rather than lessons out of the score.
 
-**Gates (all must be yes). G1-G4 separated old hits from weak Shorts; G5-G7 are policy and craft.**
+**Gates (all must be yes). G1-G4 separated old hits from weak Shorts; G5-G8 are policy and craft.**
 
 | | Gate | How to judge it |
 |---|---|---|
@@ -357,6 +358,7 @@ separated, rewords the ones readers applied differently, and moves the ones that
 | G5 | **Followable at a glance** | One visible piece of evidence named in the plan block; a fresh reader retells the story in one sentence after one read; nothing to count or remember |
 | G6 | **Kid-safe and warm** | Nothing a child could copy and be hurt by; no jokes on bodies, looks or brains; nobody left humiliated in the last shot |
 | G7 | **Not a copy** | A different engine from the last Short, a trap type unused in the last five, at most 4 beats in the same order as any of the last three. A partial match is a fail. (Policy: past views rewarded copies; see rule 5) |
+| G8 | **Not a reskin** of any past Short | Compare with every Short we have posted, not only the last few. Fail if the plot is a past episode with one thing swapped (the food, object, room, holiday or character) while the culprit's move, the trap and the reveal stay the same. Example of the pattern to avoid: secret chocolate, secret ice cream, secret hot cocoa and Santa's milk were one story with the food swapped. Same format and same cast are fine; same story is not. (Policy: YouTube's "inauthentic content" rule demonetizes channels whose videos viewers can't tell apart, and its review judges the whole channel; Mads OKed this gate 25 Dec 2026) |
 
 **Points (0, 1 or 2 each; go on at 10 of 14 or more; the threshold is provisional):**
 
