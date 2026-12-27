@@ -1,0 +1,157 @@
+{
+  "id": "mugfell",
+  "title": "\"It fell. By ITSELF.\" 😳",
+  "title_options": [
+    {
+      "title": "\"It fell. By ITSELF.\" 😳",
+      "shape": "Quote from the story"
+    },
+    {
+      "title": "When your sister lies FOR you 😭",
+      "shape": "When your ..."
+    },
+    {
+      "title": "He can't lie. At ALL. ☕",
+      "shape": "He / She story line"
+    }
+  ],
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "she-lies-for-him (the rescue)",
+    "game": "the one where Dottie keeps renaming the broken mug",
+    "question": "Can Dottie's lie save Bean from Mom?",
+    "viewer_knows": "Bean broke Mom's mug by accident",
+    "evidence": "Mom's mug in two halves, glued as a 'pencil cup'",
+    "opening": "B",
+    "trap": "action Mom does (pours coffee into it)",
+    "ending": "F5: the lie collapses on the squirt (the warm turn and the confession are cut)",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2,
+    "loops_to_frame1": false
+  },
+  "est_seconds": 30,
+  "ending_note": "Mom asks Bean straight; he answers with the pencil-cup lie; she pours coffee in; it squirts out of the crack. Dottie: '...It's a FOUNTAIN.' Cut on the squirt.",
+  "plant": "L02 '4:15' returns in L07 ('Since 4:15.').",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "source": "research/2026-12-27-script-bank/it-fell-by-itself (bank, 27 Dec 2026), script-doctored 27 Dec after the wave-2 blind panel",
+  "doctor": "Panel fix: soften less, end on the coffee squirt. The rescue and the double mop (old L10-L12: 'I did! With my ELBOW!', 'Then YOU mop.', 'No. I did it. At 4:15.') are cut; Mom's direct question (old L09) moves before Bean's 'pencil cup' answer, so the lie answers her; the last line is Dottie's '...It's a FOUNTAIN.' over the squirt. Nothing added.",
+  "beat_at_5s": "0-5 s: Bean's elbow knocks Mom's mug off the counter; Dottie sees; Bean's lie won't end ('At 4:15. I was NEAR there.').",
+  "words": 47,
+  "status": "silent draft only (estimated line lengths, no voices); NOT seen or OKed by Mads, NOT booked",
+  "stage": {
+    "lines": {
+      "L03": {
+        "after": 1.2
+      },
+      "L08": {
+        "after": 2.2
+      },
+      "L09": {
+        "after": 1.2
+      },
+      "L02": {
+        "after": 0.4
+      },
+      "L04": {
+        "after": 0.6
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "dottie",
+      "caption": "Bean. You broke Mom's MUG.",
+      "tts": "[accusing, quiet] [high voice] bean. you broke mom's mug.",
+      "note": "0-2.5 s. FRAME 1: Bean reaching for the cookie jar; his elbow sends Mom's mug off the counter; it lands in two halves. Dottie in the doorway."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "caption": "It fell. By itself. At 4:15. I was NEAR there.",
+      "tts": "[nervous, rambling] [high voice] it fell. by itself. at 4:15. i was near there.",
+      "note": "Sweat drop, eyes sliding away. His lie will not end."
+    },
+    {
+      "id": "L03",
+      "speaker": "dottie",
+      "caption": "You can't lie. At ALL.",
+      "tts": "[flat] [high voice] you can't lie. at all.",
+      "note": "[LOOP 1] Footsteps. She grabs the halves, presses them together and stuffs pencils in."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "caption": "It's not a mug. It's a PENCIL cup.",
+      "tts": "[confident] [high voice] it's not a mug. it's a pencil cup.",
+      "note": "She sets it on the table, label facing us."
+    },
+    {
+      "id": "L05",
+      "speaker": "mom",
+      "caption": "Where's my MUG?",
+      "tts": "[suspicious] where's my mug?",
+      "note": "Mom walks in."
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "caption": "Bean. Did you break my mug?",
+      "tts": "[calm, firm] bean. did you break my mug?",
+      "note": "(was L09) She turns straight to Bean. Behind Mom, Dottie shakes her head hard."
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "caption": "It's a pencil cup. Since 4:15.",
+      "tts": "[nervous] [high voice] it's a pencil cup. since 4:15.",
+      "note": "(was L06) [LOOP 2] He answers the question with the lie. Dottie's face drops one step."
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "caption": "Interesting.",
+      "tts": "[dry] interesting.",
+      "note": "(was L07) Mom is not fooled; she plays along. She takes the pencils out and pours coffee in (stage.lines.L08.after 1.6 s): it squirts out of the crack in a long arc across the table."
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "caption": "...It's a FOUNTAIN.",
+      "tts": "[weak] [high voice] ... it's a fountain.",
+      "note": "LAST LINE (was L08). Over the still-squirting arc, Dottie, weakly. Card over the fountain. Cut on the squirt (panel fix: end on the coffee squirt, not the double mop)."
+    }
+  ],
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}
