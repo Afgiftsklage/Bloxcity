@@ -224,6 +224,10 @@ indoor walls are bare next to the reference, and nobody has measured these chang
    Fix every FAIL and every shot without a clear face, and repeat until the draft works on its own.
    The draft draws every card, the series badge and the end line as a yellow box with its text, at the time and place the full video shows it, so judge card timing here.
    The scene check looks at every frame for a head whose top pops out of the picture for a few frames (`HEAD OUT`): lower that pose's `lift` or reaction, or frame looser.
+   It also measures the real outline of every face, for any cast (Squint's lens, the clay family's big heads, the blocky sister heads; `tools/lib/cast-framing.mjs`):
+   `NECK` a body in the picture whose head the frame cuts off (FAIL when that one talks, is the subject, or no other face can be read), `TINY` a subject whose face is under 5 % of the height,
+   `HIDDEN` a talking subject whose face is covered or turned away. Re-judge a saved run without the page: `node tools/lib/cast-framing.mjs <ep>`.
+   The lint poses each frame on its own; the finished video can differ by a few centimetres (Squint behind Mom in squint_p2 shot 4), so still look at the draft.
 5. **Render** → `npm run make -- <ep>` (frames, video, checks). After a crash or an edit, run the same command: it carries on where it stopped
    and never overwrites a finished MP4. Renders run in the cloud or on the Mac, never on the Windows PC (Mads, 12 Dec).
 6. **Gate** → it must end with `QA PASSED` (`npm run qa -- <ep>` runs it alone). Open `qa/review.jpg`, `qa/first.jpg` and `qa/flags.jpg` and look at them.

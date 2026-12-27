@@ -25,12 +25,17 @@ if (opt('boxes')) {
 const step = +opt('step', 3), GAP = +opt('gap', 3);
 const data = await page.evaluate(step => {
   const T = BT.stage.THREE, V = T.Vector3, tl = BT.timeline, out = [], ray = new T.Raycaster(), rad = Math.PI / 180;
+  // half the height of the face as it really is (Squint's lens, a big clay head, a blocky sister head), in metres; was 0.135 x scale for every cast
+  const faceHalf = c => { BT.lint(0); const part = c.group.getObjectByName('Lens') ?? c.head.getObjectByName('HeadMesh'); if (!part) return 0.135 * c.scale; const inv = new T.Matrix4().copy(c.head.matrixWorld).invert(), b = new T.Box3(), m = new T.Box3();
+    part.traverse(o => { if (!o.isMesh || !o.geometry || o.name === 'FaceDecal') return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b.union(m.copy(o.geometry.boundingBox).applyMatrix4(new T.Matrix4().multiplyMatrices(inv, o.matrixWorld))); });
+    const s = new V(); c.head.matrixWorld.decompose(new V(), new T.Quaternion(), s); return b.isEmpty() ? 0.135 * c.scale : (b.max.y - b.min.y) * s.y / 2; };
+  const FH = Object.fromEntries(Object.entries(BT.stage.chars).map(([n, c]) => [n, faceHalf(c)]));
   for (let f = 0; f < BT.frames; f += step) {
     BT.lint(f); const cam = BT.stage.camera, p = cam.position.clone(), dir = cam.getWorldDirection(new V()), faces = [], solids = [];
     BT.stage.scene.traverseVisible(o => { if (o.isMesh && o.name !== 'FaceDecal' && ![].concat(o.material).every(m => m.transparent && m.opacity < 0.9)) solids.push(o); });
     for (const [n, c] of Object.entries(BT.stage.chars)) {
       if (!c.group.visible) continue; const h = c.headPos(new V()), q = h.clone().project(cam), d = h.distanceTo(p); if (q.z > 1 || !c.head.visible) continue;
-      const hh = 0.135 * c.scale / (d * Math.tan(cam.fov / 2 * rad)), fwd = new V(0, 0, 1).transformDirection(c.head.matrixWorld), to = p.clone().sub(h).normalize(), vis = fwd.dot(to);
+      const hh = FH[n] / (d * Math.tan(cam.fov / 2 * rad)), fwd = new V(0, 0, 1).transformDirection(c.head.matrixWorld), to = p.clone().sub(h).normalize(), vis = fwd.dot(to);
       const F = { n, x: q.x, y: q.y, share: hh / cam.aspect, hh, vis }; if (Math.abs(q.x) < 0.95 && Math.abs(q.y) < 1 && hh / cam.aspect > 0.06) {
         const face = h.clone().addScaledVector(fwd, 0.125 * c.scale), up = new V(0, 1, 0), sd = new V().crossVectors(up, fwd).normalize(); let hit = 0;
         for (const [a, e] of [[0, 0.02], [0.05, 0.03], [-0.05, 0.03], [0.03, -0.05], [-0.03, -0.05]]) { const t = face.clone().addScaledVector(sd, a * c.scale).addScaledVector(up, e * c.scale), L = t.distanceTo(p); ray.set(p, t.sub(p).normalize()); ray.near = 0.02; ray.far = Math.max(0.03, L - 0.03); const x = ray.intersectObjects(solids, false).find(q => { for (let a = q.object; a; a = a.parent) if (a === c.head) return false; return true; }); if (x) { hit++; F.by = x.object.name || x.object.parent?.name || 'a prop'; } }
