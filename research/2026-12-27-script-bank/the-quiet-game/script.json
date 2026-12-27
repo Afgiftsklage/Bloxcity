@@ -1,0 +1,115 @@
+{
+  "id": "the-quiet-game",
+  "title": "Who can stay quiet the LONGEST? 🤫",
+  "title_options": [
+    {
+      "title": "Who can stay quiet the LONGEST? 🤫",
+      "shape": "Question"
+    },
+    {
+      "title": "The Quiet Game 🤫",
+      "shape": "2-4 words + emoji"
+    },
+    {
+      "title": "When Mom starts the QUIET game 🤫",
+      "shape": "When your ..."
+    }
+  ],
+  "show": "sister",
+  "episode": null,
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "first-one-to-talk-loses",
+    "game": "the one where Dottie keeps trying to make Bean talk",
+    "question": "Who talks first?",
+    "viewer_knows": "Dottie is cheating, and Mom only wants five quiet minutes",
+    "evidence": "Dottie's balloon, growing behind Bean's ear",
+    "opening": "A",
+    "trap": "silence (Mom's game)",
+    "ending": "Mom wins: the cheat pops herself; Mom gives Bean the ice cream eyes closed",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2,
+    "loops_to_frame1": false
+  },
+  "est_seconds": 30,
+  "beat_at_5s": "3-5 s: Mom: 'Quiet game. Winner gets ICE cream.' and lies down; Dottie, to us, pulls out a feather. Viewer knows she will cheat.",
+  "plant": "Mom's want (five minutes sitting down) in frame 1; the bowl on her chest.",
+  "ending_note": "Bean silently turns the balloon round; it pops in Dottie's face: 'AAAAH!' Mom, eyes closed: 'Dottie talked.' Bean: 'Can I have-' Mom: 'SHH.' and slides him the bowl. Cut.",
+  "clean_version": null,
+  "words": 21,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "dottie",
+      "caption": "Bean took the REMOTE!",
+      "tts": "bean took the remote!",
+      "note": "0-2 s. FRAME 1: both kids tugging the remote over Mom, who lies on the couch with a bowl of ice cream on her chest."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "caption": "She took it FIRST!",
+      "tts": "she took it first!",
+      "note": ""
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "caption": "Quiet game. Winner gets ICE cream.",
+      "tts": "quiet game. winner gets ice cream.",
+      "note": "Eyes closed. Silence falls. Dottie, to us, pulls out a feather."
+    },
+    {
+      "id": "L04",
+      "speaker": null,
+      "caption": "(no line)",
+      "tts": null,
+      "note": "[LOOP 1] Feather under Bean's nose. He trembles. Silent. One counting dip at us."
+    },
+    {
+      "id": "L05",
+      "speaker": null,
+      "caption": "(no line)",
+      "tts": null,
+      "note": "[LOOP 2, REHOOK ~50 %] Dottie sets Duchess on Bean's head. Duchess settles. Bean silent, eyes watering."
+    },
+    {
+      "id": "L06",
+      "speaker": null,
+      "caption": "(no line)",
+      "tts": null,
+      "note": "[LOOP 3] Dottie blows up a balloon right behind Bean's ear, bigger and bigger, pin ready. Bean calmly turns round and turns the balloon so it faces her."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "caption": "AAAAH!",
+      "tts": "aaaah!",
+      "note": "Pop in her own face; her hair blows back."
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "caption": "Dottie talked.",
+      "tts": "dottie talked.",
+      "note": "Eyes still closed."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "caption": "Can I have-",
+      "tts": "can i have-",
+      "note": ""
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "caption": "SHH.",
+      "tts": "shh.",
+      "note": "LAST LINE. Eyes closed, she slides him the bowl. Card over it. Cut."
+    }
+  ]
+}

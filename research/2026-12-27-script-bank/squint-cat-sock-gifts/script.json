@@ -1,0 +1,133 @@
+{
+  "id": "squint-cat-sock-gifts",
+  "title": "Why Does Your Cat Bring You SOCKS? 🧦",
+  "title_options": [
+    {
+      "title": "Why Does Your Cat Bring You SOCKS? 🧦",
+      "shape": "Question"
+    },
+    {
+      "title": "When the sock thief is a CAT 🧦",
+      "shape": "When your ..."
+    },
+    {
+      "title": "Inspector Squint: The Sock Mountain 🔍",
+      "shape": "Show / case title"
+    }
+  ],
+  "show": "squint",
+  "episode": 8,
+  "ending": "follow-text",
+  "story": {
+    "format": "squint",
+    "engine": "no-crime (a kindness looks like a heist)",
+    "culprit": "Pebble the cat",
+    "pet": true,
+    "game": "the one where the socks keep piling up under Squint",
+    "question": "Will Moss lose his socks for the cat's presents?",
+    "viewer_knows": "Pebble carries every sock to Squint's bed as a present",
+    "evidence": "Wren's one red sock",
+    "opening": "A",
+    "ending": "F6 warm turn, slapstick button (Moss slurps the sock)",
+    "hero_acts": true,
+    "stand_in": "Wren, protecting Moss",
+    "recognition": 2,
+    "level": 2,
+    "room": "Wren's bedroom",
+    "loops_to_frame1": false,
+    "fact_card": "Hidden reason (to source before build): cats bring 'gifts' (toys, socks) to people they live with. Source it or cut the card."
+  },
+  "est_seconds": 40,
+  "beat_at_5s": "0-4 s: at night Pebble tucks Wren's red sock under the sleeping Squint's blanket; in the morning Wren holds up one lonely sock.",
+  "plant": "L05 bait (the red sock) is the sock Pebble carries to him in loop 2 and drops on him at the end.",
+  "ending_note": "Wren lifts Squint's blanket: a mountain of socks with Squint on top. 'She's giving you PRESENTS.' Pebble drops the red sock on his lens: '...For ME?' Moss slurps the sock off his lens. Cut.",
+  "clean_version": null,
+  "words": 56,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "wren",
+      "caption": "Somebody's stealing ALL my socks!",
+      "tts": "somebody's stealing all my socks!",
+      "note": "0-2 s. FRAME 1: night; Pebble trots past us with a red sock in her mouth and tucks it under the sleeping Squint's tiny blanket. Cut to morning: Wren holds up one lonely sock."
+    },
+    {
+      "id": "L02",
+      "speaker": "squint",
+      "caption": "Ah. A sock THIEF.",
+      "tts": "ah. a sock thief.",
+      "note": "He sits up on his very lumpy matchbox bed."
+    },
+    {
+      "id": "L03",
+      "speaker": "squint",
+      "caption": "And there he is. CHEWING.",
+      "tts": "and there he is. chewing.",
+      "note": "Moss under the bed, a grey sock hanging from his mouth. Hands up."
+    },
+    {
+      "id": "L04",
+      "speaker": "squint",
+      "caption": "No more socks. EVER.",
+      "tts": "no more socks. ever.",
+      "note": "[LOOP 1]"
+    },
+    {
+      "id": "L05",
+      "speaker": "wren",
+      "caption": "He EATS them. He doesn't HIDE them.",
+      "tts": "he eats them. he doesn't hide them.",
+      "note": "Her one protest."
+    },
+    {
+      "id": "L06",
+      "speaker": "squint",
+      "caption": "Bait. The thief can't RESIST.",
+      "tts": "bait. the thief can't resist.",
+      "note": "[LOOP 2, REHOOK ~45 %] He lays the red sock on the rug and gets into bed to watch Moss."
+    },
+    {
+      "id": "L07",
+      "speaker": "squint",
+      "caption": "A cat? Too OBVIOUS.",
+      "tts": "a cat? too obvious.",
+      "note": "Pebble walks right past his lens, picks up the red sock and tucks it under his blanket, on him."
+    },
+    {
+      "id": "L08",
+      "speaker": "squint",
+      "caption": "Nobody has touched the BAIT.",
+      "tts": "nobody has touched the bait.",
+      "note": "The red sock is draped over his lens."
+    },
+    {
+      "id": "L09",
+      "speaker": "wren",
+      "caption": "Inspector. You're SLEEPING on them.",
+      "tts": "inspector. you're sleeping on them.",
+      "note": "[LOOP 3] She lifts his blanket: a mountain of socks, Squint on top. He slides down it."
+    },
+    {
+      "id": "L10",
+      "speaker": "squint",
+      "caption": "I've been FRAMED! By a GENIUS!",
+      "tts": "i've been framed! by a genius!",
+      "note": ""
+    },
+    {
+      "id": "L11",
+      "speaker": "wren",
+      "caption": "She's giving you PRESENTS.",
+      "tts": "she's giving you presents.",
+      "note": "Pebble drops the red sock on his lens. Fact card here if sourced."
+    },
+    {
+      "id": "L12",
+      "speaker": "squint",
+      "caption": "...For ME?",
+      "tts": "... for me?",
+      "note": "LAST LINE. Moved. Moss reaches over and slurps the sock off his lens like a noodle. Card over it. Cut."
+    }
+  ]
+}

@@ -11,7 +11,7 @@ export function fastPost(stage) {
   const render = comp.render.bind(comp), sm = r.shadowMap;
   comp.render = dt => {
     comp.readBuffer = msaa; comp.writeBuffer = A;      // RenderPass draws into readBuffer; the first swapping pass reads it and never gets it back as a target
-    const auto = sm.autoUpdate; sm.autoUpdate = false; sm.needsUpdate = true;       // drawn by the first scene pass, reused by the others
+    const auto = sm.autoUpdate; sm.autoUpdate = false; sm.needsUpdate = !stage._shadowsFresh; stage._shadowsFresh = false;       // drawn by the first scene pass, reused by the others (speed.js reuse: or already drawn by the mirror floor this frame)
     const off = []; stage.scene.traverseVisible(l => { if (l.isLight && l.intensity === 0) off.push(l); }); for (const l of off) l.visible = false;
     try { render(dt); } finally { for (const l of off) l.visible = true; sm.autoUpdate = auto; sm.needsUpdate = false; }
   };

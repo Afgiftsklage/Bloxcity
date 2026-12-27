@@ -1,0 +1,136 @@
+{
+  "id": "mom-just-one-fry",
+  "title": "Mom's \"Just ONE\" Fry 🍟",
+  "title_options": [
+    {
+      "title": "Mom's \"Just ONE\" Fry 🍟",
+      "shape": "2-4 words + emoji"
+    },
+    {
+      "title": "Why does Mom always take \"just ONE\" fry? 🍟",
+      "shape": "Question"
+    },
+    {
+      "title": "When Mom says \"just ONE\" 🍟",
+      "shape": "When your ..."
+    }
+  ],
+  "show": "sister",
+  "episode": null,
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "mom-on-trial",
+    "game": "the one where Mom keeps taking just one",
+    "question": "Will the kids ever keep their fries?",
+    "viewer_knows": "the giant fry is tied to Mom's own slice of cake",
+    "evidence": "one fry two metres long, coiled on a plate",
+    "opening": "A",
+    "trap": "bait (a planted fry; not bait-her-pride)",
+    "ending": "F2 justice with one reversal: Mom's own rule lands on her",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 3,
+    "loops_to_frame1": false
+  },
+  "est_seconds": 34,
+  "beat_at_5s": "2-5 s: Mom takes a second fry from Dottie while saying 'Just ONE.' Then Dottie shows us the end of a fry taped to Mom's cake plate (by 9 s).",
+  "plant": "L02 'Just ONE.' (Mom) is the last line (Bean).",
+  "ending_note": "Mom reels in the giant fry hand over hand; the far end drags her cake plate across the counter into Dottie's hands. Mom (mouth full): 'That was ONE fry.' Dottie: 'And this is ONE cake.' Bean takes a bite: 'Just ONE.' Cut.",
+  "clean_version": null,
+  "words": 45,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "caption": "Mom! That's my FRY!",
+      "tts": "mom! that's my fry!",
+      "note": "0-2 s. FRAME 1: dinner table; Mom, passing behind, plucks a fry from Bean's plate."
+    },
+    {
+      "id": "L02",
+      "speaker": "mom",
+      "caption": "Just ONE.",
+      "tts": "just one.",
+      "note": "On the way back she takes one from Dottie's plate too."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "caption": "That's THREE just-ones.",
+      "tts": "that's three just-ones.",
+      "note": "Both plates are visibly half empty."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "caption": "Relax. I have a PLAN.",
+      "tts": "relax. i have a plan.",
+      "note": "[LOOP 1] Under the table she tapes fries end to end. By 9 s we see her tape the last end to Mom's cake plate on the counter."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "caption": "One fry. Very LONG.",
+      "tts": "one fry. very long.",
+      "note": "She puts the coiled giant fry on the table, one end hanging over the edge."
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "caption": "Obviously a TRAP.",
+      "tts": "obviously a trap.",
+      "note": "Mom is not dim: she sees it. She takes the end anyway."
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "caption": "Just ONE.",
+      "tts": "just one.",
+      "note": "[LOOP 2, REHOOK ~50 %] She pulls. And pulls. Hand over hand, the fry unspools across the table (2 s, no words)."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "caption": "Keep PULLING, Mom.",
+      "tts": "keep pulling, mom.",
+      "note": "Sweetly, from behind her plate."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "caption": "Still ONE.",
+      "tts": "still one.",
+      "note": "Counting dip. Behind Mom, her cake plate starts sliding along the counter."
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "caption": "Wait. Why is my CAKE moving?",
+      "tts": "wait. why is my cake moving?",
+      "note": "[LOOP 3] The plate slides off the counter end and lands in Dottie's hands."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "caption": "...That was ONE fry.",
+      "tts": "... that was one fry.",
+      "note": "Mouth full, holding the last bit."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "caption": "And this is ONE cake.",
+      "tts": "and this is one cake.",
+      "note": "She holds the whole cake."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "caption": "Just ONE.",
+      "tts": "just one.",
+      "note": "LAST LINE. He takes a bite. Card over it. Cut."
+    }
+  ]
+}

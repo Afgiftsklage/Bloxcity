@@ -4,9 +4,11 @@
 //   node tools/render-frames.mjs ep01 --overlaps      hand / prop overlap check on every 2nd frame (--step N), no rendering
 //   options: --workers 3   --shots 4,7,12 (only these shots)   --from 0 --to 300   --force   --frame 123 (single test frame -> test.png)
 //   --lint: the framing lint of --contact on 5 frames per shot, without drawing anything (episodes/<ep>/lint.json)
-//   --stale: after an edit, re-render only what changed: frames made by older shots/engine code are probed (every 8th frame) and only shots that differ are redrawn
+//   --stale: after an edit, re-render only what changed: frames made by older shots/engine code are probed (every 8th frame) and only shots that differ are redrawn.
+//            A probe counts as unchanged when no pixel channel is off by more than 2 of 255 (--stale-tol N; --stale-tol 0 = byte-exact, the old rule)
 //   --draft: quick look, half size, no AO / depth of field, every 2nd frame -> episodes/<ep>/frames_draft/*.jpg (see `npm run draft`)
 //   --blur 8 / --film / --nohit: switch engine/vfx.js motion blur (sub-renders per frame), film finish, impact frames + hit-stop for this render (--blur 0 --film 0 = force off)
+//   --speed 1 / --speed 0: force engine/speed.js render speed 2 on or off for this render (default: on for episodes made after 27 Dec 2026)
 //   --wide: the 16:9 version (1920x1080, Mads 2026-12-18) -> episodes/<ep>/frames_wide/, contact_sheet_wide.jpg, contact_wide/
 //   PC jobs: --status <file.json> writes progress every ~2 min (job, stage, frames done/total, started, ETA, note) for the owner to watch.
 //            Pause: create a file named STOP in the episode folder (or next to the status file); workers finish their frame and exit.
@@ -17,7 +19,7 @@ const args = process.argv.slice(2), ep = args.find(a => !a.startsWith('--') && !
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 const dir = `episodes/${ep}`, workers = +opt('workers', 3), wide = !!opt('wide'), W = wide ? 1920 : 1080, H = wide ? 1080 : 1920, sfx = wide ? '_wide' : '';
 const draft = !!opt('draft'), { server, port } = await startVite(5173);
-const vfxArgs = (opt('blur') !== undefined ? `&blur=${opt('blur') === true ? 8 : opt('blur')}` : '') + (opt('film') !== undefined ? `&film=${opt('film') === true ? 1 : opt('film')}` : '') + (opt('nohit') ? '&nohit' : '');   // A/B of engine/vfx.js without editing the episode
+const vfxArgs = (opt('blur') !== undefined ? `&blur=${opt('blur') === true ? 8 : opt('blur')}` : '') + (opt('film') !== undefined ? `&film=${opt('film') === true ? 1 : opt('film')}` : '') + (opt('nohit') ? '&nohit' : '') + (opt('speed') !== undefined ? `&speed=${opt('speed') === true ? 1 : opt('speed')}` : '');   // A/B of engine/vfx.js without editing the episode
 const url = `http://localhost:${port}/?ep=${ep}${draft ? '&draft' : ''}${wide ? '&wide' + (typeof opt('wide') === 'string' ? '=' + opt('wide') : '') : ''}${vfxArgs}`;
 const browsers = [];
 async function openPage() {            // one browser process per worker: software GL is single-process, so this is what scales across cores
@@ -71,7 +73,8 @@ if (opt('frame') !== undefined) {
   if (typeof opt('shots') === 'string') { const ids = opt('shots').split(',').map(Number); list = list.filter(f => ids.includes(shotAt(f).i)); }
   list = list.filter(f => f >= +opt('from', 0) && f <= +opt('to', 1e9) && (!draft || f % 2 === 0));
   const file = f => draft ? framePath(fdir, f).replace(/png$/, 'jpg') : framePath(fdir, f), sig = renderSignature(ep), stamps = readStamps(fdir);
-  const render = (page, f) => page.evaluate(([f2, d]) => { const u = d ? BT.jpg(f2, 0.85) : BT.png(f2); if (BT.stage.renderer.getContext().isContextLost()) throw new Error('WebGL context lost'); return u; }, [f, draft]);
+  // speed 2 episodes (engine/speed.js): pose the frame before first, so a frame never depends on which frame this worker happened to draw last
+  const render = (page, f) => page.evaluate(([f2, d]) => { if (BT.speed && f2 > 0) BT.pose(f2 - 1); const u = d ? BT.jpg(f2, 0.85) : BT.png(f2); if (BT.stage.renderer.getContext().isContextLost()) throw new Error('WebGL context lost'); return u; }, [f, draft]);
   const wanted = list.length;
   if (draft) list = list.filter(f => opt('force') || stamps[f] !== sig || !fs.existsSync(file(f)));
   else if (!opt('force')) {
@@ -80,7 +83,8 @@ if (opt('frame') !== undefined) {
     if (old.length && opt('stale')) {
       const byShot = new Map(); for (const f of old) { const i = shotAt(f).i; byShot.set(i, [...(byShot.get(i) ?? []), f]); }
       const raw = b => sharp(b).removeAlpha().raw().toBuffer(), redo = []; let same = 0;
-      for (const [i, fs2] of byShot) { let diff = null; for (const f of fs2.filter((_, k) => k % 8 === 0 || k === fs2.length - 1)) { const [x, y] = await Promise.all([raw(file(f)), raw(Buffer.from((await render(first, f)).split(',')[1], 'base64'))]); if (!x.equals(y)) { diff = f; break; } }
+      const tol = +opt('stale-tol', 2), same2 = (x, y) => { if (x.equals(y)) return true; if (!tol || x.length !== y.length) return false; for (let k = 0; k < x.length; k++) if (Math.abs(x[k] - y[k]) > tol) return false; return true; };   // off by at most `tol` of 255 anywhere = unchanged (invisible, below the encoder's own noise)
+      for (const [i, fs2] of byShot) { let diff = null; for (const f of fs2.filter((_, k) => k % 8 === 0 || k === fs2.length - 1)) { const [x, y] = await Promise.all([raw(file(f)), raw(Buffer.from((await render(first, f)).split(',')[1], 'base64'))]); if (!same2(x, y)) { diff = f; break; } }
         if (diff === null) { for (const f of fs2) stamps[f] = sig; same++; } else { redo.push(i); list.push(...fs2); } }
       list.sort((a, b) => a - b); writeStamps(fdir, stamps); console.log(`--stale: ${same} shot(s) unchanged and kept, ${redo.length} redrawn${redo.length ? ' (shots ' + redo.join(', ') + ')' : ''}`);
     }

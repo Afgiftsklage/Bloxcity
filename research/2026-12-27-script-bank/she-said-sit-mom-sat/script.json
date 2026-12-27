@@ -1,0 +1,122 @@
+{
+  "id": "she-said-sit-mom-sat",
+  "title": "She said SIT. Mom SAT. 😳",
+  "title_options": [
+    {
+      "title": "She said SIT. Mom SAT. 😳",
+      "shape": "He / She story line"
+    },
+    {
+      "title": "When your sister's bossy voice WORKS 😳",
+      "shape": "When your ..."
+    },
+    {
+      "title": "POV: your sister can boss MOM now 💀",
+      "shape": "POV"
+    }
+  ],
+  "show": "sister",
+  "episode": null,
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "level-5 power: whoever misuses it loses by it (STORY section 2)",
+    "game": "the one where Dottie's orders keep working",
+    "question": "Can anyone stop Dottie's bossy voice?",
+    "viewer_knows": "every order Dottie gives comes true, for everyone",
+    "evidence": "Mom sitting on the kitchen floor, mug perfectly level",
+    "opening": "D",
+    "trap": "her own order",
+    "ending": "F1 variant: Mom enjoys the result (silent sip under the card)",
+    "hero_acts": false,
+    "recognition": 2,
+    "level": 5,
+    "loops_to_frame1": false
+  },
+  "est_seconds": 30,
+  "beat_at_5s": "0-5 s: Bean's own hand hands his cookie to Dottie while he fights it, then 'SIT.' and he sits. The power is shown, not explained.",
+  "plant": "The rule is never stated: three orders that come true (hand, Bean sits, Mom sits) teach it by 10 s.",
+  "ending_note": "Dottie, drunk on power: 'Everybody be QUIET!' Every mouth snaps shut, hers too. Her eyes go wide. Mom, mute, takes the cookies back, sits and sips in total silence, blissful, under the card.",
+  "clean_version": null,
+  "words": 36,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "caption": "Stop bossing my HAND!",
+      "tts": "stop bossing my hand!",
+      "note": "0-2 s. FRAME 1: Bean's arm hands his cookie to Dottie while the rest of him pulls the other way."
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "caption": "SIT.",
+      "tts": "sit.",
+      "note": "Bean sits on the floor, instantly."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "caption": "MOM!",
+      "tts": "mom!",
+      "note": ""
+    },
+    {
+      "id": "L04",
+      "speaker": "mom",
+      "caption": "Who is yelling in my KITCHEN?",
+      "tts": "who is yelling in my kitchen?",
+      "note": "Mom walks in with her mug."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "caption": "SIT.",
+      "tts": "sit.",
+      "note": "[LOOP 1, by 10 s] Mom sits on the floor. The mug stays perfectly level. The title picture."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "caption": "Bedtime is NEVER.",
+      "tts": "bedtime is never.",
+      "note": "[LOOP 2]"
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "caption": "Bedtime is never.",
+      "tts": "bedtime is never.",
+      "note": "Flat, nodding, from the floor."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "caption": "Everybody, give me ALL the cookies.",
+      "tts": "everybody, give me all the cookies.",
+      "note": "[LOOP 3, REHOOK ~50 %] Cookies fly into her arms from Bean, from Mom, the jar, Duchess's bowl. A tower to her chin."
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "caption": "It's not stealing. It's ORDERING.",
+      "tts": "it's not stealing. it's ordering.",
+      "note": "Her rename."
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "caption": "Forty-one. I counted.",
+      "tts": "forty-one. i counted.",
+      "note": "Hand empty, to us."
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "caption": "Everybody be QUIET!",
+      "tts": "everybody be quiet!",
+      "note": "LAST LINE. Every mouth snaps shut, hers too; eyes wide; she tries an order and only a 'mmf' comes out. Mom stands, takes the cookies back, sits and sips in total silence, blissful. Card over the sip. Cut at 1.5 s."
+    }
+  ]
+}

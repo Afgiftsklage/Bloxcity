@@ -1,0 +1,131 @@
+{
+  "id": "squint-lights-out",
+  "title": "Inspector Squint: The Lights Keep Going OUT 🔍",
+  "title_options": [
+    {
+      "title": "Inspector Squint: The Lights Keep Going OUT 🔍",
+      "shape": "Show / case title"
+    },
+    {
+      "title": "WHO keeps turning off the LIGHT? 💡",
+      "shape": "Question"
+    },
+    {
+      "title": "The Light Switch 💡😳",
+      "shape": "2-4 words + emoji"
+    }
+  ],
+  "show": "squint",
+  "episode": 6,
+  "ending": "follow-text",
+  "story": {
+    "format": "squint",
+    "engine": "squint-did-it (new blind spot: the red switch is exactly his height)",
+    "culprit": "squint",
+    "game": "the one where every time Squint bends to look, the lights go out",
+    "question": "Will Moss lose his nightlight for Squint's head?",
+    "viewer_knows": "Squint's own rim hits the red light switch each time he bends",
+    "evidence": "the red light switch beside the door",
+    "opening": "A",
+    "ending": "F2: Mom's verdict, then one dark line",
+    "hero_acts": true,
+    "stand_in": "Wren, protecting Moss",
+    "recognition": 1,
+    "level": 2,
+    "room": "Wren's bedroom",
+    "loops_to_frame1": false
+  },
+  "est_seconds": 40,
+  "beat_at_5s": "0-3 s: Squint leans in to study a crumb; his rim presses the red switch: dark. He straightens: light, and he is pointing at Moss.",
+  "plant": "L05 'He STRIKES again!' sets up the last line in the dark.",
+  "ending_note": "Wren lifts Squint by his coat and taps his rim on the switch: off, on, off, on. He still doesn't see it ('He's getting AWAY!'). Mom: 'Squint. Lights OUT.' She clicks it off. In the dark: 'He's HERE.' Cut.",
+  "clean_version": null,
+  "words": 59,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "wren",
+      "caption": "Who turned off my LIGHT?!",
+      "tts": "who turned off my light?!",
+      "note": "0-2 s. FRAME 1: Squint leans to study a crumb by the door; his rim presses the red switch. Dark. Moss whimpers under the bed."
+    },
+    {
+      "id": "L02",
+      "speaker": "squint",
+      "caption": "The monster! Afraid of the DARK? Clever.",
+      "tts": "the monster! afraid of the dark? clever.",
+      "note": "He straightens: CLICK, light on. He is pointing at Moss, who hugs a tiny nightlight."
+    },
+    {
+      "id": "L03",
+      "speaker": "squint",
+      "caption": "No nightlight. For a WEEK.",
+      "tts": "no nightlight. for a week.",
+      "note": "[LOOP 1] He bends to take the nightlight: CLICK, dark."
+    },
+    {
+      "id": "L04",
+      "speaker": "squint",
+      "caption": "He STRIKES again!",
+      "tts": "he strikes again!",
+      "note": "In the dark."
+    },
+    {
+      "id": "L05",
+      "speaker": "squint",
+      "caption": "I'll watch the switch. Up CLOSE.",
+      "tts": "i'll watch the switch. up close.",
+      "note": "[LOOP 2] CLICK, light. He leans his lens to the switch: off, on, off, on with every breath. Disco flicker. His one close study."
+    },
+    {
+      "id": "L06",
+      "speaker": "squint",
+      "caption": "It's... BLINKING at me!",
+      "tts": "it's...  blinking at me!",
+      "note": ""
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "caption": "WHO is having a disco up here?",
+      "tts": "who is having a disco up here?",
+      "note": "[REHOOK ~50 %] Mom in the doorway, lit by the flicker."
+    },
+    {
+      "id": "L08",
+      "speaker": "squint",
+      "caption": "The MONSTER, madam. Caught in the ACT!",
+      "tts": "the monster, madam. caught in the act!",
+      "note": ""
+    },
+    {
+      "id": "L09",
+      "speaker": "wren",
+      "caption": "Off. On. Off. ON.",
+      "tts": "off. on. off. on.",
+      "note": "[LOOP 3] She lifts Squint by his coat and taps his rim on the switch in time with each word."
+    },
+    {
+      "id": "L10",
+      "speaker": "squint",
+      "caption": "Put me DOWN! He's getting AWAY!",
+      "tts": "put me down! he's getting away!",
+      "note": "Dangling. He never sees it."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "caption": "Squint. Lights OUT.",
+      "tts": "squint. lights out.",
+      "note": "She clicks the switch herself. Dark. Moss's nightlight glows on."
+    },
+    {
+      "id": "L12",
+      "speaker": "squint",
+      "caption": "...He's HERE.",
+      "tts": "... he's here.",
+      "note": "LAST LINE, in the dark, just his lens catching the nightlight. Card over it. Cut."
+    }
+  ]
+}
