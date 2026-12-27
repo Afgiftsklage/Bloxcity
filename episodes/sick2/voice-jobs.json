@@ -1,0 +1,127 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 151,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] fevers aren't brown.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L01.mp3",
+   "credits_estimate": 16
+  },
+  {
+   "line": "L02",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] same as the cocoa. exactly.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L02.mp3",
+   "credits_estimate": 19
+  },
+  {
+   "line": "L03",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] that's cocoa fever. it's very rare.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L03.mp3",
+   "credits_estimate": 21
+  },
+  {
+   "line": "L04",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] mom!",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L04.mp3",
+   "credits_estimate": 8
+  },
+  {
+   "line": "L05",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] her fever is cocoa. watch.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L05.mp3",
+   "credits_estimate": 19
+  },
+  {
+   "line": "L06",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] mommy, it's contagious.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L06.mp3",
+   "credits_estimate": 15
+  },
+  {
+   "line": "L07",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] is it.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L07.mp3",
+   "credits_estimate": 7
+  },
+  {
+   "line": "L08",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] then no more cocoa.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L08.mp3",
+   "credits_estimate": 13
+  },
+  {
+   "line": "L09",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] mm. very rare.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L09.mp3",
+   "credits_estimate": 11
+  },
+  {
+   "line": "L10",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] one for me.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L10.mp3",
+   "credits_estimate": 11
+  },
+  {
+   "line": "L11",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] soup. hot soup.",
+   "generations_count": 1,
+   "save_to": "episodes/sick2/voices_raw/L11.mp3",
+   "credits_estimate": 11
+  }
+ ]
+}

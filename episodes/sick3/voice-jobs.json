@@ -1,0 +1,171 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 195,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] no dipping.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L01.mp3",
+   "credits_estimate": 11
+  },
+  {
+   "line": "L02",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] i can't dip. i can't use arms.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L02.mp3",
+   "credits_estimate": 19
+  },
+  {
+   "line": "L03",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] feed me.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L03.mp3",
+   "credits_estimate": 8
+  },
+  {
+   "line": "L04",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] blow on it.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L04.mp3",
+   "credits_estimate": 9
+  },
+  {
+   "line": "L05",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] not that much.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L05.mp3",
+   "credits_estimate": 11
+  },
+  {
+   "line": "L06",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] no arms. i'll do the remote.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L06.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L07",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] i love snails.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L07.mp3",
+   "credits_estimate": 11
+  },
+  {
+   "line": "L08",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] good. it's an hour long.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L08.mp3",
+   "credits_estimate": 18
+  },
+  {
+   "line": "L09",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] napkin.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L09.mp3",
+   "credits_estimate": 7
+  },
+  {
+   "line": "L10",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] that's not an arm.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L10.mp3",
+   "credits_estimate": 15
+  },
+  {
+   "line": "L11",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] it's a leg-arm.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L11.mp3",
+   "credits_estimate": 11
+  },
+  {
+   "line": "L12",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] still sick?",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L12.mp3",
+   "credits_estimate": 9
+  },
+  {
+   "line": "L13",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] mommy, the sickest.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L13.mp3",
+   "credits_estimate": 13
+  },
+  {
+   "line": "L14",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] why didn't you tell?",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L14.mp3",
+   "credits_estimate": 14
+  },
+  {
+   "line": "L15",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] you said sick people rest.",
+   "generations_count": 1,
+   "save_to": "episodes/sick3/voices_raw/L15.mp3",
+   "credits_estimate": 19
+  }
+ ]
+}
