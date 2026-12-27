@@ -35,7 +35,7 @@ if (args.includes('--fix')) {
   const lint = fs.existsSync(`${dir}/lint.json`) ? JSON.parse(fs.readFileSync(`${dir}/lint.json`)) : [];
   const tl = fs.existsSync(`${dir}/timeline.json`) ? JSON.parse(fs.readFileSync(`${dir}/timeline.json`)) : { beats: [] }, beatAt = t => tl.beats.find(b => t >= b.start && t < b.end)?.id;
   const scene = fs.existsSync(`${dir}/scene.json`) ? JSON.parse(fs.readFileSync(`${dir}/scene.json`)).flags ?? [] : [];      // check-scene: a body as a foreground wall, no readable face while someone talks
-  const bad = [...new Set([...lint.filter(x => x.frames.length >= 3 && x.beat).map(x => x.beat), ...scene.filter(x => x.level === 'FAIL' && /WALL|NO FACE/.test(x.kind)).map(x => beatAt(x.t))].filter(Boolean))];
+  const bad = [...new Set([...lint.filter(x => x.frames.length >= 3 && x.beat).map(x => x.beat), ...scene.filter(x => x.level === 'FAIL' && /WALL|NO FACE|NECK|TINY|HIDDEN|HEAD OUT|CAPTION|SPEAKER/.test(x.kind)).map(x => beatAt(x.t))].filter(Boolean))];
   for (const b of bad) { FIX.alt[b] = (FIX.alt[b] ?? -1) + 1; fixed.push(`${b} -> framing ${FIX.alt[b]}`); }
   FIX.rounds++; fs.writeFileSync(FIXF, JSON.stringify(FIX, null, 1));
   if (!bad.length) { console.log('autostage --fix: nothing fails on most of a shot'); process.exit(0); }
@@ -47,19 +47,38 @@ const CAST = {
   dottie: { scale: 1.12, skin: '#F2B890', bend: true },
   mom:    { scale: 1.65, skin: '#EDB48C', bend: true },
 };
+// ---- Inspector Squint (27 Dec 2026): his own cast, two rooms, the clay look. The runtime half is web/src/squint-auto.js.
+//   head = height of the face's middle above the floor (m, measured on the rigs), w = face width the camera frames (Squint: the lens)
+const SQ_CAST = { squint: { head: 0.48, w: 0.21 }, wren: { head: 0.98, w: 0.30 }, mom: { head: 1.50, w: 0.32 }, bo: { head: 0.74, w: 0.24 } };          // w with the hair (Wren's bun), so the framing lint's round head fits
+const SQ_PETS = { moss: { head: 0.42, w: 0.40 }, pebble: { head: 0.24, w: 0.30 } };
+// Squint stands ON the furniture (perch: the duvet, the table top) with the family in front of it: his lens is then at a kid's face height, so he is big in
+// every two-shot and never under the captions (on the floor he was at 75 % of the picture's height in every wider shot). "stage": { "perch": false } keeps him on the floor.
+const SQ_ROOMS = {
+  kitchen: { marks: { mom: [-0.88, -0.34], wren: [0.56, -0.36], bo: [0.40, -0.40], squint: [-0.14, -0.78], moss: [1.05, -0.30], pebble: [0.95, 0.10] }, perch: 0.66, floor: { squint: [-0.04, 0.02] },
+    door: [-0.98, -1.95], via: [-1.0, -0.45], bounds: { x: [-2.3, 2.3], y: [0.08, 2.55], z: [-1.95, 2.6] },
+    avoid: { table: [-0.66, 0.38, 0, 0.66, -1.24, -0.62], counter: [-0.37, 2.53, 0, 0.84, -2.12, -1.5], stool: [0.74, 1.16, 0, 0.51, -0.93, -0.51], stool2: [1.21, 1.71, 0, 0.51, -1.05, -0.55] } },
+  bedroom: { marks: { mom: [-0.74, -0.84], wren: [0.60, -0.80], bo: [0.34, -0.86], squint: [-0.04, -1.26], moss: [1.02, -0.62], pebble: [-1.0, -0.55] }, perch: 0.50, floor: { squint: [0.0, -0.30] },
+    door: [1.62, -1.95], via: [1.3, -0.85], bounds: { x: [-2.3, 2.3], y: [0.08, 2.55], z: [-1.9, 2.5] },
+    avoid: { bed: [-1.17, 0.77, 0, 0.5, -2.1, -1.11], nightstand: [-1.76, -1.34, 0, 0.92, -1.98, -1.58] } },
+};
 const OFFSCREEN = new Set(['narrator']);
+const SQUINT = script.story?.format === 'squint' || (script.cast ?? []).includes('squint') || lines.some(l => l.speaker === 'squint');
+const ROOM = SQUINT ? (SQ_ROOMS[script.room] ? script.room : 'kitchen') : 'room', RM = SQUINT ? SQ_ROOMS[ROOM] : null;
+const RIGS = SQUINT ? SQ_CAST : CAST, PETS = SQUINT ? SQ_PETS : {};
 const speakers = [...new Set(lines.map(l => l.speaker))].filter(s => !OFFSCREEN.has(s));
-const unknown = speakers.filter(s => !CAST[s]); if (unknown.length) { console.error(`${ep}: no rig for ${unknown.join(', ')} (autostage knows ${Object.keys(CAST).join(', ')}); stage this episode by hand`); process.exit(2); }
-const cast = [...new Set([...speakers, ...Object.keys(stage.marks ?? {})])].filter(n => CAST[n]);
+const unknown = speakers.filter(s => !RIGS[s] && !PETS[s]); if (unknown.length) { console.error(`${ep}: no rig for ${unknown.join(', ')} (autostage knows ${[...Object.keys(RIGS), ...Object.keys(PETS)].join(', ')}); stage this episode by hand`); process.exit(2); }
+const cast = [...new Set([...(SQUINT ? script.cast ?? [] : []), ...speakers, ...Object.keys(stage.marks ?? {})])].filter(n => RIGS[n]);
+const pets = SQUINT ? [...new Set([...(script.cast ?? []), ...speakers])].filter(n => PETS[n] && (n !== 'moss' || true)) : [];
 
 // ---- marks: the open floor in front of the couch, kids close together (9:16 at a group lens is only ~1 m wide), grown-ups to the side
-const DEFAULT_MARKS = { dottie: [-0.32, -0.98], bean: [0.4, -0.95], mom: [-1.05, -1.3] };
-const DOOR = [-2.05, 1.05];
-const marks = Object.fromEntries(cast.map((n, i) => [n, stage.marks?.[n] ?? DEFAULT_MARKS[n] ?? [0.9 * (i % 2 ? 1 : -1), -0.6]]));
+const PERCH = SQUINT && stage.perch !== false ? (typeof stage.perch === 'number' ? stage.perch : RM.perch) : 0;
+const DEFAULT_MARKS = SQUINT ? { ...RM.marks, ...(PERCH ? {} : RM.floor), ...(cast.includes('wren') && cast.includes('bo') ? (ROOM === 'bedroom' ? { wren: [0.78, -0.70], bo: [0.30, -0.90] } : { wren: [0.74, -0.22], bo: [0.34, -0.42] }) : {}) } : { dottie: [-0.32, -0.98], bean: [0.4, -0.95], mom: [-1.05, -1.3] };
+const DOOR = SQUINT ? RM.door : [-2.05, 1.05];
+const marks = Object.fromEntries([...cast, ...pets].map((n, i) => [n, stage.marks?.[n] ?? DEFAULT_MARKS[n] ?? [0.9 * (i % 2 ? 1 : -1), -0.6]]));
 
 // ---- facing: toward the partner but opened up to the viewer (stage "cheat"), or every two-shot is two profiles
 const DEG = 180 / Math.PI, CHEAT = stage.cheat ?? 0.45;
-const cheat = (n, other) => { if (!other || !marks[other]) return 0; const a = marks[n], b = marks[other], f = Math.atan2(b[0] - a[0], b[1] - a[1]) * DEG; return Math.round(f * (1 - CHEAT)); };
+const cheat = (n, other) => { if (!other || !marks[other]) return 0; const a = marks[n], b = marks[other], f = Math.atan2(b[0] - a[0], b[1] - a[1]) * DEG; return Math.round(f * (1 - (SQUINT && n === 'squint' ? Math.max(CHEAT, 0.72) : CHEAT))); };   // Squint's face is a flat lens: turned far from the camera it is a thin line
 
 // ---- who answers whom
 const id = l => l.id.toLowerCase();
@@ -73,9 +92,11 @@ const tags = l => [...(l.tts ?? '').matchAll(/\[([^\]]+)\]/g)].map(m => m[1].toL
 const RULES = [   // first match wins: [tag words, mood, gesture]
   [/scream|shout|yell|furious|angry/, 'furious', 'stomp'],
   [/shock|gasp|horrif|stunned/, 'shock', 'gasp'],
+  ...(SQUINT ? [[/alarm/, 'shock', 'gasp']] : []),
   [/sob|cry|wail/, 'crying', null],
   [/giggl|laugh/, 'joy', 'laugh'],
   [/smug|singsong|sing-song|proud|innocent/, 'smug', null],
+  ...(SQUINT ? [[/grand|certain|triumph/, 'smug', null], [/outrag|stern|lectur|bossy|firm/, 'cross', null], [/pleading|small|worried/, 'scared', null]] : []),          // Squint scripts' tags (27 Dec 2026)
   [/defensive|protest/, 'cross', 'shrug'],
   [/nervous|scared|trembl|panic/, 'scared', null],
   [/sigh|tired|fed up|exasperat/, 'bored', 'sigh'],
@@ -83,6 +104,7 @@ const RULES = [   // first match wins: [tag words, mood, gesture]
   [/suspicious|squint/, 'suspicious', null],
   [/dry|flat|deadpan|calm/, 'bored', null],
   [/happy|excited|cheer/, 'happy', null],
+  ...(SQUINT ? [[/bright|helpful|kind|friendly|thrilled|curious/, 'happy', null]] : []),
 ];
 const caps = l => (l.caption ?? '').split(/\s+/).filter(w => /[A-Z]{2,}/.test(w.replace(/[^A-Za-z]/g, '')));
 const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -97,7 +119,7 @@ const poseFor = (l, f) => { const h = hints[l.id]?.pose; if (h) return POSE_NAME
 const music = Object.keys(script.music?.cues ?? {})[0];
 const followText = (script.ending ?? 'follow-text') === 'follow-text';
 const beats = lines.map((l, i) => {
-  const q = /\?\s*$/.test(l.caption ?? ''), last = i === lines.length - 1, p = [i ? 0.05 : 0.0, last ? 0.45 : q ? 0.3 : 0.15];
+  const q = /\?\s*$/.test(l.caption ?? ''), last = i === lines.length - 1, p = [i ? 0.05 : 0.0, (last ? 0.45 : q ? 0.3 : 0.15) + (+hints[l.id]?.after || 0)];     // stage.lines.L03.after: seconds of silent action after the line (a wordless loop)
   const o = { line: l.id, pad: p }; if (!i && music) o.music = music; if (last && followText) o.cards = [{ style: 'end', text: 'Follow for more!', at: -1.5 }];
   return `  B('${id(l)}', ${js(o)}),`;
 });
@@ -108,44 +130,57 @@ const tracks = {};
 for (const n of cast) {
   const keys = [], m = marks[n], e = enters[n];
   const faceOf = i => addressee[i] && addressee[i] !== n ? String(cheat(n, addressee[i])) : '0';
-  if (e > 0) { keys.push(`{ t: 0, at: ${js(DOOR)}, face: 100, hide: true }`, `{ t: 'b:${id(lines[e])}-2.6', hide: false }`, `{ t: 'b:${id(lines[e])}', at: ${js(m)}, face: ${faceOf(e)}, look: ${addressee[e] && addressee[e] !== n ? `'${addressee[e]}'` : 'null'}, expr: { mood: '${feel(lines[e]).mood}' } }`); }
-  else keys.push(`{ t: 0, at: ${js(m)}, face: ${firstSpeakerFace(n)}, look: ${firstLook(n)}, expr: { mood: '${n === lines[0].speaker ? feel(lines[0]).mood : 'happy'}' } }`);
+  if (e > 0) { keys.push(`{ t: 0, at: ${js(DOOR)}, face: ${SQUINT ? 180 : 100}, hide: true }`, `{ t: 'b:${id(lines[e])}-2.6', hide: false }`, `{ t: 'b:${id(lines[e])}', at: ${js(m)}, ${SQUINT ? `via: ${js([RM.via])}, ` : ''}face: ${faceOf(e)}, look: ${addressee[e] && addressee[e] !== n ? `'${addressee[e]}'` : 'null'}, expr: { mood: '${feel(lines[e]).mood}' } }`); }
+  else keys.push(`{ t: 0, at: ${js(m)}, ${SQUINT && n === 'squint' && PERCH ? `y: ${PERCH}, ` : ''}face: ${firstSpeakerFace(n)}, look: ${firstLook(n)}, expr: { mood: '${n === lines[0].speaker ? feel(lines[0]).mood : 'happy'}' } }`);
   let where = m;
   lines.forEach((l, i) => {
     if (i < Math.max(e, 0) || (e > 0 && i === e && l.speaker === n && !hints[l.id]?.to)) { if (i === e && l.speaker === n) keys.push(speakKey(n, l, i, true)); return; }
     const h = hints[l.id] ?? {};
     if (l.speaker === n) keys.push(speakKey(n, l, i, false));
-    else if (cast.includes(l.speaker)) keys.push(`{ t: '${T(n, i)}+0.15', look: '${l.speaker}' }`);     // listening (acting.js adds the reactions)
+    else if (cast.includes(l.speaker)) keys.push(SQUINT && n === 'squint' ? `{ t: '${T(n, i)}+0.15', face: ${cheat(n, l.speaker)}, turn: 0.4 }` : `{ t: '${T(n, i)}+0.15', look: '${l.speaker}' }`);     // listening (acting.js adds the reactions)
     if (h.to && (h.who ?? l.speaker) === n) { where = h.to; keys.push(`{ t: 'e:${id(l)}', at: ${js(h.to)}, leave: '${T(n, i)}+0.1' }`); }
   });
   tracks[n] = keys;
 }
-function firstLook(n) { const s = lines[0].speaker, a = n === s ? addressee[0] : s; return firstSpeakerFace(n) === '0' || !a ? 'null' : `'${a}'`; }
+function firstLook(n) { const s = lines[0].speaker, a = n === s ? addressee[0] : s; if (SQUINT && n === 'squint') return 'null'; return firstSpeakerFace(n) === '0' || !a ? 'null' : `'${a}'`; }
 function firstSpeakerFace(n) { const s = lines[0].speaker; if (n === s) { const a = addressee[0]; return /viewer|to us|camera/.test(tags(lines[0])) || !a || enters[a] > 0 ? '0' : String(cheat(n, a)); } return cast.includes(s) && enters[n] <= 0 ? String(cheat(n, s)) : '0'; }
 function speakKey(n, l, i, entering) {
-  const f = feel(l), pose = poseFor(l, f), a = addressee[i], toViewer = /viewer|to us|camera/.test(f.tagText), look = toViewer || !a ? 'null' : `'${a}'`;
-  const stress = stressWord(l), dos = f.do ? `, do: { name: '${f.do}', at: '${stress ? `w:${id(l)}:${stress}` : `b:${id(l)}+0.1`}' }` : '';
+  const f = feel(l), pose = SQUINT ? (n === 'squint' ? 'STILL' : '{}') : poseFor(l, f), a = addressee[i], toViewer = /viewer|to us|camera/.test(f.tagText), look = toViewer || !a || (SQUINT && n === 'squint') ? 'null' : `'${a}'`;
+  const stress = stressWord(l), dos = f.do && !SQUINT ? `, do: { name: '${f.do}', at: '${stress ? `w:${id(l)}:${stress}` : `b:${id(l)}+0.1`}' }` : '';
+  // no acting.js gestures in Squint scripts: 'gasp' moved the clay family's hands 30 cm in one frame (snaps check on qsq_p2, 27 Dec 2026)
   return `{ t: '${T(n, i)}${entering ? '+0.05' : ''}', face: ${toViewer ? 0 : cheat(n, a)}, turn: 0.3, look: ${look}, pose: ${pose}, blend: 0.3, expr: { mood: '${f.mood}' }${dos} }`;
 }
 
 // ---- camera
+// Squint cast: the grammar assumes a block head 0.27 m wide at every height; these faces are smaller, so every framing names the real face width (w),
+// and an over-the-shoulder's share is scaled the same way. Squint (0.5 m tall) and a standing Mom never share a two-shot: one of them would be tiny.
+const gsc = n => { const hd = RIGS[n]?.head ?? 0.725; return hd > 0.5 ? hd / 0.725 : 0.8; };
+const ON = (who, size, o = {}) => { const w = SQUINT ? RIGS[who]?.w : null, x = { ...(w ? { w } : {}), ...o }; return `on('${who}', '${size}'${Object.keys(x).length ? ', { ' + Object.entries(x).map(([k, v]) => `${k}: ${v}`).join(', ') + ' }' : ''})`; };
+const OTS = (over, who) => SQUINT ? `ots('${over}', '${who}', { share: ${+(0.3 * 0.27 * gsc(who) / RIGS[who].w).toFixed(2)} })` : `ots('${over}', '${who}')`;
+const pairBad = (x, y) => SQUINT && [x, y].includes('squint') && [x, y].includes('mom');
+const holdAt = (n, i) => { const f = cheat(n, addressee[i]) / DEG, m = marks[n], up = ({ squint: 0.62, mom: 1.18, bo: 0.56 }[n] ?? 0.78) + (n === 'squint' ? PERCH : 0), fwd = n === 'squint' ? 0.10 : 0.24; return [+(m[0] + Math.sin(f) * fwd).toFixed(3), up, +(m[1] + Math.cos(f) * fwd).toFixed(3)]; };
 const shots = []; let sizeFlip = 0, lastSubject = null;
 lines.forEach((l, i) => {
   const h = hints[l.id] ?? {}, f = feel(l), who = cast.includes(l.speaker) ? l.speaker : null, a = addressee[i], t = i ? `'b:${id(l)}'` : '0', stress = stressWord(l);
+  if (!who && PETS[l.speaker]) { const m = marks[l.speaker]; shots.push(`  shot(${t}, prop(${js([m[0], PETS[l.speaker].head, m[1]])}, ${PETS[l.speaker].w})),   // ${l.speaker} (no rig: framed as an object)`); lastSubject = null; return; }
   if (!who) return;
   let fr;
   const k = FIX.alt[id(l)];
-  if (k != null) { const ALT = [`on('${who}', 'mcu')`, `on('${who}', 'cu', { side: 25 })`, `on('${who}', 'mcu', { side: -30 })`, `on('${who}', 'ms')`, ...(a && cast.includes(a) ? [`ots('${a}', '${who}')`] : []), `on('${who}', 'ws')`];
-    shots.push(`  shot(${t}, ${ALT[Math.min(k, ALT.length - 1)]}),   // re-picked by --fix (round ${k + 1})`); lastSubject = who; return; }
-  if (h.shot === 'both' || h.shot === 'wide') fr = `both(${js([who, a].filter(Boolean))})`;
-  else if (h.shot === 'ots' && a) fr = `ots('${a}', '${who}')`;
-  else if (h.shot) fr = `on('${who}', '${h.shot}')`;
-  else if (i === enters[who]) fr = `on('${who}', 'ms')`;
-  else if (i && i % 4 === 3 && a && enters[a] < i) fr = sizeFlip++ % 2 ? `ots('${a}', '${who}')` : `both(${js([who, a])})`;
-  else if (who === lastSubject && i) return;                                         // same speaker again: keep the shot (the grammar cuts in if it runs long)
-  else fr = `on('${who}', '${i === 0 || f.mood === 'furious' || f.mood === 'shock' ? 'cu' : sizeFlip++ % 2 ? 'mcu' : 'cu'}')`;
-  const opt = f.mood === 'furious' && stress ? `, { punch: 'w:${id(l)}:${stress}' }` : '';
-  shots.push(`  shot(${t}, ${fr}${opt}),`); lastSubject = who;
+  if (k != null) { const ALT = [ON(who, 'mcu'), ON(who, 'cu', { side: 25 }), ON(who, 'mcu', { side: -30 }), ON(who, 'ms'), ...(a && cast.includes(a) ? [OTS(a, who)] : []), ON(who, 'ws')];
+    shots.push(`  shot(${t}, ${ALT[Math.min(k, ALT.length - 1)]}),   // re-picked by --fix (round ${k + 1})`); lastSubject = who; }
+  else {
+    if ((h.shot === 'both' || h.shot === 'wide') && !pairBad(who, a)) fr = `both(${js([who, a].filter(Boolean))})`;
+    else if ((h.shot === 'ots' || h.shot === 'both' || h.shot === 'wide') && a) fr = OTS(a, who);
+    else if (h.shot) fr = ON(who, h.shot);
+    else if (i === enters[who]) fr = ON(who, 'ms');
+    else if (i && i % 4 === 3 && a && enters[a] < i) fr = sizeFlip++ % 2 || pairBad(who, a) ? OTS(a, who) : `both(${js([who, a])})`;
+    else if (who === lastSubject && i) fr = null;                                      // same speaker again: keep the shot (the grammar cuts in if it runs long)
+    else fr = ON(who, i === 0 || f.mood === 'furious' || f.mood === 'shock' ? 'cu' : sizeFlip++ % 2 ? 'mcu' : 'cu');
+    const opt = f.mood === 'furious' && stress ? `, { punch: 'w:${id(l)}:${stress}' }` : '';
+    if (fr) { shots.push(`  shot(${t}, ${fr}${opt}),`); lastSubject = who; }
+  }
+  // an insert: the prop the speaker holds up (stage.lines.L04.hold + insert: true), or any point (insert: [x, y, z])
+  if (SQUINT && h.insert) { const at = Array.isArray(h.insert) ? h.insert : holdAt(who, i); shots.push(`  shot('${stress ? `w:${id(l)}:${stress}` : `b:${id(l)}+0.6`}', prop(${js(at)}, ${h.insertW ?? 0.24}), { fill: false }),   // insert`); lastSubject = null; }
 });
 
 // ---- effects: at least three
@@ -163,7 +198,7 @@ const big = lines.findIndex(l => feel(l).mood === 'furious'); if (big >= 0 && sp
 
 // ---- write
 function js(v) { return JSON.stringify(v).replace(/"([a-zA-Z_][a-zA-Z0-9_]*)":/g, '$1: ').replace(/,/g, ', ').replace(/"/g, "'"); }
-const out = `// ${ep} — "${script.title ?? ep}"  (AUTOSTAGED by tools/autostage.mjs on ${new Date().toISOString().slice(0, 10)}: a first draft to judge and then edit by hand)
+const outSister = () => `// ${ep} — "${script.title ?? ep}"  (AUTOSTAGED by tools/autostage.mjs on ${new Date().toISOString().slice(0, 10)}: a first draft to judge and then edit by hand)
 // Regenerate: node tools/autostage.mjs ${ep} --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
 // Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it.
 import { POSES } from '../../web/src/engine/tracks.js';
@@ -193,6 +228,46 @@ ${shots.join('\n')}
   ], { react: ${js(cast)} }),
 };
 `;
+// the Squint version: same beats, tracks, camera and effects; room, cast, faces and gestures come from web/src/squint-auto.js
+const sqLines = lines.map((l, i) => { const h = hints[l.id] ?? {}, f = feel(l), p = h.pose ? h.pose === 'point' : !SQUINT ? false : poseFor(l, f) === 'POSES.point' || (l.speaker === 'squint' && /!/.test(l.caption ?? '') && /\b(him|her|you|he|she|it|them|monster|bed|there)\b/i.test(l.caption ?? ''));
+  return { id: id(l), who: l.speaker, to: addressee[i] ?? null, mood: f.mood, ...(p ? { point: true } : {}), ...(h.hold ? { hold: h.hold } : {}) }; });
+const outSquint = () => `// ${ep} — "${script.title ?? ep}"  (AUTOSTAGED by tools/autostage.mjs on ${new Date().toISOString().slice(0, 10)}: a first draft to judge and then edit by hand)
+// Inspector Squint, ${ROOM}: the room, the clay look, faces, pointing and held props are web/src/squint-auto.js; the camera is the edit() grammar.
+// Regenerate: node tools/autostage.mjs ${ep} --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
+// Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it. Evidence and gags go into setup / afterActing below.
+import { edit, shot, on, both, ots, prop } from '../../web/src/engine/grammar.js';
+import { squintCast, roomOf, squintLook, autoSquint } from '../../web/src/squint-auto.js';
+
+const DRAFT = new URLSearchParams(globalThis.location?.search ?? '').has('draft');
+squintLook();
+const ROOM = roomOf('${ROOM}', { moss: ${pets.includes('moss')} });
+export const characters = squintCast(${js(cast)}), props = ROOM.props, set = ROOM.set, acting = { life: 0.8, gaze: 1, spring: 1 };
+const STILL = { torso: [0, 0, 0], armL: [0, 16, 0], armR: [0, 16, 0], elbowL: 20, elbowR: 20 };
+
+const B = (id, o) => ({ id, ...o });
+export const beats = [
+${beats.join('\n')}
+];
+
+export const fx = [
+${spaced.map(e => '  ' + js(e) + ',').join('\n')}
+];
+
+const A = autoSquint({ room: '${ROOM}', draft: DRAFT, pets: ${js(Object.fromEntries(pets.map(n => [n, [...marks[n], 0]])))}, lines: [
+${sqLines.map(l => '  ' + js(l) + ',').join('\n')}
+] });
+export const setup = A.setup, base = A.base, afterActing = A.afterActing, beforeRender = A.beforeRender;
+
+export const scene = {
+  tracks: {
+${Object.entries(tracks).map(([n, k]) => `    ${n}: [\n${k.map(x => '      ' + x + ',').join('\n')}\n    ],`).join('\n')}
+  },
+  camera: edit('${ROOM}', [
+${shots.join('\n')}
+  ], { react: ${js(cast)}, bounds: ${js(RM?.bounds ?? null)}, avoid: ${js(RM?.avoid ?? {})}, maxHold: 1.6 }),
+};
+`;
+const out = SQUINT ? outSquint() : outSister();
 if (print) { process.stdout.write(out); process.exit(0); }
 const file = `${dir}/shots.js`;
 if (fs.existsSync(file) && !force && !/AUTOSTAGED/.test(fs.readFileSync(file, 'utf8').split('\n')[0])) { console.error(`${file} was written by hand: not overwritten (--force writes it anyway and keeps the old one as shots.prev.js)`); process.exit(3); }

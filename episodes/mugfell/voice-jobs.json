@@ -1,0 +1,105 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 210,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[accusing, quiet] [high voice] bean. you broke mom's mug.",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L01.mp3",
+   "credits_estimate": 29
+  },
+  {
+   "line": "L02",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[nervous, rambling] [high voice] it fell. by itself. at 4:15. i was near there.",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L02.mp3",
+   "credits_estimate": 40
+  },
+  {
+   "line": "L03",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[flat] [high voice] you can't lie. at all.",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L03.mp3",
+   "credits_estimate": 21
+  },
+  {
+   "line": "L04",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[confident] [high voice] it's not a mug. it's a pencil cup.",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L04.mp3",
+   "credits_estimate": 30
+  },
+  {
+   "line": "L05",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[suspicious] where's my mug?",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L05.mp3",
+   "credits_estimate": 14
+  },
+  {
+   "line": "L06",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm, firm] bean. did you break my mug?",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L06.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L07",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[nervous] [high voice] it's a pencil cup. since 4:15.",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L07.mp3",
+   "credits_estimate": 27
+  },
+  {
+   "line": "L08",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[dry] interesting.",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L08.mp3",
+   "credits_estimate": 9
+  },
+  {
+   "line": "L09",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[weak] [high voice] ... it's a fountain.",
+   "generations_count": 1,
+   "save_to": "episodes/mugfell/voices_raw/L09.mp3",
+   "credits_estimate": 20
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "quiet",
+  "title": "Who can stay quiet the LONGEST? 🤫",
+  "title_options": [
+    {
+      "title": "Who can stay quiet the LONGEST? 🤫",
+      "shape": "Question"
+    },
+    {
+      "title": "The Quiet Game 🤫",
+      "shape": "2-4 words + emoji"
+    },
+    {
+      "title": "When Mom starts the QUIET game 🤫",
+      "shape": "When your ..."
+    }
+  ],
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "first-one-to-talk-loses",
+    "game": "the one where Dottie keeps trying to make Bean talk",
+    "question": "Who talks first?",
+    "viewer_knows": "Dottie is cheating, and Mom only wants five quiet minutes",
+    "evidence": "Dottie's balloon, growing behind Bean's ear",
+    "opening": "A",
+    "trap": "silence (Mom's game)",
+    "ending": "Mom wins: the cheat pops herself; Mom gives Bean the ice cream eyes closed",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2,
+    "loops_to_frame1": false
+  },
+  "est_seconds": 30,
+  "beat_at_5s": "0-3 s: Mom: 'Quiet game. Winner gets ICE cream.' over the remote tug; 3-5 s Dottie, to us, pulls out a feather. Viewer knows she will cheat.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "source": "research/2026-12-27-script-bank/the-quiet-game (bank, 27 Dec 2026), script-doctored 27 Dec after the wave-2 blind panel",
+  "doctor": "Panel fix: open on the stakes. The two remote lines ('Bean took the REMOTE!' / 'She took it FIRST!') are cut; the remote tug stays in the picture under Mom's line, so line 1 is now the stakes. The three silent loops are unchanged, carried by stage.lines.L01.after. Nothing added.",
+  "plant": "Mom's want (five minutes sitting down) in frame 1; the bowl on her chest.",
+  "ending_note": "Bean silently turns the balloon round; it pops in Dottie's face: 'AAAAH!' Mom, eyes closed: 'Dottie talked.' Bean: 'Can I have-' Mom: 'SHH.' and slides him the bowl. Cut.",
+  "words": 13,
+  "status": "silent draft only (estimated line lengths, no voices); NOT seen or OKed by Mads, NOT booked",
+  "stage": {
+    "lines": {
+      "L01": {
+        "after": 19,
+        "look": "bean"
+      },
+      "L02": {
+        "after": 0.8
+      },
+      "L05": {
+        "after": 1
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "mom",
+      "tts": "[tired, eyes closed] quiet game. winner gets ice cream.",
+      "caption": "Quiet game. Winner gets ICE cream.",
+      "note": "0-3 s. FRAME 1: Mom flat on the couch, eyes closed, a bowl of ice cream on her chest; Bean and Dottie tug the remote over her. On 'ice cream' both freeze and let go. Silence. Then three wordless loops (stage.lines.L01.after = 16 s): [LOOP 1, 3-8 s] Dottie, to us, pulls out a feather; feather under Bean's nose; he trembles, silent; one counting dip at us. [LOOP 2, REHOOK ~50 %, 8-13 s] she sets Duchess on Bean's head; Duchess settles; Bean silent, eyes watering. [LOOP 3, 13-19 s] she blows up a balloon right behind Bean's ear, bigger and bigger, pin ready; Bean calmly turns round and turns the balloon so it faces her.",
+      "est": 2.6
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[screams] [high voice] aaaah!",
+      "caption": "AAAAH!",
+      "note": "The balloon pops in her own face; her hair blows back (stage.lines.L02.after 0.6 s for the hair)."
+    },
+    {
+      "id": "L03",
+      "speaker": "mom",
+      "tts": "[calm, eyes still closed] dottie talked.",
+      "caption": "Dottie talked.",
+      "note": "Eyes still closed.",
+      "est": 1.1
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[whispers, hopeful] [high voice] can i have-",
+      "caption": "Can I have-",
+      "note": ""
+    },
+    {
+      "id": "L05",
+      "speaker": "mom",
+      "tts": "[calm, eyes closed] shh.",
+      "caption": "SHH.",
+      "note": "LAST LINE. Eyes closed, she slides him the bowl. 'Follow for more!' card over it. Cut.",
+      "est": 0.6
+    }
+  ],
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}

@@ -1,0 +1,61 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 97,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[tired, eyes closed] quiet game. winner gets ice cream.",
+   "generations_count": 1,
+   "save_to": "episodes/quiet/voices_raw/L01.mp3",
+   "credits_estimate": 28
+  },
+  {
+   "line": "L02",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[screams] [high voice] aaaah!",
+   "generations_count": 1,
+   "save_to": "episodes/quiet/voices_raw/L02.mp3",
+   "credits_estimate": 15
+  },
+  {
+   "line": "L03",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm, eyes still closed] dottie talked.",
+   "generations_count": 1,
+   "save_to": "episodes/quiet/voices_raw/L03.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L04",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers, hopeful] [high voice] can i have-",
+   "generations_count": 1,
+   "save_to": "episodes/quiet/voices_raw/L04.mp3",
+   "credits_estimate": 22
+  },
+  {
+   "line": "L05",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm, eyes closed] shh.",
+   "generations_count": 1,
+   "save_to": "episodes/quiet/voices_raw/L05.mp3",
+   "credits_estimate": 12
+  }
+ ]
+}

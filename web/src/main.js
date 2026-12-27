@@ -194,7 +194,8 @@ function overlaps(solids) {
   for (const P of parts) {
     const handPts = P.hands.map(h => ({ h, p: points(h, 0)[0] }));
     for (const pr of props) {
-      let onHead = false; pr.traverseAncestors(a => { if (a === P.c.head) onHead = true; });     // hats, frosting: meant to sit on the head
+      let onHead = false, own = false; pr.traverseAncestors(a => { if (a === P.c.head) onHead = true; if (a === P.c.group) own = true; });     // hats, frosting: meant to sit on the head
+      if (own && /Skin$|^Tube_/.test(pr.name)) continue;          // the clay family's own cloth (collar, tee, towel) and Squint's sleeve tubes are part of the body, not props (27 Dec 2026)
       for (const { h, p } of handPts) if (inside(pr, p, 0.85)) issues.push(`${P.n} ${h.name === 'LeftHand' ? 'left' : 'right'} hand inside ${label(pr)}`);
       if (!onHead && P.head && points(pr, 0.7).some(q => inside(P.head, q, 0.9))) issues.push(`${label(pr)} inside ${P.n}'s head`);
       if (P.torso && inside(P.torso, points(pr, 0)[0], 0.9)) issues.push(`${label(pr)} inside ${P.n}'s body`);
