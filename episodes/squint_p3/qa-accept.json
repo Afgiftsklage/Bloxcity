@@ -77,6 +77,44 @@
   {
    "match": "squint says L12",
    "why": "the confession: he bends his lens down over the Squint-shaped hole to show the fit (script L12)"
+  },
+  {
+   "match": "NECK        8.3 s",
+   "why": "through-the-lens shot (POV): the red splat over Bo; Squint is the camera here, his own rim is not in the picture"
+  },
+  {
+   "match": "NECK       13.6 s",
+   "why": "through-the-lens shot (POV) of the moon; Squint is the camera, not in the picture"
+  },
+  {
+   "match": "HIDDEN      1.4 s",
+   "why": "over-the-shoulder shot: Squint's back and lens in front, pointing at spotless Bo, who is in the same picture (the point's target); 0.8 s"
+  },
+  {
+   "match": "HIDDEN     21.2 s",
+   "why": "the gag: on 'THIS' his face goes into the cake (script L08)"
+  },
+  {
+   "match": "HIDDEN     25.4 s",
+   "why": "he turns to face us on the first word of L10 and is face-on for the rest of the line (looked at frames 765 and 780)"
+  },
+  {
+   "match": "HIDDEN     13.2 s",
+   "why": "he spins round to the window on 'MOON' (script L06); half a second"
+  },
+  {
+   "match": "HIDDEN     31.6 s",
+   "why": "the confession: he lies with his lens over the Squint-shaped hole to show the fit (script L12); the lens is in the picture"
+  },
+  {
+   "match": "FIRST         0 s",
+   "why": "frame 1 is the script's picture: Squint face-first in Bo's cake on the tall stool, legs kicking; he pops out with his face whole at 0.4 s and speaks at 0.5 s (opening reframed 27 Dec so the face is fully in the picture)"
+  }
+ ],
+ "frames": [
+  {
+   "match": "come from older shots",
+   "why": "27 Dec: after the full render, three changes were redrawn in full: the plate-order fix (frames 1010-1100, the only frames where Bo reads the plate), and the cameras of shots 0 (open), 18 (arms) and 22 (fit) after the new Squint check. The only other change is the merge of main (PR 42): render speed 2 is off for squint_p3 (it is on the existing-episodes list in engine/speed.js), so the other frames come from the same picture code. Stills across the video were looked at."
   }
  ]
 }
