@@ -27,3 +27,6 @@ Shorts apart (same trap type).
 text card over the last story beat (`"ending": "follow-text"`). Older notes.md files may still mention a spoken follow line.
 
 **In production (Mads, 22 Dec 2026):** `w1-bean-plan` (whoopee-cushion version) and `w6-gag-counts-to-three`, as a live test of the rules.
+
+**Next bank (27 Dec 2026):** ten more scripts (five sister incl. a seat sequel, Squint episodes 4-8), written against the drop atlas
+in `research/2026-12-27-drop-atlas/`: `research/2026-12-27-script-bank/`. Single writer, not yet panel-read.
