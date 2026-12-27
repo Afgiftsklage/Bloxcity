@@ -1,0 +1,132 @@
+SCRIPT Y
+
+PART 1
+SEE: behind the sofa Dottie dabs bright green cream from an open jar onto her cheeks; her junk pile towers in the corner; Bean pops up beside her holding a duster.
+SAY: BEAN: That's Mom's face cream! You're not sick!
+SEE: Dottie presses a finger to his lips, flops onto the sofa, pulls a blanket to her chin, fake cough.
+SAY: DOTTIE: Shh. I'm extremely sick.
+SEE: The door bumps open. Mom backs in with the cleaning basket and, without looking, foot-shoves her own overflowing laundry basket behind the sofa.
+SAY: MOM: Saturday! Pile day, Dottie.
+SAY: DOTTIE: Mommy... I'm sick.
+SEE: Mom looks at the green cheeks. Looks at the open jar on the coffee table. Screws the lid on. Drops the jar into her apron pocket.
+SEE: Mom sets the cleaning basket down and lays a hand on Dottie's forehead.
+SAY: MOM: Oh no. You poor thing.
+SAY: MOM: No cleaning today.
+SEE: Dottie opens one eye at us. Smirk.
+SAY: DOTTIE: Okay. If I MUST.
+SEE: Mom tucks the blanket tight. Tighter. Rolls her once: Dottie is a blanket burrito, only the green face showing.
+SAY: MOM: Sick people rest. All day.
+SAY: DOTTIE: All... day?
+SEE: Mom pops a thermometer into Dottie's mouth, slides the remote out of the burrito and hands it to Bean.
+SAY: MOM: No screens. Bad for fevers.
+SAY: BEAN: She doesn't HAVE a fever.
+SAY: MOM: (whispering, handing him the remote) I know. Enjoy.
+SEE: Mom goes out. Bean flops on the rug and clicks on cartoons; Dottie's eyes strain sideways at the TV, the thermometer bobbing.
+SAY: DOTTIE: I can hear it. Turn it up.
+SAY: BEAN: Sorry. Sick ears.
+SEE: Mom returns with two dishes: a tall tower of pancakes with whipped cream and a cherry for Bean; a small bowl of plain soup, set on the burrito's chest.
+SAY: DOTTIE: Pancakes are medicine. Everyone knows.
+SAY: MOM: Sick food, sweetie. Slurp.
+SEE: Mom plants a bendy straw in the soup and steers it to Dottie's mouth. Bean takes an enormous bite of pancake. Hold on the green burrito slurping, glaring at the tower.
+SAY: BEAN: Mmm. Nine pancakes!
+
+PART 2
+SEE: a small hand worms out of the burrito and creeps along the sofa toward Bean's pancake tower; Bean, eyes on the TV, doesn't look.
+SAY: BEAN: Don't. I counted them.
+SEE: She snatches the top pancake anyway. Mom walks in at that exact second. Dottie freezes, pancake in hand.
+SAY: MOM: What's that, sweetie?
+SEE: Dottie slaps the pancake flat onto her own forehead.
+SAY: DOTTIE: Cold compress, Mommy.
+SEE: Mom presses it down firmly, takes a second pancake off Bean's tower, stacks it on top. Syrup trickles to Dottie's nose.
+SAY: MOM: Good idea. Make it two.
+SAY: BEAN: Seven. There were nine.
+SAY: DOTTIE: It's dripping.
+SAY: MOM: That means it's working.
+SEE: Mom claps. She pulls every sofa cushion out, including the ones under Dottie, and lobs one to Bean. Dottie sinks flat into the bare sofa.
+SAY: MOM: Pillow fight! Sick people lie flat.
+SAY: DOTTIE: Can sick people throw?
+SAY: MOM: Sick people watch.
+SEE: Mom and Bean pillow-fight across the room. Thump, thump. Duchess steps calmly between them. Dottie's eyes follow every throw, pancakes on her head.
+SAY: BEAN: Pillow wall! You can't get me!
+SAY: MOM: Never!
+SEE: A stray cushion bonks the burrito. Her arm shoots out and fires it back: a perfect shot. Bean flips over backwards onto the rug.
+SEE: Freeze. Mom looks at Dottie. Dottie's arm is still up in the air, a green smear on the cushion.
+SAY: DOTTIE: That was... a sneeze.
+SAY: MOM: Bless you.
+SAY: BEAN: (upside down on the rug) That sneeze had aim.
+SEE: Mom tucks the arm back in and wraps a second blanket over the first. Double burrito. The top pancake slides down over Dottie's face. Mom goes back to the fight.
+SAY: MOM: Big sneezes need two blankets.
+SAY: DOTTIE: (under the pancake) Mmmf.
+
+PART 3
+SEE: Mom backs through the door, arms piled high: blankets, a string of fairy lights trailing, a big bowl, sprinkles, a can of whipped cream.
+SAY: MOM: Fort day! With sundaes!
+SAY: BEAN: SUNDAES?! Can Dottie come?
+SAY: MOM: Oh, she's sick.
+SEE: Dottie sits bolt upright, pancakes flying, wriggles an arm free and scrubs her cheeks hard on the blanket. The green is gone.
+SAY: DOTTIE: I'm better! It's a miracle!
+SEE: Mom takes the jar out of her apron, unscrews it, and dabs green back on both cheeks. A little extra on the nose.
+SAY: MOM: Oh, sweetie. Still green.
+SAY: DOTTIE: YOU did that!
+SAY: MOM: Sick all day. Doctor's rule.
+SAY: BEAN: What doctor?
+SAY: MOM: I'm Mom.
+SEE: Close on Dottie watching the jar go back into the pocket. She lied to get out of one chore; now she can't get out of the lie.
+SAY: DOTTIE: When does sick... END?
+SAY: MOM: Oh, you'll know.
+SEE: Mom unrolls the burrito with one tug (Dottie spins out onto the bare sofa) and throws the blanket over the sofa back and the coffee table: the fort roof. Bean strings the fairy lights. Mom stuffs a stray sock into her laundry pile behind the sofa.
+SAY: BEAN: Fort needs one more blanket.
+SAY: DOTTIE: That's my SICK blanket!
+SEE: Mom drapes a tiny dish towel over Dottie. It covers her tummy and nothing else.
+SAY: MOM: Here. Sick towel.
+SEE: Mom and Bean crawl into the glowing fort. Dottie is alone on the bare sofa: green cheeks, dish towel, lit by twinkling lights. From inside: the hiss of whipped cream.
+SAY: BEAN: (inside) Extra sprinkles!
+SAY: MOM: (inside) Extra-extra.
+SAY: DOTTIE: (to Duchess) Duchess. Bring me a sprinkle.
+SEE: Duchess looks at her, turns, and walks into the fort.
+
+PART 4
+SEE: Dottie crawls across the rug on her belly toward the glowing fort, dish towel on her back like a cape.
+SAY: DOTTIE: (whispering, to us) Sick people can crawl.
+SEE: She reaches the fort flap. Mom's hand comes out with the thermometer and pops it into her mouth.
+SAY: MOM: (inside) Germs stay out, sweetie.
+SEE: Dottie spits the thermometer into her hand, stands, and does big jumping jacks right in front of the fort window, huge healthy smile.
+SAY: DOTTIE: Look! Do sick people do THIS?
+SEE: Mom's face appears in the fort window, spoon in her mouth. Bean's appears beside her.
+SAY: MOM: Oh no. A fever dance.
+SAY: BEAN: Is it catching?
+SAY: MOM: Very.
+SEE: Bean scoots back into the fort. Dottie stops. She lifts the shade off the lamp, lowers it over her head and body, and shuffles toward the fort in tiny steps: a lampshade with feet. Duchess follows it.
+SEE: The lampshade stops beside the fort. Mom crawls out, sundae in hand, and looks at it. Licks the spoon.
+SAY: MOM: Hm. This lamp is flickering.
+SAY: DOTTIE: (from the shade, low) ...Click.
+SEE: Mom picks up the whole lampshade, Dottie inside, carries it back, sets it on the sofa, puts the soup bowl on top, and pats it.
+SAY: DOTTIE: (being carried) Lamps can walk, you know.
+SAY: MOM: Sick lamps rest. All day.
+SEE: Mom crawls back in. Beat. Bean tiptoes out, puts his cherry on top of the lampshade next to the soup, tiptoes back. The shade lifts an inch; a green hand takes the cherry.
+SAY: BEAN: (whispering) One cherry. For the lamp.
+SAY: DOTTIE: (inside the shade, whispering) Thanks, Bean.
+
+PART 5
+SEE: the lampshade flies off. Dottie stands on the sofa: green cheeks, dish towel cape, cherry stem in her mouth.
+SAY: DOTTIE: Fine! How do I get BETTER?
+SEE: Silence. From inside the fort, Mom's foot slowly slides the cleaning basket out across the rug. It stops at Dottie's feet. The fairy lights blink.
+SAY: DOTTIE: That's the cure?
+SAY: MOM: (inside) Works every time.
+SEE: Dottie looks at her towering pile. At the fort. At the pile. At the fort.
+SAY: DOTTIE: There's no other cure?
+SAY: MOM: (inside) There's soup.
+SEE: superspeed clean, 7 s: toys into the box, socks into the basket, the tower shrinks to nothing, a little dust cloud, Duchess's fur blown back. The corner is empty. Dottie, panting, holds up the full basket.
+SAY: DOTTIE: Done. Cured.
+SAY: BEAN: Whole pile. Seven seconds.
+SEE: Mom crawls out, licks her thumb and wipes one cheek: clean skin underneath. She nods. Dottie dives headfirst into the fort.
+SAY: MOM: Look at that. Cured.
+SAY: DOTTIE: (diving) SUNDAE!
+SEE: FLIP: Bean sweeps up the last dust bunny with his duster; it rolls behind the sofa. He follows it, stops, pulls, and out slides Mom's laundry basket, then a mountain of unfolded laundry, the stray sock on top.
+SAY: BEAN: Mom. Whose pile is THIS?
+SEE: Mom looks at the mountain. Dottie's head pokes out of the fort. Mom slowly reaches into her apron, takes out the green jar, dabs green on her own cheeks, and sinks onto the sofa.
+SAY: MOM: Kids... Mommy's sick.
+SAY: DOTTIE: Oh no. You poor thing.
+SEE: The kids look at each other. Together they roll Mom into the blanket burrito and set the soup on her chest. Mom opens her mouth to argue; Bean pops the thermometer in.
+SAY: BEAN: Sick people rest. All day.
+SEE: the kids crawl into the glowing fort with the sundaes. Mom, burrito, green cheeks, thermometer, soup. Duchess climbs onto her chest and settles. Mom closes her eyes: a small, happy smile (her five minutes lying down). Hold 1 s. Cut.

@@ -1,0 +1,127 @@
+SCRIPT Z
+
+PART 1
+SEE: Bean runs across the rug with a tray (steaming cocoa, a plate of cookies) and a broom under one arm. Dottie lies on the sofa wrapped up like a burrito, a washcloth on her forehead, ringing a brass bell: ding-ding-ding. Cartoons are on the TV.
+SAY: BEAN: She's faking sick. I'm doing her chores.
+SEE: Bean puts the tray down and turns to lean the broom on the wall. Behind his back Dottie springs up, does a little dance at the TV, snatches a cookie and stuffs it in whole. Bean turns round: she flops back down, the washcloth slaps on crooked, her cheeks bulge.
+SAY: DOTTIE: So... weak.
+SEE: Bean points from her bulging cheeks to the plate: three cookies and one empty gap.
+SAY: BEAN: That plate had FOUR.
+SAY: DOTTIE: That one was ALSO sick.
+SEE: Mom appears in the kitchen doorway with a laundry basket on her hip and her mug. She sips, looking at Dottie.
+SAY: MOM: How's my patient?
+SAY: DOTTIE: Mommy... I'm so HOT.
+SEE: Mom takes a big thermometer out of the basket and hands it to Bean. Then she sticks a paper pizza slice on the 12 of the wall clock (the clock reads 10).
+SAY: MOM: Check her. Chores by noon, then PIZZA.
+SEE: Dottie's eyes go straight to the pizza slice. She catches herself and drapes one arm over her face.
+SAY: DOTTIE: Pizza? I can't eat a THING.
+SEE: Mom sips and raises one brow, holds it a beat, and leaves without a word.
+SEE: Bean sticks the thermometer in Dottie's mouth like a lollipop. Ding: she rings the bell with the thermometer still in.
+SAY: DOTTIE: Pillow. The FLUFFY one.
+SEE: Bean trudges to the far armchair for the pillow. Behind him Dottie pulls the thermometer out and dunks it in the cocoa. The red column shoots to the very top: PING. She puts it back in her mouth. Bean returns and pulls it out: the column is at the top, and a brown drip sits on the tip (we see the drip; he doesn't).
+SAY: BEAN: It's at the TOP.
+SAY: DOTTIE: Told you.
+SEE: Dottie points one limp finger at the broom, the bucket and the duster, then at Bean.
+SAY: DOTTIE: Sick people rest. Healthy people do EVERYTHING.
+SEE: one wide shot with a ding after every move. Bean sweeps (ding); she points at the magazine.
+SAY: DOTTIE: Fan me.
+SEE: He fans with one hand and sweeps with the other (ding).
+SAY: DOTTIE: Slower.
+SEE: He fans slower (ding). She points at the TV.
+SAY: DOTTIE: Dust the TV. It's sneezy.
+SEE: He dusts the TV (ding), fluffs the pillow (ding), sweeps again (ding ding ding).
+SAY: BEAN: I swept YOUR half.
+SAY: DOTTIE: Thank you, nurse.
+SEE: Ding. Bean falls face-first onto the rug. Duchess strolls over and lies down on his back. Ding.
+
+PART 2
+SEE: (3 s): Bean flat on the rug with Duchess on his back, holding the thermometer up to his nose. A brown drip slides down the tip.
+SAY: BEAN: Fevers aren't BROWN.
+SEE: He gets up (Duchess slides off, unbothered) and looks from the tip to the cocoa mug, then at Dottie. She is peeking at him with one eye open. The eye snaps shut.
+SEE: Bean wipes the tip on his sleeve and the column drops to normal. He dips it in the cocoa and the column climbs to exactly the top again: PING. He holds the thermometer and the mug up side by side, like an exhibit.
+SAY: BEAN: Same as the cocoa. EXACTLY.
+SEE: Dottie sits bolt upright, far too healthy, then remembers and wilts.
+SAY: DOTTIE: That's cocoa fever. It's very RARE.
+SEE: Bean runs to the doorway with the thermometer in one hand and the mug in the other.
+SAY: BEAN: MOM!
+SEE: Mom arrives, a half-folded sock in her hand. Bean holds both things up to her.
+SAY: BEAN: Her fever is COCOA. Watch.
+SAY: DOTTIE: Mommy, it's CONTAGIOUS.
+SAY: MOM: Is it.
+SEE: Mom takes the mug from Bean, sips it, and looks at the thermometer.
+SAY: MOM: Then no more cocoa.
+SEE: Mom walks out with Dottie's cocoa, sipping as she goes.
+SAY: MOM: Mm. Very rare.
+SEE: Dottie stares at the wet ring the mug left on the table. Bean, beside it, makes one small counting dip at us.
+SAY: BEAN: One for me.
+SEE: Ding. Dottie rings the bell slowly, her eyes on Bean, and points at the kitchen door. Then she glances at the thermometer and gives a tiny smile. We get it: she has found a new heat source.
+SAY: DOTTIE: Soup. HOT soup.
+
+PART 3
+SEE: (3 s): Bean comes through the kitchen door with a steaming bowl of soup. Dottie is already holding the thermometer up over it like a dipstick. Bean stops dead and pulls the bowl to his chest.
+SAY: BEAN: No dipping.
+SEE: Dottie drops the thermometer behind her back, flops down and lets both arms dangle.
+SAY: DOTTIE: I can't dip. I can't use ARMS.
+SAY: DOTTIE: Feed me.
+SEE: Bean holds up a spoonful. Dottie eyes it.
+SAY: DOTTIE: Blow on it.
+SEE: Bean blows on it, hard: soup splats onto her washcloth.
+SAY: DOTTIE: Not THAT much.
+SEE: Bean sits on the coffee table and spoon-feeds her; she opens wide like a baby bird. The TV remote lies on her blanket. Her hand twitches toward it, then she remembers she has no arms. Bean picks up the remote and clicks: the cartoons become a nature show of one snail crawling very slowly.
+SAY: BEAN: No arms. I'll do the remote.
+SAY: DOTTIE: I LOVE snails.
+SAY: BEAN: Good. It's an hour long.
+SEE: Bean lifts another spoonful. Ding: the bell rings. He looks: Dottie rang it with her FOOT.
+SAY: DOTTIE: Napkin.
+SEE: Bean turns to the tray for a napkin. Behind him Dottie's foot comes out of the blanket, her toes pick up the thermometer and dunk it in the soup bowl: PING. Bean turns back too soon: her toes are frozen mid-dunk, still holding it. Hold one second in silence.
+SAY: BEAN: That's not an arm.
+SAY: DOTTIE: It's a LEG-arm.
+SEE: Mom is in the doorway, phone in hand. Bean holds the dripping thermometer: real proof at last, with Mom right there. He opens his mouth... and slides the thermometer behind his back. He fluffs Dottie's pillow instead.
+SAY: MOM: Still sick?
+SAY: DOTTIE: Mommy, the SICKEST.
+SEE: Mom sips and raises one brow, this time at Bean. She leaves. Dottie turns to Bean, suspicious.
+SAY: DOTTIE: Why didn't you TELL?
+SEE: Bean tucks the blanket tight under her chin, sets the thermometer back in her mouth, still reading the top, and pats it.
+SAY: BEAN: You said sick people rest.
+
+PART 4
+SEE: (3 s): Bean rolls Dottie into a second blanket, then a third: a huge burrito with only her face showing, the washcloth square on her forehead and the thermometer in her mouth.
+SAY: BEAN: No arms. So I tucked them IN.
+SAY: DOTTIE: Bean. This is TOO cozy.
+SEE: Bean picks up the remote. Click: the TV goes OFF. Dottie gasps.
+SAY: BEAN: Sick people REST.
+SEE: He half-closes the curtains so the room goes dim. He lifts Duchess onto Dottie's feet as a hot water bottle. Duchess turns her head slowly to Dottie, then settles, heavy.
+SAY: DOTTIE: I'm not THAT sick.
+SEE: Bean pulls the thermometer out of her mouth and holds it up: the column is still at the top.
+SAY: BEAN: It's at the top.
+SEE: Bean sweeps the last corner and lines up the broom, the bucket and the duster by the door. Both shares are done. On the wall clock the big hand creeps toward the pizza slice on the 12.
+SEE: Bean sits in the armchair with a book. Dottie wriggles inside the burrito. The clock ticks.
+SAY: DOTTIE: Can I have the TV?
+SAY: BEAN: You're resting.
+SAY: DOTTIE: Can I have my ARMS?
+SAY: BEAN: You don't use them.
+SEE: Hold one second: Bean turns a page. Nothing else moves.
+SAY: DOTTIE: ...Bean?
+SEE: The kitchen door opens. Mom backs in with a big plain pizza box, sets it on the coffee table and lifts the lid. Steam rolls out.
+SAY: MOM: Noon. Who's HEALTHY?
+SEE: Bean's hand shoots up. Dottie's arm bursts out of the burrito; she stops it in mid-air and pulls it back in.
+SAY: BEAN: Me. I did BOTH.
+SEE: Mom hands Bean a slice. Bean, being kind, holds a second slice out to Dottie, then stops.
+SAY: BEAN: Oh. You can't eat a THING.
+SAY: DOTTIE: I could eat a LITTLE thing.
+SAY: BEAN: You said not a thing.
+SEE: Bean takes one slow bite, and the cheese stretches all the way across the coffee table to Dottie's nose. The burrito trembles. Duchess hops off her feet, sensing what's coming. In Dottie's mouth the thermometer's red column sinks... sinks... to normal. Plink.
+
+PART 5
+SEE: (3 s): The burrito BURSTS. Blankets fly and the washcloth lands on the lampshade. Dottie stands on the sofa with her arms flung wide (Duchess watches calmly from the armchair).
+SAY: DOTTIE: I'm BETTER! It's a MIRACLE!
+SEE: She lunges for the pizza. Bean steps between her and the box and holds up the thermometer, reading normal.
+SAY: DOTTIE: Healthy people get PIZZA.
+SEE: Bean points at the broom, the bucket and the duster lined up by the door.
+SAY: BEAN: Healthy people do EVERYTHING.
+SEE: Dottie turns to Mom. Mom sips and nods at the broom.
+SAY: MOM: Your rule.
+SEE: Bean piles the broom, the bucket and the duster into Dottie's short arms. Her smirk drops one step at a time: smirk, flat, a small "o". The liar pays.
+SEE: Bean hands Mom the bell and the thermometer. Mom lies down on the sofa, pulls the blanket up and sets the washcloth on her forehead. She dunks the thermometer in her own cocoa: PING, right to the top. She rings the bell. Ding.
+SAY: MOM: Dottie. Cocoa. For my throat.
+SEE: Dottie, arms full of chores, stares. Bean sits on the arm of the sofa next to Mom, puts one pizza slice on top of Dottie's bucket, and takes a bite of his own, looking at us. Ding. Cut.
