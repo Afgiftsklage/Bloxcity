@@ -1,0 +1,126 @@
+{
+  "id": "squint-cat-knocks-off",
+  "title": "Why Do Cats Knock Things OFF Tables? 🐈",
+  "title_options": [
+    {
+      "title": "Why Do Cats Knock Things OFF Tables? 🐈",
+      "shape": "Question"
+    },
+    {
+      "title": "When your cat stares at you and PUSHES 🐈",
+      "shape": "When your ..."
+    },
+    {
+      "title": "Inspector Squint: The Falling Evidence 🔍",
+      "shape": "Show / case title"
+    }
+  ],
+  "show": "squint",
+  "episode": 5,
+  "ending": "follow-text",
+  "story": {
+    "format": "squint",
+    "engine": "false-confession (Moss)",
+    "culprit": "Pebble the cat",
+    "pet": true,
+    "game": "the one where the evidence keeps falling off the counter",
+    "question": "Will Moss lose his socks for what the cat keeps pushing?",
+    "viewer_knows": "Pebble pushes things off the counter, staring at us",
+    "evidence": "Squint's red evidence bag",
+    "opening": "A",
+    "ending": "the cat wins (slapstick): Squint loses his badge",
+    "hero_acts": true,
+    "stand_in": "Wren, protecting Moss",
+    "recognition": 2,
+    "level": 2,
+    "room": "kitchen",
+    "loops_to_frame1": true,
+    "fact_card": "Hidden reason (to source before build, e.g. a vet or animal-behaviour source): cats often push things off surfaces to get attention or to play. If no solid source is found, cut the card and Wren's line 10."
+  },
+  "est_seconds": 38,
+  "beat_at_5s": "0-5 s: Pebble slowly pushes the red bag off the counter while staring at us; it lands on Squint; Moss confesses from under the table.",
+  "plant": "L05 'Evidence goes HIGH. Where it's SAFE.' is undone by the counter he chose.",
+  "ending_note": "Wren puts Squint himself on the counter to guard the bag; Pebble pushes HIM off. Wren: 'She wants you to LOOK at her.' Squint looks up: Pebble holds his badge over the edge. 'Not the BADGE.' Cut as it drops.",
+  "clean_version": null,
+  "words": 56,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "squint",
+      "caption": "WHO dropped my EVIDENCE?!",
+      "tts": "who dropped my evidence?!",
+      "note": "0-2 s. FRAME 1: Pebble on the counter, staring at us, paw slowly pushing the red evidence bag over the edge. THUD on Squint below."
+    },
+    {
+      "id": "L02",
+      "speaker": "moss",
+      "caption": "Sorry. That was ME.",
+      "tts": "sorry. that was me.",
+      "note": "Two tiny hands rise from under the table."
+    },
+    {
+      "id": "L03",
+      "speaker": "wren",
+      "caption": "Moss was under the TABLE!",
+      "tts": "moss was under the table!",
+      "note": "Her one protest."
+    },
+    {
+      "id": "L04",
+      "speaker": "squint",
+      "caption": "A confession! No socks for a WEEK!",
+      "tts": "a confession! no socks for a week!",
+      "note": "Moss looks at the sock in his hand, puts it down."
+    },
+    {
+      "id": "L05",
+      "speaker": "squint",
+      "caption": "Evidence goes HIGH. Where it's SAFE.",
+      "tts": "evidence goes high. where it's safe.",
+      "note": "[LOOP 1] He puts the bag back on the counter right next to Pebble. Paw. Push. THUD on him again."
+    },
+    {
+      "id": "L06",
+      "speaker": "moss",
+      "caption": "Sorry. That was ALSO me.",
+      "tts": "sorry. that was also me.",
+      "note": "His second and last."
+    },
+    {
+      "id": "L07",
+      "speaker": "squint",
+      "caption": "From under the TABLE? He's GOOD.",
+      "tts": "from under the table? he's good.",
+      "note": "Squint is impressed with Moss."
+    },
+    {
+      "id": "L08",
+      "speaker": "wren",
+      "caption": "Inspector. Guard it YOURSELF.",
+      "tts": "inspector. guard it yourself.",
+      "note": "[REHOOK ~50 %, LOOP 2] Don't argue, show him: she lifts Squint onto the counter beside the bag and Pebble."
+    },
+    {
+      "id": "L09",
+      "speaker": "squint",
+      "caption": "Nobody moves. Not one MONSTER.",
+      "tts": "nobody moves. not one monster.",
+      "note": "[LOOP 3] Lens fixed on Moss below. Pebble's paw reaches out, slowly, and pushes Squint off the edge. THUD. The bag lands on top of him. 1 s hold."
+    },
+    {
+      "id": "L10",
+      "speaker": "wren",
+      "caption": "She wants you to LOOK at her.",
+      "tts": "she wants you to look at her.",
+      "note": "Fact card here if sourced."
+    },
+    {
+      "id": "L11",
+      "speaker": "squint",
+      "caption": "...Not the BADGE.",
+      "tts": "... not the badge.",
+      "note": "LAST LINE. He looks up: Pebble is holding his badge over the edge, staring at us. Card over it. Cut as it drops (back to frame 1)."
+    }
+  ]
+}
