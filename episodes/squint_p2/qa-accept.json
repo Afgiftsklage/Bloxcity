@@ -23,6 +23,10 @@
   {
    "match": "Tube_armL inside squint's body",
    "why": "his own left sleeve tube brushes his coat while he walks (same coat, nothing shows). The one shot where it counts (shot 'pack') has him off screen; looked at frame 630."
+  },
+  {
+   "match": "shot 16 pack       wren head behind captions",
+   "why": "27 Dec: shot 16 (heel, 25.67-26.70 s) is a silent beat with no caption words on screen, so nothing covers her head; looked at in the fixed MP4."
   }
  ],
  "overlaps": [
@@ -35,6 +39,30 @@
   {
    "match": "come from older shots",
    "why": "24 Dec: after the full render the only change was the camera of the Moss sock shot ('slurp', frames 649-696), which was re-rendered. The other frames come from the same shots and timing; --stale only found byte-level noise differences, so it would have redrawn 20 shots (~100 min) for no visible change. Stills across the video were looked at."
+  }
+ ],
+ "scene": [
+  {
+   "match": "30.8-31.4 s: mom talks",
+   "why": "27 Dec: shot 19 (hug), Mom says \"so TIGHT\" in profile, turned to Wren whom she is hugging. Looked at stills f890/f915/f930 of the delivered file: eye, nose and mouth read in profile, so it is not a hidden face; new HIDDEN check counts a profile as turned away. Not re-framed to keep the hug two-shot."
+  }
+ ],
+ "shots": [
+  {
+   "match": "shot 2 (3.83 s): a face sits in the caption band",
+   "why": "27 Dec: not new with the camera fix. This shot was not changed and is the same picture as in the delivered file; the flag comes from PR 42 (shotlint now measures Squint's lens at its true size). Lane-1 audit judged it real but minor (Squint's lens at the caption band in a wide shot)."
+  },
+  {
+   "match": "shot 6 (10.57 s): a face sits in the caption band",
+   "why": "27 Dec: not new with the camera fix. This shot was not changed and is the same picture as in the delivered file; the flag comes from PR 42 (shotlint now measures Squint's lens at its true size). Lane-1 audit judged it real but minor (Squint's lens at the caption band in a wide shot)."
+  },
+  {
+   "match": "shot 23 (37.67 s): a face sits in the caption band",
+   "why": "27 Dec: not new with the camera fix. This shot was not changed and is the same picture as in the delivered file; the flag comes from PR 42 (shotlint now measures Squint's lens at its true size). Lane-1 audit judged it real but minor (Squint's lens at the caption band in a wide shot)."
+  },
+  {
+   "match": "shot 20 (31.33 s): almost the same picture as the shot before",
+   "why": "27 Dec: lint sampling artifact. The camera cuts at w:tight:tight-0.2 (31.317 s, frame 939) but the timeline puts the shot boundary at 31.333 s, so shot 19's last sample already uses shot 20's camera and is compared with itself (0 degrees, 1.00x). The real cameras differ by about 36 degrees and shot 20 is closer; frames 938/939 of the fixed MP4 looked at."
   }
  ]
 }
