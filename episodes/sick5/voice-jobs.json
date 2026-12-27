@@ -1,0 +1,61 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 80,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] i'm better! it's a miracle!",
+   "generations_count": 1,
+   "save_to": "episodes/sick5/voices_raw/L01.mp3",
+   "credits_estimate": 17
+  },
+  {
+   "line": "L02",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] healthy people get pizza.",
+   "generations_count": 1,
+   "save_to": "episodes/sick5/voices_raw/L02.mp3",
+   "credits_estimate": 16
+  },
+  {
+   "line": "L03",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] healthy people do everything.",
+   "generations_count": 1,
+   "save_to": "episodes/sick5/voices_raw/L03.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L04",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] your rule.",
+   "generations_count": 1,
+   "save_to": "episodes/sick5/voices_raw/L04.mp3",
+   "credits_estimate": 9
+  },
+  {
+   "line": "L05",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] dottie. cocoa. for my throat.",
+   "generations_count": 1,
+   "save_to": "episodes/sick5/voices_raw/L05.mp3",
+   "credits_estimate": 18
+  }
+ ]
+}

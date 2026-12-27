@@ -1,0 +1,171 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 232,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] she's faking sick. i'm doing her chores.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L01.mp3",
+   "credits_estimate": 26
+  },
+  {
+   "line": "L02",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] so… weak.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L02.mp3",
+   "credits_estimate": 8
+  },
+  {
+   "line": "L03",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] that plate had four.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L03.mp3",
+   "credits_estimate": 16
+  },
+  {
+   "line": "L04",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] that one was also sick.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L04.mp3",
+   "credits_estimate": 15
+  },
+  {
+   "line": "L05",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] how's my patient?",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L05.mp3",
+   "credits_estimate": 12
+  },
+  {
+   "line": "L06",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] mommy… i'm so hot.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L06.mp3",
+   "credits_estimate": 13
+  },
+  {
+   "line": "L07",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] check her. chores by noon, then pizza.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L07.mp3",
+   "credits_estimate": 23
+  },
+  {
+   "line": "L08",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] pizza? i can't eat a thing.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L08.mp3",
+   "credits_estimate": 17
+  },
+  {
+   "line": "L09",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] pillow. the fluffy one.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L09.mp3",
+   "credits_estimate": 15
+  },
+  {
+   "line": "L10",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] it's at the top.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L10.mp3",
+   "credits_estimate": 14
+  },
+  {
+   "line": "L11",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] told you.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L11.mp3",
+   "credits_estimate": 8
+  },
+  {
+   "line": "L12",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] sick people rest. healthy people do everything.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L12.mp3",
+   "credits_estimate": 27
+  },
+  {
+   "line": "L13",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] fan me. slower.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L13.mp3",
+   "credits_estimate": 11
+  },
+  {
+   "line": "L14",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] i swept your half.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L14.mp3",
+   "credits_estimate": 15
+  },
+  {
+   "line": "L15",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] thank you, nurse.",
+   "generations_count": 1,
+   "save_to": "episodes/sick1/voices_raw/L15.mp3",
+   "credits_estimate": 12
+  }
+ ]
+}

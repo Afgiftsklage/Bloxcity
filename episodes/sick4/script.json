@@ -1,0 +1,189 @@
+{
+  "id": "sick4",
+  "title": "When your sister FAKES being sick 🤒 (part 4: The Best Nurse)",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories long-form",
+    "part": 4,
+    "episode": "sick"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "sister-long",
+    "engine": "her-own-rule",
+    "game": "the one where Dottie keeps making up new sick rules and Bean takes her exactly at her word",
+    "question": "Can Bean prove Dottie is faking?",
+    "viewer_knows": "Dottie is faking: we see her dance, eat and dunk the thermometer",
+    "evidence": "the big thermometer: PING to the top when dunked, a brown cocoa drip on its tip",
+    "opening": "A",
+    "trap": "her own words ('can't eat a THING', 'healthy people do EVERYTHING')",
+    "ending": "F1 (Mom joins in: she fakes cocoa fever herself)",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2
+  },
+  "est_seconds": 75,
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "words": 64,
+  "source": "research/2026-12-28-longform/script.md (writer B, blind panel 1st of 3, script-doctored 27 Dec 2026)",
+  "status": "silent draft only (estimated line lengths, no voices); NOT seen or OKed by Mads, NOT booked",
+  "stage": {
+    "lines": {
+      "L02": {
+        "after": 4
+      },
+      "L03": {
+        "after": 4
+      },
+      "L04": {
+        "after": 4
+      },
+      "L05": {
+        "after": 8
+      },
+      "L09": {
+        "after": 4
+      },
+      "L10": {
+        "after": 4
+      },
+      "L11": {
+        "after": 4
+      },
+      "L12": {
+        "after": 4
+      },
+      "L15": {
+        "after": 4
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[outraged] no arms. so i tucked them in.",
+      "caption": "No arms. So I tucked them IN.",
+      "note": "HOOK (3 s): Bean rolls Dottie into a second blanket, then a third: a huge burrito with only her face showing, the washcloth square on her forehead and the thermometer in her mouth."
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[smug] bean. this is too cozy.",
+      "caption": "Bean. This is TOO cozy."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[outraged] sick people rest.",
+      "caption": "Sick people REST.",
+      "note": "Bean picks up the remote. Click: the TV goes OFF. Dottie gasps."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[smug] i'm not that sick.",
+      "caption": "I'm not THAT sick.",
+      "note": "He half-closes the curtains so the room goes dim. He lifts Duchess onto Dottie's feet as a hot water bottle. Duchess turns her head slowly to Dottie, then settles, heavy."
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[outraged] it's at the top.",
+      "caption": "It's at the top.",
+      "note": "Bean pulls the thermometer out of her mouth and holds it up: the column is still at the top."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[smug] can i have the tv?",
+      "caption": "Can I have the TV?",
+      "note": "Bean sweeps the last corner and lines up the broom, the bucket and the duster by the door. Both shares are done. On the wall clock the big hand creeps toward the pizza slice on the 12. Bean sits in the armchair with a book. Dottie wriggles inside the burrito. The clock ticks."
+    },
+    {
+      "id": "L07",
+      "speaker": "bean",
+      "tts": "[outraged] you're resting.",
+      "caption": "You're resting."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[smug] can i have my arms?",
+      "caption": "Can I have my ARMS?"
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[outraged] you don't use them.",
+      "caption": "You don't use them."
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[smug] …bean?",
+      "caption": "...Bean?",
+      "note": "Hold one second: Bean turns a page. Nothing else moves."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "tts": "[calm] noon. who's healthy?",
+      "caption": "Noon. Who's HEALTHY?",
+      "note": "The kitchen door opens. Mom backs in with a big plain pizza box, sets it on the coffee table and lifts the lid. Steam rolls out."
+    },
+    {
+      "id": "L12",
+      "speaker": "bean",
+      "tts": "[outraged] me. i did both.",
+      "caption": "Me. I did BOTH.",
+      "note": "Bean's hand shoots up. Dottie's arm bursts out of the burrito; she stops it in mid-air and pulls it back in."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "tts": "[outraged] oh. you can't eat a thing.",
+      "caption": "Oh. You can't eat a THING.",
+      "note": "Mom hands Bean a slice. Bean, being kind, holds a second slice out to Dottie, then stops. **[PLANT A pays]**"
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[smug] i could eat a little thing.",
+      "caption": "I could eat a LITTLE thing."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[outraged] you said not a thing.",
+      "caption": "You said not a thing.",
+      "note_after": "PAYOFF: Bean holds the hot slice right under Dottie's nose, then takes one slow bite; steam curls up her face. (DOCTOR: no long cheese stretch, hard to stage.) The burrito trembles. Duchess hops off her feet, sensing what's coming. In Dottie's mouth the thermometer's red column sinks... sinks... to normal. Plink."
+    }
+  ],
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}

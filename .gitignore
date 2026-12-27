@@ -23,3 +23,4 @@ episodes/*/lint.json
 episodes/*/scene.json
 episodes/*/out/draft_sheet.jpg
 episodes/upgrade-demo/
+episodes/_test_*/

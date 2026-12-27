@@ -37,4 +37,4 @@ Add title, date and views to the results table in PUBLISHING.md. Read stayed to 
 ## Trial Reel (Mads, 27 Dec: "Trial reel perhaps?")
 Variant episodes/dibs_b (35.0 s, QA PASSED): Bean's "Your Bean is HUNGRY." cut; Mom's last line re-voiced as "Your mom is THIRSTY." (17 credits). File /mnt/project-files/dibs/sister-calls-dibs-short-ending.mp4.
 Testing: does one fewer beat after the verdict keep more viewers to the end? · compare with: the full version (main Reel) · pass if: the trial keeps more viewers in the last 5 s.
-Trial Reels failed on this account on 10 Dec (Meta code 2207081, too few followers). If it fails again, the variant goes to YouTube a day later instead.
+IG trial Reels need 200+ followers (we have about 20), so the trial was dropped. The variant is booked on YouTube only, Fri 1 Jan 2027 19:30, title "She called dibs on MOM 😳 #shorts #siblings #sister #animation". Compare its YouTube retention in the last 5 s with the full version's.
