@@ -60,7 +60,7 @@ export const scene = {
       { t: 'e:moon', at: STAND, y: SEAT_T, via: [[0.40, STRIP], NEAR_STOOL, [0.80, -0.78]], leave: 'e:moon-1.55', speed: 0.8, face: -90, pose: STRUT, swing: 0.2 },
       { t: 'b:why2', pose: STILL },
       { t: 'e:why3-0.15', at: END, y: TOP, via: [[0.78, -0.76], [0.66, STRIP]], leave: 'b:why3+0.05', gait: 'totter', speed: 0.42, face: -90, pose: STILL, swing: 1.6 },
-      { t: 'w:det:detective-0.3', face: 0, turn: 0.35 },
+      { t: 'b:det+0.05', face: 0, turn: 0.35 },
       { t: 'b:still+0.35', at: NEAR_STOOL, y: TOP, snap: true, blend: 0.001, turn: 0.001, face: 90, pose: STILL },
       { t: 'b:face+0.45', at: [HOLE_A + 0.02, -0.77], speed: 0.6, leave: 'b:face', face: 180, pose: STILL },
       { t: 'w:flip:cake+0.1', face: 120, turn: 0.25 },
@@ -84,7 +84,7 @@ const F = (pos, look, fov = 34, focus = null) => cam.F(pos, look, { fov, focus }
 const CX = 0.30, CZ = -0.86;
 const A = (pos, look, fov = 36, focus = null) => F(pos, look, fov, focus);
 const CUTS = [          // [name, from, first framing, last framing (a slow push, or null), subject].  Squint's lens is ~0.40 m above his feet; Bo's head ~0.85 seated low, ~1.15 on the stool
-  ['open', 0, A([0.30, 1.16, -0.38], [0.70, 0.82, -0.92], 40, [0.6, 0.85, -0.9]), A([0.31, 1.15, -0.41], [0.70, 0.82, -0.92], 40, [0.6, 0.85, -0.9]), 'squint'],
+  ['open', 0, A([0.22, 1.22, -0.28], [0.68, 0.92, -0.92], 46, [0.62, 0.88, -0.9]), A([0.23, 1.21, -0.31], [0.68, 0.92, -0.92], 46, [0.62, 0.88, -0.9]), 'squint'],
   ['blame', 'w:smash:you', A([1.36, 1.42, -0.66], [0.10, 0.72, -0.92], 46, [0.8, 1.0, -0.88]), null, 'squint'],
   ['bo', 'w:smash:birthday', A([0.24, 0.98, -0.48], [-0.46, 0.64, -0.90], 36, 'bo'), A([0.21, 0.98, -0.50], [-0.46, 0.64, -0.90], 36, 'bo'), 'bo'],
   ['hop', 'b:nocake', A([-0.45, 1.20, 0.30], [0.25, 0.95, -0.75], 46, [0.3, 1.0, -0.72]), null, 'squint'],
@@ -106,7 +106,7 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['gone', 'w:det:detective+0.5', A([0.40, 1.32, -0.30], [0.42, 0.76, -0.94], 42, [0.45, 0.76, -0.94]), null, null],
   ['scrub', 'b:still', A([0.66, 1.40, 0.30], [0.84, 1.00, -0.84], 44, 'squint'), A([0.66, 1.39, 0.25], [0.84, 1.00, -0.84], 44, 'squint'), 'bo'],
   ['pov3', 'e:still-0.95', 'POV', null, null],
-  ['fit', 'b:face', A([0.40, 1.22, -0.34], [0.60, 0.86, -0.92], 40, [0.6, 0.8, -0.94]), A([0.41, 1.20, -0.38], [0.60, 0.86, -0.92], 40, [0.6, 0.8, -0.94]), 'squint'],
+  ['fit', 'b:face', A([0.44, 1.30, -0.20], [0.58, 0.84, -0.92], 46, [0.6, 0.8, -0.94]), A([0.45, 1.28, -0.24], [0.58, 0.84, -0.92], 46, [0.6, 0.8, -0.94]), 'squint'],
   ['flip', 'b:flip', A([0.30, 1.36, -0.02], [0.78, 0.96, -0.86], 48, 'bo'), null, 'bo'],
   ['plop', 'w:flip:cake+0.35', A([0.05, 1.12, 0.78], [0.05, 0.84, -0.88], 46, [0, 0.8, -0.8]), null, 'squint'],
   ['why4', 'b:why4', A([0.12, 1.02, -0.32], [-0.40, 0.74, -0.86], 44, 'squint'), A([0.10, 1.02, -0.35], [-0.40, 0.74, -0.86], 44, 'squint'), 'squint'],

@@ -15,5 +15,14 @@ Listen to: whether Bo sounds like a six-year-old in L03, L05 and L15; Squint's s
 - `flip` camera pulled back and left: Squint and Bo are now both in the picture when Bo takes the plate.
 - L05 caption key `i'` removed (breaks check-graphics, as in pilot 2).
 
+- Plate order (found by the engine thread, 27 Dec): `boAct` read the plate before `things()` moved it, so a frame depended on the frame the worker drew before. Now `things()` runs before and after `boAct`; frames 1010-1100 redrawn.
+- After merging main's Squint-aware scene check: opening reframed (his face was cut off at the top while he says L01), his turn to face us moved to the first word of L10, the hole close-up pulled back. Those three shots redrawn.
+
+## Weak spots to watch
+- 22-25 s: two wide shots where Squint is small while he staggers and Bo climbs.
+- 31 s: a close insert of the Squint-shaped hole; it reads as an orange shape for a moment before the next shot explains it.
+- First 0.4 s: Squint's head is hidden behind the end of the cake, not visibly in a hole.
+
 ## Learned
 - This kitchen with the cake and jam blobs renders at about 8-9 s a frame with 4 workers in the cloud (pilot 1's kitchen was about 3 s), so 40 s is close to 3 h of frames.
+QA: QA PASSED: OK TO SHIP once the review pictures look right (27 Dec, after the plate fix and the three reframed shots; accepted flags with reasons in qa-accept.json).
