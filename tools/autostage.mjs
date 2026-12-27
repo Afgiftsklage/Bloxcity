@@ -119,7 +119,7 @@ const poseFor = (l, f) => { const h = hints[l.id]?.pose; if (h) return POSE_NAME
 const music = Object.keys(script.music?.cues ?? {})[0];
 const followText = (script.ending ?? 'follow-text') === 'follow-text';
 const beats = lines.map((l, i) => {
-  const q = /\?\s*$/.test(l.caption ?? ''), last = i === lines.length - 1, p = [i ? 0.05 : 0.0, last ? 0.45 : q ? 0.3 : 0.15];
+  const q = /\?\s*$/.test(l.caption ?? ''), last = i === lines.length - 1, p = [i ? 0.05 : 0.0, (last ? 0.45 : q ? 0.3 : 0.15) + (+hints[l.id]?.after || 0)];     // stage.lines.L03.after: seconds of silent action after the line (a wordless loop)
   const o = { line: l.id, pad: p }; if (!i && music) o.music = music; if (last && followText) o.cards = [{ style: 'end', text: 'Follow for more!', at: -1.5 }];
   return `  B('${id(l)}', ${js(o)}),`;
 });

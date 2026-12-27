@@ -1,0 +1,191 @@
+{
+  "id": "onefry",
+  "title": "Mom's \"Just ONE\" Fry 🍟",
+  "title_options": [
+    {
+      "title": "Mom's \"Just ONE\" Fry 🍟",
+      "shape": "2-4 words + emoji"
+    },
+    {
+      "title": "Why does Mom always take \"just ONE\" fry? 🍟",
+      "shape": "Question"
+    },
+    {
+      "title": "When Mom says \"just ONE\" 🍟",
+      "shape": "When your ..."
+    }
+  ],
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "mom-on-trial",
+    "game": "the one where Mom keeps taking just one",
+    "question": "Will the kids ever keep their fries?",
+    "viewer_knows": "the giant fry is tied to Mom's own slice of cake",
+    "evidence": "one fry two metres long, coiled on a plate",
+    "opening": "A",
+    "trap": "bait (a planted fry; not bait-her-pride)",
+    "ending": "F2 justice with one reversal: Mom's own rule lands on her",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 3,
+    "loops_to_frame1": false
+  },
+  "est_seconds": 34,
+  "beat_at_5s": "2-5 s: Mom takes a second fry from Dottie while saying 'Just ONE.' By 9 s Dottie tapes fries end to end under the table, the run disappearing off frame (we never see where).",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "source": "research/2026-12-27-script-bank/mom-just-one-fry (bank, 27 Dec 2026), script-doctored 27 Dec after the wave-2 blind panel",
+  "doctor": "Panel fix: hide where the taped fry ends. L04/L05/L09 notes no longer show the tape reaching Mom's cake plate or the plate moving; the far end is first seen on L10 ('Why is my CAKE moving?'). All 13 lines and captions unchanged.",
+  "plant": "L02 'Just ONE.' (Mom) is the last line (Bean).",
+  "ending_note": "Mom reels in the giant fry hand over hand; the far end drags her cake plate across the counter into Dottie's hands. Mom (mouth full): 'That was ONE fry.' Dottie: 'And this is ONE cake.' Bean takes a bite: 'Just ONE.' Cut.",
+  "words": 45,
+  "status": "silent draft only (estimated line lengths, no voices); NOT seen or OKed by Mads, NOT booked",
+  "stage": {
+    "lines": {
+      "L07": {
+        "after": 2.5
+      },
+      "L10": {
+        "after": 1.8
+      },
+      "L01": {
+        "after": 0.4
+      },
+      "L02": {
+        "after": 0.8
+      },
+      "L04": {
+        "after": 1.5
+      },
+      "L05": {
+        "after": 0.8
+      },
+      "L13": {
+        "after": 0.8
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "caption": "Mom! That's my FRY!",
+      "tts": "[outraged] [high voice] mom! that's my fry!",
+      "note": "0-2 s. FRAME 1: dinner table; Mom, passing behind, plucks a fry from Bean's plate."
+    },
+    {
+      "id": "L02",
+      "speaker": "mom",
+      "caption": "Just ONE.",
+      "tts": "[breezy, chewing] just one.",
+      "note": "On the way back she takes one from Dottie's plate too."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "caption": "That's THREE just-ones.",
+      "tts": "[flat] [high voice] that's three just-ones.",
+      "note": "Both plates are visibly half empty."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "caption": "Relax. I have a PLAN.",
+      "tts": "[sneaky] [high voice] relax. i have a plan.",
+      "note": "[LOOP 1] Under the table she tapes fries end to end. The tape run goes off frame behind Mom; we NEVER see where it ends (panel fix: hide the far end until L10)."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "caption": "One fry. Very LONG.",
+      "tts": "[proud] [high voice] one fry. very long.",
+      "note": "She puts the coiled giant fry on the table, one end hanging over the edge. The other end still runs off frame."
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "caption": "Obviously a TRAP.",
+      "tts": "[dry] obviously a trap.",
+      "note": "Mom is not dim: she sees it. She takes the end anyway."
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "caption": "Just ONE.",
+      "tts": "[sweet] just one.",
+      "note": "[LOOP 2, REHOOK ~50 %] She pulls. And pulls. Hand over hand, the fry unspools across the table (2 s, no words: stage.lines.L07.after)."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "caption": "Keep PULLING, Mom.",
+      "tts": "[sweetly] [high voice] keep pulling, mom.",
+      "note": "Sweetly, from behind her plate."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "caption": "Still ONE.",
+      "tts": "[deadpan] [high voice] still one.",
+      "note": "Counting dip. Mom still pulling; the counter behind her stays out of frame."
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "caption": "Wait. Why is my CAKE moving?",
+      "tts": "[confused] wait. why is my cake moving?",
+      "note": "[LOOP 3, the reveal] Only now the camera finds the far end: her cake plate sliding along the counter, off the end, into Dottie's hands."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "caption": "...That was ONE fry.",
+      "tts": "[mouth full] ... that was one fry.",
+      "note": "Mouth full, holding the last bit."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "caption": "And this is ONE cake.",
+      "tts": "[smug] [high voice] and this is one cake.",
+      "note": "She holds the whole cake."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "caption": "Just ONE.",
+      "tts": "[mouth full] [high voice] just one.",
+      "note": "LAST LINE. He takes a bite. Card over it. Cut."
+    }
+  ],
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}

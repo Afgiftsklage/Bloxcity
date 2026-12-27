@@ -1,0 +1,149 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 235,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] [high voice] mom! that's my fry!",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L01.mp3",
+   "credits_estimate": 22
+  },
+  {
+   "line": "L02",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[breezy, chewing] just one.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L02.mp3",
+   "credits_estimate": 14
+  },
+  {
+   "line": "L03",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[flat] [high voice] that's three just-ones.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L03.mp3",
+   "credits_estimate": 22
+  },
+  {
+   "line": "L04",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[sneaky] [high voice] relax. i have a plan.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L04.mp3",
+   "credits_estimate": 22
+  },
+  {
+   "line": "L05",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[proud] [high voice] one fry. very long.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L05.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L06",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[dry] obviously a trap.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L06.mp3",
+   "credits_estimate": 12
+  },
+  {
+   "line": "L07",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[sweet] just one.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L07.mp3",
+   "credits_estimate": 9
+  },
+  {
+   "line": "L08",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[sweetly] [high voice] keep pulling, mom.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L08.mp3",
+   "credits_estimate": 21
+  },
+  {
+   "line": "L09",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[deadpan] [high voice] still one.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L09.mp3",
+   "credits_estimate": 17
+  },
+  {
+   "line": "L10",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[confused] wait. why is my cake moving?",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L10.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L11",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[mouth full] ... that was one fry.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L11.mp3",
+   "credits_estimate": 17
+  },
+  {
+   "line": "L12",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] [high voice] and this is one cake.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L12.mp3",
+   "credits_estimate": 21
+  },
+  {
+   "line": "L13",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[mouth full] [high voice] just one.",
+   "generations_count": 1,
+   "save_to": "episodes/onefry/voices_raw/L13.mp3",
+   "credits_estimate": 18
+  }
+ ]
+}

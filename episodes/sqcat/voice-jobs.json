@@ -1,0 +1,127 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 214,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "squint",
+   "voice_id": "gp2rSbqxEecjPRwvTPCw",
+   "voice_name": "Inspector Squint (designed)",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] who dropped my evidence?!",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L01.mp3",
+   "credits_estimate": 18
+  },
+  {
+   "line": "L02",
+   "speaker": "moss",
+   "voice_id": null,
+   "voice_name": "not cast yet: Moss has never spoken in a made episode; pick a small, soft library voice before 1 Jan",
+   "model_id": "eleven_v4",
+   "prompt": "[small, guilty] sorry. that was me.",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L02.mp3",
+   "credits_estimate": 18
+  },
+  {
+   "line": "L03",
+   "speaker": "wren",
+   "voice_id": "dmWfLQZJq7wNPv9WmtiM",
+   "voice_name": "Emma - Wry, Gritty Hero (library)",
+   "model_id": "eleven_v4",
+   "prompt": "[protesting] moss was under the table!",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L03.mp3",
+   "credits_estimate": 19
+  },
+  {
+   "line": "L04",
+   "speaker": "squint",
+   "voice_id": "gp2rSbqxEecjPRwvTPCw",
+   "voice_name": "Inspector Squint (designed)",
+   "model_id": "eleven_v4",
+   "prompt": "[triumphant] a confession! no socks for a week!",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L04.mp3",
+   "credits_estimate": 24
+  },
+  {
+   "line": "L05",
+   "speaker": "squint",
+   "voice_id": "gp2rSbqxEecjPRwvTPCw",
+   "voice_name": "Inspector Squint (designed)",
+   "model_id": "eleven_v4",
+   "prompt": "[stern, wise] evidence goes high. where it's safe.",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L05.mp3",
+   "credits_estimate": 25
+  },
+  {
+   "line": "L06",
+   "speaker": "moss",
+   "voice_id": null,
+   "voice_name": "not cast yet: Moss has never spoken in a made episode; pick a small, soft library voice before 1 Jan",
+   "model_id": "eleven_v4",
+   "prompt": "[small, guilty] sorry. that was also me.",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L06.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L07",
+   "speaker": "squint",
+   "voice_id": "gp2rSbqxEecjPRwvTPCw",
+   "voice_name": "Inspector Squint (designed)",
+   "model_id": "eleven_v4",
+   "prompt": "[amazed] from under the table?",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L07.mp3",
+   "credits_estimate": 15
+  },
+  {
+   "line": "L08",
+   "speaker": "wren",
+   "voice_id": "dmWfLQZJq7wNPv9WmtiM",
+   "voice_name": "Emma - Wry, Gritty Hero (library)",
+   "model_id": "eleven_v4",
+   "prompt": "[dry] inspector. guard it yourself.",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L08.mp3",
+   "credits_estimate": 18
+  },
+  {
+   "line": "L09",
+   "speaker": "squint",
+   "voice_id": "gp2rSbqxEecjPRwvTPCw",
+   "voice_name": "Inspector Squint (designed)",
+   "model_id": "eleven_v4",
+   "prompt": "[stern] nobody moves. not one monster.",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L09.mp3",
+   "credits_estimate": 19
+  },
+  {
+   "line": "L10",
+   "speaker": "wren",
+   "voice_id": "dmWfLQZJq7wNPv9WmtiM",
+   "voice_name": "Emma - Wry, Gritty Hero (library)",
+   "model_id": "eleven_v4",
+   "prompt": "[patient] she wants you to look at her.",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L10.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L11",
+   "speaker": "squint",
+   "voice_id": "gp2rSbqxEecjPRwvTPCw",
+   "voice_name": "Inspector Squint (designed)",
+   "model_id": "eleven_v4",
+   "prompt": "[small, dawning] ... not the badge.",
+   "generations_count": 1,
+   "save_to": "episodes/sqcat/voices_raw/L11.mp3",
+   "credits_estimate": 18
+  }
+ ]
+}

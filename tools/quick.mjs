@@ -49,8 +49,9 @@ if (miss.length) {
 const estimated = miss.length > 0;
 
 // 3. processed voices + word timings (the offline aligner; Scribe timings are used when scribe.json is there)
+const wasEstimated = fs.existsSync(E('voices.json')) && Object.values(readJ(E('voices.json'))).some(v => v.estimated);     // an earlier --estimate run left estimated words.json: align the real takes again
 if (!estimated) step('voices', ['node', 'tools/make.mjs', ep, '--to', 'voices']);
-if (!estimated && !fs.existsSync(E('words.json'))) step('words', fs.existsSync(E('scribe.json')) ? ['python3', 'tools/words-from-scribe.py', ep] : ['python3', 'tools/align-words.py', ep]);
+if (!estimated && (wasEstimated || !fs.existsSync(E('words.json')))) step('words', fs.existsSync(E('scribe.json')) ? ['python3', 'tools/words-from-scribe.py', ep] : ['python3', 'tools/align-words.py', ep]);
 
 // 4. music: a cleared library cue when the script names none (never a new paid cue here)
 if (!script.music) { script.music = { cues: { main: { track: 'mischief', from: 'sneak' } }, source: 'music/library.json "mischief" (the EP05 cue), set by tools/quick.mjs' }; fs.writeFileSync(E('script.json'), JSON.stringify(script, null, 2) + '\n'); console.log('music: none in script.json, using the library cue "mischief"'); }

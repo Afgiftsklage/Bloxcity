@@ -45,6 +45,7 @@ Steer it from script.json instead of editing code, as long as you still want to 
   "lines": { "L04": { "mood": "smug", "do": "laugh", "pose": "point", "to": [0.1, -1.2], "shot": "both", "look": "mom", "fx": "pop:!" } }
 }
 ```
+`after` (27 Dec): seconds of wordless action after the line (a silent loop or gag; the beat just runs longer).
 `shot`: cu, mcu, ms, ws, both, ots. `pose`: point, hips, shrug, think, wave. `to`: walk there during the line.
 
 ## Inspector Squint scripts (27 Dec 2026)
