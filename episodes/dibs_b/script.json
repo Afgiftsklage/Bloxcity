@@ -1,0 +1,164 @@
+{
+  "id": "dibs_b",
+  "title": "When your sister calls DIBS on EVERYTHING",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 28
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "her-own-rule",
+    "game": "the one where Dottie keeps calling dibs",
+    "question": "Will Bean ever get anything back?",
+    "viewer_knows": "Dottie has stuck one of her dibs notes on Bean's own back",
+    "evidence": "the big yellow DIBS note on Bean's back",
+    "opening": "A",
+    "trap": "own-rule",
+    "ending": "F1",
+    "recognition": 2,
+    "level": 3,
+    "hero_acts": true
+  },
+  "style_note": "SET: the family KITCHEN after dinner (lib/set_kitchen.glb, kitchenNight), not the cozy room, so the first seconds look nothing like the seat Short. Everything in the kitchen already wears a yellow note with Dottie's smirk doodle: fridge, oven, chairs, fruit bowl, kettle. The ONLY thing without a note: a tall stack of dirty dinner plates on the table, in shot from frame 1. FRAME 1: Bean has the fridge door open (light on his face); Dottie, mid-swing, slaps a note on the fridge door. 2-6 s Dottie shuts the fridge with her hip and pats Bean on the back; the note stays (BIGGER than the others); his back fills the frame on L03. LOOP 1 (silent action, no line): he reaches for the banana in the fruit bowl, SLAP, 'DIBS.' LOOP 2: Mom walks in, SLAP on her sweater. Plates go to Bean. [REHOOK] close insert: the note drops off his back, he catches it, music out, slaps it on his own chest. LOOP 3: 'Your Bean. Your DISHES.' Mom puts the cloth in Dottie's hand. JUMP CUT: Dottie behind the plate tower; Bean adds an empty bowl, Mom hangs her mug. END on 'THIRSTY'.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3.0
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      },
+      "main2": {
+        "track": "mischief",
+        "from": "comedy"
+      },
+      "main3": {
+        "track": "mischief",
+        "from": "comedy"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue, cleared). Not synthesised."
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[gasps] [shouting] [high voice] dottie, no! not the fridge!",
+      "caption": "Dottie, NO! Not the FRIDGE!",
+      "note": "0-2.5 s. Bean holds the fridge door open; SLAP lands on the door on \"fridge\". Take trimmed: raw starts 0.72 s into the ElevenLabs take (gasp cut; original is voices_raw/L01.take.mp3 in project files); pauses tightened.",
+      "tighten": {
+        "min": 0.18,
+        "keep": 0.1
+      }
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] too late. dibs.",
+      "caption": "Too late. DIBS.",
+      "note": "She shuts the fridge with her hip, then pats Bean on the back. The note stays there."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[annoyed] [high voice] well, you can't dibs me!",
+      "caption": "Well, you can't dibs ME!",
+      "note": "About 5 s. He turns to storm off, so his back fills the frame with the note on it. The viewer is ahead; he is wrong out loud."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[quick, bright] [high voice] dibs.",
+      "caption": "DIBS.",
+      "note": "[LOOP 1, silent set-up: Bean reaches for the banana in the fruit bowl] SLAP on the banana before his hand gets there."
+    },
+    {
+      "id": "L05",
+      "speaker": "mom",
+      "tts": "[puzzled] why am i wearing a note?",
+      "caption": "Why am I wearing a NOTE?",
+      "note": "[LOOP 2: surely a grown-up is safe -> Mom is hers too] SLAP as Mom steps in; the note is on her apron before the line. PLANT for the last line."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[calm, smug] [high voice] if it has a note, it's mine.",
+      "caption": "If it has a note, it's MINE.",
+      "note": "[LOOP 2 payoff] The rule in her own words. This is what convicts her."
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "tts": "[dry] and the dishes?",
+      "caption": "And the DISHES?",
+      "note": "She points her mug at the note-free stack of plates that has been there since frame 1."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[sweet, smug] [high voice] no note. those are bean's.",
+      "caption": "No note. Those are BEAN'S.",
+      "note": "She pushes the stack across the table to Bean. He is at his lowest."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[slowly, thinking] [high voice] anything with a note?",
+      "caption": "ANYTHING with a note?",
+      "note": "[REHOOK] [he finds the note from his back and puts it back ON. Why would he keep it?] Before the line, 2 s: he picks up the plates, the note drops off, he catches it and slaps it onto his own chest. Same SLAP."
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "tts": "[bored, smug] [high voice] that's the rule.",
+      "caption": "That's the RULE.",
+      "note": "Feet up, eyes closed. She does not see his chest; we do."
+    },
+    {
+      "id": "L11",
+      "speaker": "bean",
+      "tts": "[calm, pleased] [high voice] your bean. your dishes.",
+      "caption": "Your Bean. Your DISHES.",
+      "note": "[LOOP 3: he is stuck with the plates -> he belongs to her, so they do too] He taps the note, then pushes the plates over to her."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "tts": "[panicking] [high voice] un-dibs! un-dibs!",
+      "caption": "Un-dibs! UN-DIBS!",
+      "note": "She grabs at the note on his chest. Mom's hand is already flat on it."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "tts": "[calm] no un-dibs.",
+      "caption": "No UN-DIBS.",
+      "note": "[LOOP 3 payoff] VERDICT. Mom puts the cloth in Dottie's hand. JUMP CUT to Dottie behind the plate tower, Bean back in his chair."
+    },
+    {
+      "id": "L15",
+      "speaker": "mom",
+      "tts": "[enjoying it] your mom is thirsty.",
+      "caption": "Your mom is THIRSTY.",
+      "note": "LAST STORY LINE. She taps the note on her apron and hangs her empty mug on Dottie's hand. Only Dottie's bow shows above the pile. Bean is beside Mom in the shot. Cut on the last word."
+    }
+  ]
+}

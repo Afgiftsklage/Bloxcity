@@ -33,3 +33,8 @@ Cover text: "She called DIBS on EVERYTHING"
 
 ## After posting
 Add title, date and views to the results table in PUBLISHING.md. Read stayed to watch at 24 h and again at 72 h; answer the Testing line there and here.
+
+## Trial Reel (Mads, 27 Dec: "Trial reel perhaps?")
+Variant episodes/dibs_b (35.0 s, QA PASSED): Bean's "Your Bean is HUNGRY." cut; Mom's last line re-voiced as "Your mom is THIRSTY." (17 credits). File /mnt/project-files/dibs/sister-calls-dibs-short-ending.mp4.
+Testing: does one fewer beat after the verdict keep more viewers to the end? · compare with: the full version (main Reel) · pass if: the trial keeps more viewers in the last 5 s.
+Trial Reels failed on this account on 10 Dec (Meta code 2207081, too few followers). If it fails again, the variant goes to YouTube a day later instead.
