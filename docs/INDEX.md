@@ -118,6 +118,7 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 - [ci.md](ci.md): what CI checks, how to run it, how to update the references
 - [test/browser/pose.test.mjs](../test/browser/pose.test.mjs): Camera, aim, lens and every head on every frame of the delivered episodes match test/pose/ (tools/pose-track.mjs). Draws nothing, ~40 s.
 - [test/browser/scene.test.mjs](../test/browser/scene.test.mjs): The checks that measure the 3D scene in the browser (no picture rendered): scene, shot lint, graphics.
+- [test/cast-framing.test.mjs](../test/cast-framing.test.mjs): tools/lib/cast-framing.mjs (NECK / TINY / HIDDEN in the scene check) on made-up frames, right at each limit.
 - [test/checks.test.mjs](../test/checks.test.mjs): The qa gate's file checks (mix, words, timing) keep giving the same verdicts on every episode in the repo,
 - [test/data.test.mjs](../test/data.test.mjs): The data files every tool reads: they parse, and the delivered episodes have what the renderer and the gate need.
 - [test/docs.test.mjs](../test/docs.test.mjs): docs/INDEX.md (the repo map) is up to date. Only a warning: a new tool from another thread must not turn main red.
@@ -125,6 +126,7 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 - [test/edges.test.mjs](../test/edges.test.mjs): Every rule of the mix gate tested right at its limit: just past the limit must FAIL, just inside must not.
 - [test/framecheck.test.mjs](../test/framecheck.test.mjs): tools/framecheck.py (the qa "motion" check) on small made-up videos: a clean moving picture has no events, and a one-frame pop,
 - [test/helpers.mjs](../test/helpers.mjs): Shared by the tests in test/: run a tool the way the qa gate does, and make throwaway episodes.
+- [test/qa-gate.test.mjs](../test/qa-gate.test.mjs): tools/qa.mjs (the gate): a failed check makes it NOT READY with exit 1, a flag accepted in qa-accept.json (with a reason) is let through,
 - [test/syntax.test.mjs](../test/syntax.test.mjs): Every JavaScript and Python file in the pipeline at least parses (a half-merged PR or a stray bracket fails here in seconds, not in the middle of a 3-hour rende
 
 ## Episodes (`episodes/<id>/`)
