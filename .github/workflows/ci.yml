@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      update_golden:
+        description: 'Render new golden references for this runner Chromium and push them to the branch ci/golden-refs (nothing else changes)'
+        type: boolean
+        default: false
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -32,3 +37,64 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm test
+
+  golden:
+    name: golden frames + scene checks (headless Chromium, CPU)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Chromium for the renderer
+        run: npx playwright install --with-deps chromium
+      - name: Golden frames (seat, three, squint_p1)
+        run: node tools/golden.mjs --out golden-out
+      - name: Pose track + scene, shot and graphics checks on delivered episodes
+        if: success() || failure()
+        run: npm run test:browser
+      - name: Keep the renders and diff pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-frames
+          path: golden-out/
+          retention-days: 14
+
+  golden-refs:
+    # Only when started by hand with update_golden: renders references on GitHub's own Chromium build and pushes them to
+    # the branch ci/golden-refs, to be merged into a PR (the artifact store is not reachable from Claude's cloud sessions).
+    if: github.event_name == 'workflow_dispatch' && inputs.update_golden
+    name: render golden references for this runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/golden.mjs --update
+      - name: Push the references to ci/golden-refs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B ci/golden-refs
+          git add test/golden
+          git commit -m "Golden references from the CI runner (run ${{ github.run_id }})" || echo "no change"
+          git push -f origin ci/golden-refs

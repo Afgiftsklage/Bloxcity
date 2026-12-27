@@ -13,6 +13,7 @@ export const runSync = (cmd, args, o = {}) => { const r = spawnSync(cmd, args, {
 export function copyEpisode(ep, tag) {
   const name = `_test_${tag}_${process.pid}`, dst = path.join(ROOT, 'episodes', name); fs.rmSync(dst, { recursive: true, force: true });
   fs.cpSync(path.join(ROOT, 'episodes', ep), dst, { recursive: true, filter: s => !/\/(frames|frames_wide|qa|out|voices_raw|contact)(\/|$)/.test(s.slice(path.join(ROOT, 'episodes', ep).length)) });
+  const tf = path.join(dst, 'timeline.json'); if (fs.existsSync(tf)) { const raw = fs.readFileSync(tf, 'utf8'), tl = JSON.parse(raw); if (tl.ep === ep) { tl.ep = name; fs.writeFileSync(tf, JSON.stringify(tl, null, raw.includes('\n ') ? 1 : 0)); } }      // the timeline names its episode
   return { name, dir: dst, done: () => fs.rmSync(dst, { recursive: true, force: true }) };
 }
 // FAIL lines without their numbers: what failed, not by how much (numbers can move by a hair between machines)
