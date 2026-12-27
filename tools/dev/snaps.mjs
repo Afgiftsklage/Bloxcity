@@ -1,4 +1,5 @@
 // Finds one-frame snaps: node tools/dev/snaps.mjs <ep> [from] [to]      (about 20 s for 40 s of film, draws nothing)
+// Runs inside `npm run qa` (check 'snaps', warn level: never blocks), after `npm run make -- <ep> --draft` and in `npm run quick` (27 Dec 2026).
 // Measures heads, hands and bodies of every character, and named props on the stage, on every frame, and lists each jump inside a shot that the frame before did not lead into.
 // Why (Squint pilot 1, 22 Dec 2026): props that switched 0.01-0.03 s before a cut showed one frame early, and heads flipped sides when a target passed behind them. framecheck only hints at these.
 import { launchChromium, startVite } from '../lib/browser.mjs';
@@ -20,5 +21,5 @@ for (let i = 1; i < rows.length; i++) {
   for (const k in q) { if (k === 'cam' || (!p[k] && !q[k])) continue; if (!p[k] || !q[k]) { out.push(`${k} ${q[k] ? 'appears' : 'disappears'}`); continue; }
     const m = dist(p[k], q[k]), g = turn(p[k], q[k]), m0 = pp?.[k] ? dist(pp[k], p[k]) : 0, g0 = pp?.[k] ? turn(pp[k], p[k]) : 0;
     if ((m > 0.07 && m > 2.2 * m0) || (g > 28 && g > 2.2 * g0)) out.push(`${k} ${(m * 100).toFixed(0)} cm ${g.toFixed(0)} deg (frame before: ${(m0 * 100).toFixed(0)} cm ${g0.toFixed(0)} deg)`); }
-  if (out.length) { found++; console.log(`frame ${from + i} (${((from + i) / 30).toFixed(2)} s)  ${out.join(' | ')}`); } }
+  if (out.length) { found++; console.log(`WARN frame ${from + i} (${((from + i) / 30).toFixed(2)} s)  ${out.join(' | ')}`); } }          // WARN + "x.xx s": qa puts the moment on its flags sheet
 console.log(found ? `${found} frame(s) to look at (off-screen ones and first steps of a walk are fine)` : 'NO SNAPS'); await b.close(); server.close?.(); process.exit(0);
