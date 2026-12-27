@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test --test-concurrency=3 \"test/*.test.mjs\"",
     "make": "node tools/make.mjs",
     "quick": "node tools/quick.mjs",
     "autostage": "node tools/autostage.mjs",
