@@ -3,8 +3,10 @@
 //   node tools/golden.mjs                 render + compare (exit 1 on a difference; diff pictures in test/golden/out/)
 //   node tools/golden.mjs --update        render and overwrite the references (only for a deliberate look change: say why in the PR)
 //   node tools/golden.mjs --only seat     one episode           --out dir   write the renders somewhere else (CI artifact)
-// References are 540x960 PNGs (half size). A frame fails when the whole picture or any one of its 6 x 8 tiles drifts past the limits
-// in test/golden/frames.json (PSNR in dB, SSIM 0-1), so a small change in one corner is not averaged away.
+// References are 540x960 PNGs (half size), one set per Chromium build in test/golden/<chromium version>/, because two builds of the
+// software renderer differ by a hair (57-68 dB) while one build renders bit for bit the same. With a set for this build the strict limits
+// apply (a 1 % colour-grade change fails); without one, the nearest set is used with the loose "cross" limits and a note.
+// A frame fails when the whole picture or any one of its 6 x 8 tiles drifts past the limits in test/golden/frames.json (PSNR in dB, SSIM 0-1).
 // On the Mac / cloud this waits for /tmp/render.lock (flock) so it never runs beside a real render.
 import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import sharp from 'sharp';
 const ROOT = path.resolve(import.meta.dirname, '..'), args = process.argv.slice(2), opt = k => { const i = args.indexOf('--' + k); return i < 0 ? undefined : args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true; };
@@ -34,19 +36,24 @@ async function compare(ref, now) {
 }
 async function diffPicture(ref, now, r, file) {      // reference | new | difference x4 with failing tiles outlined
   const [a, b] = [await rgb(ref), await rgb(now)], d = Buffer.alloc(a.length); for (let i = 0; i < a.length; i++) d[i] = Math.min(255, Math.abs(a[i] - b[i]) * 4);
-  const L = CFG.limits, tw = W / GX, th = H / GY, boxes = r.tiles.filter(t => t.psnr < L.tilePsnr || t.ssim < L.tileSsim).map(t => `<rect x="${t.i * tw + 1}" y="${t.j * th + 1}" width="${tw - 2}" height="${th - 2}" fill="none" stroke="red" stroke-width="3"/>`).join('');
+  const L = own ? CFG.limits.same : CFG.limits.cross, tw = W / GX, th = H / GY, boxes = r.tiles.filter(t => t.psnr < L.tilePsnr || t.ssim < L.tileSsim).map(t => `<rect x="${t.i * tw + 1}" y="${t.j * th + 1}" width="${tw - 2}" height="${th - 2}" fill="none" stroke="red" stroke-width="3"/>`).join('');
   const dimg = await sharp(d, { raw: { width: W, height: H, channels: 3 } }).composite([{ input: Buffer.from(`<svg width="${W}" height="${H}">${boxes}</svg>`) }]).png().toBuffer();
   await sharp({ create: { width: W * 3 + 12, height: H, channels: 3, background: '#222' } }).composite([{ input: ref, left: 0, top: 0 }, { input: now, left: W + 6, top: 0 }, { input: dimg, left: 2 * W + 12, top: 0 }]).png().toFile(file);
 }
 
-const { server, port } = await startVite(5198), browser = await launchChromium(), L = CFG.limits, rows = []; let bad = 0;
+const { server, port } = await startVite(5198), browser = await launchChromium(), version = browser.version(), rows = []; let bad = 0;
+const sets = fs.readdirSync('test/golden').filter(d => /^\d+\./.test(d) && fs.statSync(`test/golden/${d}`).isDirectory()), own = sets.includes(version);
+const near = v => sets.slice().sort((a, b) => score(b) - score(a))[0], score = s => { const a = s.split('.').map(Number), b = version.split('.').map(Number); let k = 0; while (k < 4 && a[k] === b[k]) k++; return k * 1e6 - Math.abs((a[k] ?? 0) - (b[k] ?? 0)); };
+const refDir = update || own ? `test/golden/${version}` : `test/golden/${near(version)}`, L = own || update ? CFG.limits.same : CFG.limits.cross;
+if (update) fs.mkdirSync(refDir, { recursive: true });
+console.log(`Chromium ${version}: ${update ? 'writing references to' : own ? 'strict compare with' : 'NO references for this build: loose compare with'} ${refDir}`);
 try {
   for (const ep of eps) {
     const t0 = Date.now(), page = await browser.newPage({ viewport: { width: 1080, height: 1920 } }); const errs = []; page.on('pageerror', e => errs.push(e.message));
     await page.goto(`http://localhost:${port}/?ep=${ep}`); await page.waitForFunction(() => window.BT?.ready, null, { timeout: 600000 });
     for (const f of CFG.episodes[ep]) {
       const url = await page.evaluate(f2 => { if (BT.speed && f2 > 0) BT.pose(f2 - 1); return BT.png(f2); }, f);      // same order as tools/render-frames.mjs
-      const now = await sharp(Buffer.from(url.split(',')[1], 'base64')).resize(W, H, { kernel: 'lanczos3' }).png().toBuffer(), name = `${ep}_f${String(f).padStart(5, '0')}.png`, refFile = `test/golden/${name}`;
+      const now = await sharp(Buffer.from(url.split(',')[1], 'base64')).resize(W, H, { kernel: 'lanczos3' }).png().toBuffer(), name = `${ep}_f${String(f).padStart(5, '0')}.png`, refFile = `${refDir}/${name}`;
       fs.writeFileSync(path.join(out, name), now);
       if (update) { fs.writeFileSync(refFile, now); rows.push({ ep, f, note: 'reference written' }); continue; }
       if (!fs.existsSync(refFile)) { bad++; rows.push({ ep, f, fail: true, note: `no reference ${refFile} (run with --update on main)` }); continue; }
@@ -59,6 +66,6 @@ try {
   }
 } finally { await browser.close(); await server.close(); }
 for (const r of rows) console.log(`${r.fail ? 'FAIL' : 'ok  '} ${r.ep} frame ${r.f}  ${r.note ?? `PSNR ${r.psnr.toFixed(1)} dB (worst tile ${r.tilePsnr.toFixed(1)})  SSIM ${r.ssim.toFixed(4)} (worst tile ${r.tileSsim.toFixed(4)})`}`);
-fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify({ limits: L, rows }, null, 1));
-console.log(update ? `references written to test/golden/ (${rows.length} frames)` : bad ? `GOLDEN FRAMES CHANGED (${bad}): see ${out}/DIFF_*.png. If the change is meant, run node tools/golden.mjs --update and say why in the PR.` : `GOLDEN FRAMES MATCH (${rows.length})`);
+fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify({ chromium: version, refs: refDir, limits: L, rows }, null, 1));
+console.log(update ? `references written to ${refDir} (${rows.length} frames)` : bad ? `GOLDEN FRAMES CHANGED (${bad}): see ${out}/DIFF_*.png. If the change is meant, run node tools/golden.mjs --update and say why in the PR.` : `GOLDEN FRAMES MATCH (${rows.length})`);
 process.exit(bad ? 1 : 0);

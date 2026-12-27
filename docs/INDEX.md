@@ -54,6 +54,7 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 - [music-info.mjs](../tools/music-info.mjs): Profile of a music file, for picking cue points: loudness per second, tempo, beat grid, where the track really ends.
 - [mux-audio.mjs](../tools/mux-audio.mjs): Puts the finished master (audio/mix.wav) into a rendered MP4 without touching the picture (video stream is copied, no re-render).
 - [pc-check.ps1](../tools/pc-check.ps1): Read-only check before a Bloxcity render on the shared Windows PC ("madsifr"). It changes nothing and stops nothing.
+- [pose-track.mjs](../tools/pose-track.mjs): Pose track: where the camera is, where it looks, its lens, and every visible head, on every frame of delivered episodes,
 - [preflight.mjs](../tools/preflight.mjs): Preflight a script BEFORE spending voice credits: estimated length per line, hook and long-line flags, re-hook position.
 - [process-voices.mjs](../tools/process-voices.mjs): Raw ElevenLabs takes -> trimmed, pitched-up, normalized voice clips (+ lip-sync envelopes).
 - [qa.config.mjs](../tools/qa.config.mjs): The checks `npm run qa -- <ep>` runs, in this order. To add one, append an entry; nothing else changes.
@@ -115,6 +116,7 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 ## Tests and CI
 
 - [ci.md](ci.md): what CI checks, how to run it, how to update the references
+- [test/browser/pose.test.mjs](../test/browser/pose.test.mjs): Camera, aim, lens and every head on every frame of the delivered episodes match test/pose/ (tools/pose-track.mjs). Draws nothing, ~40 s.
 - [test/browser/scene.test.mjs](../test/browser/scene.test.mjs): The checks that measure the 3D scene in the browser (no picture rendered): scene, shot lint, graphics.
 - [test/checks.test.mjs](../test/checks.test.mjs): The qa gate's file checks (mix, words, timing) keep giving the same verdicts on every episode in the repo,
 - [test/data.test.mjs](../test/data.test.mjs): The data files every tool reads: they parse, and the delivered episodes have what the renderer and the gate need.
