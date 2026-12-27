@@ -1,6 +1,7 @@
 // Deterministic frame renderer: window.BT.renderFrame(n) poses everything for frame n and draws it.
 import * as THREE from 'three';
 import { fastPost, fixedNoise } from './engine/fastpost.js';
+import { installSpeed, speedConfig, trimInstances } from './engine/speed.js';
 import { Stage } from './engine/stage.js';
 import { resolveShot, applyShot, applyFraming } from './engine/camera.js';
 import { makeWhen } from './engine/when.js';
@@ -25,6 +26,7 @@ stage.THREE = THREE; if (!params.has('oldnoise')) fixedNoise(stage);
 if (!params.has('nofast')) fastPost(stage);          // same picture, fewer redundant passes (engine/fastpost.js)
 if (episode.locations) { const { initLocations } = await import('./locations.js'); await initLocations(stage, episode, THREE, Q); }   // several sets in one episode (locations.js)
 episode.setup?.(stage); await stage.townLook?.ready;
+installSpeed(stage, speedConfig(ep, episode, params));      // render speed 2 (engine/speed.js): new episodes only, `export const speed = false` / &speed=0 = off
 const beatDefs = Object.fromEntries(episode.beats.map(b => [b.id, b])), beatTimes = Object.fromEntries(timeline.beats.map(b => [b.id, b]));
 const fps = timeline.fps, V = THREE.Vector3;
 // One-scene episodes (Mads 2026-12-10): `export const scene = { tracks, camera }` in shots.js. Every character runs on its own track on the
@@ -122,13 +124,16 @@ function townTick(f, info) {
   if (!moved) return info; const again = setFrame(f); stage.townLook.tick({ t: (f + 0.5) / fps, shot, focus: again.focus }); return again;
 }
 function renderFrame(f) {
+  stage._shadowsFresh = false;                                                         // engine/speed.js: shadow maps are drawn fresh for every frame
   const fz = VFX?.freeze(f), fp = fz ? fz.f : f;                                      // hit-stop: hold the pose of the hit's first frame
   const info = townTick(fp, setFrame(fp)); if (fz) VFX.shake(stage.camera, fz);
   if (VFX) {                                                                           // motion blur: sub-renders at fractional frames, never across a cut
     const sh = info.shot, sg = info.cam?.seg, lo = Math.max(sh.start, sg?.a ?? -1e9) * fps - 0.5, hi = Math.min(sh.end, sg?.b ?? 1e9) * fps - 0.5;
     VFX.frame(f, g => { const z = VFX.freeze(g); setFrame(z ? z.f : g); }, () => { const again = setFrame(fp); if (stage.townLook) townTick(fp, again); if (fz) VFX.shake(stage.camera, fz); }, { lo, hi });
   }
-  episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); if (!VFX?.impactAt(f)) EFFECTS?.draw(info, f); return info;      // no stickers on an impact frame; beforeRender (dec12): e.g. a live phone screen rendered to a texture
+  const untrim = trimInstances(stage);                                                 // engine/speed.js: hidden trailing instances are not drawn
+  try { episode.beforeRender?.(stage, info); stage.render(info.focusDist, info.focus); if (!VFX?.impactAt(f)) EFFECTS?.draw(info, f); } finally { untrim?.(); }
+  return info;      // no stickers on an impact frame; beforeRender (dec12): e.g. a live phone screen rendered to a texture
 }   // beforeRender (dec12): e.g. a live phone screen rendered to a texture
 
 // automatic framing lint used by the contact sheet: camera inside the room / not inside objects, speaker's head in frame and not occluded
@@ -204,7 +209,7 @@ window.BT = { ready: true, frames: timeline.frames, fps, timeline, stage, render
   png: f => { renderFrame(f); return canvas.toDataURL('image/png'); },
   jpg: (f, q = 0.9) => { renderFrame(f); return canvas.toDataURL('image/jpeg', q); } };
 
-window.BT.pose = setFrame;                            // pose a frame without drawing it (tools/check-scene.mjs)
+window.BT.pose = setFrame; window.BT.speed = stage.speed;                            // pose a frame without drawing it (tools/check-scene.mjs)
 if (params.has('draft')) { stage.renderer.setSize(Q.width / 2, Q.height / 2, false); stage.composer.setSize(Q.width / 2, Q.height / 2); stage.fx.ao = stage.fx.dof = false; }   // quick look (render-frames --draft)
 
 if (params.has('preview')) {                       // simple scrub/play preview (npm run dev -> http://localhost:5173/?preview)
