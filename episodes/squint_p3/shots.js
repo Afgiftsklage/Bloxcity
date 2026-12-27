@@ -21,7 +21,7 @@ export const characters = { squint: SQUINT2, bo: BO }, props = KITCHEN.props, se
 
 // ==================================================================== the lines
 export const beats = [
-  { id: 'pop', dur: 1.0, music: 'sneak', sfx: [{ at: 0.1, name: 'squish', gain: 0.3 }, { at: 0.45, name: 'squish', gain: 0.3 }, { at: 0.86, name: 'pop', gain: 0.6 }], shots: [] },
+  { id: 'pop', dur: 0.5, music: 'sneak', sfx: [{ at: 0.04, name: 'squish', gain: 0.3 }, { at: 0.2, name: 'squish', gain: 0.3 }, { at: 0.37, name: 'pop', gain: 0.6 }], shots: [] },
   { id: 'smash', line: 'L01', pad: [0.05, 0.2], min: 2.4, shots: [] },
   { id: 'nocake', line: 'L02', pad: [0.15, 0.2], min: 2.6, sfx: [{ at: 'w:nocake:cake', name: 'whoosh', gain: 0.3 }], shots: [] },
   { id: 'why1', line: 'L03', pad: [0.2, 0.3], min: 1.3, music: 'stop', shots: [] },
@@ -104,10 +104,10 @@ const CUTS = [          // [name, from, first framing, last framing (a slow push
   ['climb', 'b:why3', A([0.35, 1.18, 0.98], [0.35, 0.90, -0.90], 48, [0.4, 0.9, -0.8]), A([0.35, 1.17, 0.92], [0.35, 0.90, -0.90], 48, [0.4, 0.9, -0.8]), 'bo'],
   ['arms', 'b:det', A([-0.10, 1.30, 0.20], [-0.10, 1.04, -0.72], 46, 'squint'), null, 'squint'],
   ['gone', 'w:det:detective+0.5', A([0.40, 1.32, -0.30], [0.42, 0.76, -0.94], 42, [0.45, 0.76, -0.94]), null, null],
-  ['scrub', 'b:still', A([0.82, 1.34, 0.08], [0.84, 0.98, -0.82], 40, 'squint'), A([0.82, 1.33, 0.03], [0.84, 0.98, -0.82], 40, 'squint'), 'bo'],
+  ['scrub', 'b:still', A([0.66, 1.40, 0.30], [0.84, 1.00, -0.84], 44, 'squint'), A([0.66, 1.39, 0.25], [0.84, 1.00, -0.84], 44, 'squint'), 'bo'],
   ['pov3', 'e:still-0.95', 'POV', null, null],
   ['fit', 'b:face', A([0.40, 1.22, -0.34], [0.60, 0.86, -0.92], 40, [0.6, 0.8, -0.94]), A([0.41, 1.20, -0.38], [0.60, 0.86, -0.92], 40, [0.6, 0.8, -0.94]), 'squint'],
-  ['flip', 'b:flip', A([0.40, 1.34, -0.16], [0.86, 0.96, -0.85], 46, 'bo'), null, 'bo'],
+  ['flip', 'b:flip', A([0.30, 1.36, -0.02], [0.78, 0.96, -0.86], 48, 'bo'), null, 'bo'],
   ['plop', 'w:flip:cake+0.35', A([0.05, 1.12, 0.78], [0.05, 0.84, -0.88], 46, [0, 0.8, -0.8]), null, 'squint'],
   ['why4', 'b:why4', A([0.12, 1.02, -0.32], [-0.40, 0.74, -0.86], 44, 'squint'), A([0.10, 1.02, -0.35], [-0.40, 0.74, -0.86], 44, 'squint'), 'squint'],
   ['so', 'b:so', A([-1.30, 1.38, -0.02], [0.45, 0.80, -0.92], 50, [0.3, 0.9, -0.9]), A([-1.26, 1.37, -0.05], [0.45, 0.80, -0.92], 50, [0.3, 0.9, -0.9]), 'bo'],

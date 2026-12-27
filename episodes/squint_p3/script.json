@@ -32,9 +32,9 @@
    "pitch_semitones": 0
   },
   "bo": {
-   "voice_id": null,
-   "voice_name": "not cast yet (young adult actor, see squint-pilot1 notes)",
-   "pitch_semitones": 0
+   "voice_id": "loY1uopAz31XyhAEhNSa",
+   "voice_name": "Valf - Young, Playful & Sarcastic (library)",
+   "pitch_semitones": 2
   }
  },
  "room": "kitchen",
@@ -108,7 +108,6 @@
    "caption": "I'm not even STICKY!",
    "note": "He slaps both clean palms on the white tablecloth and lifts them. No marks.",
    "key": {
-    "i'": "gold",
     "sticky": "gold"
    }
   },
