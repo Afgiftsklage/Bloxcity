@@ -202,7 +202,7 @@ export function marks(w) {
 }
 export function afterActing(s, t) {
   s.now = t; const M = s.M; if (!M) return;
-  squintAct(s, t, M); boAct(s, t, M); things(s, t, M);
+  squintAct(s, t, M); things(s, t, M); boAct(s, t, M); things(s, t, M);          // things() before boAct (boAct reads the plate it sets; without it a frame depended on the frame drawn before) and after (napkin, fork, lap follow Bo's final pose)
 }
 
 // ---- the cake state, the plate, the fork, the napkin, the puffs
