@@ -1,0 +1,161 @@
+{
+  "id": "sick2",
+  "title": "When your sister FAKES being sick 🤒 (part 2: Cocoa Fever)",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories long-form",
+    "part": 2,
+    "episode": "sick"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "sister-long",
+    "engine": "her-own-rule",
+    "game": "the one where Dottie keeps making up new sick rules and Bean takes her exactly at her word",
+    "question": "Can Bean prove Dottie is faking?",
+    "viewer_knows": "Dottie is faking: we see her dance, eat and dunk the thermometer",
+    "evidence": "the big thermometer: PING to the top when dunked, a brown cocoa drip on its tip",
+    "opening": "A",
+    "trap": "her own words ('can't eat a THING', 'healthy people do EVERYTHING')",
+    "ending": "F1 (Mom joins in: she fakes cocoa fever herself)",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2
+  },
+  "est_seconds": 55,
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "words": 38,
+  "source": "research/2026-12-28-longform/script.md (writer B, blind panel 1st of 3, script-doctored 27 Dec 2026)",
+  "status": "silent draft only (estimated line lengths, no voices); NOT seen or OKed by Mads, NOT booked",
+  "stage": {
+    "lines": {
+      "L01": {
+        "after": 7.5
+      },
+      "L02": {
+        "after": 3.7
+      },
+      "L03": {
+        "after": 3.7
+      },
+      "L04": {
+        "after": 3.7
+      },
+      "L07": {
+        "after": 3.7
+      },
+      "L08": {
+        "after": 3.7
+      },
+      "L09": {
+        "after": 3.7
+      },
+      "L10": {
+        "after": 3.7
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[outraged] fevers aren't brown.",
+      "caption": "Fevers aren't BROWN.",
+      "note": "HOOK (3 s): Bean flat on the rug with Duchess on his back, holding the thermometer up to his nose. A brown drip slides down the tip (close insert, big and clear; the drip was also shown in a close insert in ch1 beat 9)."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "tts": "[outraged] same as the cocoa. exactly.",
+      "caption": "Same as the cocoa. EXACTLY.",
+      "note": "He gets up (Duchess slides off, unbothered) and looks from the tip to the cocoa mug, then at Dottie. She is peeking at him with one eye open. The eye snaps shut. Bean wipes the tip on his sleeve and the column drops to normal. He dips it in the cocoa and the column climbs to exactly the top again: PING. He holds the thermometer and the mug up side by side, like an exhibit."
+    },
+    {
+      "id": "L03",
+      "speaker": "dottie",
+      "tts": "[smug] that's cocoa fever. it's very rare.",
+      "caption": "That's cocoa fever. It's very RARE.",
+      "note": "Dottie sits bolt upright, far too healthy, then remembers and wilts."
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[outraged] mom!",
+      "caption": "MOM!",
+      "note": "Bean runs to the doorway with the thermometer in one hand and the mug in the other."
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[outraged] her fever is cocoa. watch.",
+      "caption": "Her fever is COCOA. Watch.",
+      "note": "Mom arrives, a half-folded sock in her hand. Bean holds both things up to her."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[smug] mommy, it's contagious.",
+      "caption": "Mommy, it's CONTAGIOUS."
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "tts": "[calm] is it.",
+      "caption": "Is it."
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[calm] then no more cocoa.",
+      "caption": "Then no more cocoa.",
+      "note": "Mom takes the mug from Bean, sips it, and looks at the thermometer."
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "tts": "[calm] mm. very rare.",
+      "caption": "Mm. Very rare.",
+      "note": "Mom walks out with Dottie's cocoa, sipping as she goes. **[PLANT C]**"
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[outraged] one for me.",
+      "caption": "One for me.",
+      "note": "Dottie stares at the wet ring the mug left on the table. Bean, beside it, makes one small counting dip at us."
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[smug] soup. hot soup.",
+      "caption": "Soup. HOT soup.",
+      "note": "PAYOFF: Ding. Dottie rings the bell slowly, her eyes on Bean, and points at the kitchen door. Then she glances at the thermometer and gives a tiny smile. We get it: she has found a new heat source."
+    }
+  ],
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}

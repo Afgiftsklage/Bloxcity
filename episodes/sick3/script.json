@@ -1,0 +1,190 @@
+{
+  "id": "sick3",
+  "title": "When your sister FAKES being sick 🤒 (part 3: No Arms)",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories long-form",
+    "part": 3,
+    "episode": "sick"
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "sister-long",
+    "engine": "her-own-rule",
+    "game": "the one where Dottie keeps making up new sick rules and Bean takes her exactly at her word",
+    "question": "Can Bean prove Dottie is faking?",
+    "viewer_knows": "Dottie is faking: we see her dance, eat and dunk the thermometer",
+    "evidence": "the big thermometer: PING to the top when dunked, a brown cocoa drip on its tip",
+    "opening": "A",
+    "trap": "her own words ('can't eat a THING', 'healthy people do EVERYTHING')",
+    "ending": "F1 (Mom joins in: she fakes cocoa fever herself)",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2
+  },
+  "est_seconds": 70,
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "words": 54,
+  "source": "research/2026-12-28-longform/script.md (writer B, blind panel 1st of 3, script-doctored 27 Dec 2026)",
+  "status": "silent draft only (estimated line lengths, no voices); NOT seen or OKed by Mads, NOT booked",
+  "stage": {
+    "lines": {
+      "L01": {
+        "after": 4.4
+      },
+      "L03": {
+        "after": 4.4
+      },
+      "L04": {
+        "after": 4.4
+      },
+      "L05": {
+        "after": 4.4
+      },
+      "L08": {
+        "after": 4.4
+      },
+      "L09": {
+        "after": 4.4
+      },
+      "L11": {
+        "after": 4.4
+      },
+      "L13": {
+        "after": 4.4
+      },
+      "L14": {
+        "after": 4.4
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[outraged] no dipping.",
+      "caption": "No dipping.",
+      "note": "HOOK (3 s): Bean comes through the kitchen door with a steaming bowl of soup. Dottie is already holding the thermometer up over it like a dipstick. Bean stops dead and pulls the bowl to his chest."
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[smug] i can't dip. i can't use arms.",
+      "caption": "I can't dip. I can't use ARMS.",
+      "note": "Dottie drops the thermometer behind her back, flops down and lets both arms dangle."
+    },
+    {
+      "id": "L03",
+      "speaker": "dottie",
+      "tts": "[smug] feed me.",
+      "caption": "Feed me."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[smug] blow on it.",
+      "caption": "Blow on it.",
+      "note": "Bean holds up a spoonful. Dottie eyes it."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[smug] not that much.",
+      "caption": "Not THAT much.",
+      "note": "Bean blows on it, hard: soup splats onto her washcloth."
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[outraged] no arms. i'll do the remote.",
+      "caption": "No arms. I'll do the remote.",
+      "note": "Bean sits on the coffee table and spoon-feeds her; she opens wide like a baby bird. The TV remote lies on her blanket. Her hand twitches toward it, then she remembers she has no arms. Bean picks up the remote and clicks: the cartoons become a nature show of one snail crawling very slowly."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[smug] i love snails.",
+      "caption": "I LOVE snails."
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "tts": "[outraged] good. it's an hour long.",
+      "caption": "Good. It's an hour long."
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[smug] napkin.",
+      "caption": "Napkin.",
+      "note": "Bean lifts another spoonful. Ding: the bell rings. He looks: Dottie rang it with her FOOT."
+    },
+    {
+      "id": "L10",
+      "speaker": "bean",
+      "tts": "[outraged] that's not an arm.",
+      "caption": "That's not an arm.",
+      "note": "Bean turns to the tray for a napkin. Behind him Dottie's foot comes out of the blanket, her foot pins the thermometer against the bowl and pushes its tip into the soup: PING (cut-in on the foot and the column). Bean turns back too soon: her foot is frozen mid-dunk, still pinning it. (DOCTOR: the rigs have no toes.) Hold one second in silence."
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[smug] it's a leg-arm.",
+      "caption": "It's a LEG-arm."
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[calm] still sick?",
+      "caption": "Still sick?",
+      "note": "**[REHOOK, at about 2:45 of 5:20, 52 %]** Mom is in the doorway, phone in hand. Bean holds the dripping thermometer: real proof at last, with Mom right there. He opens his mouth... and slides the thermometer behind his back. Over Dottie's head he gives us one small counting dip and taps the thermometer: he has a plan. He fluffs Dottie's pillow instead. (DOCTOR: so the hide reads as a plan, not giving up.)",
+      "rehook": "[REHOOK]"
+    },
+    {
+      "id": "L13",
+      "speaker": "dottie",
+      "tts": "[smug] mommy, the sickest.",
+      "caption": "Mommy, the SICKEST."
+    },
+    {
+      "id": "L14",
+      "speaker": "dottie",
+      "tts": "[smug] why didn't you tell?",
+      "caption": "Why didn't you TELL?",
+      "note": "Mom sips and raises one brow, this time at Bean. She leaves. Dottie turns to Bean, suspicious."
+    },
+    {
+      "id": "L15",
+      "speaker": "bean",
+      "tts": "[outraged] you said sick people rest.",
+      "caption": "You said sick people rest.",
+      "note": "PAYOFF: Bean tucks the blanket tight under her chin, sets the thermometer back in her mouth, still reading the top, and pats it."
+    }
+  ],
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}
