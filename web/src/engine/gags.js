@@ -19,7 +19,7 @@
 //     { "prop": "pencils","do": "reveal", "line": "L03", "pos": { "prop": "mug", "up": 0.05 } },             // pops into place (scale overshoot)
 //     { "prop": "x",      "do": "hide",   "line": "L05" }
 //   ] }
-// Every gag: "line" (its time base = the line's beat start), "at" (when.js time 'b:l03+0.4' | 'e:l03' | seconds; "+0.4" = after the line's start), "dur" (s).
+// Every gag: "until" (a when.js time: dur = until - start, e.g. a balloon that bursts on a word), "line" (its time base = the line's beat start), "at" (when.js time 'b:l03+0.4' | 'e:l03' | seconds; "+0.4" = after the line's start), "dur" (s).
 // Positions: [x, y, z] | { on: who, hand: 'R'|'L' | head: true | fwd, up, side } | { prop: id, up, fwd, side } | { path: id } (its far end now).
 // A prop is an id; its look is a preset (PRESETS below) named by "kind" (default: the id without trailing digits), "lib:cat" = a library GLB the episode loads.
 // One prop's gags run in time order; each starts where the previous one left it. Deterministic in t (render workers draw frames out of order).
@@ -71,12 +71,29 @@ export const PRESETS = {
   cushion: () => { const g = new THREE.Group(); const c = mesh(new THREE.SphereGeometry(0.09, 24, 14), M('#ff6fa5', { roughness: 0.5 }), 0, 0.022, 0); c.scale.set(1, 0.25, 1); g.add(c); g.add(mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.04, 10), M('#ff6fa5'), 0, 0.02, 0.1)).rotation.x = Math.PI / 2; return g; },
   box: ({ w = 0.2, h = 0.2, d = 0.2, color = '#c8a26b' }) => { const g = new THREE.Group(); g.add(mesh(new THREE.BoxGeometry(w, h, d), M(color), 0, h / 2, 0)); return g; },
   ball: ({ r = 0.06, color = '#e63946' }) => { const g = new THREE.Group(); g.add(mesh(new THREE.SphereGeometry(r, 20, 14), M(color, { roughness: 0.4 }), 0, r, 0)); return g; },
+  bell: ({ color = '#e0b13a' }) => { const g = new THREE.Group(), m = M(color, { roughness: 0.3, metalness: 0.6 }); g.add(mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.06, 24, 1, true), new THREE.MeshStandardMaterial({ name: 'clay_gag', color, roughness: 0.3, metalness: 0.6, side: THREE.DoubleSide }), 0, 0.03, 0));
+    g.add(mesh(new THREE.SphereGeometry(0.02, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), m, 0, 0.06, 0)); g.add(mesh(new THREE.CylinderGeometry(0.008, 0.01, 0.07, 10), M('#7a4a2a'), 0, 0.105, 0)); g.add(mesh(new THREE.SphereGeometry(0.009, 10, 8), M('#444'), 0, 0.006, 0)); return g; },      // a hand bell, handle up
+  broom: () => { const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.9, 10), M('#a8743f'), 0, 0.55, 0)); const h = mesh(new THREE.BoxGeometry(0.2, 0.12, 0.04), M('#d9b65a', { roughness: 0.95 }), 0, 0.06, 0); g.add(h);
+    g.add(mesh(new THREE.BoxGeometry(0.21, 0.025, 0.045), M('#c0392b'), 0, 0.12, 0)); return g; },
+  bucket: ({ color = '#3a86ff' }) => { const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.16, 24, 1, true), new THREE.MeshStandardMaterial({ name: 'clay_gag', color, roughness: 0.45, side: THREE.DoubleSide }), 0, 0.08, 0));
+    g.add(mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.008, 24), M(color), 0, 0.004, 0)); const h = mesh(new THREE.TorusGeometry(0.088, 0.004, 6, 24, Math.PI), M('#888', { metalness: 0.5 }), 0, 0.16, 0); g.add(h); return g; },
+  duster: () => { const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.2, 8), M('#5a3a22'), 0, 0.1, 0));
+    ['#f15bb5', '#fee440', '#00bbf9', '#9b5de5', '#f15bb5', '#00f5d4'].forEach((c, i) => { const f = mesh(new THREE.SphereGeometry(0.03, 10, 8), M(c, { roughness: 0.95 }), Math.cos(i) * 0.02, 0.23 + (i % 3) * 0.02, Math.sin(i) * 0.02); f.scale.set(0.7, 1.5, 0.7); g.add(f); }); return g; },
+  tray: ({ color = '#c9ccd1' }) => { const g = new THREE.Group(), m = M(color, { roughness: 0.3, metalness: 0.4 }); g.add(mesh(new THREE.BoxGeometry(0.34, 0.012, 0.22), m, 0, 0.006, 0));
+    for (const [x, z, w, d] of [[0, 0.11, 0.34, 0.01], [0, -0.11, 0.34, 0.01], [0.17, 0, 0.01, 0.22], [-0.17, 0, 0.01, 0.22]]) g.add(mesh(new THREE.BoxGeometry(w, 0.03, d), m, x, 0.015, z)); g.userData.top = 0.012; return g; },
+  pizzabox: ({ text = 'PIZZA', open = 0 }) => { const g = new THREE.Group(), m = M('#d8b47c', { roughness: 0.9 }); g.add(mesh(new THREE.BoxGeometry(0.3, 0.035, 0.3), m, 0, 0.0175, 0));
+    const lid = new THREE.Group(); lid.position.set(0, 0.035, -0.15); lid.rotation.x = -open * 1.9; const top = mesh(new THREE.BoxGeometry(0.3, 0.006, 0.3), m, 0, 0.003, 0.15); lid.add(top);
+    const l = label(text, 0.2, 0.06, '#d8b47c', '#c0392b'); l.rotation.x = -Math.PI / 2; l.position.set(0, 0.007, 0.15); lid.add(l); g.add(lid); g.userData.top = 0.041; return g; },
+  slice: () => { const g = new THREE.Group(); const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(-0.07, 0.17); s.quadraticCurveTo(0, 0.19, 0.07, 0.17); s.lineTo(0, 0);      // a held pizza slice, tip down, ~2x real size so it reads in a fist
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false }); g.add(mesh(geo, M('#f6c453', { roughness: 0.7 }), 0, 0, -0.006));
+    const crust = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.15, 10), M('#c98a3d'), 0, 0.177, 0); crust.rotation.z = Math.PI / 2; g.add(crust);
+    [[-0.02, 0.1], [0.025, 0.12], [0, 0.06]].forEach(([x, y]) => g.add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.004, 14), M('#c0392b'), x, y, 0.008).rotateX(Math.PI / 2))); return g; },
   phone: () => { const g = new THREE.Group(); g.add(mesh(new THREE.BoxGeometry(0.05, 0.1, 0.008), M('#1d1f24', { roughness: 0.3 }), 0, 0.05, 0)); g.add(mesh(new THREE.PlaneGeometry(0.044, 0.088), new THREE.MeshStandardMaterial({ name: 'gag_screen', color: '#000', emissive: '#6ec6ff', emissiveIntensity: 0.8 }), 0, 0.05, 0.0042)); return g; },
 };
 // a long thing that slides along itself (giant taped fry, rope, scarf): rebuilt every frame from its path
 const PATHS = { giantfry: { r: 0.008, color: '#f2c14e', sides: 4 }, rope: { r: 0.008, color: '#c8a26b', sides: 8 }, tape: { r: 0.004, color: '#d8d8d8', sides: 4 } };
 // how long each action takes when the script gives no dur (s)
-const DUR = { lie: 0, place: 0, reveal: 0.3, hide: 0, hold: null, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: null, pratfall: 0, reach: null, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0 };
+const DUR = { move: 0.6, lie: 0, place: 0, reveal: 0.3, hide: 0, hold: null, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: null, pratfall: 0, reach: null, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0 };
 export const GAG_ACTIONS = Object.keys(DUR);
 const kindOf = g => g.kind ?? String(g.prop ?? '').replace(/[_\d]+$/, '');
 
@@ -87,7 +104,7 @@ export function makeGags(list = [], opts = {}) {
   for (const g of list) if (g.prop) (byProp[g.prop] ??= []).push(g);
   let when = null, T = null;      // resolved on the first base() call (ctx.tm = when.js for this timeline)
   const tOf = g => { const base = g.line ? when(`b:${g.line.toLowerCase()}`) : 0; if (g.at == null) return base; if (typeof g.at === 'number') return g.line ? base + g.at : g.at; if (/^[+-]/.test(g.at)) return base + +g.at; return when(g.at); };
-  const durOf = (g, next) => { if (g.dur != null) return g.dur; const d = DUR[g.do]; if (d != null) return d; if (next) return Math.max(0.1, next.t - g.t); return g.line ? Math.max(0.3, when(`e:${g.line.toLowerCase()}`) + 0.3 - g.t) : 1; };
+  const durOf = (g, next) => { if (g.dur != null) return g.dur; if (g.until) return Math.max(0.1, when(g.until) - g.t); const d = DUR[g.do]; if (d != null) return d; if (next) return Math.max(0.1, next.t - g.t); return g.line ? Math.max(0.3, when(`e:${g.line.toLowerCase()}`) + 0.3 - g.t) : 1; };
   function resolveTimes() {
     for (const gs of Object.values(byProp)) { for (const g of gs) g.t = tOf(g); gs.sort((a, b) => a.t - b.t); gs.forEach((g, i) => { g.d = durOf(g, gs[i + 1]); }); }
     // reel with a puller: hand over hand on the start of the path
@@ -224,7 +241,7 @@ export function makeGags(list = [], opts = {}) {
     // held props pull the holder's arm to them (the prop rides the hand afterwards, so pose first)
     for (const [id, gs] of Object.entries(byProp)) for (const g of gs) if (g.do === 'hold' && t >= g.t - 0.25 && t <= (g.d ? g.t + g.d : Infinity) + 0.25) {
       const k = sm((t - g.t + 0.25) / 0.25) * (g.d ? 1 - sm((t - g.t - g.d) / 0.25) : 1); const c = s.chars?.[g.who]; if (!c) continue;
-      aimArm(s, g.who, g.hand ?? 'R', bodyPoint(s, g.who, { fwd: 0.3 * (c.scale ?? 1), up: (c.height ?? 0.85 * (c.scale ?? 1)) * (g.high ? 0.75 : 0.5) }), k);
+      aimArm(s, g.who, g.hand ?? 'R', bodyPoint(s, g.who, { fwd: (g.high ? 0.42 : 0.3) * (c.scale ?? 1), up: (c.height ?? 0.85 * (c.scale ?? 1)) * (g.high ? 0.66 : 0.5) }), k);          // high: held up in front of the face, clear of the head
       if (g.both) aimArm(s, g.who, (g.hand ?? 'R') === 'R' ? 'L' : 'R', bodyPoint(s, g.who, { fwd: 0.3 * (c.scale ?? 1), up: (c.height ?? 0.85) * 0.5 }), k);
     }
     for (const g of chars) {
@@ -234,9 +251,12 @@ export function makeGags(list = [], opts = {}) {
         if (c.dim) { c.group.rotation.x = -k * 1.35 + bounce; c.group.position.y += k * 0.06; }
         else { c.pose({ torso: [-20 * k, 0, 0], legL: 70 * k, legR: 86 * k, kneeL: 10, kneeR: 20, armL: [130 * k, 40 * k, 0], armR: [130 * k, 40 * k, 0] }); c.group.rotation.x = -k * 1.25 + bounce; c.group.position.y += k * 0.08 * c.scale; }
         c.group.updateWorldMatrix(true, true); }
+      if (g.do === 'move' && c && lt >= 0 && lt <= g.d) {      // carried or knocked from one spot to another (autostage puts the new spot on the track at the end, so the camera follows)
+        const a = new V(...g.from), b = new V(...g.to), k = g.fall ? easeIn(lt / g.d) : sm(lt / g.d), p = a.lerp(b, k); p.y += (g.h ?? 0.15) * Math.sin(Math.PI * lt / g.d) * (g.fall ? 0.4 : 1);
+        c.group.position.copy(p); if (g.fall) c.group.rotation.x = -k * 0.6; c.group.updateWorldMatrix(true, true); }
       if (g.do === 'lie' && c && lt >= 0 && (!g.d || lt <= g.d)) {      // lying on her side facing us (the couch, the floor), head toward +x (or -x with "head": -1)
-        const p = where(s, g.pos, t), dirx = g.head ?? 1; c.pose({ armL: [6, 8, 0], armR: [6, 8, 0], elbowL: 12, elbowR: 12, legL: 4, legR: -2, kneeL: 6, kneeR: 4, torso: [0, 0, 0], head: [0, 0, 0] });
-        c.group.position.set(p.x, p.y + 0.11 * (c.scale ?? 1), p.z); c.group.rotation.set(0, 0, -dirx * Math.PI / 2 + Math.sin(t * 1.6) * 0.004); c.group.updateWorldMatrix(true, true); }
+        const p = where(s, g.pos, t), dirx = g.head ?? 1; c.pose({ armL: [55, 0, 0], armR: [55, 0, 0], elbowL: 40, elbowR: 40, legL: 4, legR: -2, kneeL: 6, kneeR: 4, torso: [0, 0, 0], head: [0, 0, 0] });
+        c.group.position.set(p.x, p.y + 0.11 * (c.scale ?? 1), p.z); c.group.rotation.set(-0.3, 0, -dirx * (Math.PI / 2 - 0.32) + Math.sin(t * 1.6) * 0.004); c.group.updateWorldMatrix(true, true); }
       if (g.do === 'paw' && s.cat && lt <= g.d + 0.4) { const k = Math.sin(Math.PI * sat(lt / (g.d + 0.2))) ** 0.7, paw = s.cat.paws?.[1]; if (!paw) continue; const tgt = where(s, g.to, t); paw.parent.updateWorldMatrix(true, false);
         const rest = paw.position.clone(), goal = paw.parent.worldToLocal(tgt.clone()); paw.position.lerpVectors(rest, goal, 0.8 * k); paw.scale.set(1.15, 0.75, 1.4); s.cat.legs?.[0]?.mesh && (s.cat.legs[0].mesh.visible = k < 0.3); }
     }

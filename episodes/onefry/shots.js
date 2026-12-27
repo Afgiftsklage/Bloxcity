@@ -50,7 +50,7 @@ const G = makeGags([
   {prop: 'fry2', do: 'hide', line: 'L03', at: 0.6},
   {prop: 'bigfry', kind: 'giantfry', do: 'reveal', line: 'L05', at: 0.2, path: [[0.08, 0.78, -1.18], [-0.1, 0.5, -0.85], [-0.2, 0.455, -0.62], [0, 0.455, -0.52], [0.15, 0.455, -0.62], [0.02, 0.455, -0.72], [0.3, 0.455, -0.6], [0.62, 0.44, -0.5], [0.85, 0.05, -0.42], [1.3, 0.02, -0.55], [1.45, 0.3, -0.75], [1.55, 0.64, -0.9]], insert: true, look: [0.05, 0.46, -0.62], w: 0.7},
   {do: 'reach', line: 'L06', at: 0.4, who: 'mom', to: [0.08, 0.78, -1.18]},
-  {prop: 'bigfry', do: 'reel', line: 'L07', at: 0.4, dur: 2.6, by: 0.4, insert: true, look: [0.25, 0.45, -0.6], w: 0.9},
+  {prop: 'bigfry', do: 'reel', line: 'L07', at: 0.4, dur: 2.6, by: 0.4, insert: true, look: [0.15, 0.75, -0.9], w: 1.1},
   {do: 'reach', line: 'L07', at: 0.2, dur: 3, who: 'mom', to: [0.08, 0.78, -1.18]},
   {prop: 'bigfry', do: 'reel', line: 'L09', at: 0.1, dur: 1.2, by: 0.15},
   {prop: 'bigfry', do: 'reel', line: 'L10', at: 0.3, dur: 1.4, by: 0.2},
@@ -66,25 +66,25 @@ export function base(s, c) { for (const n of CLUTTER) { const o = s.obj(n); if (
 export const scene = {
   tracks: {
     bean: [
-      { t: 0, at: [0.45, -0.95], face: -76, look: 'mom', expr: { mood: 'happy' } },
-      { t: 'b:l01', face: -76, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 0, at: [0.56, -0.95], face: -72, look: 'mom', expr: { mood: 'happy' } },
+      { t: 'b:l01', face: -72, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l02+0.15', look: 'mom' },
-      { t: 'b:l03', face: -76, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l03', face: -72, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
       { t: 'b:l04+0.15', look: 'dottie' },
       { t: 'b:l05+0.15', look: 'dottie' },
       { t: 'b:l06+0.15', look: 'mom' },
       { t: 'b:l07+0.15', look: 'mom' },
       { t: 'b:l08+0.15', look: 'dottie' },
-      { t: 'b:l09', face: -51, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l09', face: -50, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
       { t: 'b:l10+0.15', look: 'mom' },
       { t: 'b:l11+0.15', look: 'mom' },
       { t: 'b:l12+0.15', look: 'dottie' },
-      { t: 'b:l13', face: -51, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l13', face: -50, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
     ],
     mom: [
-      { t: 0, at: [0.02, -1.42], face: 23, look: 'bean', expr: { mood: 'happy' } },
+      { t: 0, at: [0.02, -1.42], face: 27, look: 'bean', expr: { mood: 'happy' } },
       { t: 'b:l01+0.15', look: 'bean' },
-      { t: 'b:l02', face: 23, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l02', face: 27, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l03+0.15', look: 'bean' },
       { t: 'b:l04+0.15', look: 'dottie' },
       { t: 'b:l05+0.15', look: 'dottie' },
@@ -92,17 +92,17 @@ export const scene = {
       { t: 'b:l07', face: -25, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l08+0.15', look: 'dottie' },
       { t: 'b:l09+0.15', look: 'bean' },
-      { t: 'b:l10', face: 23, turn: 0.3, look: 'bean', pose: POSES.think, blend: 0.3, expr: { mood: 'suspicious' } },
+      { t: 'b:l10', face: 27, turn: 0.3, look: 'bean', pose: POSES.think, blend: 0.3, expr: { mood: 'suspicious' } },
       { t: 'b:l11', face: -25, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l12+0.15', look: 'dottie' },
       { t: 'b:l13+0.15', look: 'bean' },
     ],
     dottie: [
-      { t: 0, at: [-0.42, -0.98], face: 48, look: 'bean', expr: { mood: 'happy' } },
+      { t: 0, at: [-0.42, -0.98], face: 49, look: 'bean', expr: { mood: 'happy' } },
       { t: 'b:l01+0.15', look: 'bean' },
       { t: 'b:l02+0.15', look: 'mom' },
       { t: 'b:l03+0.15', look: 'bean' },
-      { t: 'b:l04', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'suspicious' } },
+      { t: 'b:l04', face: 49, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'suspicious' } },
       { t: 'b:l05', face: 74, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l06+0.15', look: 'mom' },
       { t: 'b:l07+0.15', look: 'mom' },
@@ -117,19 +117,20 @@ export const scene = {
   camera: edit('room', [
   shot(0, on('bean', 'ms')),   // re-picked by --fix (round 4)
   shot('b:l01+0.75', prop([0.02, 0.7, -1.22], 0.6), { fill: false }),   // gag: hold fry1
-  shot('b:l02', on('mom', 'mcu')),   // re-picked by --fix (round 1)
+  shot('b:l02', on('mom', 'cu')),
   shot('b:l03', on('bean', 'ms')),   // re-picked by --fix (round 4)
   shot('b:l04', on('dottie', 'mcu')),   // re-picked by --fix (round 1)
   shot('b:l05', prop([0.05, 0.46, -0.62], 0.7), { fill: false }),   // gag: reveal bigfry
   shot(10.37, on('dottie', 'mcu')),   // back from the gag
-  shot('b:l06', on('mom', 'mcu')),   // re-picked by --fix (round 1)
-  shot('b:l07', prop([0.25, 0.45, -0.6], 0.9), { fill: false }),   // gag: reel bigfry
+  shot('b:l06', on('mom', 'mcu')),
+  shot('b:l07', prop([0.15, 0.75, -0.9], 1.1), { fill: false }),   // gag: reel bigfry
   shot('b:l08', on('dottie', 'mcu')),   // re-picked by --fix (round 1)
   shot('b:l09', prop([0.3, 0.455, -0.6], 0.5), { fill: false }),   // gag: reel bigfry
   shot('b:l10', prop([1.2, 0.62, -0.95], 0.7), { fill: false }),   // gag: slide cake
   shot('b:l10+1.45', prop([0.39, 0.795, -0.865], 1.6), { fill: false }),   // gag: throw cake
-  shot(21.38, on('mom', 'mcu')),   // back from the gag
-  shot('b:l12', on('dottie', 'ws')),   // re-picked by --fix (round 9)
-  shot('b:l13', on('bean', 'ms')),   // re-picked by --fix (round 4)
+  shot(21.38, on('bean', 'mcu')),   // back from the gag
+  shot('b:l11', on('mom', 'mcu')),
+  shot('b:l12', on('dottie', 'mcu')),   // re-picked by --fix (round 1)
+  shot('b:l13', on('bean', 'cu')),
   ], { react: ['bean', 'mom', 'dottie'], avoid: {table: [-0.475, 0.575, 0, 0.44, -0.83, -0.41], counter: [1.15, 2.05, 0, 0.62, -1.16, -0.74]} }),
 };

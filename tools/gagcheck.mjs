@@ -38,12 +38,12 @@ const chOk = longest <= 4; if (!chOk) bad++; console.log(`${chOk ? 'PASS' : 'FAI
 
 // 3. the gag sheet for a blind reader
 const tl = JSON.parse(fs.readFileSync(`${dir}/timeline.json`)), when = makeWhen(tl);
-const SEEN = new Set(['hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reveal', 'paw', 'shake', 'spin', 'grow']);
-const DUR = { reveal: 0.3, hold: 1.0, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: 1.0, pratfall: 1.0, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0 };
+const SEEN = new Set(['hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reveal', 'paw', 'shake', 'spin', 'grow', 'move']);
+const DUR = { reveal: 0.3, hold: 1.0, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: 1.0, pratfall: 1.0, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0, move: 0.6 };
 const tOf = g => { const b = when(`b:${g.line.toLowerCase()}`); if (g.at == null) return b; if (typeof g.at === 'number') return b + g.at; if (/^[+-]/.test(g.at)) return b + +g.at; return when(g.at); };
-const beats = gags.filter(g => g.line && SEEN.has(g.do) && g.beat !== false).map(g => ({ g, t: tOf(g), d: g.dur || DUR[g.do] || 1 }));
+const beats = gags.filter(g => g.line && SEEN.has(g.do) && g.beat !== false).map(g => { const t = tOf(g); return { g, t, d: g.dur || (g.until ? when(g.until) - t : 0) || DUR[g.do] || 1 }; });
 // one beat per prop and line (a prop that is revealed and then thrown on the same line is one gag), the first of them
-const RANK = ['pop', 'squirt', 'drop', 'push', 'pratfall', 'throw', 'slide', 'reel', 'follow', 'paw', 'shake', 'spin', 'grow', 'reveal', 'hold'];
+const RANK = ['pop', 'squirt', 'drop', 'push', 'move', 'pratfall', 'throw', 'slide', 'reel', 'follow', 'paw', 'shake', 'spin', 'grow', 'reveal', 'hold'];
 beats.sort((a, b) => RANK.indexOf(a.g.do) - RANK.indexOf(b.g.do) || a.t - b.t);                          // per prop and line, its biggest action stands for it
 const seen = new Set(), list = beats.filter(b => { const k = `${b.g.line}|${b.g.prop ?? b.g.who}`; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => a.t - b.t)
   .filter((b, i, a) => !a.slice(0, i).some(x => x.g.line === b.g.line && Math.abs(x.t - b.t) < 0.5));          // two props moving at the same moment = one gag moment
@@ -53,7 +53,7 @@ const tw = 216, th = 384, tiles = [], key = [];
 const { server, port } = await startVite(5188), browser = await launchChromium(), page = await browser.newPage(); page.on('pageerror', e => console.log('PAGE ERROR', e.message));
 await page.goto(`http://localhost:${port}/?ep=${ep}`); await page.waitForFunction(() => window.BT?.ready, null, { timeout: 300000 });
 for (const [n, i] of order.entries()) {
-  const b = list[i], letter = String.fromCharCode(65 + n), ts = b.g.do === 'pop' ? [b.t + b.d * 0.5, b.t + b.d - 0.1, b.t + b.d + 0.12] : [b.t + b.d * 0.2, b.t + b.d * 0.6, b.t + b.d + 0.15];
+  const b = list[i], letter = String.fromCharCode(65 + n), ts = b.g.do === 'pop' ? [b.t + b.d * 0.5, b.t + b.d - 0.1, b.t + b.d + 0.12] : b.d > 2 ? [b.t + 0.3, b.t + 0.9, b.t + 1.5] : [b.t + b.d * 0.2, b.t + b.d * 0.6, b.t + b.d + 0.15];
   const imgs = []; for (const t of ts) { const f = Math.max(0, Math.min(tl.frames - 1, Math.round(t * tl.fps))); imgs.push(await sharp(Buffer.from((await page.evaluate(n => BT.png(n), f)).split(',')[1], 'base64')).resize(tw, th).toBuffer()); }
   const strip = await sharp({ create: { width: tw * 3 + 8, height: th + 34, channels: 3, background: '#2a2a33' } }).composite([{ input: label(`  ${letter}`, tw * 3 + 8, 34, { size: 22 }), left: 0, top: 0 }, ...imgs.map((im, k) => ({ input: im, left: k * (tw + 4), top: 34 }))]).png().toBuffer();
   tiles.push(strip); key.push({ letter, line: b.g.line, what: `${b.g.do} ${b.g.prop ?? b.g.who}`, t: +b.t.toFixed(2) });

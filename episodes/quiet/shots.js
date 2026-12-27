@@ -31,20 +31,19 @@ const CLUTTER = ['TableTop', 'TableLeg0', 'TableLeg1', 'TableLeg2', 'TableLeg3',
 // props and gags from script.json stage.gags (web/src/engine/gags.js)
 const G = makeGags([
   {do: 'lie', who: 'mom', pos: [0.55, 0.42, -1.86]},
-  {prop: 'bowl', do: 'place', pos: [1.2, 0.74, -1.86]},
-  {prop: 'remote', do: 'hold', line: 'L01', at: 0, dur: 1.7, who: 'bean', shake: 1},
+  {prop: 'bowl', do: 'place', pos: [1.2, 0.42, -1.58]},
+  {prop: 'remote', do: 'hold', line: 'L01', at: 0, dur: 1.7, who: 'bean', shake: 1, size: 1.7},
   {do: 'reach', line: 'L01', at: 0, dur: 1.6, who: 'dottie', to: {prop: 'remote'}},
   {prop: 'remote', do: 'throw', line: 'L01', at: 1.8, dur: 0.5, h: 0.2, spin: 1, to: [1.15, 0, -0.85]},
   {prop: 'feather', do: 'reveal', line: 'L01', at: 3.4, dur: 0.3, pos: {on: 'dottie', hand: 'R', up: 0.03}},
   {prop: 'feather', do: 'hold', line: 'L01', at: 3.7, dur: 0.9, who: 'dottie', high: true},
-  {prop: 'feather', do: 'slide', line: 'L01', at: 4.6, dur: 0.6, to: {on: 'bean', head: true, up: -0.16, fwd: 0.17, side: 0.04}, insert: true, w: 0.45},
+  {prop: 'feather', do: 'slide', line: 'L01', at: 4.6, dur: 0.6, to: {on: 'bean', head: true, up: -0.16, fwd: 0.17, side: 0.04}, insert: true, w: 0.45, az: -55},
   {prop: 'feather', do: 'shake', line: 'L01', at: 5.2, dur: 2.6},
   {prop: 'feather', do: 'hide', line: 'L01', at: 8.2},
-  {prop: 'duchess', kind: 'lib:cat', do: 'reveal', line: 'L01', at: 8.6, dur: 0.3, pos: {on: 'dottie', hand: 'R', up: 0.02}, scale: 0.55},
-  {prop: 'duchess', do: 'hold', line: 'L01', at: 8.9, dur: 0.8, who: 'dottie', both: true, high: true},
-  {prop: 'duchess', do: 'throw', line: 'L01', at: 9.7, dur: 0.6, h: 0.25, spin: 0, to: {on: 'bean', head: true}, insert: true},
-  {prop: 'duchess', do: 'place', line: 'L01', at: 10.3, pos: {on: 'bean', head: true}},
-  {prop: 'balloon', do: 'pop', line: 'L01', at: 'b:l02-5.2', dur: 5.2, pos: [1.18, 0.8, -1], big: 1.9, victim: 'dottie', insert: true, w: 0.8},
+  {prop: 'duchess', kind: 'lib:cat', do: 'reveal', line: 'L01', at: 8.6, dur: 0.3, pos: {on: 'dottie', fwd: 0.5, up: 0.45, side: 0.1}, scale: 0.8},
+  {prop: 'duchess', do: 'throw', line: 'L01', at: 8.9, dur: 0.6, h: 0.25, spin: 0, to: {on: 'bean', head: true, up: 0.07}, insert: true},
+  {prop: 'duchess', do: 'place', line: 'L01', at: 9.5, pos: {on: 'bean', head: true, up: 0.07}},
+  {prop: 'balloon', do: 'pop', line: 'L01', at: 'b:l02-5.2', dur: 5.2, pos: [0.85, 0.85, -1.05], big: 1.9, victim: 'dottie', insert: true, w: 0.8},
   {prop: 'bowl', do: 'throw', line: 'L05', at: 0.25, dur: 0.6, h: 0.12, spin: 0, to: {on: 'bean', hand: 'R'}, insert: true},
   {prop: 'bowl', do: 'hold', line: 'L05', at: 0.85, who: 'bean', both: true},
 ]);
@@ -54,40 +53,47 @@ export function base(s, c) { for (const n of CLUTTER) { const o = s.obj(n); if (
 export const scene = {
   tracks: {
     mom: [
-      { t: 0, at: [1.3, -1.85], face: 8, look: 'bean', expr: { mood: 'bored' } },
-      { t: 'b:l01', face: 8, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' }, do: { name: 'sigh', at: 'w:l01:ice' } },
+      { t: 0, at: [1.3, -1.85], face: -2, look: 'bean', expr: { mood: 'bored' } },
+      { t: 'b:l01', face: -2, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' }, do: { name: 'sigh', at: 'w:l01:ice' } },
       { t: 'b:l02+0.15', look: 'dottie' },
-      { t: 'b:l03', face: -16, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l03', face: -7, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
       { t: 'b:l04+0.15', look: 'bean' },
-      { t: 'b:l05', face: 8, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l05', face: -2, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
     ],
     dottie: [
-      { t: 0, at: [0.88, -1.12], face: 83, look: 'mom', expr: { mood: 'happy' } },
+      { t: 0, at: [0.55, -1.1], face: 20, look: 'mom', expr: { mood: 'happy' } },
       { t: 'b:l01+0.15', look: 'mom' },
-      { t: 'b:l02', face: 83, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'furious' }, do: { name: 'stomp', at: 'w:l02:aaaah' } },
+      { t: 'b:l02', face: 20, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'furious' }, do: { name: 'stomp', at: 'w:l02:aaaah' } },
       { t: 'b:l03+0.15', look: 'mom' },
       { t: 'b:l04+0.15', look: 'bean' },
       { t: 'b:l05+0.15', look: 'mom' },
     ],
     bean: [
-      { t: 0, at: [1.48, -1.12], face: -91, look: 'mom', expr: { mood: 'happy' } },
+      { t: 0, at: [1.15, -1.1], face: 25, look: 'mom', expr: { mood: 'happy' } },
       { t: 'b:l01+0.15', look: 'mom' },
       { t: 'b:l02+0.15', look: 'dottie' },
       { t: 'b:l03+0.15', look: 'mom' },
-      { t: 'b:l04', face: -91, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'suspicious' } },
+      { t: 'b:l04', face: 25, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'suspicious' } },
       { t: 'b:l05+0.15', look: 'mom' },
     ],
   },
   camera: edit('room', [
-  shot(0, prop([1.82, 0.58, -1.86], 0.9)),   // re-picked by --fix (round 4)
-  shot('b:l01+1.7', prop([1.315, 0.525, -0.885], 0.69), { fill: false }),   // gag: throw remote
-  shot('b:l01+4.6', prop([1.52, 0.77, -0.95], 0.45), { fill: false }),   // gag: slide feather
-  shot('b:l01+9.6', prop([1.18, 1.055, -1.02], 0.98), { fill: false }),   // gag: throw duchess
-  shot('b:l02-4.9', prop([1.18, 0.8, -1], 0.8), { fill: false }),   // gag: pop balloon
-  shot('b:l02', on('dottie', 'ms')),   // re-picked by --fix (round 4)
-  shot('b:l03', prop([1.82, 0.58, -1.86], 0.9)),   // re-picked by --fix (round 4)
-  shot('b:l04', on('bean', 'ms')),   // re-picked by --fix (round 4)
-  shot('b:l05', prop([1.34, 0.8, -1.39], 1.33), { fill: false }),   // gag: throw bowl
-  shot(27.08, prop([1.82, 0.58, -1.86], 0.6)),   // back from the gag
+  shot(0, prop([1.756, 0.911, -1.974], 0.42)),
+  shot('b:l01+1.7', prop([1.15, 0.525, -0.875], 0.4), { fill: false }),   // gag: throw remote
+  shot(3, on('dottie', 'mcu')),   // back from the gag
+  shot('b:l01+4.6', prop([1.19, 0.77, -0.93], 0.45, { az: -55 }), { fill: false }),   // gag: slide feather
+  shot(5.9, on('bean', 'mcu')),   // back from the gag
+  shot('b:l01+8.8', prop([0.9, 1.125, -0.85], 1.06), { fill: false }),   // gag: throw duchess
+  shot(10.1, on('dottie', 'mcu')),   // back from the gag
+  shot(12.5, on('bean', 'mcu')),   // reaction in a long gag line
+  shot(14.9, on('dottie', 'cu')),   // reaction in a long gag line
+  shot('b:l02-4.9', prop([0.85, 0.85, -1.05], 0.8), { fill: false }),   // gag: pop balloon
+  shot(18.9, on('bean', 'mcu')),   // reaction during a long gag
+  shot(21.2, prop([0.85, 0.85, -1.05], 0.6, { az: -30 }), { fill: false }),   // gag payoff: pop balloon
+  shot('b:l02', on('dottie', 'cu'), { punch: 'w:l02:aaaah' }),
+  shot('b:l03', prop([1.756, 0.911, -1.974], 0.42)),
+  shot('b:l04', on('bean', 'mcu')),
+  shot('b:l05', prop([1.175, 0.485, -1.24], 1.03), { fill: false }),   // gag: throw bowl
+  shot(27.08, on('dottie', 'mcu')),   // back from the gag
   ], { react: ['mom', 'dottie', 'bean'] }),
 };

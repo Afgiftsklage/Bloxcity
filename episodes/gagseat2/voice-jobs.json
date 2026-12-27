@@ -1,0 +1,83 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 135,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [high voice] mom's coming. hide the cushion!",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat2/voices_raw/L01.mp3",
+   "credits_estimate": 28
+  },
+  {
+   "line": "L02",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[flat] [high voice] that's a whoopee cushion.",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat2/voices_raw/L02.mp3",
+   "credits_estimate": 23
+  },
+  {
+   "line": "L03",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] [high voice] it's for science.",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat2/voices_raw/L03.mp3",
+   "credits_estimate": 19
+  },
+  {
+   "line": "L04",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[nervous] [high voice] why is it so quiet?",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat2/voices_raw/L04.mp3",
+   "credits_estimate": 21
+  },
+  {
+   "line": "L05",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[happy] who wants juice?",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat2/voices_raw/L05.mp3",
+   "credits_estimate": 12
+  },
+  {
+   "line": "L06",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[shouting] [high voice] mom! don't sit!",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat2/voices_raw/L06.mp3",
+   "credits_estimate": 20
+  },
+  {
+   "line": "L07",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[dry] i wasn't going to.",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat2/voices_raw/L07.mp3",
+   "credits_estimate": 12
+  }
+ ]
+}

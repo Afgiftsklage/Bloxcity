@@ -1,0 +1,94 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 147,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] [high voice] last cookie. mine.",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat1/voices_raw/L01.mp3",
+   "credits_estimate": 19
+  },
+  {
+   "line": "L02",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] [high voice] cookies are for sharing.",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat1/voices_raw/L02.mp3",
+   "credits_estimate": 24
+  },
+  {
+   "line": "L03",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] [high voice] sharing is for losers.",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat1/voices_raw/L03.mp3",
+   "credits_estimate": 21
+  },
+  {
+   "line": "L04",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[sneaky] [high voice] fine. catch!",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat1/voices_raw/L04.mp3",
+   "credits_estimate": 17
+  },
+  {
+   "line": "L05",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] [high voice] missed.",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat1/voices_raw/L05.mp3",
+   "credits_estimate": 14
+  },
+  {
+   "line": "L06",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] [high voice] i wasn't aiming at you.",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat1/voices_raw/L06.mp3",
+   "credits_estimate": 22
+  },
+  {
+   "line": "L07",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[shouting] who broke my jar?",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat1/voices_raw/L07.mp3",
+   "credits_estimate": 14
+  },
+  {
+   "line": "L08",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[shouting] [high voice] he did!",
+   "generations_count": 1,
+   "save_to": "episodes/gagseat1/voices_raw/L08.mp3",
+   "credits_estimate": 16
+  }
+ ]
+}
