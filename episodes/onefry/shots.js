@@ -2,7 +2,8 @@
 // Regenerate: node tools/autostage.mjs onefry --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
 // Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it.
 import { POSES } from '../../web/src/engine/tracks.js';
-import { edit, shot, on, both, ots } from '../../web/src/engine/grammar.js';
+import { edit, shot, on, both, ots, prop } from '../../web/src/engine/grammar.js';
+import { makeGags } from '../../web/src/engine/gags.js';
 
 export const characters = {bean: {scale: 1, skin: '#F7C59A', bend: true}, mom: {scale: 1.65, skin: '#EDB48C', bend: true}, dottie: {scale: 1.12, skin: '#F2B890', bend: true}};
 
@@ -31,15 +32,44 @@ export const fx = [
 
 // the room's coffee table, cake, blanket lump and toy blocks stand where the cast stands: off unless script.json stage.keep names them
 const CLUTTER = ['TableTop', 'TableLeg0', 'TableLeg1', 'TableLeg2', 'TableLeg3', 'Cake', 'BlanketLump', 'ToyBlock0', 'ToyBlock1', 'ToyBlock2', 'ToyBlockTop'];
-export function base(s) { for (const n of CLUTTER) { const o = s.obj(n); if (o) o.visible = false; } }
+
+// props and gags from script.json stage.gags (web/src/engine/gags.js)
+const G = makeGags([
+  {prop: 'table', do: 'place', pos: [0.05, 0, -0.62], w: 1.05, d: 0.42, h: 0.44},
+  {prop: 'counter', do: 'place', pos: [1.6, 0, -0.95], w: 0.9, d: 0.42, h: 0.62},
+  {prop: 'fries1', kind: 'fries', do: 'place', pos: [0.4, 0.44, -0.72]},
+  {prop: 'fries2', kind: 'fries', do: 'place', pos: [-0.36, 0.44, -0.72]},
+  {prop: 'cake', do: 'place', pos: [1.8, 0.62, -0.95]},
+  {prop: 'fry1', kind: 'fry', do: 'place', pos: [0.4, 0.47, -0.74]},
+  {do: 'reach', line: 'L01', at: 0.3, dur: 0.6, who: 'mom', to: {prop: 'fry1'}},
+  {prop: 'fry1', do: 'hold', line: 'L01', at: 0.75, dur: 1.6, who: 'mom', insert: true, w: 0.6},
+  {prop: 'fry1', do: 'hide', line: 'L02', at: 0.9},
+  {prop: 'fry2', kind: 'fry', do: 'place', pos: [-0.36, 0.47, -0.74]},
+  {do: 'reach', line: 'L02', at: 0.2, dur: 0.6, who: 'mom', hand: 'L', to: {prop: 'fry2'}},
+  {prop: 'fry2', do: 'hold', line: 'L02', at: 0.65, dur: 1.4, who: 'mom', hand: 'L'},
+  {prop: 'fry2', do: 'hide', line: 'L03', at: 0.6},
+  {prop: 'bigfry', kind: 'giantfry', do: 'reveal', line: 'L05', at: 0.2, path: [[0.08, 0.78, -1.18], [-0.1, 0.5, -0.85], [-0.2, 0.455, -0.62], [0, 0.455, -0.52], [0.15, 0.455, -0.62], [0.02, 0.455, -0.72], [0.3, 0.455, -0.6], [0.62, 0.44, -0.5], [0.85, 0.05, -0.42], [1.3, 0.02, -0.55], [1.45, 0.3, -0.75], [1.55, 0.64, -0.9]], insert: true, look: [0.05, 0.46, -0.62], w: 0.7},
+  {do: 'reach', line: 'L06', at: 0.4, who: 'mom', to: [0.08, 0.78, -1.18]},
+  {prop: 'bigfry', do: 'reel', line: 'L07', at: 0.4, dur: 2.6, by: 0.4, insert: true, look: [0.25, 0.45, -0.6], w: 0.9},
+  {do: 'reach', line: 'L07', at: 0.2, dur: 3, who: 'mom', to: [0.08, 0.78, -1.18]},
+  {prop: 'bigfry', do: 'reel', line: 'L09', at: 0.1, dur: 1.2, by: 0.15},
+  {prop: 'bigfry', do: 'reel', line: 'L10', at: 0.3, dur: 1.4, by: 0.2},
+  {prop: 'cake', do: 'slide', line: 'L10', at: 0.3, dur: 1.2, to: [1.2, 0.62, -0.95], insert: true, w: 0.7},
+  {prop: 'cake', do: 'throw', line: 'L10', at: 1.55, dur: 0.7, h: 0.35, spin: 0, to: {on: 'dottie', hand: 'R'}},
+  {prop: 'cake', do: 'hold', line: 'L10', at: 2.25, who: 'dottie', both: true},
+  {prop: 'fry3', kind: 'fry', do: 'place', pos: [0.4, 0.47, -0.7]},
+  {prop: 'fry3', do: 'hold', line: 'L13', at: 0.2, who: 'bean', high: true},
+]);
+export const setup = G.setup, afterActing = G.afterActing;
+export function base(s, c) { for (const n of CLUTTER) { const o = s.obj(n); if (o) o.visible = false; } G.base(s, c); }
 
 export const scene = {
   tracks: {
     bean: [
-      { t: 0, at: [0.4, -0.95], face: -57, look: 'mom', expr: { mood: 'happy' } },
-      { t: 'b:l01', face: -57, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 0, at: [0.45, -0.95], face: -76, look: 'mom', expr: { mood: 'happy' } },
+      { t: 'b:l01', face: -76, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l02+0.15', look: 'mom' },
-      { t: 'b:l03', face: -57, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l03', face: -76, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
       { t: 'b:l04+0.15', look: 'dottie' },
       { t: 'b:l05+0.15', look: 'dottie' },
       { t: 'b:l06+0.15', look: 'mom' },
@@ -52,48 +82,54 @@ export const scene = {
       { t: 'b:l13', face: -51, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
     ],
     mom: [
-      { t: 0, at: [-1.05, -1.3], face: 42, look: 'bean', expr: { mood: 'happy' } },
+      { t: 0, at: [0.02, -1.42], face: 23, look: 'bean', expr: { mood: 'happy' } },
       { t: 'b:l01+0.15', look: 'bean' },
-      { t: 'b:l02', face: 42, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l02', face: 23, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l03+0.15', look: 'bean' },
       { t: 'b:l04+0.15', look: 'dottie' },
       { t: 'b:l05+0.15', look: 'dottie' },
-      { t: 'b:l06', face: 36, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
-      { t: 'b:l07', face: 36, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l06', face: -25, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l07', face: -25, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l08+0.15', look: 'dottie' },
       { t: 'b:l09+0.15', look: 'bean' },
-      { t: 'b:l10', face: 42, turn: 0.3, look: 'bean', pose: POSES.think, blend: 0.3, expr: { mood: 'suspicious' } },
-      { t: 'b:l11', face: 36, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l10', face: 23, turn: 0.3, look: 'bean', pose: POSES.think, blend: 0.3, expr: { mood: 'suspicious' } },
+      { t: 'b:l11', face: -25, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l12+0.15', look: 'dottie' },
       { t: 'b:l13+0.15', look: 'bean' },
     ],
     dottie: [
-      { t: 0, at: [-0.32, -0.98], face: 48, look: 'bean', expr: { mood: 'happy' } },
+      { t: 0, at: [-0.42, -0.98], face: 48, look: 'bean', expr: { mood: 'happy' } },
       { t: 'b:l01+0.15', look: 'bean' },
       { t: 'b:l02+0.15', look: 'mom' },
       { t: 'b:l03+0.15', look: 'bean' },
       { t: 'b:l04', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'suspicious' } },
-      { t: 'b:l05', face: -63, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l05', face: 74, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l06+0.15', look: 'mom' },
       { t: 'b:l07+0.15', look: 'mom' },
-      { t: 'b:l08', face: -63, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l08', face: 74, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l09+0.15', look: 'bean' },
       { t: 'b:l10+0.15', look: 'mom' },
       { t: 'b:l11+0.15', look: 'mom' },
-      { t: 'b:l12', face: -63, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l12', face: 74, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l13+0.15', look: 'bean' },
     ],
   },
   camera: edit('room', [
-  shot(0, on('bean', 'cu')),
+  shot(0, on('bean', 'ms')),   // re-picked by --fix (round 4)
+  shot('b:l01+0.75', prop([0.02, 0.7, -1.22], 0.6), { fill: false }),   // gag: hold fry1
   shot('b:l02', on('mom', 'mcu')),   // re-picked by --fix (round 1)
-  shot('b:l03', on('bean', 'mcu', { side: -30 })),   // re-picked by --fix (round 3)
+  shot('b:l03', on('bean', 'ms')),   // re-picked by --fix (round 4)
   shot('b:l04', on('dottie', 'mcu')),   // re-picked by --fix (round 1)
+  shot('b:l05', prop([0.05, 0.46, -0.62], 0.7), { fill: false }),   // gag: reveal bigfry
+  shot(10.37, on('dottie', 'mcu')),   // back from the gag
   shot('b:l06', on('mom', 'mcu')),   // re-picked by --fix (round 1)
+  shot('b:l07', prop([0.25, 0.45, -0.6], 0.9), { fill: false }),   // gag: reel bigfry
   shot('b:l08', on('dottie', 'mcu')),   // re-picked by --fix (round 1)
-  shot('b:l09', on('bean', 'cu')),
-  shot('b:l10', on('mom', 'mcu')),
-  shot('b:l12', on('dottie', 'mcu')),   // re-picked by --fix (round 1)
-  shot('b:l13', on('bean', 'cu')),
-  ], { react: ['bean', 'mom', 'dottie'] }),
+  shot('b:l09', prop([0.3, 0.455, -0.6], 0.5), { fill: false }),   // gag: reel bigfry
+  shot('b:l10', prop([1.2, 0.62, -0.95], 0.7), { fill: false }),   // gag: slide cake
+  shot('b:l10+1.45', prop([0.39, 0.795, -0.865], 1.6), { fill: false }),   // gag: throw cake
+  shot(21.38, on('mom', 'mcu')),   // back from the gag
+  shot('b:l12', on('dottie', 'ws')),   // re-picked by --fix (round 9)
+  shot('b:l13', on('bean', 'ms')),   // re-picked by --fix (round 4)
+  ], { react: ['bean', 'mom', 'dottie'], avoid: {table: [-0.475, 0.575, 0, 0.44, -0.83, -0.41], counter: [1.15, 2.05, 0, 0.62, -1.16, -0.74]} }),
 };
