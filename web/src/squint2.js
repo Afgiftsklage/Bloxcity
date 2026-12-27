@@ -5,6 +5,7 @@
 // What is his own: lids, brow and mouth (soft shapes rebuilt from a few numbers), arms and legs as ONE bent piece of clay (no joints),
 // coat tails that hang when he bows, a glass lens the room shows through.
 import * as THREE from 'three';
+import { lensRect, floorRect, scissorRender, shadowsOnce } from './engine/speed.js';
 import { clay } from './engine/clay.js';
 import { Sheet, Roll, Lid, irisTexture, planarUV } from './squint-cast.js';
 
@@ -141,7 +142,9 @@ export class Squint2 {
     G.updateWorldMatrix(true, true);
   }
   // the room as the lens sees it: drawn at half size with him hidden, before the frame itself
-  drawBehind() { const s = this.s, r = s.renderer, G = this.ch.group, v = G.visible, old = r.getRenderTarget(); G.visible = false; r.setRenderTarget(this.bg); r.setClearColor(0, 1); r.clear(); r.render(s.scene, s.camera); r.setRenderTarget(old); G.visible = v; }
+  drawBehind() { const s = this.s, r = s.renderer, G = this.ch.group, v = G.visible, old = r.getRenderTarget();
+    if (s.speed?.lens) { const rect = lensRect(this, s.camera); if (rect !== undefined) { if (rect) { shadowsOnce(s); G.visible = false; scissorRender(r, this.bg, s.scene, s.camera, rect, !!s._shadowsFresh); G.visible = v; } return; } }      // engine/speed.js: only the patch the lens reads
+    G.visible = false; r.setRenderTarget(this.bg); r.setClearColor(0, 1); r.clear(); r.render(s.scene, s.camera); r.setRenderTarget(old); G.visible = v; }
   limbs() {
     const G = this.ch.group; G.updateWorldMatrix(true, true); const inv = G.matrixWorld.clone().invert(), at = (o, x = 0, y = 0, z = 0) => o.localToWorld(new V(x, y, z)).applyMatrix4(inv);
     for (const q of this.tubes) { const a = at(q.p, 0, q.leg ? 0 : 0.012, 0), b = at(q.j), c = q.leg ? at(q.e, 0, 0.066, -0.026) : at(q.e, 0, 0.022, 0), side = new V(1, 0, 0).transformDirection(q.j.matrixWorld).transformDirection(inv); q.t.bend(a, b, c, side); }
@@ -242,6 +245,8 @@ export class ShinyFloor {
     const p = new V().setFromMatrixPosition(c.matrixWorld), f = new V(0, 0, -1).transformDirection(c.matrixWorld), u = new V(0, 1, 0).transformDirection(c.matrixWorld); p.y = 2 * this.y - p.y; f.y *= -1; u.y *= -1;
     v.position.copy(p); v.up.copy(u); v.lookAt(p.clone().add(f)); v.updateMatrixWorld(true); v.projectionMatrix.copy(c.projectionMatrix); v.projectionMatrixInverse.copy(c.projectionMatrixInverse); v.near = c.near; v.far = c.far;
     this.M.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
+    if (s.speed?.floor) { const rect = floorRect(this, v); if (!rect) return; const vis = this.hide.map(o => o.visible); this.hide.forEach(o => { o.visible = false; });      // engine/speed.js: only the part the visible floor reads
+      shadowsOnce(s); const fresh = !!s._shadowsFresh; scissorRender(r, this.rt, s.scene, v, rect, fresh); this.hide.forEach((o, i) => { o.visible = vis[i]; }); if (!fresh && s.speed.reuse && this.hide.every(o => !o.castShadow)) s._shadowsFresh = true; return; }
     const vis = this.hide.map(o => o.visible); this.hide.forEach(o => { o.visible = false; }); const old = r.getRenderTarget(); r.setRenderTarget(this.rt); r.setClearColor(0, 1); r.clear(); r.render(s.scene, v); r.setRenderTarget(old); this.hide.forEach((o, i) => { o.visible = vis[i]; });
   }
 }
