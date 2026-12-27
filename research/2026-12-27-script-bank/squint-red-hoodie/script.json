@@ -1,0 +1,131 @@
+{
+  "id": "squint-red-hoodie",
+  "title": "When Mom Wears Your Hoodie 🔍",
+  "title_options": [
+    {
+      "title": "When Mom Wears Your Hoodie 🔍",
+      "shape": "When your ..."
+    },
+    {
+      "title": "\"Has anyone seen my RED hoodie?\" 🔍",
+      "shape": "Quote from the story"
+    },
+    {
+      "title": "Inspector Squint: The Stolen Hoodie 🔍",
+      "shape": "Show / case title"
+    }
+  ],
+  "show": "squint",
+  "episode": 7,
+  "ending": "follow-text",
+  "story": {
+    "format": "squint",
+    "engine": "the-judge-did-it (new: the culprit sets the sentence)",
+    "culprit": "mom",
+    "game": "the one where Mom keeps judging while wearing the evidence",
+    "question": "Will Moss do the dishes for the hoodie Mom is wearing?",
+    "viewer_knows": "Mom is wearing Wren's red hoodie, far too small, in plain sight",
+    "evidence": "Wren's red hoodie (on Mom), unravelling one red thread",
+    "opening": "B",
+    "ending": "F2: her own sentence lands on her",
+    "hero_acts": true,
+    "stand_in": "Wren, protecting Moss",
+    "recognition": 2,
+    "level": 2,
+    "room": "kitchen",
+    "loops_to_frame1": false
+  },
+  "est_seconds": 42,
+  "beat_at_5s": "2.5-5 s: Mom, in the tiny red hoodie, says 'Whoever took it does the DISHES.' The viewer sees the hoodie on her; Squint will not.",
+  "plant": "L02 Mom's sentence returns at L11; Moss's thread-eating set up at L05.",
+  "ending_note": "Wren carries Squint to the far doorway: from there, Mom is small enough to be a clue. Squint convicts her by her own sentence; the last red thread is slurped by Moss: 'Sorry. That was ALSO me.' Cut.",
+  "clean_version": null,
+  "words": 61,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "wren",
+      "caption": "Somebody took my RED hoodie!",
+      "tts": "somebody took my red hoodie!",
+      "note": "0-2.5 s. FRAME 1: Mom chopping carrots in Wren's red hoodie: sleeves at her elbows, hood tiny. Wren in the doorway, looking at the empty hook."
+    },
+    {
+      "id": "L02",
+      "speaker": "mom",
+      "caption": "Whoever took it does the DISHES.",
+      "tts": "whoever took it does the dishes.",
+      "note": "Calm, judge voice, not turning round."
+    },
+    {
+      "id": "L03",
+      "speaker": "squint",
+      "caption": "A clue! A red THREAD!",
+      "tts": "a clue! a red thread!",
+      "note": "His one close study: a red thread on the floor. It runs from Mom's sleeve, but he follows it the other way."
+    },
+    {
+      "id": "L04",
+      "speaker": "squint",
+      "caption": "It leads to... the MONSTER!",
+      "tts": "it leads to...  the monster!",
+      "note": "The thread ends in Moss's mouth under the table."
+    },
+    {
+      "id": "L05",
+      "speaker": "moss",
+      "caption": "Sorry. That was ME.",
+      "tts": "sorry. that was me.",
+      "note": "[LOOP 1: whose thread? -> Moss confesses] He slurps the thread like a noodle; Mom's sleeve gets shorter."
+    },
+    {
+      "id": "L06",
+      "speaker": "mom",
+      "caption": "Then MOSS does the dishes.",
+      "tts": "then moss does the dishes.",
+      "note": "[LOOP 2] She hands Moss a sponge. Her sleeve is now above the elbow."
+    },
+    {
+      "id": "L07",
+      "speaker": "wren",
+      "caption": "Mom! Look at your SLEEVES!",
+      "tts": "mom! look at your sleeves!",
+      "note": "Her one protest."
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "caption": "My sleeves are FINE, sweetie.",
+      "tts": "my sleeves are fine, sweetie.",
+      "note": "She tugs them; another thread pulls loose."
+    },
+    {
+      "id": "L09",
+      "speaker": "wren",
+      "caption": "Now LOOK, Inspector.",
+      "tts": "now look, inspector.",
+      "note": "[REHOOK ~55 %, LOOP 3] Wren picks Squint up, carries him to the far doorway and turns him round. Through his lens, far away, a tiny Mom in a tiny red hoodie."
+    },
+    {
+      "id": "L10",
+      "speaker": "squint",
+      "caption": "A tiny red HOODIE! On a tiny MOM!",
+      "tts": "a tiny red hoodie! on a tiny mom!",
+      "note": "His eye swells across the lens."
+    },
+    {
+      "id": "L11",
+      "speaker": "squint",
+      "caption": "Madam! You have SENTENCED yourself!",
+      "tts": "madam! you have sentenced yourself!",
+      "note": "Wren sets him down. He points; Mom takes the sponge back from Moss."
+    },
+    {
+      "id": "L12",
+      "speaker": "moss",
+      "caption": "Sorry. That was ALSO me.",
+      "tts": "sorry. that was also me.",
+      "note": "LAST LINE. As Mom starts washing, Moss slurps the last thread; the whole hoodie unravels off her into his mouth. Card over it. Cut."
+    }
+  ]
+}

@@ -38,7 +38,8 @@ like `12.4 s` in the line puts that frame on the flag sheet. Other output format
 - `frames/stamps.json` holds a fingerprint of shots, timing, engine and models per frame. `npm run frames -- <ep> --stale` probes old frames and redraws only shots that changed. Without the flag old frames are kept, with a note.
 - Frames are written whole or not at all; a crashed browser is replaced and the frame retried. Each process has its own Vite cache and free ports, so episodes can render side by side.
 - `render-video` refuses missing frames, renders to `.tmp.mp4`, checks the frame count, then moves it into place (the old MP4 is kept).
-- `node tools/dev/profile-frame.mjs <ep> 60,400` shows where a frame's time goes.
+- `node tools/dev/profile-frame.mjs <ep> 60,400` shows where a frame's time goes (`tools/dev/profile-parts.mjs` splits it further).
+- Render speed 2 (`engine/speed.js`, on for episodes made after 27 Dec 2026, `export const speed = false` = off): see [speed.md](speed.md).
 
 ## Encoding
 Half-second closed GOP, 2 B-frames, full BT.709 tags, at most 22 Mb/s and about 270 MB. Quality stays CRF 12.

@@ -1,0 +1,145 @@
+{
+  "id": "squint-bedtime-clock",
+  "title": "When Mom Says It's Bedtime ALREADY 🕗",
+  "title_options": [
+    {
+      "title": "When Mom Says It's Bedtime ALREADY 🕗",
+      "shape": "When your ..."
+    },
+    {
+      "title": "Who stole an HOUR? 🔍",
+      "shape": "Question"
+    },
+    {
+      "title": "Inspector Squint: The Missing Hour 🔍",
+      "shape": "Show / case title"
+    }
+  ],
+  "show": "squint",
+  "episode": 4,
+  "ending": "follow-text",
+  "story": {
+    "format": "squint",
+    "engine": "right-person-wrong-crime",
+    "culprit": "mom",
+    "game": "the one where Mom keeps hiding the hour she stole",
+    "question": "Will Moss lose his bedtime story for the hour Mom stole?",
+    "viewer_knows": "Mom spun the clock forward and the red minute hand is in her apron pocket",
+    "evidence": "the red minute hand of the kitchen clock",
+    "opening": "A",
+    "ending": "F2: her own line comes back to her",
+    "hero_acts": true,
+    "stand_in": "Wren, protecting Moss",
+    "recognition": 2,
+    "level": 2,
+    "room": "kitchen",
+    "loops_to_frame1": false
+  },
+  "est_seconds": 42,
+  "beat_at_5s": "2.5-5 s: Mom steps off the stool with the red minute hand behind her back: 'Time FLIES, sweetie.' Viewer knows; Wren doesn't.",
+  "plant": "L02 'Time FLIES' (Mom) returns as the last line (Wren).",
+  "ending_note": "Wren clips the red hand back on and spins it two hours BACK. Mom: '...Five o'clock?' Wren, using Mom's own line: 'Time FLIES.' Cut.",
+  "clean_version": null,
+  "words": 70,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "wren",
+      "caption": "Bedtime ALREADY? It was just DINNER!",
+      "tts": "bedtime already? it was just dinner!",
+      "note": "0-3 s. FRAME 1: Mom on a stool spins the big kitchen clock forward; the red minute hand snaps off in her fingers. Wren walks in yawning."
+    },
+    {
+      "id": "L02",
+      "speaker": "mom",
+      "caption": "Time FLIES, sweetie.",
+      "tts": "time flies, sweetie.",
+      "note": "She steps down, red hand behind her back, then into her apron pocket (the tip sticks out)."
+    },
+    {
+      "id": "L03",
+      "speaker": "squint",
+      "caption": "No. Time was STOLEN!",
+      "tts": "no. time was stolen!",
+      "note": "Squint pops up out of the fruit bowl."
+    },
+    {
+      "id": "L04",
+      "speaker": "squint",
+      "caption": "The thief? A creature of the NIGHT!",
+      "tts": "the thief? a creature of the night!",
+      "note": "He points under the table: two tiny green hands rise."
+    },
+    {
+      "id": "L05",
+      "speaker": "moss",
+      "caption": "Sorry. That was ME.",
+      "tts": "sorry. that was me.",
+      "note": "[LOOP 1: who took the hour? -> Moss confesses]"
+    },
+    {
+      "id": "L06",
+      "speaker": "squint",
+      "caption": "No bedtime story for you. EVER.",
+      "tts": "no bedtime story for you. ever.",
+      "note": "He takes the storybook from beside Moss. Moss looks at the empty spot."
+    },
+    {
+      "id": "L07",
+      "speaker": "wren",
+      "caption": "Moss can't even tell TIME!",
+      "tts": "moss can't even tell time!",
+      "note": "Her one protest."
+    },
+    {
+      "id": "L08",
+      "speaker": "squint",
+      "caption": "Madam. Where were you at SEVEN?",
+      "tts": "madam. where were you at seven?",
+      "note": "[LOOP 2, REHOOK ~45 %] He climbs onto the counter and interrogates Mom as a witness, lens in her face. The red tip pokes out of her pocket behind him."
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "caption": "FINE! I eat the last cookie EVERY night!",
+      "tts": "fine! i eat the last cookie every night!",
+      "note": "She cracks, big. The wrong crime."
+    },
+    {
+      "id": "L10",
+      "speaker": "squint",
+      "caption": "A CONFESSION! Arrest her for COOKIES!",
+      "tts": "a confession! arrest her for cookies!",
+      "note": "Thrilled. He forgets the hour completely."
+    },
+    {
+      "id": "L11",
+      "speaker": "wren",
+      "caption": "Found your HOUR, Mom.",
+      "tts": "found your hour, mom.",
+      "note": "[LOOP 3] Wren pulls the red hand out of Mom's pocket, climbs the stool, clips it on and spins it two hours BACK. The window light warms."
+    },
+    {
+      "id": "L12",
+      "speaker": "squint",
+      "caption": "The cookie thief had it ALL along!",
+      "tts": "the cookie thief had it all along!",
+      "note": "He gives Moss his book back without looking."
+    },
+    {
+      "id": "L13",
+      "speaker": "mom",
+      "caption": "...Five o'clock?",
+      "tts": "... five o'clock?",
+      "note": "Staring at the clock."
+    },
+    {
+      "id": "L14",
+      "speaker": "wren",
+      "caption": "Time FLIES.",
+      "tts": "time flies.",
+      "note": "LAST LINE. Card over it. Cut."
+    }
+  ]
+}
