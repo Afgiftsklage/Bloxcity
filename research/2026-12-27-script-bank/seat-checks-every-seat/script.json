@@ -1,0 +1,144 @@
+{
+  "id": "seat-checks-every-seat",
+  "title": "POV: your sister checks EVERY seat now 💀",
+  "title_options": [
+    {
+      "title": "POV: your sister checks EVERY seat now 💀",
+      "shape": "POV"
+    },
+    {
+      "title": "\"Where are the CUSHIONS, Bean?\" 😳",
+      "shape": "Quote from the story"
+    },
+    {
+      "title": "She checks every seat now 🛋️",
+      "shape": "He / She story line"
+    }
+  ],
+  "show": "sister",
+  "episode": null,
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "her-own-rule",
+    "sequel_of": "seat (Sister Stories #26)",
+    "game": "the one where Dottie keeps leaving her seat to search it",
+    "question": "Will Dottie ever sit down again?",
+    "viewer_knows": "Bean has no cushions this time: the box is empty",
+    "evidence": "the empty pink cushion box, shaken upside down",
+    "opening": "A",
+    "trap": "her-own-rule (moved your feet, lost your seat)",
+    "ending": "F1 Mom joins in: the one cushion was Mom's",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2,
+    "loops_to_frame1": false
+  },
+  "est_seconds": 36,
+  "beat_at_5s": "2.5-5 s: Bean shakes the empty box at us ('I have ZERO.'). The viewer knows there is nothing; Dottie is sure there is.",
+  "plant": "18 s: a pink rubber edge sticks out of Mom's cardigan pocket as she walks in (paid off by the last line).",
+  "ending_note": "Dottie, out of seats, sits on the rug: one small toot. She stares at Bean; he shows the empty box. Mom, sipping, pats her flat cardigan pocket: 'I kept ONE.' Cut on the line.",
+  "clean_version": "Toot = Mads' call per script (STORY 5.10). Clean version: a squeaky-toy squeak under the rug.",
+  "words": 51,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "dottie",
+      "caption": "Where are the CUSHIONS, Bean?",
+      "tts": "where are the cushions, bean?",
+      "note": "0-2.5 s. FRAME 1: Dottie on her knees, lifting HIS couch cushion, peering under it. Bean stands waiting, arms crossed."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "caption": "I have ZERO.",
+      "tts": "i have zero.",
+      "note": "He shakes the empty pink box upside down at us. Nothing falls. Viewer ahead by 5 s."
+    },
+    {
+      "id": "L03",
+      "speaker": "dottie",
+      "caption": "Then I'm checking the CHAIR.",
+      "tts": "then i'm checking the chair.",
+      "note": "[LOOP 1: will she find them? -> she leaves the couch] She marches to the armchair and lifts its cushion."
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "caption": "Moved your feet...",
+      "tts": "moved your feet... ",
+      "note": "He slides into the couch spot she just left."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "caption": "...lost your SEAT?! That's MY rule!",
+      "tts": "... lost your seat?! that's my rule!",
+      "note": "She spins round. LOOP 1 pays: Bean has the couch."
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "caption": "One.",
+      "tts": "one.",
+      "note": "One arm out, one dip, at us."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "caption": "It's not a mess. It's a SEARCH.",
+      "tts": "it's not a mess. it's a search.",
+      "note": "[LOOP 2] She pulls every cushion off the couch and stacks them. Bean ends up on top of the stack, the highest seat in the room."
+    },
+    {
+      "id": "L08",
+      "speaker": "bean",
+      "caption": "Two.",
+      "tts": "two.",
+      "note": "From the top of the cushion tower."
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "caption": "Who took apart my COUCH?",
+      "tts": "who took apart my couch?",
+      "note": "[REHOOK ~50 %] Mom in the doorway with her mug. PLANT: a pink rubber edge sticks out of her cardigan pocket."
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "caption": "He hid whoopee cushions!",
+      "tts": "he hid whoopee cushions!",
+      "note": "She points up at Bean."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "caption": "Show me ONE.",
+      "tts": "show me one.",
+      "note": "Mom sits in the armchair. [LOOP 3] Dottie turns the room over in 3 s without words: lifts Duchess, the lamp, the rug. Nothing. Every seat is taken: Bean on the tower, Mom in the armchair, Duchess on the footstool. She sits on the floor. One small toot. Hold 1 s."
+    },
+    {
+      "id": "L12",
+      "speaker": "dottie",
+      "caption": "You SAID zero.",
+      "tts": "you said zero.",
+      "note": "Very slowly, to Bean."
+    },
+    {
+      "id": "L13",
+      "speaker": "bean",
+      "caption": "I did.",
+      "tts": "i did.",
+      "note": "He shakes the empty box again."
+    },
+    {
+      "id": "L14",
+      "speaker": "mom",
+      "caption": "I kept ONE.",
+      "tts": "i kept one.",
+      "note": "LAST LINE. She sips; her pocket is flat now. Text card 'Follow for more!' over this beat. Cut as the line ends."
+    }
+  ]
+}

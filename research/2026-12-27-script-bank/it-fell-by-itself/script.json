@@ -1,0 +1,129 @@
+{
+  "id": "it-fell-by-itself",
+  "title": "\"It fell. By ITSELF.\" 😳",
+  "title_options": [
+    {
+      "title": "\"It fell. By ITSELF.\" 😳",
+      "shape": "Quote from the story"
+    },
+    {
+      "title": "When your sister lies FOR you 😭",
+      "shape": "When your ..."
+    },
+    {
+      "title": "He can't lie. At ALL. ☕",
+      "shape": "He / She story line"
+    }
+  ],
+  "show": "sister",
+  "episode": null,
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "she-lies-for-him (the rescue)",
+    "game": "the one where Dottie keeps renaming the broken mug",
+    "question": "Can Dottie save Bean from Mom?",
+    "viewer_knows": "Bean broke Mom's mug by accident",
+    "evidence": "Mom's mug in two halves, glued as a 'pencil cup'",
+    "opening": "B",
+    "trap": "action Mom does (pours coffee into it)",
+    "ending": "F6 warm turn, then F2: Bean confesses anyway",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2,
+    "loops_to_frame1": false
+  },
+  "est_seconds": 38,
+  "beat_at_5s": "0-5 s: Bean's elbow knocks Mom's mug off the counter; Dottie sees; Bean's lie won't end ('At 4:15. I was NEAR there.').",
+  "plant": "L02 '4:15' returns in the last line.",
+  "ending_note": "Mom asks Bean straight; Dottie jumps in front and takes the blame; Mom hands her the mop; Bean can't stand it: 'No. I did it. At 4:15.' Mom hands him the second mop (no line). Cut on his line.",
+  "clean_version": null,
+  "words": 64,
+  "status": "bank: written 27 Dec 2026 through the STORY.md gate (single writer, not panel-read); no voices, no render",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "dottie",
+      "caption": "Bean. You broke Mom's MUG.",
+      "tts": "bean. you broke mom's mug.",
+      "note": "0-2.5 s. FRAME 1: Bean reaching for the cookie jar; his elbow sends Mom's mug off the counter; it lands in two halves. Dottie in the doorway."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "caption": "It fell. By itself. At 4:15. I was NEAR there.",
+      "tts": "it fell. by itself. at 4:15. i was near there.",
+      "note": "Sweat drop, eyes sliding away. His lie will not end."
+    },
+    {
+      "id": "L03",
+      "speaker": "dottie",
+      "caption": "You can't lie. At ALL.",
+      "tts": "you can't lie. at all.",
+      "note": "[LOOP 1] Footsteps. She grabs the halves, presses them together and stuffs pencils in."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "caption": "It's not a mug. It's a PENCIL cup.",
+      "tts": "it's not a mug. it's a pencil cup.",
+      "note": "She sets it on the table, label facing us."
+    },
+    {
+      "id": "L05",
+      "speaker": "mom",
+      "caption": "Where's my MUG?",
+      "tts": "where's my mug?",
+      "note": "Mom walks in."
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "caption": "It's a pencil cup. Since 4:15.",
+      "tts": "it's a pencil cup. since 4:15.",
+      "note": "[LOOP 2] Dottie's face drops one step."
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "caption": "Interesting.",
+      "tts": "interesting.",
+      "note": "Mom is not fooled; she plays along. She takes the pencils out and pours coffee in. It squirts out of the crack in an arc."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "caption": "...It's a FOUNTAIN.",
+      "tts": "... it's a fountain.",
+      "note": "[REHOOK ~50 %] Will Bean crack?"
+    },
+    {
+      "id": "L09",
+      "speaker": "mom",
+      "caption": "Bean. Did you break my mug?",
+      "tts": "bean. did you break my mug?",
+      "note": "[LOOP 3] She turns to Bean. Behind Mom, Dottie shakes her head hard."
+    },
+    {
+      "id": "L10",
+      "speaker": "dottie",
+      "caption": "I did! With my ELBOW!",
+      "tts": "i did! with my elbow!",
+      "note": "She jumps between them and holds up the handle."
+    },
+    {
+      "id": "L11",
+      "speaker": "mom",
+      "caption": "Then YOU mop.",
+      "tts": "then you mop.",
+      "note": "She hands Dottie the mop. Dottie takes it; she doesn't look at Bean."
+    },
+    {
+      "id": "L12",
+      "speaker": "bean",
+      "caption": "No. I did it. At 4:15.",
+      "tts": "no. i did it. at 4:15.",
+      "note": "LAST LINE. Mom hands him a second mop, no line. Card over it. Cut."
+    }
+  ]
+}
