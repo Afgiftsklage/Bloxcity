@@ -45,7 +45,7 @@ const SQ_HEAR = { furious: 'alarm', shock: 'alarm', crying: 'study', joy: 'keen'
 
 function speak(s, n, t) { const T = globalThis.BT?.timeline, a = T?.mouth?.[n]; if (!a) return 0; const f = t * T.fps - 0.5, i = Math.floor(f), g = j => a[Math.min(a.length - 1, Math.max(0, j))] ?? 0; return mix(g(i), g(i + 1), f - i) * 0.7 + 0.15 * (g(i - 1) + g(i + 2)); }
 
-// cfg: { room, draft, lines: [{ id, who, to, mood, point, hold }], pets: { moss: [x, z, face], pebble: [x, z, face] }, holdAt(who) }
+// cfg: { room, draft, lines: [{ id, who, to, mood, point, hold }], pets: { moss: [x, z, face, y], pebble: [x, z, face, y] }, holdAt(who) }
 export function autoSquint(cfg) {
   const { room = 'kitchen', lines = [], pets = {}, draft = false } = cfg, bed = room === 'bedroom';
   const holdPoint = (ch, n) => { const g = ch.group, f = new V(0, 0, 1).applyQuaternion(g.quaternion), up = n === 'squint' ? 0.62 : n === 'mom' ? 1.18 : n === 'bo' ? 0.56 : 0.78, fwd = n === 'squint' ? 0.10 : 0.24;
@@ -61,7 +61,7 @@ export function autoSquint(cfg) {
     if (s.lib.bed) { const keep = new Set(lines.map(l => l.hold).filter(x => typeof x === 'string'));
       for (const c of s.lib.bed.children.flatMap(c => c.children.length && !c.isMesh && c.name === 'Scene' ? c.children : [c])) if (!bed || /^(Basket|Towel|Suit|Jar|Moss|Sock|Wrapper)/.test(c.name)) c.visible = keep.has(c.name); }
     if (pets.moss && s.lib.bed) { const m = s.moss = s.lib.bed.getObjectByName('MossRoot'); if (m) { s.scene.attach(m); m.visible = true; m.traverse(o => { o.visible = true; }); const sock = s.lib.bed.getObjectByName('Sock'); if (sock) sock.visible = false; } }
-    if (pets.pebble) s.cat = new Cat(s, { at: [pets.pebble[0], 0, pets.pebble[1]], face: pets.pebble[2] ?? 0 });
+    if (pets.pebble) s.cat = new Cat(s, { at: [pets.pebble[0], pets.pebble[3] ?? 0, pets.pebble[1]], face: pets.pebble[2] ?? 0 });          // [x, z, face, y]: y > 0 = on the counter (stage.petY)
     // held props: a name from the room's files, or a red clay evidence card (only the evidence is red)
     s.held = {};
     for (const l of lines) if (l.hold && !s.held[l.hold]) { let o = typeof l.hold === 'string' ? s.thing?.(l.hold) : null;
@@ -106,8 +106,8 @@ export function autoSquint(cfg) {
     }
     // pets: on their mark, turned toward whoever talks
     const talker = L ? headOf(s, L.who) : null;
-    if (s.moss && pets.moss) { const m = s.moss; m.position.set(pets.moss[0], 0, pets.moss[1]); const yaw = talker ? Math.atan2(talker.x - m.position.x, talker.z - m.position.z) : rad(pets.moss[2] ?? 0); m.rotation.set(0, yaw, rad(4 * Math.sin(t * 1.7))); m.scale.set(1, 1 + 0.015 * Math.sin(t * 2.3), 1); }
-    if (s.cat && pets.pebble) { const c = s.cat, p = pets.pebble, d = talker ? [talker.x - p[0], talker.z - p[1]] : null; c.update({ at: [p[0], 0, p[1]], face: p[2] ?? 0, sit: 1, head: [d ? Math.max(-50, Math.min(50, Math.atan2(d[0], d[1]) * 180 / Math.PI - (p[2] ?? 0))) : 0, -8, 0], blink: blinks(t, 0.7, 3.1), tail: 0.3 + 0.2 * Math.sin(t * 1.3), t }); }
+    if (s.moss && pets.moss) { const m = s.moss; m.position.set(pets.moss[0], pets.moss[3] ?? 0, pets.moss[1]); const yaw = talker ? Math.atan2(talker.x - m.position.x, talker.z - m.position.z) : rad(pets.moss[2] ?? 0); m.rotation.set(0, yaw, rad(4 * Math.sin(t * 1.7))); m.scale.set(1, 1 + 0.015 * Math.sin(t * 2.3), 1); }
+    if (s.cat && pets.pebble) { const c = s.cat, p = pets.pebble, d = talker ? [talker.x - p[0], talker.z - p[1]] : null; c.update({ at: [p[0], p[3] ?? 0, p[1]], face: p[2] ?? 0, sit: 1, head: [d ? Math.max(-50, Math.min(50, Math.atan2(d[0], d[1]) * 180 / Math.PI - (p[2] ?? 0))) : 0, -8, 0], blink: blinks(t, 0.7, 3.1), tail: 0.3 + 0.2 * Math.sin(t * 1.3), t }); }
   }
   function beforeRender(s, info) { if (bed) bedroomDraw(s, info, { draft }); else kitchenDraw(s, info, { draft }); }
   return { setup, base, afterActing, beforeRender };

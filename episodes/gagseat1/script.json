@@ -1,0 +1,295 @@
+{
+  "id": "gagseat1",
+  "title": "When your sister guards the LAST cookie",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories"
+  },
+  "ending": "follow-text",
+  "test": "gag-kit test script (27 Dec 2026): not for upload; made to test the gag kit in npm run quick",
+  "story": {
+    "format": "sister",
+    "engine": "bean-plan-works-too-well",
+    "game": "the one where the cookie keeps moving",
+    "question": "Will Bean get the last cookie?",
+    "viewer_knows": "the ball is aimed at the jar",
+    "evidence": "a cookie jar on the table",
+    "opening": "A",
+    "trap": "misdirection",
+    "ending": "F2",
+    "recognition": 2,
+    "level": 2,
+    "hero_acts": true
+  },
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "status": "TEST ONLY: never voiced, never booked",
+  "stage": {
+    "marks": {
+      "dottie": [
+        -0.38,
+        -0.98
+      ],
+      "bean": [
+        0.42,
+        -0.95
+      ]
+    },
+    "lines": {
+      "L04": {
+        "after": 0.6
+      },
+      "L05": {
+        "after": 1.4
+      },
+      "L08": {
+        "after": 1.2
+      }
+    },
+    "gags": [
+      {
+        "prop": "table",
+        "do": "place",
+        "pos": [
+          -0.1,
+          0,
+          -0.6
+        ],
+        "w": 0.9,
+        "d": 0.4,
+        "h": 0.44
+      },
+      {
+        "prop": "jar",
+        "do": "place",
+        "pos": [
+          -0.3,
+          0.44,
+          -0.66
+        ],
+        "size": 1.3
+      },
+      {
+        "do": "reach",
+        "line": "L01",
+        "at": 0,
+        "dur": 1.5,
+        "who": "dottie",
+        "to": {
+          "prop": "jar",
+          "up": 0.1
+        }
+      },
+      {
+        "do": "reach",
+        "line": "L02",
+        "at": 0.3,
+        "dur": 1,
+        "who": "bean",
+        "to": [
+          0.05,
+          0.6,
+          -0.66
+        ]
+      },
+      {
+        "prop": "jar",
+        "do": "slide",
+        "line": "L02",
+        "at": 0.5,
+        "dur": 0.6,
+        "to": [
+          -0.42,
+          0.44,
+          -0.62
+        ],
+        "insert": true,
+        "w": 0.6,
+        "look": [
+          -0.15,
+          0.55,
+          -0.64
+        ]
+      },
+      {
+        "prop": "ball",
+        "do": "reveal",
+        "line": "L04",
+        "at": 0.2,
+        "dur": 0.3,
+        "pos": {
+          "on": "bean",
+          "hand": "R",
+          "up": 0.03
+        },
+        "r": 0.07
+      },
+      {
+        "prop": "ball",
+        "do": "hold",
+        "line": "L04",
+        "at": 0.5,
+        "dur": 0.6,
+        "who": "bean",
+        "high": true
+      },
+      {
+        "prop": "ball",
+        "do": "throw",
+        "line": "L05",
+        "at": 0,
+        "dur": 0.45,
+        "h": 0.2,
+        "spin": 2,
+        "to": [
+          -0.4,
+          0.62,
+          -0.62
+        ],
+        "insert": true
+      },
+      {
+        "prop": "jar",
+        "do": "push",
+        "line": "L05",
+        "at": 0.45,
+        "dur": 0.9,
+        "nudge": 0.03,
+        "dir": [
+          1,
+          0,
+          0.4
+        ],
+        "out": 0.3,
+        "insert": false
+      },
+      {
+        "prop": "ball",
+        "do": "throw",
+        "line": "L05",
+        "at": 0.45,
+        "dur": 0.6,
+        "h": 0.15,
+        "spin": 2,
+        "to": [
+          -0.9,
+          0,
+          -0.3
+        ]
+      },
+      {
+        "prop": "jar",
+        "do": "throw",
+        "line": "L06",
+        "at": 0.4,
+        "dur": 0.5,
+        "h": 0.15,
+        "spin": 0,
+        "to": {
+          "on": "bean",
+          "hand": "R"
+        },
+        "insert": true
+      },
+      {
+        "prop": "jar",
+        "do": "hold",
+        "line": "L06",
+        "at": 0.9,
+        "who": "bean",
+        "both": true,
+        "high": true
+      },
+      {
+        "do": "pratfall",
+        "line": "L08",
+        "at": 0.4,
+        "who": "bean",
+        "insert": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "dottie",
+      "caption": "Last COOKIE. Mine.",
+      "tts": "[smug] [high voice] last cookie. mine.",
+      "note": "FRAME 1: Dottie hugs a cookie jar at the table."
+    },
+    {
+      "id": "L02",
+      "speaker": "bean",
+      "caption": "Cookies are for SHARING.",
+      "tts": "[outraged] [high voice] cookies are for sharing.",
+      "note": "He reaches; she slides the jar away along the table."
+    },
+    {
+      "id": "L03",
+      "speaker": "dottie",
+      "caption": "Sharing is for LOSERS.",
+      "tts": "[smug] [high voice] sharing is for losers.",
+      "note": ""
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "caption": "Fine. CATCH!",
+      "tts": "[sneaky] [high voice] fine. catch!",
+      "note": "He throws a red ball at her."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "caption": "MISSED.",
+      "tts": "[smug] [high voice] missed.",
+      "note": "The ball flies past her and knocks the jar off the table edge; it lands at Bean's feet."
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "caption": "I wasn't aiming at YOU.",
+      "tts": "[smug] [high voice] i wasn't aiming at you.",
+      "note": "He picks up the jar."
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "caption": "Who broke my JAR?",
+      "tts": "[shouting] who broke my jar?",
+      "note": "Mom walks in."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "caption": "HE did!",
+      "tts": "[shouting] [high voice] he did!",
+      "note": "Bean slips and falls flat on his back, jar held high, cookie safe. Card over it."
+    }
+  ],
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}
