@@ -1,0 +1,489 @@
+{
+ "cardtest": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- cardtest, then audio and frames)"
+   ]
+  }
+ },
+ "dec03": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- dec#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- dec#, then audio and frames)"
+   ]
+  }
+ },
+ "dec02b": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- dec#b, then audio and frames)"
+   ]
+  }
+ },
+ "dec02c": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 1,
+   "fails": [
+    "FAIL # s L#: captions \"hmm Mm-mm!\", script \"Mm-mm!\"",
+    "FAIL # s L#: captions \"inhale HAAAAAAH!\", script \"HAAAAAAH!\"",
+    "FAIL # s L#: captions \"inhale Haaaah\", script \"Haaaah\"",
+    "FAIL # s L#: captions \"sniff Minty. Dottie?\", script \"Minty. ...Dottie?\""
+   ]
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- dec#c, then audio and frames)"
+   ]
+  }
+ },
+ "dec08": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- dec#, then audio and frames)"
+   ]
+  }
+ },
+ "dec12": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 1,
+   "fails": [
+    "FAIL # s L#: \"this.\" starts after the voice clip has ended",
+    "FAIL # s L#: captions \"Relax. YOU'RE getting blamed for this. Relax. YOU'RE getting blamed for this.\", script \"Relax. YO"
+   ]
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "dec11": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "dec14": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "dec18": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "ep01": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"hook\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "ep02": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"hook\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "ep04": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"hook\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"title\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "ep03": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"hook\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "ep06": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"hook\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "ep05": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"hook\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "ep07": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "ep08": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "onescene": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "ep09": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 1,
+   "fails": [
+    "FAIL timeline.json \"cards\" is out of date (npm run retime -- ep#, then audio and frames)",
+    "FAIL timeline.json \"series\" is out of date (npm run retime -- ep#, then audio and frames)"
+   ]
+  }
+ },
+ "seat": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "kg": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "sp01": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "hour": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "sp02": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "sp03": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "sp04": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "squint_blink": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "squint_p1": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "three": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "squint_p2": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ },
+ "squint_p3": {
+  "mix": {
+   "code": 0,
+   "fails": []
+  },
+  "words": {
+   "code": 0,
+   "fails": []
+  },
+  "timing": {
+   "code": 0,
+   "fails": []
+  }
+ }
+}
