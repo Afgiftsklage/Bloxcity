@@ -23,6 +23,7 @@ export default [
   // checks other branches bring (left out until their file is here)
   { name: 'shots', what: 'shot rhythm and framing grammar', file: 'tools/shotlint.mjs', cmd: c => ['node', 'tools/shotlint.mjs', c.ep] },
   { name: 'graphics', what: 'text in the zones the apps cover, captions too short to read', file: 'tools/check-graphics.mjs', cmd: c => ['node', 'tools/check-graphics.mjs', c.ep] },
+  { name: 'snaps', what: 'a head, hand or prop that jumps for one frame inside a shot (Squint pilot 1: props switched a frame before the cut)', file: 'tools/dev/snaps.mjs', level: 'warn', cmd: c => ['node', 'tools/dev/snaps.mjs', c.ep] },
   // after the render
   { name: 'frames', what: 'missing, half-written or outdated frames', needs: 'frames', cmd: c => ['node', 'tools/check-files.mjs', c.ep, 'frames', ...(c.wide ? ['--wide'] : [])] },
   { name: 'upload', what: 'MP4 settings the platforms would reject or re-encode badly; an MP4 older than its sound or timing', needs: 'video', cmd: c => ['node', 'tools/check-files.mjs', c.ep, 'upload', '--video', c.video] },
