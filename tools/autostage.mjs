@@ -146,7 +146,8 @@ function firstLook(n) { const s = lines[0].speaker, a = n === s ? addressee[0] :
 function firstSpeakerFace(n) { const s = lines[0].speaker; if (n === s) { const a = addressee[0]; return /viewer|to us|camera/.test(tags(lines[0])) || !a || enters[a] > 0 ? '0' : String(cheat(n, a)); } return cast.includes(s) && enters[n] <= 0 ? String(cheat(n, s)) : '0'; }
 function speakKey(n, l, i, entering) {
   const f = feel(l), pose = SQUINT ? (n === 'squint' ? 'STILL' : '{}') : poseFor(l, f), a = addressee[i], toViewer = /viewer|to us|camera/.test(f.tagText), look = toViewer || !a || (SQUINT && n === 'squint') ? 'null' : `'${a}'`;
-  const stress = stressWord(l), dos = f.do && !(SQUINT && n === 'squint') ? `, do: { name: '${f.do}', at: '${stress ? `w:${id(l)}:${stress}` : `b:${id(l)}+0.1`}' }` : '';
+  const stress = stressWord(l), dos = f.do && !SQUINT ? `, do: { name: '${f.do}', at: '${stress ? `w:${id(l)}:${stress}` : `b:${id(l)}+0.1`}' }` : '';
+  // no acting.js gestures in Squint scripts: 'gasp' moved the clay family's hands 30 cm in one frame (snaps check on qsq_p2, 27 Dec 2026)
   return `{ t: '${T(n, i)}${entering ? '+0.05' : ''}', face: ${toViewer ? 0 : cheat(n, a)}, turn: 0.3, look: ${look}, pose: ${pose}, blend: 0.3, expr: { mood: '${f.mood}' }${dos} }`;
 }
 
