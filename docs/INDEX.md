@@ -122,6 +122,8 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 - [test/data.test.mjs](../test/data.test.mjs): The data files every tool reads: they parse, and the delivered episodes have what the renderer and the gate need.
 - [test/docs.test.mjs](../test/docs.test.mjs): docs/INDEX.md (the repo map) is up to date. Only a warning: a new tool from another thread must not turn main red.
 - [test/dsp.test.mjs](../test/dsp.test.mjs): The audio maths the mix gate trusts (loudness, true peak, filters), checked against numbers worked out by hand.
+- [test/edges.test.mjs](../test/edges.test.mjs): Every rule of the mix gate tested right at its limit: just past the limit must FAIL, just inside must not.
+- [test/framecheck.test.mjs](../test/framecheck.test.mjs): tools/framecheck.py (the qa "motion" check) on small made-up videos: a clean moving picture has no events, and a one-frame pop,
 - [test/helpers.mjs](../test/helpers.mjs): Shared by the tests in test/: run a tool the way the qa gate does, and make throwaway episodes.
 - [test/syntax.test.mjs](../test/syntax.test.mjs): Every JavaScript and Python file in the pipeline at least parses (a half-merged PR or a stray bracket fails here in seconds, not in the middle of a 3-hour rende
 
