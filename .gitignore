@@ -24,3 +24,5 @@ episodes/*/scene.json
 episodes/*/out/draft_sheet.jpg
 episodes/upgrade-demo/
 episodes/_test_*/
+test/golden/out/
+golden-out/

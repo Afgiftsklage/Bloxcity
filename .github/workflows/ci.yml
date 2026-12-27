@@ -32,3 +32,33 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm test
+
+  golden:
+    name: golden frames + scene checks (headless Chromium, CPU)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Chromium for the renderer
+        run: npx playwright install --with-deps chromium
+      - name: Golden frames (seat, three, squint_p1)
+        run: node tools/golden.mjs --out golden-out
+      - name: Scene, shot and graphics checks on delivered episodes
+        if: success() || failure()
+        run: npm run test:browser
+      - name: Keep the renders and diff pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-frames
+          path: golden-out/
+          retention-days: 14

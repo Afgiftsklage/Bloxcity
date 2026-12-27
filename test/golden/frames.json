@@ -1,0 +1,9 @@
+{
+  "why": "Fixed frames of delivered episodes (seat = Sister Stories #26, three = #27, squint_p1 = Inspector Squint pilot 1), spread over each video. Limits: whole picture and worst of 6x8 tiles.",
+  "limits": { "psnr": 42, "ssim": 0.99, "tilePsnr": 34, "tileSsim": 0.97 },
+  "episodes": {
+    "seat": [40, 560, 1000],
+    "three": [30, 270, 500],
+    "squint_p1": [60, 620, 1150]
+  }
+}
