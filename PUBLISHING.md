@@ -161,6 +161,16 @@ Shorts are found in the feed; long videos are found in **search** and suggested 
    one-line hook before each clip. No twist spoilers in the card. Source: George Alexander's "If nobody watches your videos" (1.7M), built in 3 parts this way.
 The owner's YouTube metadata rule (tags in the title, empty description) still applies; the search words therefore live in the title.
 
+## Growth playbook rules (research 2026-12-27, Mads: "do what is recommended") — full sources in [research/2026-12-28-growth-playbook/](research/2026-12-28-growth-playbook/README.md)
+1. **Shorts plus original long-form, not one or the other.** Shorts stay the reach engine. Add one original 4-8 min episode of the sister show every 1-2 weeks (not reshuffled compilations); judge after 6 episodes on views per episode. Hype, title/thumbnail A/B tests, dynamic thumbnails and ad income exist only for long-form. Open each episode with its payoff within 5-10 s, no intro or logo.
+2. **Related video on every Short** points to the one long episode that matches it (the only clickable link in a Short), with an on-screen pointer in the last 5 s. Until an episode exists, keep using the newest long video.
+3. **No Instagram trial Reels below 200 followers** (Help Center rule; the account had 20 on 27 Dec). Book normal Reels only.
+4. **Write for families and keep "not made for kids" honest.** The made-for-kids label closes Instagram Gifts, YouTube Shopping affiliate, Test & Compare and dynamic thumbnails. Never mislabel a video that really targets children.
+5. **Never post the same video twice on Instagram**; only the original is recommended and mostly-unoriginal accounts lose recommendations for 30 days. On TikTok (if we use it) post clean renders, never a download with a watermark.
+6. **Every show's Shorts go in that show's series playlist** (YouTube is adding structured Shorts series on TV).
+7. **1-3 min Shorts are fine when the story needs it**, incl. licensed music via the Shorts audio tools (a Content ID claim no longer blocks them since 24 Sep 2026).
+8. **Money from Denmark:** no TikTok Creator Rewards and no BrandConnect here. The first realistic switch is YouTube's 500-sub tier (own merch shelf, fan funding): 3M qualified Shorts views in 90 days or 3,000 long-form hours.
+
 ## Secret Puppy serial: ending and pinned comment (Mads, 2026-12-10)
 - No spoken follow line; on-screen "Ep N+1 tomorrow!" at the end (QUALITY.md, "Secret Puppy exception").
 - publish.md of every episode carries a **pinned comment**: "Missed an episode? Watch the whole story in order 👉 <Secret Puppy playlist link>". Pin it as soon as the Short is live (YouTube; on Instagram as the first comment).
