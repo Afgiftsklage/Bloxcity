@@ -14,7 +14,7 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 
 ## Docs
 
-- [branches.md](branches.md): Branch report (2026-12-27)
+- [branches.md](branches.md): Branch report (2026-12-28)
 - [ci.md](ci.md): CI: the safety net (27 Dec 2026)
 - [retention.md](retention.md): Shorts retention check
 - [upgrade/acting.md](upgrade/acting.md): Acting layer (web/src/engine/acting.js)
@@ -208,7 +208,7 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 - `2026-12-27-drop-atlas/` (8 files): [README.md](../research/2026-12-27-drop-atlas/README.md)
 - `2026-12-27-script-bank/` (1 files): [README.md](../research/2026-12-27-script-bank/README.md)
 - `2026-12-28-growth-playbook/` (5 files): [README.md](../research/2026-12-28-growth-playbook/README.md), [contradictions.md](../research/2026-12-28-growth-playbook/contradictions.md), [review-spotcheck.md](../research/2026-12-28-growth-playbook/review-spotcheck.md), [rules.md](../research/2026-12-28-growth-playbook/rules.md)
-- `2026-12-28-longform/` (2 files): [script.md](../research/2026-12-28-longform/script.md)
+- `2026-12-28-longform/` (3 files): [script.md](../research/2026-12-28-longform/script.md)
 - `council/` (1 files): [2026-12-10-relatable-premise.md](../research/council/2026-12-10-relatable-premise.md)
 - `dec-calendar/` (3 files): [CALENDAR.md](../research/dec-calendar/CALENDAR.md)
 - `overnight/` (5 files)
