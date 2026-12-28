@@ -9,7 +9,7 @@ Every frame is compared with its neighbours cell by cell (a 9 x 16 grid, so a gl
   JUMP    the change n -> n+1 is far bigger than just before and after it (a hitch in motion)
   FREEZE  nothing changes n -> n+1 while the frames around keep moving (a held or doubled frame)
   HOLD    the whole picture is still for 0.5 s or more (our camera always drifts, so this is usually a stuck render)
-  BLACK   an (almost) black frame
+  BLACK   an (almost) black frame inside a shot, or a single black frame flashed between two frames that belong together
 Hard cuts are recognised and skipped. Each flag gets a strip (n-2 .. n+2 side by side, changed cells outlined in red).
 
 MOTION: the mean frame-to-frame change inside shots (cuts left out). Compare a new cut with the best Short so far
@@ -129,7 +129,11 @@ def analyse(src, o, flag=True):
             m = score > 14
             if not cut and m.sum() >= 1 and score.max() > 18:
                 flags.append({'t': round(n / o['fps'], 3), 'f': n, 'kind': 'BROKEN', 'score': round(float(score.max()), 1), 'cells': int(m.sum()), 'strip': strip(o, buf, n, 'BROKEN', m)})
-            if buf[n].mean() < 6 and not cut:
+            # BLACK: an (almost) black frame inside a shot, or a one-frame black flash between two frames that belong together
+            # (that reads as two hard cuts, so the inside-a-shot test alone never saw it). A planned cut or fade to black has
+            # dark frames before or after it, or changes the picture, so it is not flagged.
+            flash = R[n - 1] > CUT and R[n] > CUT and min(buf[n - 1].mean(), buf[n + 1].mean()) > 20 and cells(buf[n - 1], buf[n + 1])[1] < CUT
+            if buf[n].mean() < 6 and (not cut or flash):
                 flags.append({'t': round(n / o['fps'], 3), 'f': n, 'kind': 'BLACK', 'score': round(float(buf[n].mean()), 1)})
         n = i - 2
         if flag and n - 1 in D and n in D and n + 1 in D:
