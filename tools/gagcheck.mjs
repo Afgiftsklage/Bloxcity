@@ -41,12 +41,13 @@ const tl = JSON.parse(fs.readFileSync(`${dir}/timeline.json`)), when = makeWhen(
 const SEEN = new Set(['hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reveal', 'paw', 'shake', 'spin', 'grow', 'move']);
 const DUR = { reveal: 0.3, hold: 1.0, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: 1.0, pratfall: 1.0, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0, move: 0.6 };
 const tOf = g => { const b = when(`b:${g.line.toLowerCase()}`); if (g.at == null) return b; if (typeof g.at === 'number') return b + g.at; if (/^[+-]/.test(g.at)) return b + +g.at; return when(g.at); };
+const lineAt = t => { const bt = tl.beats.filter(x => x.start <= t + 0.01).at(-1); return bt ? bt.id.toUpperCase() : null; };   // a pop belongs to the line it bursts on (the payoff the reader sees)
 const beats = gags.filter(g => g.line && SEEN.has(g.do) && g.beat !== false).map(g => { const t = tOf(g); return { g, t, d: g.dur || (g.until ? when(g.until) - t : 0) || DUR[g.do] || 1 }; });
 // one beat per prop and line (a prop that is revealed and then thrown on the same line is one gag), the first of them
 const RANK = ['pop', 'squirt', 'drop', 'push', 'move', 'pratfall', 'throw', 'slide', 'reel', 'follow', 'paw', 'shake', 'spin', 'grow', 'reveal', 'hold'];
 beats.sort((a, b) => RANK.indexOf(a.g.do) - RANK.indexOf(b.g.do) || a.t - b.t);                          // per prop and line, its biggest action stands for it
 const seen = new Set(), list = beats.filter(b => { const k = `${b.g.line}|${b.g.prop ?? b.g.who}`; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => a.t - b.t)
-  .filter((b, i, a) => !a.slice(0, i).some(x => x.g.line === b.g.line && Math.abs(x.t - b.t) < 0.5));          // two props moving at the same moment = one gag moment
+  .filter((b, i, a) => { const x = a.slice(0, i).find(x => x.g.line === b.g.line && Math.abs(x.t - b.t) < 0.5); if (x) x.d = Math.max(x.d, b.t + b.d - x.t); return !x; });   // the stills of a merged moment run to the end of its last part (a ball that knocks a jar off)          // two props moving at the same moment = one gag moment
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; const order = list.map((b, i) => [rnd(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 const tw = 216, th = 384, tiles = [], key = [];
 // the stills come from the scene renderer (the frames the video is made of, before captions and cards are laid on): the reader must match the ACTION, not the words
@@ -56,7 +57,7 @@ for (const [n, i] of order.entries()) {
   const b = list[i], letter = String.fromCharCode(65 + n), ts = b.g.do === 'pop' ? [b.t + b.d * 0.5, b.t + b.d - 0.1, b.t + b.d + 0.12] : b.d > 2 ? [b.t + 0.3, b.t + 0.9, b.t + 1.5] : [b.t + b.d * 0.2, b.t + b.d * 0.6, b.t + b.d + 0.15];
   const imgs = []; for (const t of ts) { const f = Math.max(0, Math.min(tl.frames - 1, Math.round(t * tl.fps))); imgs.push(await sharp(Buffer.from((await page.evaluate(n => BT.png(n), f)).split(',')[1], 'base64')).resize(tw, th).toBuffer()); }
   const strip = await sharp({ create: { width: tw * 3 + 8, height: th + 34, channels: 3, background: '#2a2a33' } }).composite([{ input: label(`  ${letter}`, tw * 3 + 8, 34, { size: 22 }), left: 0, top: 0 }, ...imgs.map((im, k) => ({ input: im, left: k * (tw + 4), top: 34 }))]).png().toBuffer();
-  tiles.push(strip); key.push({ letter, line: b.g.line, what: `${b.g.do} ${b.g.prop ?? b.g.who}`, t: +b.t.toFixed(2) });
+  tiles.push(strip); key.push({ letter, line: b.g.do === 'pop' ? lineAt(b.t + b.d) : b.g.line, what: `${b.g.do} ${b.g.prop ?? b.g.who}`, t: +b.t.toFixed(2) });
 }
 const cols = 2, sw = tw * 3 + 8, sh = th + 34, gap = 10;
 if (tiles.length) await sharp({ create: { width: cols * (sw + gap) + gap, height: Math.ceil(tiles.length / cols) * (sh + gap) + gap, channels: 3, background: '#15151a' } })

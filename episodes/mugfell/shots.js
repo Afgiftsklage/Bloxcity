@@ -52,7 +52,7 @@ const G = makeGags([
   {prop: 'cup', do: 'throw', line: 'L04', at: 0.5, dur: 0.5, h: 0.12, spin: 0, to: [-0.15, 0.42, -0.4], insert: true, w: 0.5},
   {do: 'reach', line: 'L08', at: 0.3, dur: 1.1, who: 'mom', to: {prop: 'cup', up: 0.1}},
   {prop: 'pencils', do: 'throw', line: 'L08', at: 0.6, dur: 0.6, h: 0.25, spin: 1.5, to: [-0.6, 0, -0.2], insert: false},
-  {prop: 'coffee', do: 'squirt', line: 'L08', at: 1.4, dur: 3.4, from: {prop: 'cup', up: 0.035, side: 0.04, fwd: 0}, dir: [1, 0.55, 0.35], speed: 1.5, color: '#6b4423', floor: 0, insert: true, w: 0.9, look: [0.2, 0.35, -0.25]},
+  {prop: 'coffee', do: 'squirt', line: 'L08', at: 0.5, dur: 3.4, from: {prop: 'cup', up: 0.035, side: 0.04, fwd: 0}, dir: [1, 0.55, 0.35], speed: 1.5, color: '#6b4423', floor: 0, insert: true, w: 0.9, look: [0.2, 0.35, -0.25], drop: 0.03},
 ]);
 export const setup = G.setup, afterActing = G.afterActing;
 export function base(s, c) { for (const n of CLUTTER) { const o = s.obj(n); if (o) o.visible = false; } G.base(s, c); }
@@ -104,8 +104,7 @@ export const scene = {
   shot(10.8, on('dottie', 'mcu')),   // back from the gag
   shot('b:l05', on('mom', 'ms')),
   shot('b:l07', on('bean', 'mcu')),
-  shot('b:l08', on('mom', 'mcu')),   // re-picked by --fix (round 1)
-  shot('b:l08+1.45', prop([0.2, 0.35, -0.25], 0.9), { fill: false }),   // gag: squirt coffee
+  shot('b:l08', prop([0.2, 0.35, -0.25], 0.9), { fill: false }),   // gag: squirt coffee
   shot('b:l09', on('dottie', 'cu')),
   ], { react: ['dottie', 'bean', 'mom'], avoid: {counter: [0.55, 1.25, 0, 0.6, -1.43, -1.07], table: [-0.5, 0.2, 0, 0.42, -0.59, -0.25]} }),
 };
