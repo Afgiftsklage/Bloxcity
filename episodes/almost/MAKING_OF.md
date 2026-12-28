@@ -25,4 +25,4 @@ Listen to before posting:
 - Opening frame must be a readable face or the object: `on('dottie','ms')` with the jar in her arms.
 
 ## QA
-QA PASSED: OK TO SHIP once the review pictures look right (full render 28 Dec, 33.3 s, 95 MB). Accepted: Bean's hand inside the jar in the last beat (on purpose). Weak spots seen on review.jpg: the cookie-steal shot (15-17 s) is mostly Mom's back, and L09 (26-27 s) has a dark object across the bottom half.
+v1 (28 Dec): QA PASSED; weak cookie-steal shot (15-17 s, mostly Mom's back) and a dark object across L09. v2 (28 Dec, /mnt/project-files/almost-almost/v2/sister-almost-gets-away-v2.mp4): Dottie stops side-on in front of Mom (D2 [0.28,-1.42], face -85), camera from Mom's back-left so her hand going into the jar shows, cookie placed on her hand (size 1.6), L09 camera re-aimed. QA PASSED: OK TO SHIP once the review pictures look right. Accepted: Bean's hand inside the jar in the last beat (on purpose). Mom's arm can't lift above about hand height 0.6 m (aimArm limit), so a cookie raised high is not possible.
