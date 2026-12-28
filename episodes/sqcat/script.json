@@ -185,7 +185,7 @@
           0,
           -0.72
         ],
-        "insert": false
+        "insert": true
       },
       {
         "prop": "bag",
@@ -302,7 +302,14 @@
         "to": {
           "on": "squint",
           "up": 0.1
-        }
+        },
+        "insert": true,
+        "look": [
+          0.5,
+          0.45,
+          -1.4
+        ],
+        "w": 1.2
       },
       {
         "do": "move",
@@ -349,7 +356,7 @@
           0.18,
           -1.17
         ],
-        "insert": true,
+        "insert": false,
         "w": 0.8,
         "look": [
           0.5,

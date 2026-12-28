@@ -62,17 +62,17 @@ const G = makeGags([
   {do: 'paw', line: 'L01', at: 0, dur: 0.9, who: 'pebble', to: {prop: 'bag', up: 0.08}},
   {prop: 'bag', do: 'push', line: 'L01', at: 0.15, dur: 1, nudge: 0.06, dir: [0, 0, 1], onto: {on: 'squint', head: true}, insert: true, w: 0.75, look: [0.65, 0.75, -1.45]},
   {prop: 'sock', do: 'reveal', line: 'L04', at: 0.1, dur: 0.3, pos: [-0.02, 0.3, -0.56], size: 1.4},
-  {prop: 'sock', do: 'throw', line: 'L04', at: 1.6, dur: 0.5, h: 0.1, to: [-0.6, 0, -0.72], insert: false},
+  {prop: 'sock', do: 'throw', line: 'L04', at: 1.6, dur: 0.5, h: 0.1, to: [-0.6, 0, -0.72], insert: true},
   {prop: 'bag', do: 'throw', line: 'L05', at: 0.4, dur: 0.7, h: 0.3, spin: 0, to: [0.69, 0.84, -1.56], look: [0.62, 0.45, -1.42], w: 0.8},
   {do: 'paw', line: 'L05', at: 's:l05+0.1', dur: 0.9, who: 'pebble', to: {prop: 'bag', up: 0.08}},
   {prop: 'bag', do: 'push', line: 'L05', at: 's:l05+0.25', dur: 1, nudge: 0.06, dir: [0, 0, 1], onto: {on: 'squint', head: true}, insert: true, w: 0.75, look: [0.65, 0.75, -1.45]},
   {do: 'reach', line: 'L08', at: 0.2, dur: 1.1, who: 'wren', to: {on: 'squint', up: 0.1}},
   {do: 'move', line: 'L08', at: 0.6, dur: 0.7, who: 'squint', from: [0.55, 0, -1.28], to: [0.63, 0.84, -1.64], h: 0.25, insert: true, w: 0.8, look: [0.6, 0.95, -1.5]},
   {prop: 'bag', do: 'throw', line: 'L08', at: 0.9, dur: 0.5, h: 0.2, spin: 0, to: [0.77, 0.84, -1.56], insert: false},
-  {do: 'paw', line: 'L09', at: 's:l09+0.05', dur: 0.8, who: 'pebble', to: {on: 'squint', up: 0.1}},
+  {do: 'paw', line: 'L09', at: 's:l09+0.05', dur: 0.8, who: 'pebble', to: {on: 'squint', up: 0.1}, insert: true, look: [0.5, 0.45, -1.4], w: 1.2},
   {do: 'move', line: 'L09', at: 's:l09+0.3', dur: 0.45, who: 'squint', from: [0.63, 0.84, -1.64], to: [0.42, 0, -1.25], fall: true, h: 0.1, insert: false},
   {do: 'pratfall', line: 'L09', at: 's:l09+0.75', who: 'squint', insert: false, dur: 2.4},
-  {prop: 'bag', do: 'push', line: 'L09', at: 's:l09+0.8', dur: 0.9, nudge: 0.05, dir: [0, 0, 1], onto: [0.42, 0.18, -1.17], insert: true, w: 0.8, look: [0.5, 0.45, -1.3]},
+  {prop: 'bag', do: 'push', line: 'L09', at: 's:l09+0.8', dur: 0.9, nudge: 0.05, dir: [0, 0, 1], onto: [0.42, 0.18, -1.17], insert: false, w: 0.8, look: [0.5, 0.45, -1.3]},
   {prop: 'badge', do: 'reveal', line: 'L11', at: 0, dur: 0.3, pos: [0.07, 0.84, -1.56], size: 1.3},
   {prop: 'bag', do: 'reveal', line: 'L11', at: 0, dur: 0.3, pos: [0.29, 0.84, -1.56]},
   {prop: 'jar', do: 'reveal', line: 'L11', at: 0, dur: 0.3, pos: [0.52, 0.84, -1.58]},
@@ -120,17 +120,18 @@ export const scene = {
   shot('b:l02', prop([-0.2, 0.42, -0.95], 0.4)),   // moss (no rig: framed as an object)
   shot('b:l03', on('wren', 'cu', { w: 0.3 })),
   shot('b:l04', ots('wren', 'squint', { share: 0.31 })),
+  shot('b:l04+1.5', prop([-0.31, 0.35, -0.64], 0.95), { fill: false }),   // gag: throw sock
   shot('b:l05', prop([0.62, 0.45, -1.42], 0.8), { fill: false }),   // gag: throw bag
   shot(10.9, on('squint', 'mcu', { w: 0.21 })),   // back from the gag
   shot('s:l05+0.35', prop([0.65, 0.75, -1.45], 0.75), { fill: false }),   // gag: push bag
   shot('b:l06', prop([-0.2, 0.42, -0.95], 0.4)),   // moss (no rig: framed as an object)
   shot('b:l07', on('squint', 'ms', { w: 0.21 })),   // re-picked by --fix (round 4)
-  shot('b:l08', both(['wren', 'squint'])),
+  shot('b:l08', ots('squint', 'wren', { share: 0.36 })),
   shot('b:l08+0.6', prop([0.6, 0.95, -1.5], 0.8), { fill: false }),   // gag: move squint
   shot(19, on('squint', 'mcu', { w: 0.21 })),   // back from the gag
-  shot('b:l09', on('squint', 'mcu', { w: 0.21 })),   // re-picked by --fix (round 1)
-  shot('s:l09+0.9', prop([0.5, 0.45, -1.3], 0.8), { fill: false }),   // gag: push bag
-  shot('b:l10', on('wren', 'mcu', { w: 0.3 })),
+  shot('b:l09', on('squint', 'cu', { w: 0.21, side: 25 })),   // re-picked by --fix (round 2)
+  shot('s:l09+0.05', prop([0.5, 0.45, -1.4], 1.2), { fill: false }),   // gag: paw pebble
+  shot(24.32, on('wren', 'mcu', { w: 0.3 })),   // back from the gag
   shot('b:l11', on('squint', 'ws', { w: 0.21 })),   // re-picked by --fix (round 8)
   shot('s:l11+0.3', prop([0.45, 0.55, -1.35], 1.1), { fill: false }),   // gag: push fruitbowl
   ], { react: ['squint', 'wren'], bounds: {x: [-2.3, 2.3], y: [0.08, 2.55], z: [-1.95, 2.6]}, avoid: {table: [-0.66, 0.38, 0, 0.66, -1.24, -0.62], counter: [-0.37, 2.53, 0, 0.84, -2.12, -1.5], stool: [0.74, 1.16, 0, 0.51, -0.93, -0.51], stool2: [1.21, 1.71, 0, 0.51, -1.05, -0.55]}, maxHold: 1.6 }),
