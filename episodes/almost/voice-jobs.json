@@ -1,0 +1,116 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 260,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [shocked] [high voice] dottie! not mom's whole jar!",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L01.mp3",
+   "credits_estimate": 31
+  },
+  {
+   "line": "L02",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [smug] [high voice] shh. watch a pro.",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L02.mp3",
+   "credits_estimate": 24
+  },
+  {
+   "line": "L03",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [groaning, disappointed] [high voice] ahh... almost... almost.",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L03.mp3",
+   "credits_estimate": 37
+  },
+  {
+   "line": "L04",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [offended] [high voice] whose side are you on?",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L04.mp3",
+   "credits_estimate": 29
+  },
+  {
+   "line": "L05",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [flat] [high voice] you blamed me last time.",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L05.mp3",
+   "credits_estimate": 28
+  },
+  {
+   "line": "L06",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [slowly, grinning] [high voice] almost... almost...",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L06.mp3",
+   "credits_estimate": 31
+  },
+  {
+   "line": "L07",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [smug] [high voice] pros never get caught.",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L07.mp3",
+   "credits_estimate": 27
+  },
+  {
+   "line": "L08",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] almost.",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L08.mp3",
+   "credits_estimate": 7
+  },
+  {
+   "line": "L09",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[sweet, too fast] [high voice] mommy! i was bringing it to you!",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L09.mp3",
+   "credits_estimate": 32
+  },
+  {
+   "line": "L10",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[dry] lovely. then bring it.",
+   "generations_count": 1,
+   "save_to": "episodes/almost/voices_raw/L10.mp3",
+   "credits_estimate": 14
+  }
+ ]
+}

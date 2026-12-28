@@ -94,6 +94,9 @@ export const PRESETS = {
     g.userData.column = { mesh: col, max: len * 0.95 }; g.userData.drip = drip; return g; },
   // a blanket over a lying body (place it on the sofa over a "lie" gag; the face stays out at one end)
   blanket: ({ w = 0.62, h = 0.2, d = 0.3, color = '#8fb8de' }) => { const g = new THREE.Group(), b = mesh(new THREE.CapsuleGeometry(d / 2, w - d, 8, 20), M(color, { roughness: 0.95 }), 0, h / 2, 0); b.rotation.z = Math.PI / 2; b.scale.set(h / d, 1, 1); g.add(b); return g; },
+  // a hand-held cookie, upright so the face reads; ~2x real size (the almost Short, 28 Dec 2026)
+  cookie: ({ r = 0.045 }) => { const g = new THREE.Group(); const c = mesh(new THREE.CylinderGeometry(r, r, 0.012, 24), M('#c98a4b', { roughness: 0.8 }), 0, r, 0); c.rotation.x = Math.PI / 2; g.add(c);
+    [[-0.015, 0.012], [0.017, 0.02], [0.002, -0.016], [-0.02, -0.012], [0.02, -0.008]].forEach(([x, y]) => g.add(mesh(new THREE.SphereGeometry(0.0065, 8, 6), M('#4a2c17'), x, r + y, 0.006))); return g; },
   slice: () => { const g = new THREE.Group(); const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(-0.07, 0.17); s.quadraticCurveTo(0, 0.19, 0.07, 0.17); s.lineTo(0, 0);      // a held pizza slice, tip down, ~2x real size so it reads in a fist
     const geo = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false }); g.add(mesh(geo, M('#f6c453', { roughness: 0.7 }), 0, 0, -0.006));
     const crust = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.15, 10), M('#c98a3d'), 0, 0.177, 0); crust.rotation.z = Math.PI / 2; g.add(crust);
