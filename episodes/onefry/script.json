@@ -181,7 +181,8 @@
         "dur": 1.6,
         "who": "mom",
         "insert": true,
-        "w": 0.6
+        "w": 0.6,
+        "repeat": "theft"
       },
       {
         "prop": "fry1",
@@ -217,7 +218,8 @@
         "at": 0.65,
         "dur": 1.4,
         "who": "mom",
-        "hand": "L"
+        "hand": "L",
+        "repeat": "theft"
       },
       {
         "prop": "fry2",
@@ -325,7 +327,8 @@
           0.75,
           -0.9
         ],
-        "w": 1.1
+        "w": 1.1,
+        "repeat": "pull"
       },
       {
         "do": "reach",
@@ -345,7 +348,8 @@
         "line": "L09",
         "at": 0.1,
         "dur": 0.7,
-        "by": 0.15
+        "by": 0.15,
+        "repeat": "pull"
       },
       {
         "prop": "bigfry",

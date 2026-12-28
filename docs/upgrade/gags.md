@@ -17,7 +17,7 @@ Actions: place, reveal, hide, hold, throw, slide, drop, push, pop, squirt, reel,
 Props: table, counter, plate, fries, fry, cake, mug (with `text`), mughalf, pencils, balloon, feather, remote, bowl, bag, sock, badge, jar, fruitbowl, cushion, box, ball, phone, bell, broom, bucket, duster, tray, pizzabox (`open` 0..1), slice, thermometer (with `level` gags: `to` 0..1, `drip`), blanket,
 long paths giantfry / rope / tape, and `lib:<name>` for a library GLB.
 
-Per gag: `insert: false` (no insert shot), `keep: "L09"` (hold the insert over later lines), `fx` (extra effect), `until` (end on a time, e.g. a balloon bursting on a word).
+Per gag: `repeat: "name"` (beats the script repeats on purpose; gagcheck --score counts same-name lines as one and prints the strict score too; mark them before a reader sees the sheet), `insert: false` (no insert shot), `keep: "L09"` (hold the insert over later lines), `fx` (extra effect), `until` (end on a time, e.g. a balloon bursting on a word).
 Times use when.js: `b:l03+0.4` (beat start), `e:l03` (beat end incl. pause), `s:l03` (end of the spoken words), `w:l03:word`.
 
 ## Lessons
