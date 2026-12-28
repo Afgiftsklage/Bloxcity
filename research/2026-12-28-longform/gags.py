@@ -1,7 +1,7 @@
 # stage.gags for the five chapters of "When your sister FAKES being sick" (gag kit, docs/upgrade/gags.md). Run from the repo root.
 import json
 LIE = [0.62, 0.42, -1.86]
-MARKS = {"bean": [0.35, -1.1], "mom": [-0.25, -1.5], "dottie": [1.1, -1.6]}
+MARKS = {"bean": [0.2, -1.0], "mom": [-0.3, -1.45], "dottie": [1.6, -1.0]}
 def room(lie=True, blanket=True, extra=()):
     g = []
     if lie: g.append({"do": "lie", "who": "dottie", "pos": LIE} if lie is True else lie)
