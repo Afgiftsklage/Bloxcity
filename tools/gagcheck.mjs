@@ -14,8 +14,12 @@ const dir = `episodes/${ep}`, out = `${dir}/qa`; fs.mkdirSync(out, { recursive: 
 const script = JSON.parse(fs.readFileSync(`${dir}/script.json`)), gags = script.stage?.gags ?? [];
 if (opt('score')) {
   const key = JSON.parse(fs.readFileSync(`${out}/gags-key.json`)), ans = Object.fromEntries(opt('score').split(',').map(x => x.trim().split('=').map(s => s.trim().toUpperCase())));
-  let ok = 0; for (const k of key) { const hit = ans[k.letter] === k.line.toUpperCase(); ok += hit; console.log(`${hit ? 'MATCH' : 'MISS '} ${k.letter} = ${k.line} (${k.what})${hit ? '' : `  reader said ${ans[k.letter] ?? 'nothing'}`}`); }
-  console.log(`\nBLIND READER ${ok}/${key.length} gag beats matched to their line`); process.exit(ok === key.length ? 0 : 1);
+  // "repeat": "<name>" on gags the script repeats on purpose (the same theft twice): a reader can't tell those apart from stills, so the same-name lines count as one.
+  // Mark repeats in script.json BEFORE a reader sees the sheet; the strict score is always printed beside it.
+  const reps = {}; for (const g of gags) if (g.repeat && g.line) (reps[g.repeat] ??= new Set()).add(g.line.toUpperCase());
+  let ok = 0, strict = 0; for (const k of key) { const want = k.line.toUpperCase(), said = ans[k.letter], exact = said === want, same = !exact && k.repeat && reps[k.repeat]?.has(said); strict += exact; ok += exact || !!same;
+    console.log(`${exact ? 'MATCH' : same ? 'MATCH (repeat)' : 'MISS '} ${k.letter} = ${k.line} (${k.what})${exact ? '' : `  reader said ${said ?? 'nothing'}`}`); }
+  console.log(`\nBLIND READER ${ok}/${key.length} gag beats matched to their line (repeats marked in the script count as one)\nSTRICT ${strict}/${key.length} (exact line only)`); process.exit(ok === key.length ? 0 : 1);
 }
 const video = opt('video') ?? [`${dir}/out/${ep}.mp4`, `${dir}/out/${ep}_draft.mp4`].find(f => fs.existsSync(f));
 if (!video) { console.error(`${ep}: no video yet`); process.exit(2); }
@@ -57,7 +61,7 @@ for (const [n, i] of order.entries()) {
   const b = list[i], letter = String.fromCharCode(65 + n), ts = b.g.do === 'pop' ? [b.t + b.d * 0.5, b.t + b.d - 0.1, b.t + b.d + 0.12] : b.d > 2 ? [b.t + 0.3, b.t + 0.9, b.t + 1.5] : [b.t + b.d * 0.2, b.t + b.d * 0.6, b.t + b.d + 0.15];
   const imgs = []; for (const t of ts) { const f = Math.max(0, Math.min(tl.frames - 1, Math.round(t * tl.fps))); imgs.push(await sharp(Buffer.from((await page.evaluate(n => BT.png(n), f)).split(',')[1], 'base64')).resize(tw, th).toBuffer()); }
   const strip = await sharp({ create: { width: tw * 3 + 8, height: th + 34, channels: 3, background: '#2a2a33' } }).composite([{ input: label(`  ${letter}`, tw * 3 + 8, 34, { size: 22 }), left: 0, top: 0 }, ...imgs.map((im, k) => ({ input: im, left: k * (tw + 4), top: 34 }))]).png().toBuffer();
-  tiles.push(strip); key.push({ letter, line: b.g.do === 'pop' ? lineAt(b.t + b.d) : b.g.line, what: `${b.g.do} ${b.g.prop ?? b.g.who}`, t: +b.t.toFixed(2) });
+  tiles.push(strip); key.push({ letter, ...(b.g.repeat ? { repeat: b.g.repeat } : {}), line: b.g.do === 'pop' ? lineAt(b.t + b.d) : b.g.line, what: `${b.g.do} ${b.g.prop ?? b.g.who}`, t: +b.t.toFixed(2) });
 }
 const cols = 2, sw = tw * 3 + 8, sh = th + 34, gap = 10;
 if (tiles.length) await sharp({ create: { width: cols * (sw + gap) + gap, height: Math.ceil(tiles.length / cols) * (sh + gap) + gap, channels: 3, background: '#15151a' } })
