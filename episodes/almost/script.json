@@ -1,0 +1,264 @@
+{
+  "id": "almost",
+  "title": "When your sister ALMOST gets away with it",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 29
+  },
+  "ending": "follow-text",
+  "trend": "\"Ahh almost almost\" (Jynxzi near-miss groan, Nov 2026; research/trends 2026-12-28). The phrase only, voiced by Bean. No original audio.",
+  "story": {
+    "format": "sister",
+    "engine": "the-lie-mom-agrees-with",
+    "game": "the one where Dottie keeps almost sneaking Mom's cookie jar past her",
+    "question": "Will Dottie get the jar out of the room?",
+    "viewer_knows": "Mom is not fooled: she reaches back without looking and takes a cookie out of the jar Dottie is carrying",
+    "evidence": "Mom's big (plastic) cookie jar in Dottie's arms; one cookie leaves it in Mom's blind hand",
+    "opening": "A",
+    "trap": "agree completely (she takes Dottie's lie literally: 'Then bring it.')",
+    "ending": "F2-ish: verdict by the lie Mom agrees with ('Then BRING it'), one silent flip: Bean's blind hand takes a cookie as Dottie trudges past",
+    "recognition": 2,
+    "level": 2,
+    "hero_acts": true
+  },
+  "style_note": "SET: the cozy room at night. Mom stands at the window with her back to the room, mug in hand, looking out. FRAME 1: Dottie mid-tiptoe by the floor lamp hugging Mom's BIG cookie jar (red lid off, cookies inside); Bean on the rug sees her, hands to his cheeks. LOOP 1 (silent, after L02): Mom starts to turn; Dottie freezes beside the lamp with the jar on her head like a lampshade. Mom turns back. LOOP 2 + [REHOOK] (silent, after L05): Dottie tiptoes right behind Mom. Mom's free hand reaches back WITHOUT LOOKING; Dottie freezes; the hand dips into the jar, takes one cookie, and goes back. Music out. Dottie never noticed. LOOP 3: Dottie at the door, hand on the knob. 'Almost.' from Mom, still facing the window. She turns and bites the cookie. VERDICT: 'Then bring it.' Dottie trudges the whole way back across the room with the jar while Bean whispers the last line. Follow card over the walk.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[whispers] [shocked] [high voice] dottie! not mom's whole jar!",
+      "caption": "Dottie! Not Mom's WHOLE jar!",
+      "note": "Frame 1: Dottie by the lamp, jar in her arms, Mom's back at the window."
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] shh. watch a pro.",
+      "caption": "Shh. Watch a PRO.",
+      "note": "LOOP 1 after the line: Mom tilts her head toward the lamp; Dottie freezes as a lamp, plastic jar on her head. Mom looks back out of the window."
+    },
+    {
+      "id": "L03",
+      "speaker": "bean",
+      "tts": "[whispers] [groaning, disappointed] [high voice] ahh... almost... almost.",
+      "caption": "Ahh... almost... ALMOST.",
+      "note": "The trend line. He WANTED her caught."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[whispers] [offended] [high voice] whose side are you on?",
+      "caption": "Whose side are you ON?",
+      "note": ""
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[whispers] [flat] [high voice] you blamed me last time.",
+      "caption": "You blamed me LAST time.",
+      "note": ""
+    },
+    {
+      "id": "L06",
+      "speaker": "bean",
+      "tts": "[whispers] [slowly, grinning] [high voice] almost... almost...",
+      "caption": "Almost... ALMOST...",
+      "note": "[REHOOK] before the line (silent): Mom's hand reaches back without looking, Dottie freezes, the hand takes one cookie from the jar and goes back. Dottie never notices. Bean did; now he looks at MOM."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] pros never get caught.",
+      "caption": "Pros never get CAUGHT.",
+      "note": "Hand on the door knob."
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[calm] almost.",
+      "caption": "ALMOST.",
+      "note": "Still facing the window. Then she turns round and bites the cookie."
+    },
+    {
+      "id": "L09",
+      "speaker": "dottie",
+      "tts": "[sweet, too fast] [high voice] mommy! i was bringing it to you!",
+      "caption": "Mommy! I was bringing it TO you!",
+      "note": "'Mommy' only when she lies."
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[dry] lovely. then bring it.",
+      "caption": "Lovely. Then BRING it.",
+      "note": "VERDICT and LAST SPOKEN LINE. Then (silent) Dottie trudges the whole way back with the jar; as she passes Bean his hand reaches up without looking and takes one cookie, like Mom's hand. Follow card over the walk."
+    }
+  ],
+  "gate": {
+    "cold_read": "1 reader (scorecard 9/14, gut 7/10); fixes applied: line 1 a protest, 'LAST time' instead of a number, end on the verdict + Bean's silent cookie, Mom tilts instead of turning, plastic jar",
+    "words": 38,
+    "why_under_50": "gag-driven Short: three silent loops carry it; Mads' trend premise"
+  },
+  "stage": {
+    "marks": {
+      "mom": [
+        -0.15,
+        -1.8
+      ],
+      "dottie": [
+        1.95,
+        -0.72
+      ],
+      "bean": [
+        -0.55,
+        -0.22
+      ]
+    },
+    "enter": {
+      "mom": null
+    },
+    "lines": {
+      "L01": {
+        "to": [
+          1.72,
+          -0.95
+        ]
+      },
+      "L02": {
+        "after": 2
+      },
+      "L05": {
+        "to": [
+          0.28,
+          -1.38
+        ],
+        "after": 3
+      },
+      "L06": {
+        "to": [
+          -0.85,
+          -0.45
+        ]
+      },
+      "L07": {
+        "to": [
+          -1.85,
+          0.72
+        ]
+      },
+      "L08": {
+        "after": 0.9
+      },
+      "L10": {
+        "to": [
+          0.22,
+          -1.42
+        ],
+        "after": 3.2
+      }
+    },
+    "gags": [
+      {
+        "prop": "jar",
+        "do": "hold",
+        "at": 0,
+        "who": "dottie",
+        "hand": "R",
+        "size": 2.4,
+        "fwd": 0.05,
+        "until": "b:l02+1.95",
+        "note": "in her arms from frame 1"
+      },
+      {
+        "prop": "jar",
+        "do": "place",
+        "line": "L02",
+        "at": "s:l02+0.25",
+        "pos": {
+          "on": "dottie",
+          "head": true,
+          "up": 0
+        },
+        "insert": true,
+        "repeat": "freeze"
+      },
+      {
+        "prop": "jar",
+        "do": "hold",
+        "at": "e:l04",
+        "who": "dottie",
+        "hand": "R",
+        "insert": false
+      },
+      {
+        "prop": "cookie",
+        "do": "hold",
+        "at": "s:l05+1.3",
+        "dur": 10,
+        "who": "mom",
+        "hand": "R",
+        "insert": true,
+        "keep": "L06"
+      },
+      {
+        "do": "reach",
+        "line": "L05",
+        "at": "s:l05+0.5",
+        "dur": 1.4,
+        "who": "mom",
+        "to": {
+          "prop": "jar",
+          "up": 0.25
+        }
+      },
+      {
+        "prop": "cookie2",
+        "kind": "cookie",
+        "do": "hold",
+        "at": "s:l10+2.0",
+        "who": "bean",
+        "hand": "R",
+        "insert": false
+      },
+      {
+        "do": "reach",
+        "line": "L10",
+        "at": "s:l10+1.5",
+        "dur": 0.8,
+        "who": "bean",
+        "to": {
+          "prop": "jar",
+          "up": 0.25
+        }
+      }
+    ]
+  },
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}
