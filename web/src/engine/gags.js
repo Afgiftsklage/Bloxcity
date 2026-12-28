@@ -117,11 +117,6 @@ export function makeGags(list = [], opts = {}) {
   const durOf = (g, next) => { if (g.dur != null) return g.dur; if (g.until) return Math.max(0.1, when(g.until) - g.t); const d = DUR[g.do]; if (d != null) return d; if (next) return Math.max(0.1, next.t - g.t); return g.line ? Math.max(0.3, when(`e:${g.line.toLowerCase()}`) + 0.3 - g.t) : 1; };
   function resolveTimes() {
     for (const gs of Object.values(byProp)) { for (const g of gs) g.t = tOf(g); gs.sort((a, b) => a.t - b.t); gs.forEach((g, i) => { g.d = durOf(g, gs[i + 1]); }); }
-    // reel with a puller: hand over hand on the start of the path
-    for (const [id, gs] of Object.entries(byProp)) for (const g of gs) if (g.do === 'reel' && g.who && t >= g.t - 0.2 && t <= g.t + g.d + 0.3) {
-      const o = props[id], st0 = o?.userData.path?.pts[0]; if (!st0) continue; const k = sm((t - g.t + 0.2) / 0.2) * (1 - sm((t - g.t - g.d) / 0.3)), ph = (t - g.t) * (g.rate ?? 2.2) * Math.PI;
-      for (const [side, off] of [['R', 0], ['L', Math.PI]]) { const u = 0.5 + 0.5 * Math.sin(ph + off), p = st0.clone().lerp(o.userData.path.pts[1], 0.15 + 0.6 * u); aimArm(s, g.who, side, p, k); }
-    }
     for (const g of chars) { g.t = tOf(g); g.d = durOf(g, null); }
   }
   function setup(s) {
@@ -197,6 +192,7 @@ export function makeGags(list = [], opts = {}) {
         case 'shake': st = { ...prev, rot: new THREE.Euler(prev.rot.x, prev.rot.y, Math.sin(lt * 28) * 0.18 * (1 - u)) }; break;
         case 'spin': st = { ...prev, rot: new THREE.Euler(prev.rot.x, prev.rot.y + sm(u) * Math.PI * 2 * (g.turns ?? 1), prev.rot.z) }; break;
         case 'grow': st = { ...prev, scale: mix(prev.scale || 1, g.to ?? 2, sm(u)) }; break;
+        case 'bite': { const hc = s.chars?.[g.who], bit = u > 0.5 ? (g.left ?? 0.6) : 1; st = { ...prev, pos: hc ? charHold(s, g.who, g.hand).add(new V(0, g.up ?? 0.03 * (hc.scale ?? 1), 0)) : prev.pos, scale: (prev.scale || 1) * bit, vis: true, held: true, bite: lt - g.d * 0.5 }; break; }   // the hand brings it to the mouth, a chunk goes (crumbs), back down
         default: break;
       }
     }
@@ -231,6 +227,8 @@ export function makeGags(list = [], opts = {}) {
           const p = from.clone().addScaledVector(dir, sp * age).add(new V(0, -4.9 * age * age, 0)); const floor = g.floor ?? 0; if (p.y < floor) { p.y = floor + 0.004; landX = p; } dot(p, (g.drop ?? 0.018) * (0.8 + 0.4 * hash(Math.round(born * rate))), g.color ?? '#6b4423'); }
         if (g.puddle !== false) { const k = sat((t - g.t - 0.4) / Math.max(0.5, end - g.t)); if (k > 0) { const lp = from.clone().addScaledVector(dir, sp * life * 0.8); lp.y = (g.floor ?? 0) + 0.003; puddle.position.copy(lp); puddle.scale.setScalar(0.04 + 0.16 * k); puddle.visible = true; puddle.material.color.set(g.color ?? '#5b3a1e'); } }
         if (!on && t > end + life) continue; }
+      if (g.do === 'bite') { const lt = t - g.t - g.d * 0.5; if (lt < 0 || lt > 0.6) continue; const c = stateOf(s, id, t)?.pos; if (!c) continue;       // crumbs off the bitten end
+        for (let i = 0; i < 14; i++) { const a = hash(i + 3) * Math.PI * 2, v = 0.35 + 0.4 * hash(i + 21); dot(c.clone().add(new V(Math.cos(a) * v * lt, 0.12 + 0.6 * lt * hash(i + 7) - 2.6 * lt * lt, Math.sin(a) * v * lt * 0.6 + 0.04)), 0.009 * (1 - lt / 0.6) + 0.003, g.color ?? '#e0a83a'); } }
       if ((g.do === 'drop' || g.do === 'push') && g.puff !== false) { const lt = t - g.t - g.d; if (lt < 0 || lt > 0.5) continue; const st = stateOf(s, id, t); const c = st.pos;
         for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, r = 0.05 + lt * 0.5; dot(c.clone().add(new V(Math.cos(a) * r, 0.02 + lt * 0.15 * hash(i), Math.sin(a) * r)), 0.022 * (1 - lt / 0.5) + 0.004, '#efe7da'); } }
     }
@@ -248,11 +246,21 @@ export function makeGags(list = [], opts = {}) {
     c.pose(P);
   }
   function bodies(s, t) {
+    // reel with a puller: hand over hand on the start of the path
+    for (const [id, gs] of Object.entries(byProp)) for (const g of gs) if (g.do === 'reel' && g.who && t >= g.t - 0.2 && t <= g.t + g.d + 0.3) {
+      const o = props[id], st0 = o?.userData.path?.pts[0]; if (!st0) continue; const k = sm((t - g.t + 0.2) / 0.2) * (1 - sm((t - g.t - g.d) / 0.3)), ph = (t - g.t) * (g.rate ?? 2.2) * Math.PI;
+      for (const [side, off] of [['R', 0], ['L', Math.PI]]) { const u = 0.5 + 0.5 * Math.sin(ph + off), p = st0.clone().lerp(o.userData.path.pts[1], 0.15 + 0.6 * u); aimArm(s, g.who, side, p, k); }
+    }
     // held props pull the holder's arm to them (the prop rides the hand afterwards, so pose first)
     for (const [id, gs] of Object.entries(byProp)) for (const g of gs) if (g.do === 'hold' && t >= g.t - 0.25 && t <= (g.d ? g.t + g.d : Infinity) + 0.25) {
       const k = sm((t - g.t + 0.25) / 0.25) * (g.d ? 1 - sm((t - g.t - g.d) / 0.25) : 1); const c = s.chars?.[g.who]; if (!c) continue;
       aimArm(s, g.who, g.hand ?? 'R', bodyPoint(s, g.who, { fwd: (g.high ? 0.42 : 0.3) * (c.scale ?? 1), up: (c.height ?? 0.85 * (c.scale ?? 1)) * (g.high ? 0.66 : 0.5) }), k);          // high: held up in front of the face, clear of the head
       if (g.both) aimArm(s, g.who, (g.hand ?? 'R') === 'R' ? 'L' : 'R', bodyPoint(s, g.who, { fwd: 0.3 * (c.scale ?? 1), up: (c.height ?? 0.85) * 0.5 }), k);
+    }
+    for (const [id, gs] of Object.entries(byProp)) for (const g of gs) if (g.do === 'bite' && t >= g.t - 0.3 && t <= g.t + g.d + 0.4) {     // bite: the arm lifts the prop to the mouth and lowers it again
+      const c = s.chars?.[g.who]; if (!c) continue; const lt = t - g.t, up = sm((lt + 0.3) / 0.35), down = sm((lt - g.d * 0.6) / 0.4), k = up * (1 - down * 0.7), h = c.height ?? 0.85 * (c.scale ?? 1);
+      c.group.rotation.y *= 1 - 0.85 * up * (1 - down); c.group.updateWorldMatrix(true, true);          // turns to us for the bite, so the face reads
+      aimArm(s, g.who, g.hand ?? 'R', bodyPoint(s, g.who, { fwd: mix(0.3, 0.13, k) * (c.scale ?? 1), up: h * mix(0.5, 0.74, k) }), 1);
     }
     for (const g of chars) {
       if (t < g.t - 0.3) continue; const lt = t - g.t, c = s.chars?.[g.who];

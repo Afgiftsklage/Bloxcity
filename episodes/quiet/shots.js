@@ -1,4 +1,4 @@
-// quiet — "Who can stay quiet the LONGEST? 🤫"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-27: a first draft to judge and then edit by hand)
+// quiet — "Who can stay quiet the LONGEST? 🤫"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-28: a first draft to judge and then edit by hand)
 // Regenerate: node tools/autostage.mjs quiet --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
 // Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it.
 import { POSES } from '../../web/src/engine/tracks.js';
@@ -83,7 +83,7 @@ export const scene = {
   shot(3, on('dottie', 'mcu')),   // back from the gag
   shot('b:l01+4.6', prop([1.19, 0.77, -0.93], 0.45, { az: -55 }), { fill: false }),   // gag: slide feather
   shot(5.9, on('bean', 'mcu')),   // back from the gag
-  shot('b:l01+8.8', prop([0.9, 1.125, -0.85], 1.06), { fill: false }),   // gag: throw duchess
+  shot('b:l01+8.8', prop([0.975, 1.125, -0.925], 1.06), { fill: false }),   // gag: throw duchess
   shot(10.1, on('dottie', 'mcu')),   // back from the gag
   shot(12.5, on('bean', 'mcu')),   // reaction in a long gag line
   shot(14.9, on('dottie', 'cu')),   // reaction in a long gag line
@@ -93,7 +93,7 @@ export const scene = {
   shot('b:l02', on('dottie', 'cu'), { punch: 'w:l02:aaaah' }),
   shot('b:l03', prop([1.756, 0.911, -1.974], 0.42)),
   shot('b:l04', on('bean', 'mcu')),
-  shot('b:l05', prop([1.175, 0.485, -1.24], 1.03), { fill: false }),   // gag: throw bowl
+  shot('b:l05', prop([1.167, 0.485, -1.138], 1.03), { fill: false }),   // gag: throw bowl
   shot(27.08, on('dottie', 'mcu')),   // back from the gag
   ], { react: ['mom', 'dottie', 'bean'] }),
 };

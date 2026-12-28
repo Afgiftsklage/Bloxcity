@@ -50,16 +50,16 @@ const G = makeGags([
   {prop: 'fry2', do: 'hide', line: 'L03', at: 0.6},
   {prop: 'bigfry', kind: 'giantfry', do: 'reveal', line: 'L05', at: 0.2, path: [[0.08, 0.78, -1.18], [-0.1, 0.5, -0.85], [-0.2, 0.455, -0.62], [0, 0.455, -0.52], [0.15, 0.455, -0.62], [0.02, 0.455, -0.72], [0.3, 0.455, -0.6], [0.62, 0.44, -0.5], [0.85, 0.05, -0.42], [1.3, 0.02, -0.55], [1.45, 0.3, -0.75], [1.55, 0.64, -0.9]], insert: true, look: [0.05, 0.46, -0.62], w: 0.7},
   {do: 'reach', line: 'L06', at: 0.4, who: 'mom', to: [0.08, 0.78, -1.18]},
-  {prop: 'bigfry', do: 'reel', line: 'L07', at: 0.4, dur: 2.6, by: 0.4, insert: true, look: [0.15, 0.75, -0.9], w: 1.1, repeat: 'pull'},
+  {prop: 'bigfry', do: 'reel', line: 'L07', at: 0.4, dur: 2.6, by: 0.4, insert: true, look: [0.15, 0.75, -0.9], w: 1.1, repeat: 'pull', who: 'mom'},
   {do: 'reach', line: 'L07', at: 0.2, dur: 3, who: 'mom', to: [0.08, 0.78, -1.18]},
-  {prop: 'bigfry', do: 'reel', line: 'L09', at: 0.1, dur: 0.7, by: 0.15, repeat: 'pull'},
+  {prop: 'bigfry', do: 'reel', line: 'L09', at: 0, dur: 0.6, by: 0.15, repeat: 'pull', who: 'mom'},
   {prop: 'bigfry', do: 'reel', line: 'L10', at: 0.3, dur: 1.4, by: 0.2},
   {prop: 'cake', do: 'slide', line: 'L10', at: 0.3, dur: 1.2, to: [1.2, 0.62, -0.95], insert: true, w: 0.7},
   {prop: 'cake', do: 'throw', line: 'L10', at: 1.55, dur: 0.7, h: 0.35, spin: 0, to: {on: 'dottie', hand: 'R'}},
   {prop: 'cake', do: 'hold', line: 'L10', at: 2.25, who: 'dottie', both: true},
   {prop: 'fry3', kind: 'fry', do: 'place', pos: [0.4, 0.47, -0.7]},
   {prop: 'fry3', do: 'hold', line: 'L13', at: 0.2, who: 'bean', high: true},
-  {prop: 'fry3', do: 'grow', line: 'L13', at: 1, dur: 0.25, to: 0.55},
+  {prop: 'fry3', do: 'bite', line: 'L13', at: 0.9, who: 'bean'},
 ]);
 export const setup = G.setup, afterActing = G.afterActing;
 export function base(s, c) { for (const n of CLUTTER) { const o = s.obj(n); if (o) o.visible = false; } G.base(s, c); }
@@ -128,10 +128,11 @@ export const scene = {
   shot('b:l08', on('dottie', 'mcu')),   // re-picked by --fix (round 1)
   shot('b:l09', prop([0.3, 0.455, -0.6], 0.5), { fill: false }),   // gag: reel bigfry
   shot('b:l10', prop([1.2, 0.62, -0.95], 0.7), { fill: false }),   // gag: slide cake
-  shot('b:l10+1.45', prop([0.39, 0.795, -0.865], 1.6), { fill: false }),   // gag: throw cake
+  shot('b:l10+1.45', prop([0.147, 0.795, -0.84], 1.6), { fill: false }),   // gag: throw cake
   shot(21.38, on('bean', 'mcu')),   // back from the gag
   shot('b:l11', on('mom', 'mcu')),
   shot('b:l12', on('dottie', 'mcu')),   // re-picked by --fix (round 1)
   shot('b:l13', on('bean', 'cu')),
+  shot('b:l13+0.9', prop([0.56, 0.93, -0.95], 0.5), { fill: false }),   // gag: bite fry3
   ], { react: ['bean', 'mom', 'dottie'], avoid: {table: [-0.475, 0.575, 0, 0.44, -0.83, -0.41], counter: [1.15, 2.05, 0, 0.62, -1.16, -0.74]} }),
 };

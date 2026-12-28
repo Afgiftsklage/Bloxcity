@@ -172,7 +172,7 @@ const TLF = `${dir}/timeline.json`, WHEN = (() => { try { const tl = JSON.parse(
 // ---- gags (27 Dec 2026, web/src/engine/gags.js): script.json "stage.gags" = props and physical comedy, staged with no hand code.
 // Each gag gets a camera insert on its moment (unless "insert": false) and the effect that sells it (a landing = impact, a pop = impact, a pratfall = dust).
 const GAGS = (stage.gags ?? []).map((g, i) => ({ ...g, ...(g.line ? { line: g.line } : {}) }));
-const GAG_ACTS = ['move', 'lie', 'place', 'reveal', 'hide', 'hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reach', 'paw', 'shake', 'spin', 'grow', 'level'];
+const GAG_ACTS = ['move', 'lie', 'place', 'reveal', 'hide', 'hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reach', 'paw', 'shake', 'spin', 'grow', 'level', 'bite'];
 for (const g of GAGS) { if (!GAG_ACTS.includes(g.do)) { console.error(`${ep}: stage.gags: unknown action "${g.do}" (use ${GAG_ACTS.join(', ')})`); process.exit(2); }
   if (g.line && !lines.some(l => l.id === g.line)) { console.error(`${ep}: stage.gags: no line ${g.line}`); process.exit(2); } }
 const HGT = SQUINT ? { squint: 0.62, wren: 1.05, mom: 1.62, bo: 0.8, moss: 0.5, pebble: 0.35 } : { bean: 0.85, dottie: 0.95, mom: 1.4 };
@@ -187,9 +187,10 @@ const gagPt = (p, depth = 0) => {
   return [p.x ?? 0, p.y ?? 0, p.z ?? 0];
 };
 const prevPos = g => { const i = GAGS.indexOf(g); for (let k = i - 1; k >= 0; k--) { const x = GAGS[k]; if (x.prop !== g.prop) continue; const p = x.do === 'hold' ? gagPt({ on: x.who, hand: x.hand ?? 'R' }) : gagPt(x.to ?? x.pos); if (p) return p; } return null; };
-const throwFrame = g => { const a = prevPos(g), b = gagPt(g.to); if (!a || !b) return b; return [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + (g.h ?? 0.25) * 0.5, (a[2] + b[2]) / 2]; };
+const throwFrame = g => { const a = prevPos(g), b = gagPt(g.to); if (!a || !b) return b; const k = g.to?.on ? 0.65 : 0.5;      // thrown to someone: lean toward the catch, so the catcher is in the shot
+  return [a[0] + (b[0] - a[0]) * k, Math.max(a[1], b[1]) + (g.h ?? 0.25) * 0.5, a[2] + (b[2] - a[2]) * k]; };
 const INSERT_DO = { throw: g => throwFrame(g), slide: g => gagPt(g.to), drop: g => gagPt(g.to), push: g => g.onto ? gagPt(g.onto) : gagPt(g.from ?? { prop: g.prop }), pop: g => gagPt(g.pos ?? g.to), squirt: g => { const f = gagPt(g.from), d = g.dir ?? [1, 0.4, 0]; return f && [f[0] + d[0] * 0.25, f[1], f[2] + d[2] * 0.25]; },
-  reel: g => { const P = g.path ?? GAGS.find(x => x.prop === g.prop && x.path)?.path; return P ? P[Math.floor(P.length / 2)] : null; }, follow: g => gagPt({ path: g.path }), reveal: g => gagPt(g.pos ?? g.to), hold: g => gagPt({ on: g.who, hand: g.hand ?? 'R' }), paw: g => gagPt(g.to), move: g => g.to };
+  reel: g => { const P = g.path ?? GAGS.find(x => x.prop === g.prop && x.path)?.path; return P ? P[Math.floor(P.length / 2)] : null; }, follow: g => gagPt({ path: g.path }), reveal: g => gagPt(g.pos ?? g.to), hold: g => gagPt({ on: g.who, hand: g.hand ?? 'R' }), paw: g => gagPt(g.to), move: g => g.to, bite: g => gagPt({ on: g.who, head: true }) };
 const gagInserts = GAGS.filter(g => g.line && (g.insert ?? (INSERT_DO[g.do] && !['hold', 'reveal', 'paw'].includes(g.do) ? true : false)) && (g.do === 'pratfall' || INSERT_DO[g.do])).map(g => {
   const pt = g.look ?? (g.do === 'pratfall' ? null : INSERT_DO[g.do](g)), lead = g.lead ?? ({ push: 0.1, drop: -0.25, pop: 0.3, throw: -0.1, squirt: 0.05, reel: 0.1 }[g.do] ?? 0);
   const w = g.w ?? (g.do === 'throw' ? (() => { const a = prevPos(g), b = gagPt(g.to); return a && b ? +Math.min(1.6, Math.hypot(a[0] - b[0], a[2] - b[2]) + 0.35).toFixed(2) : 0.6; })() : 0.5);

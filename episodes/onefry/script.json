@@ -328,7 +328,8 @@
           -0.9
         ],
         "w": 1.1,
-        "repeat": "pull"
+        "repeat": "pull",
+        "who": "mom"
       },
       {
         "do": "reach",
@@ -346,10 +347,11 @@
         "prop": "bigfry",
         "do": "reel",
         "line": "L09",
-        "at": 0.1,
-        "dur": 0.7,
+        "at": 0,
+        "dur": 0.6,
         "by": 0.15,
-        "repeat": "pull"
+        "repeat": "pull",
+        "who": "mom"
       },
       {
         "prop": "bigfry",
@@ -414,11 +416,10 @@
       },
       {
         "prop": "fry3",
-        "do": "grow",
+        "do": "bite",
         "line": "L13",
-        "at": 1.0,
-        "dur": 0.25,
-        "to": 0.55
+        "at": 0.9,
+        "who": "bean"
       }
     ]
   },

@@ -1,4 +1,4 @@
-// mugfell — ""It fell. By ITSELF." 😳"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-27: a first draft to judge and then edit by hand)
+// mugfell — ""It fell. By ITSELF." 😳"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-28: a first draft to judge and then edit by hand)
 // Regenerate: node tools/autostage.mjs mugfell --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
 // Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it.
 import { POSES } from '../../web/src/engine/tracks.js';
@@ -98,7 +98,7 @@ export const scene = {
   shot(0, on('dottie', 'cu')),
   shot('b:l01+0.6', prop([0.66, 0.35, -1], 0.6), { fill: false }),   // gag: push mug
   shot('b:l02', on('bean', 'cu')),
-  shot('b:l03', prop([0.14, 0.625, -0.82], 1.27), { fill: false }),   // gag: throw halfa
+  shot('b:l03', prop([0.002, 0.625, -0.808], 1.27), { fill: false }),   // gag: throw halfa
   shot('b:l03+1.3', prop([-0.32, 0.505, -0.78], 0.45), { fill: false }),   // gag: reveal cup
   shot('b:l04', prop([-0.235, 0.535, -0.59], 0.9, { az: -35 }), { fill: false }),   // gag: throw cup
   shot(10.8, on('dottie', 'mcu')),   // back from the gag
