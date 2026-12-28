@@ -1,0 +1,40 @@
+{
+ "seat scene": {
+  "code": 0,
+  "fails": []
+ },
+ "seat shots": {
+  "code": 0,
+  "fails": []
+ },
+ "seat graphics": {
+  "code": 0,
+  "fails": []
+ },
+ "three scene": {
+  "code": 0,
+  "fails": []
+ },
+ "three shots": {
+  "code": 0,
+  "fails": []
+ },
+ "three graphics": {
+  "code": 0,
+  "fails": []
+ },
+ "squint_p1 scene": {
+  "code": 0,
+  "fails": []
+ },
+ "squint_p1 shots": {
+  "code": 1,
+  "fails": [
+   "FAIL: shot # (# s): a face sits in the caption band (# % of the height)"
+  ]
+ },
+ "squint_p1 graphics": {
+  "code": 0,
+  "fails": []
+ }
+}

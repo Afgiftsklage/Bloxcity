@@ -1,0 +1,34 @@
+{
+  "why": "Fixed frames of delivered episodes (seat = Sister Stories #26, three = #27, squint_p1 = Inspector Squint pilot 1), spread over each video. Limits: 'same' when this Chromium build has its own references (renders are bit-identical, so anything under these is a real change), 'cross' when only another build's references exist (builds differ by 57-68 dB whole, 43+ dB per tile).",
+  "limits": {
+    "same": {
+      "psnr": 62,
+      "ssim": 0.9995,
+      "tilePsnr": 52,
+      "tileSsim": 0.998
+    },
+    "cross": {
+      "psnr": 42,
+      "ssim": 0.99,
+      "tilePsnr": 34,
+      "tileSsim": 0.97
+    }
+  },
+  "episodes": {
+    "seat": [
+      40,
+      560,
+      1000
+    ],
+    "three": [
+      30,
+      270,
+      500
+    ],
+    "squint_p1": [
+      60,
+      620,
+      1150
+    ]
+  }
+}

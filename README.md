@@ -3,6 +3,7 @@
 Vertical (9:16) one-minute 3D story videos with blocky avatar characters, built entirely from code:
 Blender (headless) → Three.js → ElevenLabs voices → synthesised music/SFX → Remotion.
 House style and every quality setting: see [QUALITY.md](QUALITY.md).
+Map of every tool, doc, episode and research file: [docs/INDEX.md](docs/INDEX.md). Tests and CI: [docs/ci.md](docs/ci.md) (`npm test` before a PR).
 Titles, descriptions and YouTube/Instagram tags (with the channel's results and niche data): see [PUBLISHING.md](PUBLISHING.md) — read it before scripting a new episode.
 
 ```

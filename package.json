@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test --test-concurrency=3 \"test/*.test.mjs\"",
+    "test:browser": "node --test --test-concurrency=1 \"test/browser/*.test.mjs\"",
+    "golden": "node tools/golden.mjs",
     "make": "node tools/make.mjs",
     "quick": "node tools/quick.mjs",
     "autostage": "node tools/autostage.mjs",
