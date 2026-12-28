@@ -13,7 +13,7 @@ Physical comedy beats as reusable staged actions, written in `script.json` and s
    Score a reader's answer with `node tools/gagcheck.mjs <ep> --score "A=L07,B=L03"`.
 4. `npm run qa -- <ep> --pre` as usual (the mix check always fails on a silent draft: there is no audio yet).
 
-Actions: place, reveal, hide, hold, throw, slide, drop, push, pop, squirt, reel, follow, move (a character, `fall` for a tumble), lie, pratfall, reach, paw (Squint's cat), shake, spin, grow, level (the thermometer column).
+Actions: place, reveal, hide, hold, bite (`who`: the hand lifts it to the mouth, the biter turns to camera, a chunk goes with crumbs; `left` = what stays), throw, slide, drop, push, pop, squirt, reel, follow, move (a character, `fall` for a tumble), lie, pratfall, reach, paw (Squint's cat), shake, spin, grow, level (the thermometer column).
 Props: table, counter, plate, fries, fry, cake, mug (with `text`), mughalf, pencils, balloon, feather, remote, bowl, bag, sock, badge, jar, fruitbowl, cushion, box, ball, phone, bell, broom, bucket, duster, tray, pizzabox (`open` 0..1), slice, thermometer (with `level` gags: `to` 0..1, `drip`), blanket,
 long paths giantfry / rope / tape, and `lib:<name>` for a library GLB.
 

@@ -1,4 +1,4 @@
-// gagseat1 — "When your sister guards the LAST cookie"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-27: a first draft to judge and then edit by hand)
+// gagseat1 — "When your sister guards the LAST cookie"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-28: a first draft to judge and then edit by hand)
 // Regenerate: node tools/autostage.mjs gagseat1 --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
 // Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it.
 import { POSES } from '../../web/src/engine/tracks.js';
@@ -88,7 +88,7 @@ export const scene = {
   shot('b:l03', on('dottie', 'mcu')),
   shot('b:l04', both(['bean', 'dottie'])),
   shot('b:l05', prop([0.01, 0.72, -0.685], 1.18), { fill: false }),   // gag: throw ball
-  shot('b:l06', prop([0, 0.515, -0.685], 0.66, { az: -35 }), { fill: false }),   // gag: throw jar
+  shot('b:l06', prop([0.126, 0.515, -0.705], 0.66, { az: -35 }), { fill: false }),   // gag: throw jar
   shot('b:l07', on('mom', 'ms'), { punch: 'w:l07:jar' }),
   shot('b:l08', prop([0.42, 0.255, -0.652], 1.06), { fill: false }),   // gag: pratfall bean
   shot(14.07, on('mom', 'mcu')),   // back from the gag

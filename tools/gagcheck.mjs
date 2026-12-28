@@ -42,13 +42,13 @@ const chOk = longest <= 4; if (!chOk) bad++; console.log(`${chOk ? 'PASS' : 'FAI
 
 // 3. the gag sheet for a blind reader
 const tl = JSON.parse(fs.readFileSync(`${dir}/timeline.json`)), when = makeWhen(tl);
-const SEEN = new Set(['hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reveal', 'paw', 'shake', 'spin', 'grow', 'move', 'level']);
-const DUR = { reveal: 0.3, hold: 1.0, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: 1.0, pratfall: 1.0, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0, move: 0.6 };
+const SEEN = new Set(['bite', 'hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reveal', 'paw', 'shake', 'spin', 'grow', 'move', 'level']);
+const DUR = { bite: 0.9, reveal: 0.3, hold: 1.0, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: 1.0, pratfall: 1.0, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0, move: 0.6 };
 const tOf = g => { const b = when(`b:${g.line.toLowerCase()}`); if (g.at == null) return b; if (typeof g.at === 'number') return b + g.at; if (/^[+-]/.test(g.at)) return b + +g.at; return when(g.at); };
 const lineAt = t => { const bt = tl.beats.filter(x => x.start <= t + 0.01).at(-1); return bt ? bt.id.toUpperCase() : null; };   // a pop belongs to the line it bursts on (the payoff the reader sees)
 const beats = gags.filter(g => g.line && SEEN.has(g.do) && g.beat !== false).map(g => { const t = tOf(g); return { g, t, d: g.dur || (g.until ? when(g.until) - t : 0) || DUR[g.do] || 1 }; });
 // one beat per prop and line (a prop that is revealed and then thrown on the same line is one gag), the first of them
-const RANK = ['pop', 'squirt', 'drop', 'push', 'move', 'pratfall', 'throw', 'slide', 'reel', 'follow', 'paw', 'shake', 'spin', 'grow', 'reveal', 'hold', 'level'];
+const RANK = ['pop', 'squirt', 'drop', 'push', 'move', 'pratfall', 'bite', 'throw', 'slide', 'reel', 'follow', 'paw', 'shake', 'spin', 'grow', 'reveal', 'hold', 'level'];
 beats.sort((a, b) => RANK.indexOf(a.g.do) - RANK.indexOf(b.g.do) || a.t - b.t);                          // per prop and line, its biggest action stands for it
 const seen = new Set(), list = beats.filter(b => { const k = `${b.g.line}|${b.g.prop ?? b.g.who}`; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => a.t - b.t)
   .filter((b, i, a) => { const x = a.slice(0, i).find(x => x.g.line === b.g.line && Math.abs(x.t - b.t) < 0.5); if (x) x.d = Math.max(x.d, b.t + b.d - x.t); return !x; });   // the stills of a merged moment run to the end of its last part (a ball that knocks a jar off)          // two props moving at the same moment = one gag moment

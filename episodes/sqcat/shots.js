@@ -1,4 +1,4 @@
-// sqcat — "Why Do Cats Knock Things OFF Tables? 🐈"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-27: a first draft to judge and then edit by hand)
+// sqcat — "Why Do Cats Knock Things OFF Tables? 🐈"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-28: a first draft to judge and then edit by hand)
 // Inspector Squint, kitchen: the room, the clay look, faces, pointing and held props are web/src/squint-auto.js; the camera is the edit() grammar.
 // Regenerate: node tools/autostage.mjs sqcat --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
 // Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it. Evidence and gags go into setup / afterActing below.
