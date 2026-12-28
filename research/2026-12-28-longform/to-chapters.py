@@ -28,6 +28,7 @@ for n, ch in enumerate(chapters, 1):
     beats = sum(v for k, v in gaps.items() if k >= 0)
     per = max(1.0, (target - speech) / beats) if beats else 0
     stage = {lines[k]['id']: {'after': round(v * per, 1)} for k, v in gaps.items() if k >= 0}
+    if ep_n_fix := {5: {'L04': 4.0}}.get(n): stage.update({k: {'after': v} for k, v in ep_n_fix.items()})  # hand trims after the first staged draft
     ep = f'sick{n}'; os.makedirs(f'episodes/{ep}', exist_ok=True)
     words = sum(len(re.findall(r"[A-Za-z0-9']+", l['caption'])) for l in lines)
     script = {

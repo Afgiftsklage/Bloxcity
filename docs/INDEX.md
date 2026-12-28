@@ -19,6 +19,7 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 - [retention.md](retention.md): Shorts retention check
 - [upgrade/acting.md](upgrade/acting.md): Acting layer (web/src/engine/acting.js)
 - [upgrade/camera.md](upgrade/camera.md): Camera and editing: grammar v2, shot lint, taste book
+- [upgrade/gags.md](upgrade/gags.md): Gag kit (27 Dec 2026)
 - [upgrade/graphics.md](upgrade/graphics.md): Graphics: captions, overlays, end line, 3D effects
 - [upgrade/look.md](upgrade/look.md): Look 2: the render look (lane `look`, December 2026)
 - [upgrade/pipeline.md](upgrade/pipeline.md): Pipeline upgrade (December 2026)
@@ -48,13 +49,14 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 - [family-stills.mjs](../tools/family-stills.mjs): Stills of the Inspector Squint family (episodes/squint_family), one PNG per job:
 - [fetch-assets.mjs](../tools/fetch-assets.mjs): Downloads CC0 PBR textures + HDRI from Poly Haven (1k). Run once: node tools/fetch-assets.mjs
 - [framecheck.py](../tools/framecheck.py): Frame-to-frame check of a finished Short (or a folder of frames), plus a camera-calm number.
+- [gagcheck.mjs](../tools/gagcheck.mjs): The gag kit's check (27 Dec 2026): did the scripted gags make it into the video, with no hand staging?
 - [golden.mjs](../tools/golden.mjs): Golden frames: a few fixed frames of delivered episodes, rendered exactly like a full render and compared with references in test/golden/.
 - [make.mjs](../tools/make.mjs): Script -> checked MP4 in one command. Runs the steps in the right order, skips what is already up to date, and carries on where it stopped after a crash.
 - [montage.mjs](../tools/montage.mjs): Quick montage of rendered frames (or video stills) for review: node tools/montage.mjs out.jpg file1.png file2.png …
 - [music-info.mjs](../tools/music-info.mjs): Profile of a music file, for picking cue points: loudness per second, tempo, beat grid, where the track really ends.
 - [mux-audio.mjs](../tools/mux-audio.mjs): Puts the finished master (audio/mix.wav) into a rendered MP4 without touching the picture (video stream is copied, no re-render).
 - [pc-check.ps1](../tools/pc-check.ps1): Read-only check before a Bloxcity render on the shared Windows PC ("madsifr"). It changes nothing and stops nothing.
-- [pose-track.mjs](../tools/pose-track.mjs): Pose track: where the camera is, where it looks, its lens, and every visible head, on every frame of delivered episodes,
+- [pose-track.mjs](../tools/pose-track.mjs): Pose track: where the camera is, its full orientation (aim and roll), its lens, and every visible head, on every frame of delivered episodes,
 - [preflight.mjs](../tools/preflight.mjs): Preflight a script BEFORE spending voice credits: estimated length per line, hook and long-line flags, re-hook position.
 - [process-voices.mjs](../tools/process-voices.mjs): Raw ElevenLabs takes -> trimmed, pitched-up, normalized voice clips (+ lip-sync envelopes).
 - [qa.config.mjs](../tools/qa.config.mjs): The checks `npm run qa -- <ep>` runs, in this order. To add one, append an entry; nothing else changes.
@@ -117,15 +119,17 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 
 - [ci.md](ci.md): what CI checks, how to run it, how to update the references
 - [test/browser/pose.test.mjs](../test/browser/pose.test.mjs): Camera, aim, lens and every head on every frame of the delivered episodes match test/pose/ (tools/pose-track.mjs). Draws nothing, ~40 s.
-- [test/browser/scene.test.mjs](../test/browser/scene.test.mjs): The checks that measure the 3D scene in the browser (no picture rendered): scene, shot lint, graphics.
+- [test/browser/scene.test.mjs](../test/browser/scene.test.mjs): Every pre-render check of the qa gate (tools/qa.config.mjs: scene, framing, overlaps, shots, graphics, snaps), run on the delivered
 - [test/cast-framing.test.mjs](../test/cast-framing.test.mjs): tools/lib/cast-framing.mjs (NECK / TINY / HIDDEN in the scene check) on made-up frames, right at each limit.
 - [test/checks.test.mjs](../test/checks.test.mjs): The qa gate's file checks (mix, words, timing) keep giving the same verdicts on every episode in the repo,
+- [test/coverage.test.mjs](../test/coverage.test.mjs): Which test guards each check of the qa gate. A check added to tools/qa.config.mjs without a test here is printed as a warning
 - [test/data.test.mjs](../test/data.test.mjs): The data files every tool reads: they parse, and the delivered episodes have what the renderer and the gate need.
 - [test/docs.test.mjs](../test/docs.test.mjs): docs/INDEX.md (the repo map) is up to date. Only a warning: a new tool from another thread must not turn main red.
 - [test/dsp.test.mjs](../test/dsp.test.mjs): The audio maths the mix gate trusts (loudness, true peak, filters), checked against numbers worked out by hand.
 - [test/edges.test.mjs](../test/edges.test.mjs): Every rule of the mix gate tested right at its limit: just past the limit must FAIL, just inside must not.
 - [test/framecheck.test.mjs](../test/framecheck.test.mjs): tools/framecheck.py (the qa "motion" check) on small made-up videos: a clean moving picture has no events, and a one-frame pop,
 - [test/helpers.mjs](../test/helpers.mjs): Shared by the tests in test/: run a tool the way the qa gate does, and make throwaway episodes.
+- [test/media.test.mjs](../test/media.test.mjs): The checks that judge the finished MP4 and the frames folder (qa: upload, frames, picture), on small made-up files built for a copy of
 - [test/qa-gate.test.mjs](../test/qa-gate.test.mjs): tools/qa.mjs (the gate): a failed check makes it NOT READY with exit 1, a flag accepted in qa-accept.json (with a reason) is let through,
 - [test/syntax.test.mjs](../test/syntax.test.mjs): Every JavaScript and Python file in the pipeline at least parses (a half-merged PR or a stray bracket fails here in seconds, not in the middle of a 3-hour rende
 
@@ -155,6 +159,8 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 | `ep07` | When your sister finds the HIDDEN presents | [publish.md](../episodes/ep07/publish.md), [MAKING_OF.md](../episodes/ep07/MAKING_OF.md) |
 | `ep08` | When your sister tells Santa EVERYTHING | [publish.md](../episodes/ep08/publish.md), [MAKING_OF.md](../episodes/ep08/MAKING_OF.md) |
 | `ep09` | When your sister blames the broken ornament on you | [publish.md](../episodes/ep09/publish.md), [MAKING_OF.md](../episodes/ep09/MAKING_OF.md) |
+| `gagseat1` | When your sister guards the LAST cookie |  |
+| `gagseat2` | When your sister hides a WHOOPEE cushion |  |
 | `hour` | One Extra Hour ⏰ | [publish.md](../episodes/hour/publish.md), [MAKING_OF.md](../episodes/hour/MAKING_OF.md) |
 | `kg` | Kindness Grows 🐹 | [publish.md](../episodes/kg/publish.md), [MAKING_OF.md](../episodes/kg/MAKING_OF.md) |
 | `mugfell` | "It fell. By ITSELF." 😳 | [MAKING_OF.md](../episodes/mugfell/MAKING_OF.md) |
@@ -165,6 +171,11 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 | `qsq_p3` | When a Little Kid Won't Stop Asking WHY |  |
 | `quiet` | Who can stay quiet the LONGEST? 🤫 | [MAKING_OF.md](../episodes/quiet/MAKING_OF.md) |
 | `seat` | When your sister steals your SEAT every single TIME | [publish.md](../episodes/seat/publish.md), [MAKING_OF.md](../episodes/seat/MAKING_OF.md) |
+| `sick1` | When your sister FAKES being sick 🤒 (part 1: The Bell) |  |
+| `sick2` | When your sister FAKES being sick 🤒 (part 2: Cocoa Fever) |  |
+| `sick3` | When your sister FAKES being sick 🤒 (part 3: No Arms) |  |
+| `sick4` | When your sister FAKES being sick 🤒 (part 4: The Best Nurse) |  |
+| `sick5` | When your sister FAKES being sick 🤒 (part 5: Healthy People) |  |
 | `sp01` | When your sister hides a PUPPY in her closet | [publish.md](../episodes/sp01/publish.md), [MAKING_OF.md](../episodes/sp01/MAKING_OF.md) |
 | `sp02` | When your sister blames the chewed shoes on me | [publish.md](../episodes/sp02/publish.md), [MAKING_OF.md](../episodes/sp02/MAKING_OF.md) |
 | `sp03` | When your sister walks a puppy in a BABY stroller | [publish.md](../episodes/sp03/publish.md), [MAKING_OF.md](../episodes/sp03/MAKING_OF.md) |
@@ -196,6 +207,8 @@ _Made by `node tools/docs-index.mjs` from the first line of each file; `npm test
 - `2026-12-22-storytelling/` (10 files): [01-sister-script-audit.md](../research/2026-12-22-storytelling/01-sister-script-audit.md), [02-long-format-audit.md](../research/2026-12-22-storytelling/02-long-format-audit.md), [03-premise-and-hook-research.md](../research/2026-12-22-storytelling/03-premise-and-hook-research.md), [03-title-attributes-output.md](../research/2026-12-22-storytelling/03-title-attributes-output.md), [04-character-comedy-dialogue.md](../research/2026-12-22-storytelling/04-character-comedy-dialogue.md), [05-endings-and-reactions.md](../research/2026-12-22-storytelling/05-endings-and-reactions.md), [06-scorecard-and-panel.md](../research/2026-12-22-storytelling/06-scorecard-and-panel.md)
 - `2026-12-27-drop-atlas/` (8 files): [README.md](../research/2026-12-27-drop-atlas/README.md)
 - `2026-12-27-script-bank/` (1 files): [README.md](../research/2026-12-27-script-bank/README.md)
+- `2026-12-28-growth-playbook/` (5 files): [README.md](../research/2026-12-28-growth-playbook/README.md), [contradictions.md](../research/2026-12-28-growth-playbook/contradictions.md), [review-spotcheck.md](../research/2026-12-28-growth-playbook/review-spotcheck.md), [rules.md](../research/2026-12-28-growth-playbook/rules.md)
+- `2026-12-28-longform/` (2 files): [script.md](../research/2026-12-28-longform/script.md)
 - `council/` (1 files): [2026-12-10-relatable-premise.md](../research/council/2026-12-10-relatable-premise.md)
 - `dec-calendar/` (3 files): [CALENDAR.md](../research/dec-calendar/CALENDAR.md)
 - `overnight/` (5 files)

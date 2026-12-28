@@ -12,7 +12,7 @@ export const beats = [
   B('l01', {line: 'L01', pad: [0, 4.95], music: 'main'}),
   B('l02', {line: 'L02', pad: [0.05, 4.95]}),
   B('l03', {line: 'L03', pad: [0.05, 4.95]}),
-  B('l04', {line: 'L04', pad: [0.05, 9.85]}),
+  B('l04', {line: 'L04', pad: [0.05, 4.15]}),
   B('l05', {line: 'L05', pad: [0.05, 5.25], cards: [{style: 'end', text: 'Follow for more!', at: -1.5}]}),
 ];
 
@@ -52,34 +52,34 @@ export function base(s, c) { for (const n of CLUTTER) { const o = s.obj(n); if (
 export const scene = {
   tracks: {
     dottie: [
-      { t: 0, at: [1.1, -1.6], face: -31, look: 'bean', expr: { mood: 'smug' } },
-      { t: 'b:l01', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
-      { t: 'b:l02', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 0, at: [1.6, -1], face: -50, look: 'bean', expr: { mood: 'smug' } },
+      { t: 'b:l01', face: -50, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l02', face: -50, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l03+0.15', look: 'bean' },
       { t: 'b:l04+0.15', look: 'mom' },
       { t: 'b:l05+0.15', look: 'mom' },
     ],
     bean: [
-      { t: 0, at: [0.35, -1.1], face: 68, look: 'dottie', expr: { mood: 'happy' } },
+      { t: 0, at: [0.2, -1], face: 50, look: 'dottie', expr: { mood: 'happy' } },
       { t: 'b:l01+0.15', look: 'dottie' },
       { t: 'b:l02+0.15', look: 'dottie' },
-      { t: 'b:l03', face: 68, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l03', face: 50, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l04+0.15', look: 'mom' },
       { t: 'b:l05+0.15', look: 'mom' },
     ],
     mom: [
       { t: 0, at: [-2.05, 1.05], face: 100, hide: true },
       { t: 'b:l04-2.6', hide: false },
-      { t: 'b:l04', at: [-0.25, -1.5], face: 31, look: 'bean', expr: { mood: 'bored' } },
-      { t: 'b:l04+0.05', face: 31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
-      { t: 'b:l05', face: 31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l04', at: [-0.3, -1.45], face: 26, look: 'bean', expr: { mood: 'bored' } },
+      { t: 'b:l04+0.05', face: 26, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l05', face: 26, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
     ],
   },
   camera: edit('room', [
-  shot(0, on('dottie', 'ms')),   // re-picked by --fix (round 4)
-  shot('b:l02', prop([0.35, 0.425, -0.9], 0.45), { fill: false }),   // gag: hold thermometer
-  shot(10.23, on('bean', 'mcu')),   // back from the gag
-  shot('b:l03', on('bean', 'ms')),   // re-picked by --fix (round 4)
-  shot('b:l04', prop([1.756, 0.911, -1.974], 0.9)),   // re-picked by --fix (round 4)
+  shot(0, on('dottie', 'cu')),
+  shot('b:l02', prop([0.2, 0.425, -0.8], 0.45), { fill: false }),   // gag: hold thermometer
+  shot(10.23, on('dottie', 'mcu')),   // back from the gag
+  shot('b:l03', on('bean', 'cu')),
+  shot('b:l04', prop([1.756, 0.911, -1.974], 0.9)),
   ], { react: ['dottie', 'bean', 'mom'], avoid: {table: [0.4, 1.3, 0, 0.44, -1.41, -0.99]} }),
 };

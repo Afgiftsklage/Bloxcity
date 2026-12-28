@@ -1,40 +1,152 @@
 {
- "seat scene": {
-  "code": 0,
-  "fails": []
- },
- "seat shots": {
-  "code": 0,
-  "fails": []
+ "seat framing": {
+  "status": "PASS",
+  "flags": []
  },
  "seat graphics": {
-  "code": 0,
-  "fails": []
+  "status": "PASS",
+  "flags": []
  },
- "three scene": {
-  "code": 0,
-  "fails": []
+ "seat overlaps": {
+  "status": "WARN",
+  "flags": [
+   "WARN shot 26 wait frames 807-807 (1) mom left hand inside bean's head"
+  ]
  },
- "three shots": {
-  "code": 0,
-  "fails": []
+ "seat scene": {
+  "status": "PASS",
+  "flags": []
  },
- "three graphics": {
-  "code": 0,
-  "fails": []
+ "seat shots": {
+  "status": "WARN",
+  "flags": [
+   "WARN shot 3 (2.57 s): almost the same picture as the shot before (14 degrees, 1.12x); change the size a full step or the angle by 30 degrees"
+  ]
  },
- "squint_p1 scene": {
-  "code": 0,
-  "fails": []
+ "seat snaps": {
+  "status": "WARN",
+  "flags": [
+   "WARN frame 35 (1.17 s) bean 11 cm 1 deg (frame before: 0 cm 0 deg) | bean.head 12 cm 10 deg (frame before: 0 cm 9 deg)",
+   "WARN frame 40 (1.33 s) bean 8 cm 6 deg (frame before: 3 cm 5 deg) | bean.head 13 cm 8 deg (frame before: 5 cm 12 deg)",
+   "WARN frame 42 (1.40 s) fringeD 9 cm 5 deg (frame before: 1 cm 3 deg)",
+   "WARN frame 46 (1.53 s) dottie 19 cm 7 deg (frame before: 2 cm 7 deg) | dottie.head 24 cm 5 deg (frame before: 3 cm 5 deg) | fringeD 25 cm 5 deg (frame before: 3 cm 5 deg)",
+   "WARN frame 49 (1.63 s) dottie 17 cm 4 deg (frame before: 5 cm 6 deg) | dottie.head 15 cm 3 deg (frame before: 4 cm 1 deg) | fringeD 14 cm 3 deg (frame before: 4 cm 1 deg)",
+   "WARN frame 56 (1.87 s) bean 8 cm 2 deg (frame before: 3 cm 2 deg) | bean.head 9 cm 2 deg (frame before: 3 cm 3 deg)",
+   "WARN frame 216 (7.20 s) bean 10 cm 4 deg (frame before: 3 cm 3 deg) | bean.head 11 cm 4 deg (frame before: 3 cm 3 deg)",
+   "WARN frame 313 (10.43 s) fringeD 9 cm 2 deg (frame before: 4 cm 2 deg)",
+   "WARN frame 317 (10.57 s) dottie 13 cm 0 deg (frame before: 3 cm 1 deg) | dottie.head 12 cm 8 deg (frame before: 3 cm 1 deg) | fringeD 15 cm 8 deg (frame before: 4 cm 1 deg)",
+   "WARN frame 318 (10.60 s) dottie 30 cm 0 deg (frame before: 13 cm 0 deg) | dottie.head 33 cm 2 deg (frame before: 12 cm 8 deg) | fringeD 34 cm 2 deg (frame before: 15 cm 8 deg)",
+   "WARN frame 320 (10.67 s) dottie 18 cm 0 deg (frame before: 5 cm 0 deg) | dottie.head 16 cm 3 deg (frame before: 5 cm 3 deg) | fringeD 17 cm 3 deg (frame before: 6 cm 3 deg)",
+   "WARN frame 323 (10.77 s) dottie.head 10 cm 2 deg (frame before: 1 cm 4 deg) | fringeD 12 cm 2 deg (frame before: 3 cm 4 deg)",
+   "WARN frame 727 (24.23 s) dottie 30 cm 9 deg (frame before: 1 cm 6 deg) | dottie.head 29 cm 7 deg (frame before: 1 cm 5 deg) | fringeD 28 cm 7 deg (frame before: 1 cm 5 deg)",
+   "WARN frame 729 (24.30 s) dottie 21 cm 10 deg (frame before: 6 cm 10 deg) | dottie.head 23 cm 2 deg (frame before: 8 cm 2 deg) | fringeD 24 cm 2 deg (frame before: 9 cm 2 deg)",
+   "WARN frame 788 (26.27 s) mom 25 cm 10 deg (frame before: 5 cm 5 deg) | mom.head 30 cm 18 deg (frame before: 6 cm 5 deg) | mug 40 cm 14 deg (frame before: 9 cm 5 deg)",
+   "WARN frame 791 (26.37 s) mug 7 cm 2 deg (frame before: 1 cm 1 deg)",
+   "WARN frame 844 (28.13 s) shade 3 cm 56 deg (frame before: 0 cm 0 deg)",
+   "WARN frame 878 (29.27 s) cat disappears"
+  ]
  },
- "squint_p1 shots": {
-  "code": 1,
-  "fails": [
-   "FAIL: shot # (# s): a face sits in the caption band (# % of the height)"
+ "squint_p1 framing": {
+  "status": "FAIL",
+  "flags": [
+   "WARN shot 2 proof Laundry4 inside mom's head (2 of 5 frames, first 114)",
+   "FAIL shot 2 proof squint head cut off (3 of 5 frames, first 126)",
+   "WARN shot 3 proof Laundry4 inside mom's head (1 of 5 frames, first 151)",
+   "FAIL shot 4 rule mom head cut off (5 of 5 frames, first 183)",
+   "WARN shot 4 rule Laundry6 inside mom's head (1 of 5 frames, first 188)",
+   "WARN shot 6 rule Laundry4 inside mom's head (1 of 5 frames, first 255)",
+   "WARN shot 6 rule Laundry7 inside mom's head (1 of 5 frames, first 262)",
+   "FAIL shot 8 swap wren head cut off (5 of 5 frames, first 319)",
+   "FAIL shot 9 prints wren head cut off (5 of 5 frames, first 353)",
+   "WARN shot 11 big squint head cut off (2 of 5 frames, first 416)",
+   "WARN shot 12 big squint head cut off (2 of 5 frames, first 448)",
+   "WARN shot 16 hold wren head cut off (1 of 5 frames, first 627)",
+   "FAIL shot 17 hold wren head cut off (4 of 5 frames, first 642)",
+   "WARN shot 18 gone squint head cut off (1 of 5 frames, first 718)",
+   "WARN shot 19 back EyeR inside squint's head (1 of 5 frames, first 750)",
+   "WARN shot 19 back LidUpR inside squint's head (1 of 5 frames, first 750)",
+   "WARN shot 19 back BrowR inside squint's head (1 of 5 frames, first 750)",
+   "WARN shot 19 back GlassGlint inside wren's head (1 of 5 frames, first 750)",
+   "FAIL shot 21 caught wren head cut off (5 of 5 frames, first 787)",
+   "FAIL shot 23 down mom head cut off (5 of 5 frames, first 892)",
+   "FAIL shot 26 shoes mom head cut off (5 of 5 frames, first 1029)",
+   "FAIL shot 27 verdict GlassGlint inside wren's head (3 of 5 frames, first 1063)",
+   "WARN shot 28 verdict GlassGlint inside wren's head (1 of 5 frames, first 1078)"
   ]
  },
  "squint_p1 graphics": {
-  "code": 0,
-  "fails": []
+  "status": "PASS",
+  "flags": []
+ },
+ "squint_p1 overlaps": {
+  "status": "FAIL",
+  "flags": [
+   "FAIL shot 2 proof frames 111-147 (5) Laundry4 inside mom's head",
+   "WARN shot 3 proof frames 150-156 (3) Laundry4 inside mom's head",
+   "WARN shot 4 rule frames 186-186 (1) Laundry4 inside mom's head; Laundry6 inside mom's head",
+   "WARN shot 5 rule frames 210-210 (1) Laundry4 inside mom's head",
+   "FAIL shot 6 rule frames 255-264 (4) Laundry4 inside mom's head; Laundry5 inside mom's head; Laundry7 inside mom's head",
+   "WARN shot 8 swap frames 339-342 (2) BowlMesh inside wren's head; Popcorn inside wren's head",
+   "WARN shot 19 back frames 747-753 (3) EyeR inside squint's head; LidUpR inside squint's head; BrowR inside squint's head; GlassGlint inside wren's head",
+   "FAIL shot 27 verdict frames 1062-1074 (5) GlassGlint inside wren's head",
+   "WARN shot 28 verdict frames 1077-1077 (1) GlassGlint inside wren's head"
+  ]
+ },
+ "squint_p1 scene": {
+  "status": "WARN",
+  "flags": [
+   "WARN NECK 3.4 s f102 3.4-5.1 s: mom's head is cut off by the top of the frame (only 0 % of the face in the picture) while the body stands in it: tilt or raise the camera, or frame tighter on the subject so",
+   "WARN NECK 24.2 s f726 24.2-24.6 s: wren's head is cut off by the top of the frame (only 0 % of the face in the picture) while the body stands in it: tilt or raise the camera, or frame tighter on the subjec"
+  ]
+ },
+ "squint_p1 shots": {
+  "status": "FAIL",
+  "flags": [
+   "FAIL shot 16 (19.57 s): a face sits in the caption band (68 % of the height)",
+   "WARN shot 4 (6.07 s): mom's head is cut off by the frame edge",
+   "WARN shot 9 (11.77 s): wren's head is cut off by the frame edge",
+   "WARN shot 18 (22.17 s): wren's head is cut off by the frame edge",
+   "WARN shot 21 (26.17 s): wren's head is cut off by the frame edge",
+   "WARN shot 23 (29.67 s): mom's head is cut off by the frame edge",
+   "WARN shot 26 (34.27 s): mom's head is cut off by the frame edge"
+  ]
+ },
+ "squint_p1 snaps": {
+  "status": "WARN",
+  "flags": [
+   "WARN frame 257 (8.57 s) mom 8 cm 15 deg (frame before: 3 cm 19 deg)",
+   "WARN frame 263 (8.77 s) mom 7 cm 0 deg (frame before: 3 cm 0 deg) | mom.handL 7 cm 0 deg (frame before: 3 cm 1 deg) | mom.handR 7 cm 0 deg (frame before: 3 cm 0 deg) | basket 7 cm 0 deg (frame before: 3 cm",
+   "WARN frame 786 (26.20 s) mom appears | mom.head appears | mom.handL appears | mom.handR appears",
+   "WARN frame 787 (26.23 s) mom 2 cm 173 deg (frame before: 0 cm 0 deg) | mom.head 6 cm 114 deg (frame before: 0 cm 0 deg) | mom.handL 52 cm 104 deg (frame before: 0 cm 0 deg) | mom.handR 43 cm 111 deg (frame"
+  ]
+ },
+ "three framing": {
+  "status": "PASS",
+  "flags": []
+ },
+ "three graphics": {
+  "status": "PASS",
+  "flags": []
+ },
+ "three overlaps": {
+  "status": "PASS",
+  "flags": []
+ },
+ "three scene": {
+  "status": "PASS",
+  "flags": []
+ },
+ "three shots": {
+  "status": "WARN",
+  "flags": [
+   "WARN shot 1 (1.60 s): almost the same picture as the shot before (8 degrees, 1.19x); change the size a full step or the angle by 30 degrees",
+   "WARN shot 10 (16.67 s): almost the same picture as the shot before (0 degrees, 1.18x); change the size a full step or the angle by 30 degrees",
+   "WARN nothing new on screen for 3.4 s from 0.0 s",
+   "WARN nothing new on screen for 3.1 s from 15.3 s"
+  ]
+ },
+ "three snaps": {
+  "status": "PASS",
+  "flags": []
  }
 }
