@@ -1,4 +1,4 @@
-// Pose track: where the camera is, where it looks, its lens, and every visible head, on every frame of delivered episodes,
+// Pose track: where the camera is, its full orientation (aim and roll), its lens, and every visible head, on every frame of delivered episodes,
 // compared with test/pose/<ep>.json. Draws nothing (about a minute per episode), so it sees every camera move, re-timing and
 // blocking change, including ones the few golden frames miss.
 //   node tools/pose-track.mjs                compare (exit 1 on a change; prints the first frames that moved)
@@ -17,9 +17,9 @@ try {
     const track = await page.evaluate(step => {
       const S = BT.stage, T = S.THREE, r = x => Math.round(x * 1e4) / 1e4, out = [];
       for (let f = 0; f < BT.frames; f += step) {
-        BT.pose(f); S.scene.updateMatrixWorld(true); const c = S.camera, p = c.getWorldPosition(new T.Vector3()), d = c.getWorldDirection(new T.Vector3()), heads = {};
+        BT.pose(f); S.scene.updateMatrixWorld(true); const c = S.camera, p = c.getWorldPosition(new T.Vector3()), d = c.getWorldDirection(new T.Vector3()), u = new T.Vector3(0, 1, 0).applyQuaternion(c.getWorldQuaternion(new T.Quaternion())), heads = {};
         for (const [n, ch] of Object.entries(S.chars)) if (ch.group.visible) { const h = ch.headPos(new T.Vector3()); heads[n] = [r(h.x), r(h.y), r(h.z)]; }
-        out.push({ f, cam: [r(p.x), r(p.y), r(p.z)], dir: [r(d.x), r(d.y), r(d.z)], fov: r(c.fov), heads });
+        out.push({ f, cam: [r(p.x), r(p.y), r(p.z)], dir: [r(d.x), r(d.y), r(d.z)], up: [r(u.x), r(u.y), r(u.z)], fov: r(c.fov), zoom: r(c.zoom ?? 1), off: c.view?.enabled ? [r(c.view.offsetX), r(c.view.offsetY)] : 0, heads });
       }
       return out;
     }, STEP);
@@ -31,7 +31,7 @@ try {
     if (ref.length !== track.length) moved.push(`length ${ref.length} -> ${track.length} poses`);
     for (let i = 0; i < Math.min(ref.length, track.length); i++) {
       const a = ref[i], b = track[i], why = [];
-      if (far(a.cam, b.cam, TOL.pos)) why.push(`camera ${a.cam} -> ${b.cam}`); if (far(a.dir, b.dir, TOL.dir)) why.push(`aim ${a.dir} -> ${b.dir}`); if (Math.abs(a.fov - b.fov) > TOL.fov) why.push(`lens ${a.fov} -> ${b.fov}`);
+      if (far(a.cam, b.cam, TOL.pos)) why.push(`camera ${a.cam} -> ${b.cam}`); if (far(a.dir, b.dir, TOL.dir)) why.push(`aim ${a.dir} -> ${b.dir}`); if (far(a.up ?? [0, 1, 0], b.up, TOL.dir)) why.push(`roll (up ${a.up} -> ${b.up})`); if (Math.abs((a.zoom ?? 1) - b.zoom) > 1e-3 || JSON.stringify(a.off ?? 0) !== JSON.stringify(b.off)) why.push(`zoom/offset ${a.zoom}/${a.off} -> ${b.zoom}/${b.off}`); if (Math.abs(a.fov - b.fov) > TOL.fov) why.push(`lens ${a.fov} -> ${b.fov}`);
       for (const n of new Set([...Object.keys(a.heads), ...Object.keys(b.heads)])) { if (!a.heads[n] || !b.heads[n]) why.push(`${n} ${a.heads[n] ? 'gone' : 'appears'}`); else if (far(a.heads[n], b.heads[n], TOL.head)) why.push(`${n} head ${a.heads[n]} -> ${b.heads[n]}`); }
       if (why.length) moved.push(`frame ${a.f} (${(a.f / 30).toFixed(2)} s): ${why.join('; ')}`);
     }
