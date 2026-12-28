@@ -2,7 +2,8 @@
 // Regenerate: node tools/autostage.mjs sick3 --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
 // Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it.
 import { POSES } from '../../web/src/engine/tracks.js';
-import { edit, shot, on, both, ots } from '../../web/src/engine/grammar.js';
+import { edit, shot, on, both, ots, prop } from '../../web/src/engine/grammar.js';
+import { makeGags } from '../../web/src/engine/gags.js';
 
 export const characters = {bean: {scale: 1, skin: '#F7C59A', bend: true}, dottie: {scale: 1.12, skin: '#F2B890', bend: true}, mom: {scale: 1.65, skin: '#EDB48C', bend: true}};
 
@@ -33,51 +34,74 @@ export const fx = [
 
 // the room's coffee table, cake, blanket lump and toy blocks stand where the cast stands: off unless script.json stage.keep names them
 const CLUTTER = ['TableTop', 'TableLeg0', 'TableLeg1', 'TableLeg2', 'TableLeg3', 'Cake', 'BlanketLump', 'ToyBlock0', 'ToyBlock1', 'ToyBlock2', 'ToyBlockTop'];
-export function base(s) { for (const n of CLUTTER) { const o = s.obj(n); if (o) o.visible = false; } }
+
+// props and gags from script.json stage.gags (web/src/engine/gags.js)
+const G = makeGags([
+  {do: 'lie', who: 'dottie', pos: [0.62, 0.42, -1.86]},
+  {prop: 'blanket', do: 'place', pos: [0.5, 0.46, -1.84], w: 0.6, h: 0.26},
+  {prop: 'table', do: 'place', pos: [0.85, 0, -1.2], w: 0.9, d: 0.42, h: 0.44},
+  {prop: 'bell', do: 'place', pos: [1.2, 0.44, -1.12]},
+  {prop: 'broom', do: 'place', pos: [-0.35, 0, -1.6]},
+  {prop: 'bucket', do: 'place', pos: [-0.2, 0, -1.65]},
+  {prop: 'duster', do: 'place', pos: [-0.05, 0, -1.65]},
+  {prop: 'bowl', do: 'hold', line: 'L01', at: 0, dur: 9, who: 'bean', both: true, scoop: '#e8a33d'},
+  {prop: 'thermometer', do: 'hold', line: 'L01', at: 0, dur: 1.5, who: 'dottie', insert: true, w: 0.5},
+  {prop: 'thermometer', do: 'place', line: 'L02', at: 0, pos: [1, 0.47, -1.7]},
+  {prop: 'bowl', do: 'place', line: 'L06', at: -0.5, pos: [0.95, 0.44, -1.2]},
+  {prop: 'remote', do: 'hold', line: 'L06', at: 0.5, dur: 5, who: 'bean'},
+  {prop: 'bell', do: 'shake', line: 'L09', at: -0.4, dur: 0.8, insert: true},
+  {prop: 'thermometer', do: 'slide', line: 'L10', at: -1.6, dur: 0.5, to: [0.95, 0.5, -1.2], insert: true, w: 0.5},
+  {prop: 'thermometer', do: 'level', line: 'L10', at: -1, to: 1},
+  {prop: 'thermometer', do: 'hold', line: 'L12', at: 0, dur: 1, who: 'bean'},
+  {prop: 'thermometer', do: 'place', line: 'L12', at: 1.1, pos: [0.2, 0.3, -1.3]},
+  {prop: 'thermometer', do: 'place', line: 'L15', at: 0.3, pos: {on: 'dottie', head: true, up: -0.1, fwd: 0.12}},
+]);
+export const setup = G.setup, afterActing = G.afterActing;
+export function base(s, c) { for (const n of CLUTTER) { const o = s.obj(n); if (o) o.visible = false; } G.base(s, c); }
 
 export const scene = {
   tracks: {
     bean: [
-      { t: 0, at: [0.4, -0.95], face: -51, look: 'dottie', expr: { mood: 'happy' } },
-      { t: 'b:l01', face: -51, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 0, at: [0.35, -1.1], face: 68, look: 'dottie', expr: { mood: 'happy' } },
+      { t: 'b:l01', face: 68, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l02+0.15', look: 'dottie' },
       { t: 'b:l03+0.15', look: 'dottie' },
       { t: 'b:l04+0.15', look: 'dottie' },
       { t: 'b:l05+0.15', look: 'dottie' },
-      { t: 'b:l06', face: -51, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l06', face: 68, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l07+0.15', look: 'dottie' },
-      { t: 'b:l08', face: -51, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l08', face: 68, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l09+0.15', look: 'dottie' },
-      { t: 'b:l10', face: -51, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l10', face: 68, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l11+0.15', look: 'dottie' },
       { t: 'b:l12+0.15', look: 'mom' },
       { t: 'b:l13+0.15', look: 'dottie' },
       { t: 'b:l14+0.15', look: 'dottie' },
-      { t: 'b:l15', face: -51, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
+      { t: 'b:l15', face: 68, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
     ],
     dottie: [
-      { t: 0, at: [-0.32, -0.98], face: 48, look: 'bean', expr: { mood: 'happy' } },
+      { t: 0, at: [1.1, -1.6], face: -31, look: 'bean', expr: { mood: 'happy' } },
       { t: 'b:l01+0.15', look: 'bean' },
-      { t: 'b:l02', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
-      { t: 'b:l03', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
-      { t: 'b:l04', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
-      { t: 'b:l05', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l02', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l03', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l04', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l05', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l06+0.15', look: 'bean' },
-      { t: 'b:l07', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l07', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l08+0.15', look: 'bean' },
-      { t: 'b:l09', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l09', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l10+0.15', look: 'bean' },
-      { t: 'b:l11', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l11', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l12+0.15', look: 'mom' },
-      { t: 'b:l13', face: -63, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
-      { t: 'b:l14', face: 48, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l13', face: -47, turn: 0.3, look: 'mom', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 'b:l14', face: -31, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
       { t: 'b:l15+0.15', look: 'bean' },
     ],
     mom: [
       { t: 0, at: [-2.05, 1.05], face: 100, hide: true },
       { t: 'b:l12-2.6', hide: false },
-      { t: 'b:l12', at: [-1.05, -1.3], face: 36, look: 'dottie', expr: { mood: 'bored' } },
-      { t: 'b:l12+0.05', face: 36, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l12', at: [-0.25, -1.5], face: 52, look: 'dottie', expr: { mood: 'bored' } },
+      { t: 'b:l12+0.05', face: 52, turn: 0.3, look: 'dottie', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
       { t: 'b:l13+0.15', look: 'dottie' },
       { t: 'b:l14+0.15', look: 'dottie' },
       { t: 'b:l15+0.15', look: 'bean' },
@@ -85,16 +109,19 @@ export const scene = {
   },
   camera: edit('room', [
   shot(0, on('bean', 'cu')),
-  shot('b:l02', on('dottie', 'cu')),
-  shot('b:l04', ots('bean', 'dottie')),
+  shot('b:l01+0.6', prop([1.1, 0.475, -1.4], 0.5), { fill: false }),   // gag: hold thermometer
+  shot(2.5, on('bean', 'mcu')),   // back from the gag
+  shot('b:l02', prop([1.399, 0.776, -1.934], 0.42)),
+  shot('b:l04', prop([1.399, 0.776, -1.934], 0.6)),
   shot('b:l06', on('bean', 'cu')),
-  shot('b:l07', on('dottie', 'mcu')),
-  shot('b:l08', on('bean', 'mcu')),   // re-picked by --fix (round 1)
-  shot('b:l09', on('dottie', 'cu')),
-  shot('b:l10', on('bean', 'mcu')),
-  shot('b:l11', on('dottie', 'cu')),
+  shot('b:l07', prop([1.399, 0.776, -1.934], 0.6)),
+  shot('b:l08', on('bean', 'mcu')),
+  shot('b:l09', prop([1.399, 0.776, -1.934], 0.6)),
+  shot('b:l10', prop([0.95, 0.5, -1.2], 0.5), { fill: false }),   // gag: slide thermometer
+  shot(38.33, on('mom', 'mcu')),   // back from the gag
+  shot('b:l11', prop([1.399, 0.776, -1.934], 0.6)),
   shot('b:l12', on('mom', 'ms')),
-  shot('b:l13', on('dottie', 'mcu')),
-  shot('b:l15', on('bean', 'cu')),
-  ], { react: ['bean', 'dottie', 'mom'] }),
+  shot('b:l13', prop([1.399, 0.776, -1.934], 0.42)),
+  shot('b:l15', on('bean', 'ms')),   // re-picked by --fix (round 4)
+  ], { react: ['bean', 'dottie', 'mom'], avoid: {table: [0.4, 1.3, 0, 0.44, -1.41, -0.99]} }),
 };

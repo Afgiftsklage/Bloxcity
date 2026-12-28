@@ -1,113 +1,303 @@
 {
-  "id": "sick5",
-  "title": "When your sister FAKES being sick 🤒 (part 5: Healthy People)",
-  "fps": 30,
-  "tts_model": "eleven_v4",
-  "series": {
-    "name": "Sister Stories long-form",
-    "part": 5,
-    "episode": "sick"
+ "id": "sick5",
+ "title": "When your sister FAKES being sick 🤒 (part 5: Healthy People)",
+ "fps": 30,
+ "tts_model": "eleven_v4",
+ "series": {
+  "name": "Sister Stories long-form",
+  "part": 5,
+  "episode": "sick"
+ },
+ "ending": "follow-text",
+ "story": {
+  "format": "sister-long",
+  "engine": "her-own-rule",
+  "game": "the one where Dottie keeps making up new sick rules and Bean takes her exactly at her word",
+  "question": "Can Bean prove Dottie is faking?",
+  "viewer_knows": "Dottie is faking: we see her dance, eat and dunk the thermometer",
+  "evidence": "the big thermometer: PING to the top when dunked, a brown cocoa drip on its tip",
+  "opening": "A",
+  "trap": "her own words ('can't eat a THING', 'healthy people do EVERYTHING')",
+  "ending": "F1 (Mom joins in: she fakes cocoa fever herself)",
+  "hero_acts": true,
+  "recognition": 2,
+  "level": 2
+ },
+ "est_seconds": 40,
+ "characters": {
+  "bean": {
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "pitch_semitones": 3.5
   },
-  "ending": "follow-text",
-  "story": {
-    "format": "sister-long",
-    "engine": "her-own-rule",
-    "game": "the one where Dottie keeps making up new sick rules and Bean takes her exactly at her word",
-    "question": "Can Bean prove Dottie is faking?",
-    "viewer_knows": "Dottie is faking: we see her dance, eat and dunk the thermometer",
-    "evidence": "the big thermometer: PING to the top when dunked, a brown cocoa drip on its tip",
-    "opening": "A",
-    "trap": "her own words ('can't eat a THING', 'healthy people do EVERYTHING')",
-    "ending": "F1 (Mom joins in: she fakes cocoa fever herself)",
-    "hero_acts": true,
-    "recognition": 2,
-    "level": 2
+  "dottie": {
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "pitch_semitones": 3
   },
-  "est_seconds": 40,
-  "characters": {
-    "bean": {
-      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-      "voice_name": "Liam",
-      "pitch_semitones": 3.5
-    },
-    "dottie": {
-      "voice_id": "cgSgspJ2msm6clMCkdW9",
-      "voice_name": "Jessica",
-      "pitch_semitones": 3
-    },
-    "mom": {
-      "voice_id": "EXAVITQu4vr4xnSDxMaL",
-      "voice_name": "Sarah",
-      "pitch_semitones": 1.5
-    }
-  },
-  "words": 20,
-  "source": "research/2026-12-28-longform/script.md (writer B, blind panel 1st of 3, script-doctored 27 Dec 2026)",
-  "status": "silent draft only (estimated line lengths, no voices); NOT seen or OKed by Mads, NOT booked",
-  "stage": {
-    "lines": {
-      "L01": {
-        "after": 4.8
-      },
-      "L02": {
-        "after": 4.8
-      },
-      "L03": {
-        "after": 4.8
-      },
-      "L04": {
-        "after": 9.7
-      },
-      "L05": {
-        "after": 4.8
-      }
-    }
-  },
-  "lines": [
-    {
-      "id": "L01",
-      "speaker": "dottie",
-      "tts": "[smug] i'm better! it's a miracle!",
-      "caption": "I'm BETTER! It's a MIRACLE!",
-      "note": "HOOK (3 s): The burrito BURSTS. Blankets fly and the washcloth lands on the lampshade. Dottie stands on the sofa with her arms flung wide (Duchess watches calmly from the armchair)."
-    },
-    {
-      "id": "L02",
-      "speaker": "dottie",
-      "tts": "[smug] healthy people get pizza.",
-      "caption": "Healthy people get PIZZA.",
-      "note": "She lunges for the pizza. Bean steps between her and the box and holds up the thermometer, reading normal."
-    },
-    {
-      "id": "L03",
-      "speaker": "bean",
-      "tts": "[outraged] healthy people do everything.",
-      "caption": "Healthy people do EVERYTHING.",
-      "note": "Bean points at the broom, the bucket and the duster lined up by the door. **[VERDICT, PLANT B pays]**"
-    },
-    {
-      "id": "L04",
-      "speaker": "mom",
-      "tts": "[calm] your rule.",
-      "caption": "Your rule.",
-      "note": "Dottie turns to Mom. Mom sips and nods at the broom."
-    },
-    {
-      "id": "L05",
-      "speaker": "mom",
-      "tts": "[calm] dottie. cocoa. for my throat.",
-      "caption": "Dottie. Cocoa. For my throat.",
-      "note": "Bean piles the broom, the bucket and the duster into Dottie's short arms. Her smirk drops one step at a time: smirk, flat, a small \"o\". The liar pays. **THE FLIP [PLANT C pays]:** Bean hands Mom the bell and the thermometer. Mom lies down on the sofa, pulls the blanket up and sets the washcloth on her forehead. She dunks the thermometer in her own cocoa: PING, right to the top. She rings the bell. Ding.",
-      "note_after": "Dottie, arms full of chores, stares. Ding. Cut on Dottie's face, smirk gone. (DOCTOR: the pizza-on-bucket beat after the flip is cut.) (\"Follow for more!\" text card over the last 1.5 s.)"
-    }
-  ],
-  "music": {
-    "cues": {
-      "main": {
-        "track": "mischief",
-        "from": "sneak"
-      }
-    },
-    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  "mom": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "pitch_semitones": 1.5
   }
+ },
+ "words": 20,
+ "source": "research/2026-12-28-longform/script.md (writer B, blind panel 1st of 3, script-doctored 27 Dec 2026)",
+ "status": "silent draft only (estimated line lengths, no voices); NOT seen or OKed by Mads, NOT booked",
+ "stage": {
+  "lines": {
+   "L01": {
+    "after": 4.8
+   },
+   "L02": {
+    "after": 4.8
+   },
+   "L03": {
+    "after": 4.8
+   },
+   "L04": {
+    "after": 9.7
+   },
+   "L05": {
+    "after": 4.8
+   }
+  },
+  "gags": [
+   {
+    "prop": "table",
+    "do": "place",
+    "pos": [
+     0.85,
+     0,
+     -1.2
+    ],
+    "w": 0.9,
+    "d": 0.42,
+    "h": 0.44
+   },
+   {
+    "prop": "bell",
+    "do": "place",
+    "pos": [
+     1.2,
+     0.44,
+     -1.12
+    ]
+   },
+   {
+    "prop": "broom",
+    "do": "place",
+    "pos": [
+     -0.35,
+     0,
+     -1.6
+    ]
+   },
+   {
+    "prop": "bucket",
+    "do": "place",
+    "pos": [
+     -0.2,
+     0,
+     -1.65
+    ]
+   },
+   {
+    "prop": "duster",
+    "do": "place",
+    "pos": [
+     -0.05,
+     0,
+     -1.65
+    ]
+   },
+   {
+    "prop": "blanket2",
+    "kind": "blanket",
+    "do": "place",
+    "pos": [
+     0.52,
+     0.5,
+     -1.84
+    ],
+    "w": 0.68,
+    "h": 0.32,
+    "color": "#e7a0b4"
+   },
+   {
+    "prop": "blanket2",
+    "do": "throw",
+    "line": "L01",
+    "at": 0,
+    "dur": 0.6,
+    "h": 0.4,
+    "to": [
+     1.5,
+     0,
+     -1.4
+    ],
+    "insert": false
+   },
+   {
+    "prop": "pizzabox",
+    "do": "place",
+    "pos": [
+     1.1,
+     0.44,
+     -1.32
+    ],
+    "open": 1
+   },
+   {
+    "prop": "thermometer",
+    "do": "level",
+    "line": "L01",
+    "at": 0,
+    "dur": 0.01,
+    "to": 0.3
+   },
+   {
+    "prop": "thermometer",
+    "do": "hold",
+    "line": "L02",
+    "at": 0.3,
+    "dur": 2.5,
+    "who": "bean",
+    "insert": true,
+    "w": 0.45
+   },
+   {
+    "prop": "thermometer",
+    "do": "place",
+    "line": "L03",
+    "at": 0,
+    "pos": [
+     0.3,
+     0.44,
+     -1.15
+    ]
+   },
+   {
+    "do": "reach",
+    "line": "L03",
+    "at": 0.2,
+    "dur": 1.2,
+    "who": "bean",
+    "to": {
+     "prop": "broom"
+    }
+   },
+   {
+    "prop": "broom",
+    "do": "hold",
+    "line": "L05",
+    "at": -2.5,
+    "who": "dottie",
+    "both": true
+   },
+   {
+    "prop": "bucket",
+    "do": "hold",
+    "line": "L05",
+    "at": -1.5,
+    "who": "dottie",
+    "hand": "L"
+   },
+   {
+    "do": "lie",
+    "who": "mom",
+    "line": "L05",
+    "at": -1.0,
+    "pos": [
+     0.55,
+     0.42,
+     -1.86
+    ]
+   },
+   {
+    "prop": "thermometer",
+    "do": "hold",
+    "line": "L05",
+    "at": 0,
+    "who": "mom"
+   },
+   {
+    "prop": "thermometer",
+    "do": "level",
+    "line": "L05",
+    "at": 0.5,
+    "to": 1
+   },
+   {
+    "prop": "bell",
+    "do": "hold",
+    "line": "L05",
+    "at": 0.2,
+    "who": "mom",
+    "hand": "L",
+    "shake": 1
+   }
+  ],
+  "marks": {
+   "bean": [
+    0.35,
+    -1.1
+   ],
+   "mom": [
+    -0.25,
+    -1.5
+   ],
+   "dottie": [
+    1.1,
+    -1.6
+   ]
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "speaker": "dottie",
+   "tts": "[smug] i'm better! it's a miracle!",
+   "caption": "I'm BETTER! It's a MIRACLE!",
+   "note": "HOOK (3 s): The burrito BURSTS. Blankets fly and the washcloth lands on the lampshade. Dottie stands on the sofa with her arms flung wide (Duchess watches calmly from the armchair)."
+  },
+  {
+   "id": "L02",
+   "speaker": "dottie",
+   "tts": "[smug] healthy people get pizza.",
+   "caption": "Healthy people get PIZZA.",
+   "note": "She lunges for the pizza. Bean steps between her and the box and holds up the thermometer, reading normal."
+  },
+  {
+   "id": "L03",
+   "speaker": "bean",
+   "tts": "[outraged] healthy people do everything.",
+   "caption": "Healthy people do EVERYTHING.",
+   "note": "Bean points at the broom, the bucket and the duster lined up by the door. **[VERDICT, PLANT B pays]**"
+  },
+  {
+   "id": "L04",
+   "speaker": "mom",
+   "tts": "[calm] your rule.",
+   "caption": "Your rule.",
+   "note": "Dottie turns to Mom. Mom sips and nods at the broom."
+  },
+  {
+   "id": "L05",
+   "speaker": "mom",
+   "tts": "[calm] dottie. cocoa. for my throat.",
+   "caption": "Dottie. Cocoa. For my throat.",
+   "note": "Bean piles the broom, the bucket and the duster into Dottie's short arms. Her smirk drops one step at a time: smirk, flat, a small \"o\". The liar pays. **THE FLIP [PLANT C pays]:** Bean hands Mom the bell and the thermometer. Mom lies down on the sofa, pulls the blanket up and sets the washcloth on her forehead. She dunks the thermometer in her own cocoa: PING, right to the top. She rings the bell. Ding.",
+   "note_after": "Dottie, arms full of chores, stares. Ding. Cut on Dottie's face, smirk gone. (DOCTOR: the pizza-on-bucket beat after the flip is cut.) (\"Follow for more!\" text card over the last 1.5 s.)"
+  }
+ ],
+ "music": {
+  "cues": {
+   "main": {
+    "track": "mischief",
+    "from": "sneak"
+   }
+  },
+  "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+ }
 }
