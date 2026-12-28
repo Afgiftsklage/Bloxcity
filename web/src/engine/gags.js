@@ -17,7 +17,8 @@
 //     { "do": "reach",    "line": "L06", "who": "mom", "to": { "prop": "fry" } },                            // an arm toward a point or a prop
 //     { "do": "paw",      "line": "L01", "who": "pebble", "to": { "prop": "bag" } },                         // the Squint cat's front paw pushes
 //     { "prop": "pencils","do": "reveal", "line": "L03", "pos": { "prop": "mug", "up": 0.05 } },             // pops into place (scale overshoot)
-//     { "prop": "x",      "do": "hide",   "line": "L05" }
+//     { "prop": "x",      "do": "hide",   "line": "L05" },
+//     { "prop": "thermometer", "do": "level", "line": "L09", "to": 1, "drip": true }                    // the thermometer's red column (0..1) and cocoa drip
 //   ] }
 // Every gag: "until" (a when.js time: dur = until - start, e.g. a balloon that bursts on a word), "line" (its time base = the line's beat start), "at" (when.js time 'b:l03+0.4' | 'e:l03' | seconds; "+0.4" = after the line's start), "dur" (s).
 // Positions: [x, y, z] | { on: who, hand: 'R'|'L' | head: true | fwd, up, side } | { prop: id, up, fwd, side } | { path: id } (its far end now).
@@ -84,6 +85,15 @@ export const PRESETS = {
   pizzabox: ({ text = 'PIZZA', open = 0 }) => { const g = new THREE.Group(), m = M('#d8b47c', { roughness: 0.9 }); g.add(mesh(new THREE.BoxGeometry(0.3, 0.035, 0.3), m, 0, 0.0175, 0));
     const lid = new THREE.Group(); lid.position.set(0, 0.035, -0.15); lid.rotation.x = -open * 1.9; const top = mesh(new THREE.BoxGeometry(0.3, 0.006, 0.3), m, 0, 0.003, 0.15); lid.add(top);
     const l = label(text, 0.2, 0.06, '#d8b47c', '#c0392b'); l.rotation.x = -Math.PI / 2; l.position.set(0, 0.007, 0.15); lid.add(l); g.add(lid); g.userData.top = 0.041; return g; },
+  // the fake-sick episode (sick1-5): a big cartoon thermometer whose red column is driven by "level" gags (0 = empty, 1 = PING at the top; "drip": true shows a brown cocoa drip on the tip)
+  thermometer: ({ len = 0.3 }) => { const g = new THREE.Group(), glass = M('#f4f7fa', { roughness: 0.25 }), red = M('#e02020', { roughness: 0.4 });
+    g.add(mesh(new THREE.CapsuleGeometry(0.016, len, 6, 16), glass, 0, len / 2 + 0.03, 0)); g.add(mesh(new THREE.SphereGeometry(0.026, 18, 12), red, 0, 0.026, 0));
+    for (let i = 1; i < 6; i++) g.add(mesh(new THREE.BoxGeometry(0.012, 0.003, 0.003), M('#333'), 0.014, 0.05 + i * len / 6.5, 0.012));
+    const col = mesh(new THREE.BoxGeometry(0.011, 1, 0.011), red); col.geometry.translate(0, 0.5, 0); col.position.set(0, 0.04, 0.009); col.scale.y = len * 0.3; col.name = 'ThermoColumn'; g.add(col);
+    const drip = mesh(new THREE.SphereGeometry(0.014, 12, 10), M('#6b3d1f', { roughness: 0.2 }), 0, len + 0.05, 0.01); drip.scale.set(1, 1.5, 1); drip.visible = false; drip.name = 'ThermoDrip'; g.add(drip);
+    g.userData.column = { mesh: col, max: len * 0.95 }; g.userData.drip = drip; return g; },
+  // a blanket over a lying body (place it on the sofa over a "lie" gag; the face stays out at one end)
+  blanket: ({ w = 0.62, h = 0.2, d = 0.3, color = '#8fb8de' }) => { const g = new THREE.Group(), b = mesh(new THREE.CapsuleGeometry(d / 2, w - d, 8, 20), M(color, { roughness: 0.95 }), 0, h / 2, 0); b.rotation.z = Math.PI / 2; b.scale.set(h / d, 1, 1); g.add(b); return g; },
   slice: () => { const g = new THREE.Group(); const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(-0.07, 0.17); s.quadraticCurveTo(0, 0.19, 0.07, 0.17); s.lineTo(0, 0);      // a held pizza slice, tip down, ~2x real size so it reads in a fist
     const geo = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false }); g.add(mesh(geo, M('#f6c453', { roughness: 0.7 }), 0, 0, -0.006));
     const crust = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.15, 10), M('#c98a3d'), 0, 0.177, 0); crust.rotation.z = Math.PI / 2; g.add(crust);
@@ -93,7 +103,7 @@ export const PRESETS = {
 // a long thing that slides along itself (giant taped fry, rope, scarf): rebuilt every frame from its path
 const PATHS = { giantfry: { r: 0.008, color: '#f2c14e', sides: 4 }, rope: { r: 0.008, color: '#c8a26b', sides: 8 }, tape: { r: 0.004, color: '#d8d8d8', sides: 4 } };
 // how long each action takes when the script gives no dur (s)
-const DUR = { move: 0.6, lie: 0, place: 0, reveal: 0.3, hide: 0, hold: null, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: null, pratfall: 0, reach: null, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0 };
+const DUR = { move: 0.6, lie: 0, place: 0, reveal: 0.3, hide: 0, hold: null, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: null, pratfall: 0, reach: null, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0, level: 0.35 };
 export const GAG_ACTIONS = Object.keys(DUR);
 const kindOf = g => g.kind ?? String(g.prop ?? '').replace(/[_\d]+$/, '');
 
@@ -267,6 +277,8 @@ export function makeGags(list = [], opts = {}) {
     for (const [id, o] of Object.entries(props).sort((a, b) => !!b[1].userData.path - !!a[1].userData.path)) {
       if (o.userData.path) { const st = stateOf(s, id, t); o.visible = !!st?.vis || byProp[id].some(g => g.do === 'place' && t >= (g.t ?? 0)); if (o.visible) drawPath(s, id, t); continue; }
       const st = stateOf(s, id, t); if (!st) continue; o.visible = st.vis; if (!st.vis) continue;
+      if (o.userData.column) { let lv = 0.3, drip = false; for (const g of byProp[id]) if (g.do === 'level' && t >= g.t) { lv = mix(lv, g.to ?? 1, g.to > lv ? easeOut((t - g.t) / g.d) : sm((t - g.t) / g.d)); if (g.drip != null) drip = g.drip; }
+        o.userData.column.mesh.scale.y = Math.max(0.01, lv) * o.userData.column.max; o.userData.drip.visible = drip; }
       o.position.copy(st.pos); o.rotation.copy(st.rot); const b = o.userData.baseScale; if (st.sy) o.scale.set(b.x * (2 - st.scale), b.y * st.scale, b.z * (2 - st.scale)); else o.scale.set(b.x * st.scale, b.y * st.scale, b.z * st.scale);
     }
     particles(s, t);
