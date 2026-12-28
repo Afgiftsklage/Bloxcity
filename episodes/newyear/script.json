@@ -1,0 +1,135 @@
+{
+  "id": "newyear",
+  "title": "When your sister's New Year's resolution lasts 3 SECONDS",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 30
+  },
+  "ending": "follow-text",
+  "story": {
+    "format": "sister",
+    "engine": "mom-on-trial",
+    "game": "the one where Dottie robs Bean during the New Year countdown and hides the loot in sleeping Mom",
+    "question": "Will Dottie keep Bean's popcorn?",
+    "viewer_knows": "the popcorn and the cushion are under Mom's blanket, and the TV already says HAPPY NEW YEAR when Dottie tells Mom it is still last year",
+    "evidence": "the lump under Mom's blanket (then the empty bowl)",
+    "opening": "A",
+    "trap": "none (Mom was awake; her own theft is the flip)",
+    "ending": "F2",
+    "hero_acts": true,
+    "recognition": 2,
+    "level": 2
+  },
+  "style_note": "SET: the cozy room at night, New Year's Eve: party hats, confetti, a TV counting down to midnight. Mom asleep on the couch under a blanket (lie gag, like sick1). FRAME 1: TV 10, Dottie pulling Bean's huge popcorn bowl from his hands. The lump under the blanket grows (bowl, then cushion). TV hits 0 at Dottie's 'one', confetti. Mom's eyes open on L10; empty bowl; Mom's stuffed cheeks on L11.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[shocked] [high voice] dottie! that's my popcorn!",
+      "caption": "Dottie! That's my POPCORN!",
+      "note": "Frame 1: the TV shows 10; Dottie pulls Bean's huge popcorn bowl out of his hands; Mom asleep on the couch under a blanket."
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] ten seconds left to be bad.",
+      "caption": "Ten seconds left to be BAD.",
+      "note": "She hugs the bowl. TV counts down behind her."
+    },
+    {
+      "id": "L03",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] nobody robs a sleeping mom.",
+      "caption": "Nobody robs a sleeping MOM.",
+      "note": "She slides the bowl under Mom's blanket: a lump."
+    },
+    {
+      "id": "L04",
+      "speaker": "dottie",
+      "tts": "[smug] [high voice] and your cushion.",
+      "caption": "And your CUSHION.",
+      "note": "She yanks the cushion from behind Bean, he flops flat; the cushion goes under the blanket too, the lump doubles."
+    },
+    {
+      "id": "L05",
+      "speaker": "bean",
+      "tts": "[outraged] [high voice] you're hiding it in mom?",
+      "caption": "You're hiding it in MOM?",
+      "note": "Bean, flat, points at the lump."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[cheerful] [high voice] three, two, one! i'm nice now.",
+      "caption": "Three, two, one! I'm NICE now.",
+      "note": "TV hits 0, confetti; Dottie in front of the couch, hands folded, angel smile."
+    },
+    {
+      "id": "L07",
+      "speaker": "mom",
+      "tts": "[sleepy] mm. is it midnight yet?",
+      "caption": "Mm. Is it midnight YET?",
+      "note": "Mom stirs and pats the lump, eyes closed."
+    },
+    {
+      "id": "L08",
+      "speaker": "dottie",
+      "tts": "[sweet, too fast] [high voice] no, mom. still last year.",
+      "caption": "No, Mom. Still last YEAR.",
+      "note": "[REHOOK] Dottie tucks the blanket over the lump while the TV behind her flashes HAPPY NEW YEAR."
+    },
+    {
+      "id": "L09",
+      "speaker": "bean",
+      "tts": "[flat] [high voice] her nice lasted three seconds.",
+      "caption": "Her nice lasted three SECONDS.",
+      "note": "Bean sits up and points from the TV to Dottie."
+    },
+    {
+      "id": "L10",
+      "speaker": "mom",
+      "tts": "[calm] dottie. cushion. back.",
+      "caption": "Dottie. Cushion. BACK.",
+      "note": "Mom opens her eyes. Dottie's smirk drops; she pulls the cushion out and hands it to Bean. Bean pulls out his bowl: EMPTY (wordless beat after)."
+    },
+    {
+      "id": "L11",
+      "speaker": "dottie",
+      "tts": "[shocked] [high voice] mom! that's stealing!",
+      "caption": "Mom! That's STEALING!",
+      "note": "Mom lowers the blanket: cheeks stuffed, popcorn on her chin."
+    },
+    {
+      "id": "L12",
+      "speaker": "mom",
+      "tts": "[mouth full] [dry] you said it's still last year.",
+      "caption": "You said it's still last YEAR.",
+      "note": "Mom pulls the blanket up and shuts her eyes. Bean hugs the cushion and the empty bowl. Follow card."
+    }
+  ],
+  "gate": {
+    "premises": "research/2026-12-28-newyear/01-premises.md",
+    "writers": "B, C (round 1), D, E (round 2), D2/D3 doctor passes",
+    "panel": "research/2026-12-28-newyear/panel-round1.md, panel-round2.md, panel-round3.md",
+    "words": 56
+  }
+}
