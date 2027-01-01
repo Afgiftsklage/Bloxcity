@@ -1,0 +1,306 @@
+{
+ "L01": [
+  {
+   "text": "Dottie!",
+   "start": 0,
+   "end": 0.71
+  },
+  {
+   "text": "That's",
+   "start": 0.72,
+   "end": 1.18
+  },
+  {
+   "text": "my",
+   "start": 1.19,
+   "end": 1.32
+  },
+  {
+   "text": "POPCORN!",
+   "start": 1.33,
+   "end": 2.19
+  }
+ ],
+ "L02": [
+  {
+   "text": "Ten",
+   "start": 0,
+   "end": 0.34
+  },
+  {
+   "text": "seconds",
+   "start": 0.35,
+   "end": 0.77
+  },
+  {
+   "text": "left",
+   "start": 0.78,
+   "end": 1.0
+  },
+  {
+   "text": "to",
+   "start": 1.01,
+   "end": 1.12
+  },
+  {
+   "text": "be",
+   "start": 1.13,
+   "end": 1.27
+  },
+  {
+   "text": "BAD.",
+   "start": 1.28,
+   "end": 1.95
+  }
+ ],
+ "L03": [
+  {
+   "text": "Nobody",
+   "start": 0.03,
+   "end": 0.69
+  },
+  {
+   "text": "robs",
+   "start": 0.7,
+   "end": 1.12
+  },
+  {
+   "text": "a",
+   "start": 1.13,
+   "end": 1.21
+  },
+  {
+   "text": "sleeping",
+   "start": 1.16,
+   "end": 1.75
+  },
+  {
+   "text": "MOM.",
+   "start": 1.76,
+   "end": 2.28
+  }
+ ],
+ "L04": [
+  {
+   "text": "And",
+   "start": 0.17,
+   "end": 0.37
+  },
+  {
+   "text": "your",
+   "start": 0.38,
+   "end": 0.6
+  },
+  {
+   "text": "HAT.",
+   "start": 0.61,
+   "end": 1.42
+  }
+ ],
+ "L05": [
+  {
+   "text": "You're",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "text": "hiding",
+   "start": 0.19,
+   "end": 0.75
+  },
+  {
+   "text": "it",
+   "start": 0.76,
+   "end": 0.86
+  },
+  {
+   "text": "in",
+   "start": 0.87,
+   "end": 0.95
+  },
+  {
+   "text": "MOM?",
+   "start": 0.96,
+   "end": 1.44
+  }
+ ],
+ "L06": [
+  {
+   "text": "Three,",
+   "start": 0,
+   "end": 0.56
+  },
+  {
+   "text": "two,",
+   "start": 0.7,
+   "end": 1.32
+  },
+  {
+   "text": "one!",
+   "start": 1.33,
+   "end": 1.89
+  },
+  {
+   "text": "I'm",
+   "start": 2.23,
+   "end": 2.38
+  },
+  {
+   "text": "NICE",
+   "start": 2.39,
+   "end": 2.75
+  },
+  {
+   "text": "now.",
+   "start": 2.76,
+   "end": 3.21
+  }
+ ],
+ "L07": [
+  {
+   "text": "Mm.",
+   "start": 0.02,
+   "end": 0.2
+  },
+  {
+   "text": "Is",
+   "start": 1.02,
+   "end": 1.19
+  },
+  {
+   "text": "it",
+   "start": 1.2,
+   "end": 1.38
+  },
+  {
+   "text": "midnight",
+   "start": 1.39,
+   "end": 1.94
+  },
+  {
+   "text": "YET?",
+   "start": 1.95,
+   "end": 2.58
+  }
+ ],
+ "L08": [
+  {
+   "text": "No,",
+   "start": 0,
+   "end": 0.41
+  },
+  {
+   "text": "Mom.",
+   "start": 0.42,
+   "end": 0.92
+  },
+  {
+   "text": "Still",
+   "start": 1.21,
+   "end": 1.54
+  },
+  {
+   "text": "last",
+   "start": 1.55,
+   "end": 1.87
+  },
+  {
+   "text": "YEAR.",
+   "start": 1.88,
+   "end": 2.34
+  }
+ ],
+ "L09": [
+  {
+   "text": "Her",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "text": "nice",
+   "start": 0.19,
+   "end": 0.5
+  },
+  {
+   "text": "lasted",
+   "start": 0.51,
+   "end": 0.93
+  },
+  {
+   "text": "three",
+   "start": 0.94,
+   "end": 1.25
+  },
+  {
+   "text": "SECONDS.",
+   "start": 1.26,
+   "end": 1.99
+  }
+ ],
+ "L10": [
+  {
+   "text": "Dottie.",
+   "start": 0.09,
+   "end": 0.65
+  },
+  {
+   "text": "Hat.",
+   "start": 1.14,
+   "end": 1.78
+  },
+  {
+   "text": "BACK.",
+   "start": 2.15,
+   "end": 2.86
+  }
+ ],
+ "L11": [
+  {
+   "text": "Mom!",
+   "start": 0,
+   "end": 0.67
+  },
+  {
+   "text": "That's",
+   "start": 0.97,
+   "end": 1.36
+  },
+  {
+   "text": "STEALING!",
+   "start": 1.37,
+   "end": 2.18
+  }
+ ],
+ "L12": [
+  {
+   "text": "You",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "said",
+   "start": 0.25,
+   "end": 0.57
+  },
+  {
+   "text": "it's",
+   "start": 0.58,
+   "end": 0.94
+  },
+  {
+   "text": "still",
+   "start": 0.95,
+   "end": 1.26
+  },
+  {
+   "text": "last",
+   "start": 1.27,
+   "end": 1.64
+  },
+  {
+   "text": "YEAR.",
+   "start": 1.65,
+   "end": 2.05
+  }
+ ]
+}

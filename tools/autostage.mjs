@@ -172,7 +172,7 @@ const TLF = `${dir}/timeline.json`, WHEN = (() => { try { const tl = JSON.parse(
 // ---- gags (27 Dec 2026, web/src/engine/gags.js): script.json "stage.gags" = props and physical comedy, staged with no hand code.
 // Each gag gets a camera insert on its moment (unless "insert": false) and the effect that sells it (a landing = impact, a pop = impact, a pratfall = dust).
 const GAGS = (stage.gags ?? []).map((g, i) => ({ ...g, ...(g.line ? { line: g.line } : {}) }));
-const GAG_ACTS = ['move', 'lie', 'place', 'reveal', 'hide', 'hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reach', 'paw', 'shake', 'spin', 'grow', 'level', 'bite'];
+const GAG_ACTS = ['move', 'lie', 'place', 'reveal', 'hide', 'hold', 'throw', 'slide', 'drop', 'push', 'pop', 'squirt', 'reel', 'follow', 'pratfall', 'reach', 'paw', 'shake', 'spin', 'grow', 'level', 'bite', 'count'];
 for (const g of GAGS) { if (!GAG_ACTS.includes(g.do)) { console.error(`${ep}: stage.gags: unknown action "${g.do}" (use ${GAG_ACTS.join(', ')})`); process.exit(2); }
   if (g.line && !lines.some(l => l.id === g.line)) { console.error(`${ep}: stage.gags: no line ${g.line}`); process.exit(2); } }
 const HGT = SQUINT ? { squint: 0.62, wren: 1.05, mom: 1.62, bo: 0.8, moss: 0.5, pebble: 0.35 } : { bean: 0.85, dottie: 0.95, mom: 1.4 };

@@ -92,6 +92,17 @@ export const PRESETS = {
     const col = mesh(new THREE.BoxGeometry(0.011, 1, 0.011), red); col.geometry.translate(0, 0.5, 0); col.position.set(0, 0.04, 0.009); col.scale.y = len * 0.3; col.name = 'ThermoColumn'; g.add(col);
     const drip = mesh(new THREE.SphereGeometry(0.014, 12, 10), M('#6b3d1f', { roughness: 0.2 }), 0, len + 0.05, 0.01); drip.scale.set(1, 1.5, 1); drip.visible = false; drip.name = 'ThermoDrip'; g.add(drip);
     g.userData.column = { mesh: col, max: len * 0.95 }; g.userData.drip = drip; return g; },
+  // New Year props (the newyear Short, 28 Dec 2026): a big popcorn bowl (empty: true = only crumbs), a floor pillow, a party hat, and a TV whose screen counts down
+  popcorn: ({ empty = false, color = '#e8574a' }) => { const g = new THREE.Group(), bowl = mesh(new THREE.CylinderGeometry(0.11, 0.075, 0.09, 28, 1, true), new THREE.MeshStandardMaterial({ name: 'clay_gag', color, side: THREE.DoubleSide, roughness: 0.45 }), 0, 0.045, 0);
+    g.add(bowl); g.add(mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.01, 24), M(color), 0, 0.005, 0)); [0, 1, 2, 3].forEach(i => { const b = mesh(new THREE.TorusGeometry(0.11 - 0.0001, 0.006, 6, 28), M('#ffffff'), 0, 0.015 + i * 0.022, 0); b.rotation.x = Math.PI / 2; b.scale.setScalar(1 - (3 - i) * 0.11); g.add(b); });
+    const pm = M('#fff3c4', { roughness: 0.9 }), n = empty ? 5 : 70; for (let i = 0; i < n; i++) { const a = hash(i) * 6.283, r = (empty ? 0.05 : 0.095) * Math.sqrt(hash(i + 5)), y = empty ? 0.02 : 0.075 + 0.05 * (1 - r / 0.095) * hash(i + 9);
+      const k = mesh(new THREE.IcosahedronGeometry(0.013 + 0.005 * hash(i + 2), 0), pm, Math.cos(a) * r, y, Math.sin(a) * r); k.rotation.set(hash(i + 3) * 3, hash(i + 4) * 3, 0); g.add(k); } return g; },
+  pillow: ({ color = '#5b8def' }) => { const g = new THREE.Group(), c = mesh(new THREE.SphereGeometry(0.2, 24, 14), M(color, { roughness: 0.9 }), 0, 0.07, 0); c.scale.set(1, 0.38, 0.85); g.add(c); return g; },
+  partyhat: ({ color = '#ffcf3f' }) => { const g = new THREE.Group(); g.add(mesh(new THREE.ConeGeometry(0.06, 0.17, 20), M(color, { roughness: 0.5 }), 0, 0.085, 0)); g.add(mesh(new THREE.SphereGeometry(0.02, 10, 8), M('#ff5b45'), 0, 0.175, 0)); return g; },
+  tv: ({ w = 0.78, h = 0.46 }) => { const g = new THREE.Group(); g.add(mesh(new THREE.BoxGeometry(w + 0.05, h + 0.05, 0.05), M('#1d1f24', { roughness: 0.4 }), 0, h / 2 + 0.03, 0));
+    if (!globalThis.document) return g; const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ name: 'gag_screen', map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.8, roughness: 0.4 })); scr.position.set(0, h / 2 + 0.03, 0.026); g.add(scr);
+    g.userData.tv = { c, tex, shown: null }; return g; },
   // a blanket over a lying body (place it on the sofa over a "lie" gag; the face stays out at one end)
   blanket: ({ w = 0.62, h = 0.2, d = 0.3, color = '#8fb8de' }) => { const g = new THREE.Group(), b = mesh(new THREE.CapsuleGeometry(d / 2, w - d, 8, 20), M(color, { roughness: 0.95 }), 0, h / 2, 0); b.rotation.z = Math.PI / 2; b.scale.set(h / d, 1, 1); g.add(b); return g; },
   // a hand-held cookie, upright so the face reads; ~2x real size (the almost Short, 28 Dec 2026)
@@ -106,7 +117,7 @@ export const PRESETS = {
 // a long thing that slides along itself (giant taped fry, rope, scarf): rebuilt every frame from its path
 const PATHS = { giantfry: { r: 0.008, color: '#f2c14e', sides: 4 }, rope: { r: 0.008, color: '#c8a26b', sides: 8 }, tape: { r: 0.004, color: '#d8d8d8', sides: 4 } };
 // how long each action takes when the script gives no dur (s)
-const DUR = { move: 0.6, lie: 0, place: 0, reveal: 0.3, hide: 0, hold: null, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: null, pratfall: 0, reach: null, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0, level: 0.35 };
+const DUR = { move: 0.6, lie: 0, place: 0, reveal: 0.3, hide: 0, hold: null, throw: 0.6, slide: 1.0, drop: 0.5, push: 1.1, pop: 3.0, squirt: 1.6, reel: 2.0, follow: null, pratfall: 0, reach: null, paw: 1.0, shake: 1.0, spin: 0.6, grow: 1.0, level: 0.35, count: 0 };
 export const GAG_ACTIONS = Object.keys(DUR);
 const kindOf = g => g.kind ?? String(g.prop ?? '').replace(/[_\d]+$/, '');
 
@@ -288,6 +299,11 @@ export function makeGags(list = [], opts = {}) {
     for (const [id, o] of Object.entries(props).sort((a, b) => !!b[1].userData.path - !!a[1].userData.path)) {
       if (o.userData.path) { const st = stateOf(s, id, t); o.visible = !!st?.vis || byProp[id].some(g => g.do === 'place' && t >= (g.t ?? 0)); if (o.visible) drawPath(s, id, t); continue; }
       const st = stateOf(s, id, t); if (!st) continue; o.visible = st.vis; if (!st.vis) continue;
+      if (o.userData.tv) { const tv = o.userData.tv, cg = byProp[id].find(g => g.do === 'count'), n = cg ? Math.ceil(cg.t - t - 1e-6) : null, hny = n != null && n <= 0, show = n == null ? '' : hny ? (Math.floor((t - cg.t) * 2.5) % 2 ? 'HNY1' : 'HNY0') : String(Math.min(n, cg.from ?? 99));
+        if (show !== tv.shown) { tv.shown = show; const x = tv.c.getContext('2d'), W = tv.c.width, H = tv.c.height; x.fillStyle = hny ? (show === 'HNY1' ? '#3a1d6e' : '#1b2a6b') : '#10233f'; x.fillRect(0, 0, W, H); x.textAlign = 'center'; x.textBaseline = 'middle';
+          if (hny) { x.fillStyle = show === 'HNY1' ? '#ffcf3f' : '#ffffff'; x.font = `bold ${Math.round(H * 0.25)}px sans-serif`; x.fillText('HAPPY', W / 2, H * 0.3, W * 0.9); x.fillText('NEW YEAR!', W / 2, H * 0.68, W * 0.92); }
+          else if (show) { x.fillStyle = '#ffffff'; x.font = `bold ${Math.round(H * 0.72)}px sans-serif`; x.fillText(show, W / 2, H * 0.54); }
+          tv.tex.needsUpdate = true; } }
       if (o.userData.column) { let lv = 0.3, drip = false; for (const g of byProp[id]) if (g.do === 'level' && t >= g.t) { lv = mix(lv, g.to ?? 1, g.to > lv ? easeOut((t - g.t) / g.d) : sm((t - g.t) / g.d)); if (g.drip != null) drip = g.drip; }
         o.userData.column.mesh.scale.y = Math.max(0.01, lv) * o.userData.column.max; o.userData.drip.visible = drip; }
       o.position.copy(st.pos); o.rotation.copy(st.rot); const b = o.userData.baseScale; if (st.sy) o.scale.set(b.x * (2 - st.scale), b.y * st.scale, b.z * (2 - st.scale)); else o.scale.set(b.x * st.scale, b.y * st.scale, b.z * st.scale);

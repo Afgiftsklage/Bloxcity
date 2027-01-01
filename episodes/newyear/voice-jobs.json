@@ -1,0 +1,138 @@
+{
+ "about": "Run each with the ElevenLabs connector: creative_generate_speech(prompt, model_id, voice_id, generations_count 1). One call per line, never a retry. Save the take as save_to, then run npm run quick again.",
+ "credits_estimate": 275,
+ "jobs": [
+  {
+   "line": "L01",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[shocked] [high voice] dottie! that's my popcorn!",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L01.mp3",
+   "credits_estimate": 25
+  },
+  {
+   "line": "L02",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] [high voice] ten seconds left to be bad.",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L02.mp3",
+   "credits_estimate": 24
+  },
+  {
+   "line": "L03",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[whispers] [smug] [high voice] nobody robs a sleeping mom.",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L03.mp3",
+   "credits_estimate": 29
+  },
+  {
+   "line": "L04",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[smug] [high voice] and your hat.",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L04.mp3",
+   "credits_estimate": 17
+  },
+  {
+   "line": "L05",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[outraged] [high voice] you're hiding it in mom?",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L05.mp3",
+   "credits_estimate": 24
+  },
+  {
+   "line": "L06",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[cheerful] [high voice] three, two, one! i'm nice now.",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L06.mp3",
+   "credits_estimate": 27
+  },
+  {
+   "line": "L07",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[sleepy] mm. is it midnight yet?",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L07.mp3",
+   "credits_estimate": 16
+  },
+  {
+   "line": "L08",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[sweet, too fast] [high voice] no, mom. still last year.",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L08.mp3",
+   "credits_estimate": 28
+  },
+  {
+   "line": "L09",
+   "speaker": "bean",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_name": "Liam",
+   "model_id": "eleven_v4",
+   "prompt": "[flat] [high voice] her nice lasted three seconds.",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L09.mp3",
+   "credits_estimate": 25
+  },
+  {
+   "line": "L10",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[calm] dottie. hat. back.",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L10.mp3",
+   "credits_estimate": 13
+  },
+  {
+   "line": "L11",
+   "speaker": "dottie",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "voice_name": "Jessica",
+   "model_id": "eleven_v4",
+   "prompt": "[shocked] [high voice] mom! that's stealing!",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L11.mp3",
+   "credits_estimate": 22
+  },
+  {
+   "line": "L12",
+   "speaker": "mom",
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "voice_name": "Sarah",
+   "model_id": "eleven_v4",
+   "prompt": "[mouth full] [dry] you said it's still last year.",
+   "generations_count": 1,
+   "save_to": "episodes/newyear/voices_raw/L12.mp3",
+   "credits_estimate": 25
+  }
+ ]
+}
