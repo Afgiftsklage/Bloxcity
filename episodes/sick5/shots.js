@@ -1,4 +1,4 @@
-// sick5 — "When your sister FAKES being sick 🤒 (part 5: Healthy People)"  (AUTOSTAGED by tools/autostage.mjs on 2026-12-28: a first draft to judge and then edit by hand)
+// sick5 — "When your sister FAKES being sick 🤒 (part 5: Healthy People)"  (AUTOSTAGED by tools/autostage.mjs on 2027-01-01: a first draft to judge and then edit by hand)
 // Regenerate: node tools/autostage.mjs sick5 --force   (steer it from script.json "stage" instead of editing, while you still want to regenerate)
 // Once you edit this file by hand, delete the AUTOSTAGED word above so nothing overwrites it.
 import { POSES } from '../../web/src/engine/tracks.js';
@@ -17,9 +17,10 @@ export const beats = [
 ];
 
 export const fx = [
-  {at: 'b:l02+0.25', do: 'pop', text: '!', on: 'dottie'},
+  {at: 'w:l01:better', do: 'speed', on: 'dottie'},
   {at: 'b:l04+0.25', do: 'sweat', on: 'mom'},
   {at: 'b:l05+0.25', do: 'pop', text: '!', on: 'mom'},
+  {at: 'b:l01+0.05', do: 'impact', on: 'bean'},
 ];
 
 // the room's coffee table, cake, blanket lump and toy blocks stand where the cast stands: off unless script.json stage.keep names them
@@ -52,9 +53,9 @@ export function base(s, c) { for (const n of CLUTTER) { const o = s.obj(n); if (
 export const scene = {
   tracks: {
     dottie: [
-      { t: 0, at: [1.6, -1], face: -50, look: 'bean', expr: { mood: 'smug' } },
-      { t: 'b:l01', face: -50, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
-      { t: 'b:l02', face: -50, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'smug' } },
+      { t: 0, at: [1.6, -1], face: -50, look: 'bean', expr: { mood: 'furious' } },
+      { t: 'b:l01', face: -50, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'furious' }, do: { name: 'stomp', at: 'w:l01:better' } },
+      { t: 'b:l02', face: -50, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
       { t: 'b:l03+0.15', look: 'bean' },
       { t: 'b:l04+0.15', look: 'mom' },
       { t: 'b:l05+0.15', look: 'mom' },
@@ -72,14 +73,15 @@ export const scene = {
       { t: 'b:l04-2.6', hide: false },
       { t: 'b:l04', at: [-0.3, -1.45], face: 26, look: 'bean', expr: { mood: 'bored' } },
       { t: 'b:l04+0.05', face: 26, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
-      { t: 'b:l05', face: 26, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'bored' } },
+      { t: 'b:l05', face: 26, turn: 0.3, look: 'bean', pose: {}, blend: 0.3, expr: { mood: 'happy' } },
     ],
   },
   camera: edit('room', [
-  shot(0, on('dottie', 'cu')),
+  shot(0, on('dottie', 'cu'), { punch: 'w:l01:better' }),
   shot('b:l02', prop([0.2, 0.425, -0.8], 0.45), { fill: false }),   // gag: hold thermometer
-  shot(10.23, on('dottie', 'mcu')),   // back from the gag
-  shot('b:l03', on('bean', 'cu')),
+  shot(10.63, on('bean', 'mcu')),   // back from the gag
+  shot(13.03, on('dottie', 'mcu')),   // reaction in a long gag line
+  shot('b:l03', on('bean', 'ms')),   // re-picked by --fix (round 4)
   shot('b:l04', prop([1.756, 0.911, -1.974], 0.9)),
   ], { react: ['dottie', 'bean', 'mom'], avoid: {table: [0.4, 1.3, 0, 0.44, -1.41, -0.99]} }),
 };

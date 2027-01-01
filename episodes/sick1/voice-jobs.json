@@ -8,7 +8,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] she's faking sick. i'm doing her chores.",
+   "prompt": "[outraged] [high voice] she's faking sick. i'm doing her chores.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L01.mp3",
    "credits_estimate": 26
@@ -19,7 +19,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] so… weak.",
+   "prompt": "[fake weak, whimpering] [high voice] so… weak.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L02.mp3",
    "credits_estimate": 8
@@ -30,7 +30,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] that plate had four.",
+   "prompt": "[outraged] [high voice] that plate had four.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L03.mp3",
    "credits_estimate": 16
@@ -41,7 +41,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] that one was also sick.",
+   "prompt": "[mouth full, fake weak] [high voice] that one was also sick.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L04.mp3",
    "credits_estimate": 15
@@ -52,7 +52,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] how's my patient?",
+   "prompt": "[warm, knowing] how's my patient?",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L05.mp3",
    "credits_estimate": 12
@@ -63,7 +63,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] mommy… i'm so hot.",
+   "prompt": "[fake weak, whimpering] [high voice] mommy… i'm so hot.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L06.mp3",
    "credits_estimate": 13
@@ -74,7 +74,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] check her. chores by noon, then pizza.",
+   "prompt": "[calm, dry] check her. chores by noon, then pizza.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L07.mp3",
    "credits_estimate": 23
@@ -85,7 +85,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] pizza? i can't eat a thing.",
+   "prompt": "[fake weak, dramatic] [high voice] pizza? i can't eat a thing.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L08.mp3",
    "credits_estimate": 17
@@ -96,7 +96,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] pillow. the fluffy one.",
+   "prompt": "[fake weak, bossy] [high voice] pillow. the fluffy one.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L09.mp3",
    "credits_estimate": 15
@@ -107,7 +107,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] it's at the top.",
+   "prompt": "[shocked] [high voice] it's at the top.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L10.mp3",
    "credits_estimate": 14
@@ -118,7 +118,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] told you.",
+   "prompt": "[fake weak, smug] [high voice] told you.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L11.mp3",
    "credits_estimate": 8
@@ -129,7 +129,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] sick people rest. healthy people do everything.",
+   "prompt": "[smug, sing-song] [high voice] sick people rest. healthy people do everything.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L12.mp3",
    "credits_estimate": 27
@@ -140,7 +140,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] fan me. slower.",
+   "prompt": "[lazy, bossy] [high voice] fan me. slower.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L13.mp3",
    "credits_estimate": 11
@@ -151,7 +151,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] i swept your half.",
+   "prompt": "[exhausted, annoyed] [high voice] i swept your half.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L14.mp3",
    "credits_estimate": 15
@@ -162,7 +162,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] thank you, nurse.",
+   "prompt": "[sweet, smug] [high voice] thank you, nurse.",
    "generations_count": 1,
    "save_to": "episodes/sick1/voices_raw/L15.mp3",
    "credits_estimate": 12

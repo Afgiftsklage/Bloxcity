@@ -309,100 +309,100 @@
   {
    "id": "L01",
    "speaker": "bean",
-   "tts": "[outraged] no arms. so i tucked them in.",
+   "tts": "[proud] [high voice] no arms. so i tucked them in.",
    "caption": "No arms. So I tucked them IN.",
    "note": "HOOK (3 s): Bean rolls Dottie into a second blanket, then a third: a huge burrito with only her face showing, the washcloth square on her forehead and the thermometer in her mouth."
   },
   {
    "id": "L02",
    "speaker": "dottie",
-   "tts": "[smug] bean. this is too cozy.",
+   "tts": "[muffled, worried] [high voice] bean. this is too cozy.",
    "caption": "Bean. This is TOO cozy."
   },
   {
    "id": "L03",
    "speaker": "bean",
-   "tts": "[outraged] sick people rest.",
+   "tts": "[sweet, firm] [high voice] sick people rest.",
    "caption": "Sick people REST.",
    "note": "Bean picks up the remote. Click: the TV goes OFF. Dottie gasps."
   },
   {
    "id": "L04",
    "speaker": "dottie",
-   "tts": "[smug] i'm not that sick.",
+   "tts": "[quick, nervous] [high voice] i'm not that sick.",
    "caption": "I'm not THAT sick.",
    "note": "He half-closes the curtains so the room goes dim. He lifts Duchess onto Dottie's feet as a hot water bottle. Duchess turns her head slowly to Dottie, then settles, heavy."
   },
   {
    "id": "L05",
    "speaker": "bean",
-   "tts": "[outraged] it's at the top.",
+   "tts": "[cheerful] [high voice] it's at the top.",
    "caption": "It's at the top.",
    "note": "Bean pulls the thermometer out of her mouth and holds it up: the column is still at the top."
   },
   {
    "id": "L06",
    "speaker": "dottie",
-   "tts": "[smug] can i have the tv?",
+   "tts": "[pleading] [high voice] can i have the tv?",
    "caption": "Can I have the TV?",
    "note": "Bean sweeps the last corner and lines up the broom, the bucket and the duster by the door. Both shares are done. On the wall clock the big hand creeps toward the pizza slice on the 12. Bean sits in the armchair with a book. Dottie wriggles inside the burrito. The clock ticks."
   },
   {
    "id": "L07",
    "speaker": "bean",
-   "tts": "[outraged] you're resting.",
+   "tts": "[sweet] [high voice] you're resting.",
    "caption": "You're resting."
   },
   {
    "id": "L08",
    "speaker": "dottie",
-   "tts": "[smug] can i have my arms?",
+   "tts": "[pleading, desperate] [high voice] can i have my arms?",
    "caption": "Can I have my ARMS?"
   },
   {
    "id": "L09",
    "speaker": "bean",
-   "tts": "[outraged] you don't use them.",
+   "tts": "[sweet] [high voice] you don't use them.",
    "caption": "You don't use them."
   },
   {
    "id": "L10",
    "speaker": "dottie",
-   "tts": "[smug] …bean?",
+   "tts": "[small, worried] [high voice] …bean?",
    "caption": "...Bean?",
    "note": "Hold one second: Bean turns a page. Nothing else moves."
   },
   {
    "id": "L11",
    "speaker": "mom",
-   "tts": "[calm] noon. who's healthy?",
+   "tts": "[calm, brisk] noon. who's healthy?",
    "caption": "Noon. Who's HEALTHY?",
    "note": "The kitchen door opens. Mom backs in with a big plain pizza box, sets it on the coffee table and lifts the lid. Steam rolls out."
   },
   {
    "id": "L12",
    "speaker": "bean",
-   "tts": "[outraged] me. i did both.",
+   "tts": "[proud] [high voice] me. i did both.",
    "caption": "Me. I did BOTH.",
    "note": "Bean's hand shoots up. Dottie's arm bursts out of the burrito; she stops it in mid-air and pulls it back in."
   },
   {
    "id": "L13",
    "speaker": "bean",
-   "tts": "[outraged] oh. you can't eat a thing.",
+   "tts": "[mock sorry] [high voice] oh. you can't eat a thing.",
    "caption": "Oh. You can't eat a THING.",
    "note": "Mom hands Bean a slice. Bean, being kind, holds a second slice out to Dottie, then stops. **[PLANT A pays]**"
   },
   {
    "id": "L14",
    "speaker": "dottie",
-   "tts": "[smug] i could eat a little thing.",
+   "tts": "[quick, pleading] [high voice] i could eat a little thing.",
    "caption": "I could eat a LITTLE thing."
   },
   {
    "id": "L15",
    "speaker": "bean",
-   "tts": "[outraged] you said not a thing.",
+   "tts": "[sweet, firm] [high voice] you said not a thing.",
    "caption": "You said not a thing.",
    "note_after": "PAYOFF: Bean holds the hot slice right under Dottie's nose, then takes one slow bite; steam curls up her face. (DOCTOR: no long cheese stretch, hard to stage.) The burrito trembles. Duchess hops off her feet, sensing what's coming. In Dottie's mouth the thermometer's red column sinks... sinks... to normal. Plink."
   }

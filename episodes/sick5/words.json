@@ -1,1 +1,112 @@
-{"L01":[{"text":"I'm","start":0.06,"end":0.265},{"text":"BETTER!","start":0.285,"end":0.82},{"text":"It's","start":1.06,"end":1.265},{"text":"a","start":1.285,"end":1.49},{"text":"MIRACLE!","start":1.51,"end":2.045}],"L02":[{"text":"Healthy","start":0.06,"end":0.415},{"text":"people","start":0.435,"end":0.64},{"text":"get","start":0.66,"end":0.865},{"text":"PIZZA.","start":0.885,"end":1.42}],"L03":[{"text":"Healthy","start":0.06,"end":0.415},{"text":"people","start":0.435,"end":0.64},{"text":"do","start":0.66,"end":0.865},{"text":"EVERYTHING.","start":0.885,"end":1.72}],"L04":[{"text":"Your","start":0.06,"end":0.265},{"text":"rule.","start":0.285,"end":0.57}],"L05":[{"text":"Dottie.","start":0.06,"end":0.495},{"text":"Cocoa.","start":0.735,"end":1.17},{"text":"For","start":1.41,"end":1.615},{"text":"my","start":1.635,"end":1.84},{"text":"throat.","start":1.86,"end":2.145}]}
+{
+ "L01": [
+  {
+   "text": "I'm",
+   "start": 0.59,
+   "end": 0.97
+  },
+  {
+   "text": "BETTER!",
+   "start": 0.98,
+   "end": 1.26
+  },
+  {
+   "text": "It's",
+   "start": 1.27,
+   "end": 1.4
+  },
+  {
+   "text": "a",
+   "start": 1.41,
+   "end": 1.49
+  },
+  {
+   "text": "MIRACLE!",
+   "start": 1.47,
+   "end": 2.49
+  }
+ ],
+ "L02": [
+  {
+   "text": "Healthy",
+   "start": 0,
+   "end": 0.54
+  },
+  {
+   "text": "people",
+   "start": 0.55,
+   "end": 0.9
+  },
+  {
+   "text": "get",
+   "start": 0.91,
+   "end": 1.15
+  },
+  {
+   "text": "PIZZA.",
+   "start": 1.16,
+   "end": 2.01
+  }
+ ],
+ "L03": [
+  {
+   "text": "Healthy",
+   "start": 0,
+   "end": 0.5
+  },
+  {
+   "text": "people",
+   "start": 0.51,
+   "end": 0.91
+  },
+  {
+   "text": "do",
+   "start": 0.92,
+   "end": 1.17
+  },
+  {
+   "text": "EVERYTHING.",
+   "start": 1.18,
+   "end": 2.06
+  }
+ ],
+ "L04": [
+  {
+   "text": "Your",
+   "start": 0.01,
+   "end": 0.39
+  },
+  {
+   "text": "rule.",
+   "start": 0.4,
+   "end": 0.8
+  }
+ ],
+ "L05": [
+  {
+   "text": "Dottie.",
+   "start": 0,
+   "end": 0.7
+  },
+  {
+   "text": "Cocoa.",
+   "start": 1.32,
+   "end": 1.99
+  },
+  {
+   "text": "For",
+   "start": 2.36,
+   "end": 2.67
+  },
+  {
+   "text": "my",
+   "start": 2.68,
+   "end": 2.85
+  },
+  {
+   "text": "throat.",
+   "start": 2.86,
+   "end": 3.56
+  }
+ ]
+}
