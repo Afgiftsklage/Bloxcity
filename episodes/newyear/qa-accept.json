@@ -1,0 +1,46 @@
+{
+  "overlaps": [
+    {
+      "match": "hand inside Gag_popcorn",
+      "why": "On purpose: in frame 1 Dottie grabs the bowl out of Bean's hands, so both hands are on/in the bowl rim for a few frames."
+    },
+    {
+      "match": "Gag_popcorn inside dottie's head",
+      "why": "The held bowl rim touches Dottie's chin from some angles; checked on stills f40/f100, it reads as holding the bowl close."
+    },
+    {
+      "match": "Gag_popcorn inside dottie's body",
+      "why": "Two frames while the bowl slides from Dottie's hands under the blanket."
+    },
+    {
+      "match": "Gag_popcorn inside mom's body",
+      "why": "The bowl slides under Mom's blanket on purpose (the hiding gag)."
+    },
+    {
+      "match": "Gag_hatb inside bean's head",
+      "why": "One frame as Dottie lifts the party hat off Bean's head."
+    },
+    {
+      "match": "Gag_hatd inside dottie's head",
+      "why": "One frame: Dottie's own party hat sits on her head."
+    },
+    {
+      "match": "Gag_bowlempty inside bean's head",
+      "why": "One frame as the empty bowl arrives in Bean's hand."
+    }
+  ],
+  "framing": [
+    {
+      "match": "bean head cut off",
+      "why": "Frame 1 is a wide two-shot with the TV's 10 between the kids; Bean's face is fully in frame, only his hat tip and the back of his head touch the left edge (checked on still f40)."
+    },
+    {
+      "match": "dottie head cut off",
+      "why": "Close-ups on Dottie (L01 end, L08) crop the top of her hair and hat; her face is fully in frame."
+    },
+    {
+      "match": "Gag_popcorn inside",
+      "why": "Same as the overlaps accepts: the held bowl touches Dottie's chin, and it slides under Mom's blanket on purpose."
+    }
+  ]
+}

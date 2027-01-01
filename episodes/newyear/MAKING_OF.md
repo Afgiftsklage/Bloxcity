@@ -19,3 +19,10 @@ Voices wait for the ElevenLabs reset (Fri 1 Jan 2027 ~18:30 Copenhagen) and Mads
 - Move the estimate voices.json / words.json / timeline.json aside (gag-kit lesson: they are marked up to date).
 - `pip install pocketsphinx` on a fresh box.
 - Lines to listen to: L07 (Mom sleepy "Mm."), L11 (Dottie's outrage), L12 (Mom with her mouth full).
+
+## Voiced run (1 Jan 2027)
+- Voices: 12 lines, eleven_v4, one take each, 556 credits (more than the 275 estimate). Raw takes in voices_raw/ and /mnt/project-files/newyear/voices_raw/.
+- Voiced length 34.4 s (silent estimate was 27 s).
+- Fixes after the voiced draft: the popcorn preset is smaller (bowl radius 0.15 -> 0.11, it clipped heads); L07 Mom shot tighter (0.42) so Dottie's head left the caption band; the empty-bowl insert is now on('bean','ms') so his face shows (the prop camera saw him from behind).
+- qa-accept.json: small held-bowl/hat overlaps and hair crops in close-ups, with reasons.
+- Full render: QA PASSED: OK TO SHIP once the review pictures look right. 34.4 s, 98 MB (just under Windsor's 100 MB cap; re-encode crf 22 for Cadence if its disk is full).

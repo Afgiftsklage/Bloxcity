@@ -113,11 +113,11 @@ export const scene = {
   shot('b:l04+0.9', prop([1.4, 0.6, -1.74], 0.5), { fill: false }),   // gag: slide hatb
   shot('b:l05', on('bean', 'mcu')),   // re-picked by --fix (round 1)
   shot('b:l06', on('dottie', 'cu')),
-  shot('b:l07', prop([0.774, 0.911, -1.974], 0.6)),
+  shot('b:l07', prop([0.774, 0.911, -1.974], 0.42)),   // tighter so Dottie's head leaves the caption band
   shot('b:l08', on('dottie', 'cu')),   // the TV flashing HAPPY NEW YEAR behind her lie   // re-picked by --fix (round 4)
   shot('b:l09', on('bean', 'cu')),
   shot('b:l10', prop([0.774, 0.911, -1.974], 0.9)),   // re-picked by --fix (round 4)
-  shot('b:l10+2.2', prop([0.15, 0.425, -0.85], 0.5), { fill: false }),   // gag: hold bowlempty
+  shot('b:l10+2.2', on('bean', 'ms'), { fill: false }),   // gag: Bean holds the empty bowl, face seen
   shot('b:l11', on('dottie', 'cu')),
   shot('b:l12', prop([0.774, 0.911, -1.974], 0.9)),   // re-picked by --fix (round 4)
   ], { react: ['bean', 'dottie'] }),
