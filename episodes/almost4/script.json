@@ -1,0 +1,118 @@
+{
+  "id": "almost4",
+  "title": "When your sister ALMOST gets away with it",
+  "fps": 30,
+  "tts_model": "eleven_v4",
+  "series": {
+    "name": "Sister Stories",
+    "no": 29
+  },
+  "ending": "follow-text",
+  "trend": "\"Ahh almost almost\" (Jynxzi, Fortnite, 4 Nov 2026), watched and measured 28 Dec: the one who misses groans it himself, loud and strained, right after the miss (~2 s: raw \"ahhh\", then quick almosts that step down), and repeats it on every new miss. Ours: Dottie groans after each near-miss in her own ElevenLabs voice; no original audio. Research: /mnt/project-files/almost-almost/trend-research-almost.md",
+  "story": {
+    "format": "sister",
+    "engine": "near-miss-repeat",
+    "game": "the one where Dottie keeps missing Mom's cookie jar on the top shelf by an inch, and can't stop groaning about it",
+    "question": "Will Dottie reach the jar before her own groaning brings Mom?",
+    "viewer_knows": "Mom is in the doorway before Dottie finally grabs the jar",
+    "evidence": "Mom's big cookie jar on the top shelf",
+    "opening": "A",
+    "trap": "agree completely (she takes Dottie's lie literally: 'Then BRING it.')",
+    "ending": "Mom puts the jar back on the top shelf; Dottie stretches and groans again: loops to frame 1",
+    "recognition": 2,
+    "level": 2,
+    "hero_acts": true
+  },
+  "style_note": "SET: the cozy room at night. A tall cabinet against the back wall with Mom's big cookie jar on top, out of reach. FRAME 1: Dottie on tiptoe under it, arm up, fingertips short; Bean on the rug sees her. MISS 1 after L02: tiptoe stretch, an inch short -> L03 groan (head back, mouth wide). L04 Bean glances at the door. MISS 2: Dottie slides a box over, climbs it, touches the jar, it scoots back -> L05 bigger groan; during it Mom appears in the doorway (the groans brought her). TRY 3: a jump, she gets it, hugs it, L06 smug, turns: Mom. L07 lie, L08 verdict: Dottie hands it over, Mom puts it back on top. L09: Dottie stretches again, same groan: loops to frame 1. Follow card over the last groan.",
+  "characters": {
+    "bean": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "voice_name": "Liam",
+      "pitch_semitones": 3.5
+    },
+    "dottie": {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "voice_name": "Jessica",
+      "pitch_semitones": 3
+    },
+    "mom": {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_name": "Sarah",
+      "pitch_semitones": 1.5
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "bean",
+      "tts": "[whispers] [shocked] [high voice] dottie! not mom's whole jar!",
+      "caption": "Dottie! Not Mom's WHOLE jar!",
+      "note": "Frame 1: Dottie stretching under the cabinet. Reused take."
+    },
+    {
+      "id": "L02",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] shh. watch a pro.",
+      "caption": "Shh. Watch a PRO.",
+      "note": "Reused take. After it: tiptoe stretch, an inch short."
+    },
+    {
+      "id": "L03",
+      "speaker": "dottie",
+      "tts": "[groaning loudly] [frustrated] [high voice] ahhhhh! almost, almost!",
+      "caption": "AHHH! Almost, ALMOST!",
+      "gain_db": 4,
+      "note": "The trend groan, miss 1. Edited take: pre-groan dropped, gaps tightened, the higher almost first so the pitch falls like the original. Raw take: voices_raw/takes/groan1.raw.mp3"
+    },
+    {
+      "id": "L04",
+      "speaker": "bean",
+      "tts": "[whispers] [panicked] [high voice] shh! mom will hear you!",
+      "caption": "Shh! Mom will HEAR you!",
+      "note": "New take."
+    },
+    {
+      "id": "L05",
+      "speaker": "dottie",
+      "tts": "[groaning very loudly] [desperate] [shouting] [high voice] ahhhhhhh! almost! almost! almost!",
+      "caption": "AHHH! Almost! ALMOST!",
+      "gain_db": 5,
+      "note": "Miss 2, the build: longer, higher, louder, three almosts. Edited take (gaps tightened). Raw: voices_raw/takes/groan2.raw.mp3. Mom appears in the doorway during it."
+    },
+    {
+      "id": "L06",
+      "speaker": "dottie",
+      "tts": "[whispers] [smug] [high voice] pros never get caught.",
+      "caption": "Pros never get CAUGHT.",
+      "note": "Reused take. She has the jar; turns; Mom."
+    },
+    {
+      "id": "L07",
+      "speaker": "dottie",
+      "tts": "[sweet, too fast] [high voice] mommy! i was bringing it to you!",
+      "caption": "Mommy! I was bringing it TO you!",
+      "note": "Reused take."
+    },
+    {
+      "id": "L08",
+      "speaker": "mom",
+      "tts": "[dry] lovely. then bring it.",
+      "caption": "Lovely. Then BRING it.",
+      "note": "Reused take. Dottie hands it over; Mom puts it back on top."
+    }
+  ],
+  "gate": {
+    "cold_read": "rebuilt from the watched trend (28 Dec) after Mads: 'The almost is more energetic than calm'",
+    "words": 40,
+    "why_under_50": "gag-driven near-miss loop"
+  },
+  "music": {
+    "cues": {
+      "main": {
+        "track": "mischief",
+        "from": "sneak"
+      }
+    },
+    "source": "music/library.json \"mischief\" (the EP05 cue), set by tools/quick.mjs"
+  }
+}
