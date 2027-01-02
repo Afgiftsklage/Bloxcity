@@ -8,7 +8,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] no arms. so i tucked them in.",
+   "prompt": "[proud] [high voice] no arms. so i tucked them in.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L01.mp3",
    "credits_estimate": 20
@@ -19,7 +19,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] bean. this is too cozy.",
+   "prompt": "[muffled, worried] [high voice] bean. this is too cozy.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L02.mp3",
    "credits_estimate": 15
@@ -30,7 +30,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] sick people rest.",
+   "prompt": "[sweet, firm] [high voice] sick people rest.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L03.mp3",
    "credits_estimate": 14
@@ -41,7 +41,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] i'm not that sick.",
+   "prompt": "[quick, nervous] [high voice] i'm not that sick.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L04.mp3",
    "credits_estimate": 13
@@ -52,7 +52,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] it's at the top.",
+   "prompt": "[cheerful] [high voice] it's at the top.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L05.mp3",
    "credits_estimate": 14
@@ -63,7 +63,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] can i have the tv?",
+   "prompt": "[pleading] [high voice] can i have the tv?",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L06.mp3",
    "credits_estimate": 13
@@ -74,7 +74,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] you're resting.",
+   "prompt": "[sweet] [high voice] you're resting.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L07.mp3",
    "credits_estimate": 13
@@ -85,7 +85,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] can i have my arms?",
+   "prompt": "[pleading, desperate] [high voice] can i have my arms?",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L08.mp3",
    "credits_estimate": 13
@@ -96,7 +96,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] you don't use them.",
+   "prompt": "[sweet] [high voice] you don't use them.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L09.mp3",
    "credits_estimate": 15
@@ -107,7 +107,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] …bean?",
+   "prompt": "[small, worried] [high voice] …bean?",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L10.mp3",
    "credits_estimate": 7
@@ -118,7 +118,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] noon. who's healthy?",
+   "prompt": "[calm, brisk] noon. who's healthy?",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L11.mp3",
    "credits_estimate": 14
@@ -129,7 +129,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] me. i did both.",
+   "prompt": "[proud] [high voice] me. i did both.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L12.mp3",
    "credits_estimate": 13
@@ -140,7 +140,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] oh. you can't eat a thing.",
+   "prompt": "[mock sorry] [high voice] oh. you can't eat a thing.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L13.mp3",
    "credits_estimate": 19
@@ -151,7 +151,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] i could eat a little thing.",
+   "prompt": "[quick, pleading] [high voice] i could eat a little thing.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L14.mp3",
    "credits_estimate": 17
@@ -162,7 +162,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] you said not a thing.",
+   "prompt": "[sweet, firm] [high voice] you said not a thing.",
    "generations_count": 1,
    "save_to": "episodes/sick4/voices_raw/L15.mp3",
    "credits_estimate": 16

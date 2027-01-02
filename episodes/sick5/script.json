@@ -257,35 +257,35 @@
   {
    "id": "L01",
    "speaker": "dottie",
-   "tts": "[smug] i'm better! it's a miracle!",
+   "tts": "[shouting, joyful] [high voice] i'm better! it's a miracle!",
    "caption": "I'm BETTER! It's a MIRACLE!",
    "note": "HOOK (3 s): The burrito BURSTS. Blankets fly and the washcloth lands on the lampshade. Dottie stands on the sofa with her arms flung wide (Duchess watches calmly from the armchair)."
   },
   {
    "id": "L02",
    "speaker": "dottie",
-   "tts": "[smug] healthy people get pizza.",
+   "tts": "[excited] [high voice] healthy people get pizza.",
    "caption": "Healthy people get PIZZA.",
    "note": "She lunges for the pizza. Bean steps between her and the box and holds up the thermometer, reading normal."
   },
   {
    "id": "L03",
    "speaker": "bean",
-   "tts": "[outraged] healthy people do everything.",
+   "tts": "[triumphant] [high voice] healthy people do everything.",
    "caption": "Healthy people do EVERYTHING.",
    "note": "Bean points at the broom, the bucket and the duster lined up by the door. **[VERDICT, PLANT B pays]**"
   },
   {
    "id": "L04",
    "speaker": "mom",
-   "tts": "[calm] your rule.",
+   "tts": "[calm, dry] your rule.",
    "caption": "Your rule.",
    "note": "Dottie turns to Mom. Mom sips and nods at the broom."
   },
   {
    "id": "L05",
    "speaker": "mom",
-   "tts": "[calm] dottie. cocoa. for my throat.",
+   "tts": "[fake weak, croaky] dottie. cocoa. for my throat.",
    "caption": "Dottie. Cocoa. For my throat.",
    "note": "Bean piles the broom, the bucket and the duster into Dottie's short arms. Her smirk drops one step at a time: smirk, flat, a small \"o\". The liar pays. **THE FLIP [PLANT C pays]:** Bean hands Mom the bell and the thermometer. Mom lies down on the sofa, pulls the blanket up and sets the washcloth on her forehead. She dunks the thermometer in her own cocoa: PING, right to the top. She rings the bell. Ding.",
    "note_after": "Dottie, arms full of chores, stares. Ding. Cut on Dottie's face, smirk gone. (DOCTOR: the pizza-on-bucket beat after the flip is cut.) (\"Follow for more!\" text card over the last 1.5 s.)"

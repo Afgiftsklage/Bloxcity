@@ -1,1 +1,214 @@
-{"L01":[{"text":"Fevers","start":0.06,"end":0.415},{"text":"aren't","start":0.435,"end":0.79},{"text":"BROWN.","start":0.81,"end":1.195}],"L02":[{"text":"Same","start":0.06,"end":0.265},{"text":"as","start":0.285,"end":0.49},{"text":"the","start":0.51,"end":0.715},{"text":"cocoa.","start":0.735,"end":1.17},{"text":"EXACTLY.","start":1.41,"end":2.095}],"L03":[{"text":"That's","start":0.06,"end":0.265},{"text":"cocoa","start":0.285,"end":0.64},{"text":"fever.","start":0.66,"end":1.095},{"text":"It's","start":1.335,"end":1.54},{"text":"very","start":1.56,"end":1.915},{"text":"RARE.","start":1.935,"end":2.32}],"L04":[{"text":"MOM!","start":0.06,"end":0.445}],"L05":[{"text":"Her","start":0.06,"end":0.265},{"text":"fever","start":0.285,"end":0.64},{"text":"is","start":0.66,"end":0.865},{"text":"COCOA.","start":0.885,"end":1.42},{"text":"Watch.","start":1.66,"end":1.945}],"L06":[{"text":"Mommy,","start":0.06,"end":0.415},{"text":"it's","start":0.535,"end":0.74},{"text":"CONTAGIOUS.","start":0.76,"end":1.445}],"L07":[{"text":"Is","start":0.06,"end":0.265},{"text":"it.","start":0.285,"end":0.57}],"L08":[{"text":"Then","start":0.06,"end":0.265},{"text":"no","start":0.285,"end":0.49},{"text":"more","start":0.51,"end":0.715},{"text":"cocoa.","start":0.735,"end":1.17}],"L09":[{"text":"Mm.","start":0.06,"end":0.345},{"text":"Very","start":0.585,"end":0.94},{"text":"rare.","start":0.96,"end":1.245}],"L10":[{"text":"One","start":0.06,"end":0.265},{"text":"for","start":0.285,"end":0.49},{"text":"me.","start":0.51,"end":0.795}],"L11":[{"text":"Soup.","start":0.06,"end":0.345},{"text":"HOT","start":0.585,"end":0.89},{"text":"soup.","start":0.91,"end":1.195}]}
+{
+ "L01": [
+  {
+   "text": "Fevers",
+   "start": 0,
+   "end": 0.5
+  },
+  {
+   "text": "aren't",
+   "start": 0.51,
+   "end": 0.91
+  },
+  {
+   "text": "BROWN.",
+   "start": 0.92,
+   "end": 1.56
+  }
+ ],
+ "L02": [
+  {
+   "text": "Same",
+   "start": 0.0,
+   "end": 0.5
+  },
+  {
+   "text": "as",
+   "start": 0.51,
+   "end": 0.64
+  },
+  {
+   "text": "the",
+   "start": 0.65,
+   "end": 0.75
+  },
+  {
+   "text": "cocoa.",
+   "start": 0.76,
+   "end": 1.43
+  },
+  {
+   "text": "EXACTLY.",
+   "start": 1.69,
+   "end": 2.64
+  }
+ ],
+ "L03": [
+  {
+   "text": "That's",
+   "start": 0.31,
+   "end": 0.62
+  },
+  {
+   "text": "cocoa",
+   "start": 0.63,
+   "end": 1.09
+  },
+  {
+   "text": "fever.",
+   "start": 1.1,
+   "end": 1.69
+  },
+  {
+   "text": "It's",
+   "start": 2.12,
+   "end": 2.32
+  },
+  {
+   "text": "very",
+   "start": 2.33,
+   "end": 2.72
+  },
+  {
+   "text": "RARE.",
+   "start": 2.73,
+   "end": 3.18
+  }
+ ],
+ "L04": [
+  {
+   "text": "MOM!",
+   "start": 0.55,
+   "end": 0.81
+  }
+ ],
+ "L05": [
+  {
+   "text": "Her",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "text": "fever",
+   "start": 0.17,
+   "end": 0.62
+  },
+  {
+   "text": "is",
+   "start": 0.63,
+   "end": 0.78
+  },
+  {
+   "text": "COCOA.",
+   "start": 0.79,
+   "end": 1.61
+  },
+  {
+   "text": "Watch.",
+   "start": 1.62,
+   "end": 2.08
+  }
+ ],
+ "L06": [
+  {
+   "text": "Mommy,",
+   "start": 1.41,
+   "end": 2.12
+  },
+  {
+   "text": "it's",
+   "start": 2.13,
+   "end": 2.36
+  },
+  {
+   "text": "CONTAGIOUS.",
+   "start": 2.37,
+   "end": 3.68
+  }
+ ],
+ "L07": [
+  {
+   "text": "Is",
+   "start": 0,
+   "end": 0.28
+  },
+  {
+   "text": "it.",
+   "start": 0.29,
+   "end": 0.57
+  }
+ ],
+ "L08": [
+  {
+   "text": "Then",
+   "start": 0,
+   "end": 0.38
+  },
+  {
+   "text": "no",
+   "start": 0.39,
+   "end": 0.6
+  },
+  {
+   "text": "more",
+   "start": 0.61,
+   "end": 0.86
+  },
+  {
+   "text": "cocoa.",
+   "start": 0.87,
+   "end": 1.4
+  }
+ ],
+ "L09": [
+  {
+   "text": "Mm.",
+   "start": 0.04,
+   "end": 0.12
+  },
+  {
+   "text": "Very",
+   "start": 0.11,
+   "end": 0.47
+  },
+  {
+   "text": "rare.",
+   "start": 0.48,
+   "end": 0.64
+  }
+ ],
+ "L10": [
+  {
+   "text": "One",
+   "start": 0.26,
+   "end": 0.7
+  },
+  {
+   "text": "for",
+   "start": 0.71,
+   "end": 0.88
+  },
+  {
+   "text": "me.",
+   "start": 0.89,
+   "end": 1.44
+  }
+ ],
+ "L11": [
+  {
+   "text": "Soup.",
+   "start": 0,
+   "end": 0.8
+  },
+  {
+   "text": "HOT",
+   "start": 1.04,
+   "end": 1.43
+  },
+  {
+   "text": "soup.",
+   "start": 1.44,
+   "end": 2.2
+  }
+ ]
+}

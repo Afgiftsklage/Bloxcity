@@ -363,102 +363,102 @@
   {
    "id": "L01",
    "speaker": "bean",
-   "tts": "[outraged] she's faking sick. i'm doing her chores.",
+   "tts": "[outraged] [high voice] she's faking sick. i'm doing her chores.",
    "caption": "She's faking sick. I'm doing her chores.",
    "note": "FRAME 1, already moving: Bean runs across the rug with a tray (steaming cocoa, a plate of cookies) and a broom under one arm. Dottie lies on the sofa wrapped up like a burrito, a washcloth on her forehead, ringing a brass bell: ding-ding-ding. Cartoons are on the TV."
   },
   {
    "id": "L02",
    "speaker": "dottie",
-   "tts": "[smug] so… weak.",
+   "tts": "[fake weak, whimpering] [high voice] so… weak.",
    "caption": "So... weak.",
    "note": "Bean puts the tray down and turns to lean the broom on the wall. Behind his back Dottie springs up, does a little dance at the TV, snatches a cookie and stuffs it in whole. Bean turns round: she flops back down, the washcloth slaps on crooked, her cheeks bulge."
   },
   {
    "id": "L03",
    "speaker": "bean",
-   "tts": "[outraged] that plate had four.",
+   "tts": "[outraged] [high voice] that plate had four.",
    "caption": "That plate had FOUR.",
    "note": "Bean points from her bulging cheeks to the plate: three cookies and one empty gap."
   },
   {
    "id": "L04",
    "speaker": "dottie",
-   "tts": "[smug] that one was also sick.",
+   "tts": "[mouth full, fake weak] [high voice] that one was also sick.",
    "caption": "That one was ALSO sick."
   },
   {
    "id": "L05",
    "speaker": "mom",
-   "tts": "[calm] how's my patient?",
+   "tts": "[warm, knowing] how's my patient?",
    "caption": "How's my patient?",
    "note": "Mom appears in the kitchen doorway with a laundry basket on her hip and her mug. She sips, looking at Dottie."
   },
   {
    "id": "L06",
    "speaker": "dottie",
-   "tts": "[smug] mommy… i'm so hot.",
+   "tts": "[fake weak, whimpering] [high voice] mommy… i'm so hot.",
    "caption": "Mommy... I'm so HOT."
   },
   {
    "id": "L07",
    "speaker": "mom",
-   "tts": "[calm] check her. chores by noon, then pizza.",
+   "tts": "[calm, dry] check her. chores by noon, then pizza.",
    "caption": "Check her. Chores by noon, then PIZZA.",
    "note": "Mom takes a big thermometer out of the basket and hands it to Bean. Then she sticks a paper pizza slice on the 12 of the wall clock (the clock reads 10)."
   },
   {
    "id": "L08",
    "speaker": "dottie",
-   "tts": "[smug] pizza? i can't eat a thing.",
+   "tts": "[fake weak, dramatic] [high voice] pizza? i can't eat a thing.",
    "caption": "Pizza? I can't eat a THING.",
    "note": "Dottie's eyes go straight to the pizza slice. She catches herself and drapes one arm over her face. **[PLANT A]**"
   },
   {
    "id": "L09",
    "speaker": "dottie",
-   "tts": "[smug] pillow. the fluffy one.",
+   "tts": "[fake weak, bossy] [high voice] pillow. the fluffy one.",
    "caption": "Pillow. The FLUFFY one.",
    "note": "Mom picks one cookie crumb off Dottie's blanket, looks at it, eats it. She sips, raises one brow at Dottie, and leaves without a word. (DOCTOR: Mom clocks the fake on her first entrance.) Bean sticks the thermometer in Dottie's mouth like a lollipop. Ding: she rings the bell with the thermometer still in."
   },
   {
    "id": "L10",
    "speaker": "bean",
-   "tts": "[outraged] it's at the top.",
+   "tts": "[shocked] [high voice] it's at the top.",
    "caption": "It's at the TOP.",
    "note": "Bean trudges to the far armchair for the pillow. Behind him Dottie pulls the thermometer out and dunks it in the cocoa. The red column shoots to the very top: PING. She puts it back in her mouth. Bean returns and pulls it out: the column is at the top, and a brown drip sits on the tip (we see the drip; he doesn't)."
   },
   {
    "id": "L11",
    "speaker": "dottie",
-   "tts": "[smug] told you.",
+   "tts": "[fake weak, smug] [high voice] told you.",
    "caption": "Told you."
   },
   {
    "id": "L12",
    "speaker": "dottie",
-   "tts": "[smug] sick people rest. healthy people do everything.",
+   "tts": "[smug, sing-song] [high voice] sick people rest. healthy people do everything.",
    "caption": "Sick people rest. Healthy people do EVERYTHING.",
    "note": "Dottie points one limp finger at the broom, the bucket and the duster, then at Bean. **[PLANT B]**"
   },
   {
    "id": "L13",
    "speaker": "dottie",
-   "tts": "[smug] fan me. slower.",
+   "tts": "[lazy, bossy] [high voice] fan me. slower.",
    "caption": "Fan me. Slower.",
    "note": "PAYOFF, one wide shot with a ding after every move. Bean sweeps (ding); she points at the magazine; he fans her with one hand and sweeps with the other (ding)."
   },
   {
    "id": "L14",
    "speaker": "bean",
-   "tts": "[outraged] i swept your half.",
+   "tts": "[exhausted, annoyed] [high voice] i swept your half.",
    "caption": "I swept YOUR half.",
    "note": "She points at the TV. He dusts it (ding), fluffs the pillow (ding). (DOCTOR: montage halved, 3 demands became 2.)"
   },
   {
    "id": "L15",
    "speaker": "dottie",
-   "tts": "[smug] thank you, nurse.",
+   "tts": "[sweet, smug] [high voice] thank you, nurse.",
    "caption": "Thank you, nurse.",
    "note_after": "Ding. Bean falls face-first onto the rug. Duchess strolls over and lies down on his back. Ding."
   }

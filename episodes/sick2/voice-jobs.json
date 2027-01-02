@@ -8,7 +8,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] fevers aren't brown.",
+   "prompt": "[suspicious] [high voice] fevers aren't brown.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L01.mp3",
    "credits_estimate": 16
@@ -19,7 +19,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] same as the cocoa. exactly.",
+   "prompt": "[triumphant] [high voice] same as the cocoa. exactly.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L02.mp3",
    "credits_estimate": 19
@@ -30,7 +30,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] that's cocoa fever. it's very rare.",
+   "prompt": "[fake weak, quick] [high voice] that's cocoa fever. it's very rare.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L03.mp3",
    "credits_estimate": 21
@@ -41,7 +41,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] mom!",
+   "prompt": "[shouting] [high voice] mom!",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L04.mp3",
    "credits_estimate": 8
@@ -52,7 +52,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] her fever is cocoa. watch.",
+   "prompt": "[excited, fast] [high voice] her fever is cocoa. watch.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L05.mp3",
    "credits_estimate": 19
@@ -63,7 +63,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] mommy, it's contagious.",
+   "prompt": "[fake weak, whimpering] [high voice] mommy, it's contagious.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L06.mp3",
    "credits_estimate": 15
@@ -74,7 +74,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] is it.",
+   "prompt": "[dry, flat] is it.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L07.mp3",
    "credits_estimate": 7
@@ -85,7 +85,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] then no more cocoa.",
+   "prompt": "[calm, sweet] then no more cocoa.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L08.mp3",
    "credits_estimate": 13
@@ -96,7 +96,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] mm. very rare.",
+   "prompt": "[dry] mm. very rare.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L09.mp3",
    "credits_estimate": 11
@@ -107,7 +107,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] one for me.",
+   "prompt": "[happy, cheeky] [high voice] one for me.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L10.mp3",
    "credits_estimate": 11
@@ -118,7 +118,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] soup. hot soup.",
+   "prompt": "[fake weak, bossy] [high voice] soup. hot soup.",
    "generations_count": 1,
    "save_to": "episodes/sick2/voices_raw/L11.mp3",
    "credits_estimate": 11

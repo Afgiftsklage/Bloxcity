@@ -8,7 +8,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] i'm better! it's a miracle!",
+   "prompt": "[shouting, joyful] [high voice] i'm better! it's a miracle!",
    "generations_count": 1,
    "save_to": "episodes/sick5/voices_raw/L01.mp3",
    "credits_estimate": 17
@@ -19,7 +19,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] healthy people get pizza.",
+   "prompt": "[excited] [high voice] healthy people get pizza.",
    "generations_count": 1,
    "save_to": "episodes/sick5/voices_raw/L02.mp3",
    "credits_estimate": 16
@@ -30,7 +30,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] healthy people do everything.",
+   "prompt": "[triumphant] [high voice] healthy people do everything.",
    "generations_count": 1,
    "save_to": "episodes/sick5/voices_raw/L03.mp3",
    "credits_estimate": 20
@@ -41,7 +41,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] your rule.",
+   "prompt": "[calm, dry] your rule.",
    "generations_count": 1,
    "save_to": "episodes/sick5/voices_raw/L04.mp3",
    "credits_estimate": 9
@@ -52,7 +52,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] dottie. cocoa. for my throat.",
+   "prompt": "[fake weak, croaky] dottie. cocoa. for my throat.",
    "generations_count": 1,
    "save_to": "episodes/sick5/voices_raw/L05.mp3",
    "credits_estimate": 18

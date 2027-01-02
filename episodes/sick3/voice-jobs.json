@@ -8,7 +8,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] no dipping.",
+   "prompt": "[firm] [high voice] no dipping.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L01.mp3",
    "credits_estimate": 11
@@ -19,7 +19,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] i can't dip. i can't use arms.",
+   "prompt": "[fake weak] [high voice] i can't dip. i can't use arms.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L02.mp3",
    "credits_estimate": 19
@@ -30,7 +30,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] feed me.",
+   "prompt": "[bossy] [high voice] feed me.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L03.mp3",
    "credits_estimate": 8
@@ -41,7 +41,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] blow on it.",
+   "prompt": "[bossy] [high voice] blow on it.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L04.mp3",
    "credits_estimate": 9
@@ -52,7 +52,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] not that much.",
+   "prompt": "[annoyed] [high voice] not that much.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L05.mp3",
    "credits_estimate": 11
@@ -63,7 +63,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] no arms. i'll do the remote.",
+   "prompt": "[sweet, sneaky] [high voice] no arms. i'll do the remote.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L06.mp3",
    "credits_estimate": 20
@@ -74,7 +74,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] i love snails.",
+   "prompt": "[flat, unhappy] [high voice] i love snails.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L07.mp3",
    "credits_estimate": 11
@@ -85,7 +85,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] good. it's an hour long.",
+   "prompt": "[cheerful, sneaky] [high voice] good. it's an hour long.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L08.mp3",
    "credits_estimate": 18
@@ -96,7 +96,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] napkin.",
+   "prompt": "[bossy] [high voice] napkin.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L09.mp3",
    "credits_estimate": 7
@@ -107,7 +107,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] that's not an arm.",
+   "prompt": "[pointing, triumphant] [high voice] that's not an arm.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L10.mp3",
    "credits_estimate": 15
@@ -118,7 +118,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] it's a leg-arm.",
+   "prompt": "[quick, defensive] [high voice] it's a leg-arm.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L11.mp3",
    "credits_estimate": 11
@@ -129,7 +129,7 @@
    "voice_id": "EXAVITQu4vr4xnSDxMaL",
    "voice_name": "Sarah",
    "model_id": "eleven_v4",
-   "prompt": "[calm] still sick?",
+   "prompt": "[calm, knowing] still sick?",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L12.mp3",
    "credits_estimate": 9
@@ -140,7 +140,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] mommy, the sickest.",
+   "prompt": "[fake weak, dramatic] [high voice] mommy, the sickest.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L13.mp3",
    "credits_estimate": 13
@@ -151,7 +151,7 @@
    "voice_id": "cgSgspJ2msm6clMCkdW9",
    "voice_name": "Jessica",
    "model_id": "eleven_v4",
-   "prompt": "[smug] why didn't you tell?",
+   "prompt": "[hissing whisper, angry] [high voice] why didn't you tell?",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L14.mp3",
    "credits_estimate": 14
@@ -162,7 +162,7 @@
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "voice_name": "Liam",
    "model_id": "eleven_v4",
-   "prompt": "[outraged] you said sick people rest.",
+   "prompt": "[innocent] [high voice] you said sick people rest.",
    "generations_count": 1,
    "save_to": "episodes/sick3/voices_raw/L15.mp3",
    "credits_estimate": 19
